@@ -95,6 +95,10 @@ describe("el mes", () => {
       ["2026-11-02", ["visit"]],
     ]);
     expect(seriesIn([trip, training, ended], "2026-11").map((e) => e.id)).toEqual(["tr"]);
+    // El único día del mes, quitado («este día no»): sigue saliendo, para poder volver a ponerlo.
+    const lastSunday = { ...training, id: "dom", startsOn: "2026-11-29", repeatDays: [0], skipDays: ["2026-11-29"] };
+    expect(seriesIn([lastSunday], "2026-11").map((e) => e.id)).toEqual(["dom"]);
+    expect(seriesIn([{ ...lastSunday, skipDays: [] }], "2026-10")).toEqual([]);
     // En el día: cuál de sus días es.
     const o = m.get("2026-11-02")!.find((i) => i.type === "event" && i.occurrence.event.id === "trip");
     expect(o?.type === "event" && spanStep(o.occurrence)).toBe("Día 4 de 5");

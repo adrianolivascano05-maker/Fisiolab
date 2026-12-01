@@ -6,7 +6,7 @@ import type { ClinicApi, DocsUsage } from "../cloud/clinic";
 import { ServerError } from "../cloud/remote";
 import { currentEpisode } from "../data/episodes";
 import type { Db } from "../data/db";
-import { addDocument, forgetTrashed, markUploaded, pendingUploads, trashedDocuments, type PatientDocument } from "../data/documents";
+import { addDocument, forgetTrashed, markUploaded, pendingUploads, purgeBin, trashedDocuments, type PatientDocument } from "../data/documents";
 import { cacheDelete, cacheGet, cacheKeys, cachePut } from "./cache";
 import { newDocKey, openDoc, sealDoc } from "./docCrypto";
 import type { Prepared } from "./prepare";
@@ -74,6 +74,8 @@ export type DocSyncResult = { uploaded: number; deleted: number; full: boolean }
 /** Sube lo que este dispositivo tiene pendiente y borra del servidor lo que se ha borrado aquí. */
 export async function syncDocuments(db: Db, space: string, server: DocsServer): Promise<DocSyncResult> {
   const out: DocSyncResult = { uploaded: 0, deleted: 0, full: false };
+  // Lo que lleva más de 30 días en la papelera se borra del todo (y aquí abajo, del servidor).
+  await purgeBin(db);
   const token = server.token();
   if (!token) return out;
   for (const id of await trashedDocuments(db)) {

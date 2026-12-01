@@ -204,7 +204,8 @@ export function seriesIn(events: PatientEvent[], month: string): PatientEvent[] 
   const days = monthDays(month);
   const from = days[0]!;
   const to = days.at(-1)!;
-  return events.filter((e) => e.repeatDays.length > 0 && occurrencesIn([e], from, to).length > 0);
+  // También si este mes solo tiene días quitados («este día no»): si no, no habría dónde tocarla para volver a ponerlos.
+  return events.filter((e) => e.repeatDays.length > 0 && (occurrencesIn([e], from, to).length > 0 || e.skipDays.some((d) => d >= from && d <= to)));
 }
 
 /**

@@ -1,7 +1,7 @@
 // Ficha → Archivos del paciente: sus informes y pruebas en PDF (o fotos, que se pasan a PDF). Se añaden aquí o los sube
 // el propio paciente con un enlace (Formularios para el paciente). Van cifrados al servidor de la clínica; se abren
 // desde aquí, se envían o se borran. Sin conexión se pueden añadir (se suben después) y abrir los que ya se abrieron.
-import { Download, FilePlus2, FileText, Pencil, Send, Share2, Trash2, Upload } from "lucide-react";
+import { Download, FilePlus2, FileText, Pencil, RotateCcw, Send, Share2, Trash2, Upload } from "lucide-react";
 import { useRef, useState } from "react";
 import { Link, useParams } from "react-router";
 import { saveFile } from "../app/download";
@@ -11,7 +11,7 @@ import { LoadError, Loading, Page } from "../app/Page";
 import { useAsync } from "../app/useAsync";
 import type { DocsUsage } from "../cloud/clinic";
 import { getDb } from "../data/db";
-import { deleteDocument, listDocuments, renameDocument, sizeText, type PatientDocument } from "../data/documents";
+import { BIN_DAYS, binUntil, deleteDocument, listBin, listDocuments, purgeDocument, renameDocument, restoreDocument, sizeText, type PatientDocument } from "../data/documents";
 import { getPatient } from "../data/repo";
 import { Alert } from "../ui/Alert";
 import { Button } from "../ui/Button";
@@ -42,8 +42,8 @@ export function DocumentsPage() {
   const { usage, refresh } = useDocsUsage();
   const data = useAsync(async () => {
     const db = getDb();
-    const [patient, docs] = await Promise.all([getPatient(db, id), listDocuments(db, id)]);
-    return { patient, docs };
+    const [patient, docs, bin] = await Promise.all([getPatient(db, id), listDocuments(db, id), listBin(db, id)]);
+    return { patient, docs, bin };
   }, [id, version]);
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState(false);
@@ -54,7 +54,7 @@ export function DocumentsPage() {
 
   if (data.error) return <Page title={title} backTo={back}><LoadError error={data.error} /></Page>;
   if (!data.data) return <Page title={title} backTo={back}><Loading /></Page>;
-  const { patient, docs } = data.data;
+  const { patient, docs, bin } = data.data;
   if (!patient) return <Page title={title} backTo={back}><LoadError error={new Error("Este paciente no existe.")} /></Page>;
   // Sin clínica no hay dónde guardarlos; con un servidor sin almacén de documentos, tampoco (los ya añadidos se ven).
   const disabled = !server || !space || usage?.enabled === false;
@@ -153,9 +153,81 @@ export function DocumentsPage() {
       ) : (
         <p className="text-text-muted">{disabled ? "No tiene archivos." : "Aún no tiene archivos. Añade su informe o pídeselo: lo sube desde su móvil."}</p>
       )}
+      {bin.length > 0 && <BinList bin={bin} space={space} server={server} />}
       <UsageLine usage={usage} />
       <DocSheet doc={open} space={space} server={server} onClose={() => setOpen(null)} />
     </Page>
+  );
+}
+
+/** La papelera: lo borrado en los últimos {@link BIN_DAYS} días, para recuperarlo o borrarlo ya del todo. */
+function BinList({ bin, space, server }: { bin: PatientDocument[]; space: string | null; server: ReturnType<typeof useDocsServer>["server"] }) {
+  const toast = useToast();
+  const [sure, setSure] = useState<string | null>(null);
+  return (
+    <details className="group rounded-lg border border-border bg-bg">
+      <summary className="flex min-h-11 cursor-pointer items-center gap-2 px-3 font-semibold">
+        <Trash2 aria-hidden="true" className="size-5 shrink-0 text-text-muted" />
+        Papelera ({bin.length})
+      </summary>
+      <div className="flex flex-col gap-2 border-t border-border p-3">
+        <p className="text-sm text-text-muted">Los archivos borrados se pueden recuperar durante {BIN_DAYS} días; después se borran del todo, también del servidor.</p>
+        <ul aria-label="Papelera" className="flex flex-col divide-y divide-border">
+          {bin.map((d) => (
+            <li key={d.id} className="flex flex-col gap-2 py-2">
+              <span className="flex min-w-0 flex-col">
+                <span className="font-semibold break-words">{d.name}</span>
+                <span className="text-sm text-text-muted">
+                  Borrado el {fmtDate(d.deletedAt!)} · se borra del todo el {fmtDate(binUntil(d.deletedAt!))}
+                </span>
+              </span>
+              {sure === d.id ? (
+                <div className="flex flex-col gap-2 rounded-md bg-danger-soft p-3 text-sm">
+                  <p>Se borra para siempre, de la ficha y del servidor de la clínica, para todo el equipo. No se podrá recuperar.</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      variant="danger"
+                      size="sm"
+                      onClick={async () => {
+                        await purgeDocument(getDb(), d.id);
+                        if (space && server) void syncDocuments(getDb(), space, server).catch(() => {});
+                        setSure(null);
+                        bumpData();
+                        toast("Archivo borrado del todo", "success");
+                      }}
+                    >
+                      Sí, borrarlo para siempre
+                    </Button>
+                    <Button variant="secondary" size="sm" onClick={() => setSure(null)}>
+                      No
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    icon={<RotateCcw aria-hidden="true" className="size-4" />}
+                    aria-label={`Recuperar ${d.name}`}
+                    onClick={async () => {
+                      await restoreDocument(getDb(), d.id);
+                      bumpData();
+                      toast("Archivo recuperado", "success");
+                    }}
+                  >
+                    Recuperar
+                  </Button>
+                  <Button variant="ghost" size="sm" aria-label={`Borrar ya ${d.name}`} onClick={() => setSure(d.id)}>
+                    Borrar ya
+                  </Button>
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </details>
   );
 }
 
@@ -225,21 +297,19 @@ function DocSheet({ doc, space, server, onClose }: { doc: PatientDocument | null
         </form>
       ) : doc && confirm ? (
         <div className="flex flex-col gap-3">
-          <p>Se borra de la ficha y del servidor de la clínica, para todo el equipo. Si es parte de su historia clínica, guarda antes una copia.</p>
+          <p>Se quita de su ficha, para todo el equipo, y pasa a la papelera: se puede recuperar durante {BIN_DAYS} días. Después se borra del todo, también del servidor.</p>
           <Button
             variant="danger"
             block
             icon={<Trash2 aria-hidden="true" className="size-5" />}
             onClick={async () => {
               await deleteDocument(getDb(), doc.id);
-              // Del servidor, ya (si no hay conexión, en la próxima vuelta: DocSync.tsx).
-              if (space && server) void syncDocuments(getDb(), space, server).catch(() => {});
               bumpData();
-              toast("Archivo borrado", "success");
+              toast("Archivo en la papelera: se puede recuperar durante 30 días", "success");
               close();
             }}
           >
-            Sí, borrar el archivo
+            Sí, llevarlo a la papelera
           </Button>
           <Button variant="secondary" block onClick={() => setConfirm(false)}>
             No, dejarlo

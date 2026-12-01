@@ -114,13 +114,37 @@ test.describe("Archivos del paciente", () => {
     const names = readFileSync((await zip.path())!).toString("latin1");
     expect(names).toContain("Archivos de pacientes/Nora Archivos/Resonancia rodilla derecha.pdf");
 
-    // Borrar uno: también del servidor.
+    // Borrar uno: a la papelera (sigue en el servidor, se puede recuperar).
     await page.goto(`${ficha}/archivos`);
     await files(page).getByRole("button", { name: /Resonancia rodilla derecha/ }).click();
     const del = page.getByRole("dialog", { name: "Resonancia rodilla derecha" });
     await del.getByRole("button", { name: "Borrar" }).click();
-    await del.getByRole("button", { name: "Sí, borrar el archivo" }).click();
-    await expect(page.getByText("Archivo borrado")).toBeVisible();
+    await expect(del.getByText(/se puede recuperar durante 30 días/)).toBeVisible();
+    await del.getByRole("button", { name: "Sí, llevarlo a la papelera" }).click();
+    await expect(page.getByText("Archivo en la papelera: se puede recuperar durante 30 días")).toBeVisible();
+    await expect(files(page).getByRole("button")).toHaveCount(1);
+    expect(google.docs.size).toBe(2);
+    // La papelera: recuperarlo lo devuelve a su ficha.
+    await page.getByText("Papelera (1)").click();
+    const bin = page.getByRole("list", { name: "Papelera" });
+    await expect(bin).toContainText("Resonancia rodilla derecha");
+    await expect(bin).toContainText(/se borra del todo el/);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+    expect(await smallTargets(page)).toEqual([]);
+    await expectAccessible(page);
+    await bin.getByRole("button", { name: "Recuperar Resonancia rodilla derecha" }).click();
+    await expect(page.getByText("Archivo recuperado")).toBeVisible();
+    await expect(files(page).getByRole("button")).toHaveCount(2);
+    await expect(page.getByText(/^Papelera \(/)).toHaveCount(0);
+    // Otra vez a la papelera y «Borrar ya»: del todo, también del servidor.
+    await files(page).getByRole("button", { name: /Resonancia rodilla derecha/ }).click();
+    await del.getByRole("button", { name: "Borrar" }).click();
+    await del.getByRole("button", { name: "Sí, llevarlo a la papelera" }).click();
+    await page.getByText("Papelera (1)").click();
+    await bin.getByRole("button", { name: "Borrar ya Resonancia rodilla derecha" }).click();
+    await page.getByRole("button", { name: "Sí, borrarlo para siempre" }).click();
+    await expect(page.getByText("Archivo borrado del todo")).toBeVisible();
+    await expect(page.getByText(/^Papelera \(/)).toHaveCount(0);
     await expect(files(page).getByRole("button")).toHaveCount(1);
     await expect.poll(() => google.docs.size).toBe(1);
   });

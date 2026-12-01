@@ -27,7 +27,12 @@ export type PatientDocument = {
   createdAt: string;
   /** null: aún no está en el servidor (lo tiene el dispositivo que lo añadió). */
   uploadedAt: string | null;
+  /** En la papelera desde ese momento (se borra del todo a los {@link BIN_DAYS} días); null si no. */
+  deletedAt: string | null;
 };
+
+/** Días que un archivo borrado se puede recuperar desde la papelera. */
+export const BIN_DAYS = 30;
 
 type Row = {
   id: string;
@@ -41,6 +46,7 @@ type Row = {
   form_id: string | null;
   created_at: string;
   uploaded_at: string | null;
+  deleted_at: string | null;
 };
 
 const toDoc = (r: Row): PatientDocument => ({
@@ -55,12 +61,21 @@ const toDoc = (r: Row): PatientDocument => ({
   formId: r.form_id,
   createdAt: r.created_at,
   uploadedAt: r.uploaded_at,
+  deletedAt: r.deleted_at ?? null,
 });
 
-/** Los archivos de un paciente, el último primero. */
+/** Los archivos de un paciente (sin los de la papelera), el último primero. */
 export async function listDocuments(db: Db, patientId: string): Promise<PatientDocument[]> {
-  return (await db.query<Row>("select * from documents where patient_id = ? order by created_at desc, name", [patientId])).map(toDoc);
+  return (await db.query<Row>("select * from documents where patient_id = ? and deleted_at is null order by created_at desc, name", [patientId])).map(toDoc);
 }
+
+/** Los de la papelera de un paciente, el último borrado primero. */
+export async function listBin(db: Db, patientId: string): Promise<PatientDocument[]> {
+  return (await db.query<Row>("select * from documents where patient_id = ? and deleted_at is not null order by deleted_at desc, name", [patientId])).map(toDoc);
+}
+
+/** Hasta cuándo se puede recuperar un archivo de la papelera. */
+export const binUntil = (deletedAt: string) => new Date(Date.parse(deletedAt) + BIN_DAYS * 86_400_000).toISOString();
 
 export async function getDocument(db: Db, id: string): Promise<PatientDocument | null> {
   const [row] = await db.query<Row>("select * from documents where id = ?", [id]);
@@ -69,7 +84,7 @@ export async function getDocument(db: Db, id: string): Promise<PatientDocument |
 
 /** Cuántos archivos tiene cada paciente (para la ficha y la lista). */
 export async function countDocuments(db: Db, patientId: string): Promise<number> {
-  const [row] = await db.query<{ n: number }>("select count(*) as n from documents where patient_id = ?", [patientId]);
+  const [row] = await db.query<{ n: number }>("select count(*) as n from documents where patient_id = ? and deleted_at is null", [patientId]);
   return Number(row?.n ?? 0);
 }
 
@@ -117,14 +132,33 @@ export async function pendingUploads(db: Db): Promise<PatientDocument[]> {
   return (await db.query<Row>("select * from documents where uploaded_at is null order by created_at")).map(toDoc);
 }
 
-/** Borra un archivo: se apunta para borrarlo también del servidor (src/documents/docSync.ts; al borrar el paciente,
+/** Lleva un archivo a la papelera: deja de verse en su ficha, pero se puede recuperar durante {@link BIN_DAYS} días. */
+export async function deleteDocument(db: Db, id: string, at = now()): Promise<void> {
+  await db.transaction([{ sql: "update documents set deleted_at = ?, updated_at = ? where id = ? and deleted_at is null", bind: [at, at, id] }]);
+}
+
+/** Lo saca de la papelera: vuelve a su ficha tal cual. */
+export async function restoreDocument(db: Db, id: string): Promise<void> {
+  const t = now();
+  await db.transaction([{ sql: "update documents set deleted_at = null, updated_at = ? where id = ? and deleted_at is not null", bind: [t, id] }]);
+}
+
+/** Lo borra del todo: se apunta para borrarlo también del servidor (src/documents/docSync.ts; al borrar el paciente,
  * deletePatient hace lo mismo con todos los suyos). */
-export async function deleteDocument(db: Db, id: string): Promise<void> {
+export async function purgeDocument(db: Db, id: string): Promise<void> {
   const t = now();
   await db.transaction([
     { sql: "insert or ignore into document_trash (id, at) select id, ? from documents where id = ?", bind: [t, id] },
     { sql: "delete from documents where id = ?", bind: [id] },
   ]);
+}
+
+/** Borra del todo los que llevan más de {@link BIN_DAYS} días en la papelera. Devuelve cuántos. */
+export async function purgeBin(db: Db, nowMs = Date.now()): Promise<number> {
+  const limit = new Date(nowMs - BIN_DAYS * 86_400_000).toISOString();
+  const old = await db.query<{ id: string }>("select id from documents where deleted_at is not null and deleted_at < ?", [limit]);
+  for (const r of old) await purgeDocument(db, r.id);
+  return old.length;
 }
 
 /** Lo que este dispositivo tiene que borrar del servidor. */

@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import type { Token } from "../cloud/auth";
 import { ServerError } from "../cloud/remote";
-import { getDocument, listDocuments, pendingUploads, trashedDocuments, deleteDocument } from "../data/documents";
+import { getDocument, listBin, listDocuments, pendingUploads, purgeDocument, restoreDocument, trashedDocuments, deleteDocument, countDocuments } from "../data/documents";
 import { createPatient, deletePatient } from "../data/repo";
 import { createTestDb } from "../data/testDb";
 import { readZip } from "../data/xlsx";
@@ -101,7 +101,37 @@ describe("archivos del paciente", () => {
     await expect(readDocument(`${space}-otro`, server, doc!)).rejects.toThrow(/aún no está en el servidor/);
   });
 
-  it("al borrar un archivo o el paciente se borran también del servidor (y de aquí)", async () => {
+  it("borrar lleva a la papelera: no se ve, se puede recuperar y sigue abriéndose; a los 30 días se borra del todo", async () => {
+    const { db, pid, space } = await setup();
+    const { server, stored } = fakeServer();
+    await addPatientFiles(db, space, server, pid, [
+      { name: "Uno", bytes: pdf("1"), mime: "application/pdf" },
+      { name: "Dos", bytes: pdf("2"), mime: "application/pdf" },
+    ]);
+    const [first] = await listDocuments(db, pid);
+    const day = 86_400_000;
+    const deletedAt = new Date(Date.now() - 10 * day).toISOString();
+    await deleteDocument(db, first!.id, deletedAt);
+    expect((await listDocuments(db, pid)).map((d) => d.id)).not.toContain(first!.id);
+    expect(await countDocuments(db, pid)).toBe(1);
+    expect((await listBin(db, pid)).map((d) => [d.id, d.deletedAt])).toEqual([[first!.id, deletedAt]]);
+    // Sigue en el servidor y con su clave: se abre igual.
+    expect(await trashedDocuments(db)).toEqual([]);
+    expect(await syncDocuments(db, space, server)).toMatchObject({ deleted: 0 });
+    expect(stored.size).toBe(2);
+    expect(await readDocument(`${space}-otro`, server, (await getDocument(db, first!.id))!)).toEqual(pdf(first!.name === "Uno" ? "1" : "2"));
+    // Recuperar: vuelve tal cual.
+    await restoreDocument(db, first!.id);
+    expect(await countDocuments(db, pid)).toBe(2);
+    expect(await listBin(db, pid)).toEqual([]);
+    // Borrado hace 31 días: en la siguiente vuelta se borra del todo, de aquí y del servidor.
+    await deleteDocument(db, first!.id, new Date(Date.now() - 31 * day).toISOString());
+    expect(await syncDocuments(db, space, server)).toMatchObject({ deleted: 1 });
+    expect(await getDocument(db, first!.id)).toBeNull();
+    expect(stored.size).toBe(1);
+  });
+
+  it("borrar ya (o el paciente) los borra también del servidor (y de aquí)", async () => {
     const { db, pid, space } = await setup();
     const { server, stored } = fakeServer();
     await addPatientFiles(db, space, server, pid, [
@@ -110,6 +140,7 @@ describe("archivos del paciente", () => {
     ]);
     const [first] = await listDocuments(db, pid);
     await deleteDocument(db, first!.id);
+    await purgeDocument(db, first!.id);
     expect(await trashedDocuments(db)).toEqual([first!.id]);
     await deletePatient(db, pid);
     expect(await trashedDocuments(db)).toHaveLength(2);
