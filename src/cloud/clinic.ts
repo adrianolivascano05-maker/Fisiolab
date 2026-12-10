@@ -10,6 +10,7 @@ import { dbFileFor, type Account } from "./account";
 import type { Token } from "./auth";
 import { serverCall, ServerError } from "./remote";
 import type { ServerInfo } from "./serverStatus";
+import type { TeamLogEntry } from "./teamLog";
 
 export type Role = "admin" | "member";
 /** `suspended`: el proveedor la ha suspendido (se puede bajar la copia, no subir). */
@@ -142,6 +143,15 @@ export function clinicApi(baseUrl: string) {
       await call(t, path(id, "/recuperar"), { method: "POST" });
     },
     members: async (t: Token, id: string) => ((await (await call(t, path(id, "/miembros"))).json()) as { members: Member[] }).members,
+    /** El registro de la clínica en el servidor (src/cloud/teamLog.ts); null si el servidor aún no lo tiene. */
+    log: async (t: Token, id: string): Promise<TeamLogEntry[] | null> => {
+      try {
+        return ((await (await call(t, path(id, "/registro"))).json()) as { entries: TeamLogEntry[] | null }).entries;
+      } catch (e) {
+        if (e instanceof ServerError && e.status === 404) return null;
+        throw e;
+      }
+    },
     putMember: async (t: Token, id: string, email: string, role: Role) =>
       (await (await call(t, path(id, `/miembros/${encodeURIComponent(email.trim().toLowerCase())}`), { method: "PUT", ...json({ role }) })).json()) as Member,
     removeMember: async (t: Token, id: string, email: string) => {
@@ -207,6 +217,8 @@ export function clinicApi(baseUrl: string) {
         await call(t, `/v1/proveedor/solicitudes/${encodeURIComponent(email)}`, { method: "DELETE" });
       },
       contract: async (t: Token) => ((await (await call(t, "/v1/proveedor/contrato")).json()) as { html: string }).html,
+      /** Lo que falta en la instalación del servidor (desde el 09-12-2026; los anteriores lo decían en /v1/salud). */
+      health: async (t: Token) => (await (await call(t, "/v1/proveedor/salud")).json()) as { ok: boolean; problems: string[]; version: string },
       /** Las peticiones de hoy de toda la cuenta de Cloudflare (src/cloud/limits.ts, RequestUsage). */
       requests: async (t: Token) => (await (await call(t, "/v1/proveedor/peticiones")).json()) as RequestUsage,
       addCreator: async (t: Token, email: string) => {

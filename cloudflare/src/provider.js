@@ -1,6 +1,8 @@
 // @ts-check
 
 import { recentAlerts } from "./activity.js";
+import { installProblems } from "./health.js";
+import { audit } from "./audit.js";
 import { authenticate } from "./auth.js";
 import { inList, normalEmail, purgeExpired, roleIn } from "./clinics.js";
 import { D1_CAP_MB, DAILY_REQUESTS, MAX_MEMBERS, SERVER_VERSION, WARN_SHARE } from "./constants.js";
@@ -30,12 +32,18 @@ export async function operatorRoute(request, env, deps, rest) {
     (rest === "" && method === "GET") ||
     (rest === "/contrato" && method === "GET") ||
     (rest === "/peticiones" && method === "GET") ||
+    (rest === "/salud" && method === "GET") ||
     (alta !== null && ["PUT", "DELETE"].includes(method)) ||
     (clinicAction !== null && method === "POST");
   if (!known) throw notFound();
   const who = await authenticate(request, env, deps);
   const email = who.email.trim().toLowerCase();
   if (!inList(env.OPERATOR_EMAILS, email)) throw new HttpError(403, "Solo quien gestiona el servidor puede verlo.");
+  // Qué falta en la instalación, con detalle (antes de tocar la base: puede que sea eso lo que falta).
+  if (rest === "/salud") {
+    const problems = await installProblems(env);
+    return json(200, { ok: problems.length === 0, problems, version: SERVER_VERSION });
+  }
   const db = database(env);
 
   if (rest === "/contrato") return json(200, { html: CONTRACT_HTML });
@@ -182,6 +190,7 @@ export async function createClinic(request, db, who, now) {
     db.prepare("INSERT INTO clinics (id, name, created_by, created_at) VALUES (?, ?, ?, ?)").bind(id, name, email, at),
     db.prepare("INSERT INTO members (clinic_id, email, role, added_by, added_at) VALUES (?, ?, 'admin', ?, ?)").bind(id, email, email, at),
   ]);
+  await audit(db, { clinicId: id, actor: email, action: "creada", target: name, now: now() });
   return json(201, { id, name, role: "admin" });
 }
 

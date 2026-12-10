@@ -2,7 +2,7 @@
 
 import { MAGIC, MAX_CHARS, PARTS_PER_TRIP, PART_CHARS } from "./constants.js";
 import { copyKey } from "./copy.js";
-import { HttpError, approxBytes, json, parseEtag } from "./util.js";
+import { HttpError, approxBytes, json, parseEtag, readText } from "./util.js";
 
 /** @typedef {import("./types.js").D1Database} D1Database */
 /** @typedef {import("./types.js").Head} Head */
@@ -88,9 +88,8 @@ export function precondition(request) {
 export async function writeCopy(request, db, owner, now, docs) {
   const { expected, create } = precondition(request);
   const tooBig = () => new HttpError(413, "La copia pasa de 50 MB, el máximo que guarda este servidor.");
-  if (Number(request.headers.get("Content-Length")) > MAX_CHARS) throw tooBig();
-  const text = await request.text();
-  if (text.length > MAX_CHARS) throw tooBig();
+  // Base64: un byte por carácter. Por trozos, cortando en cuanto pasa del máximo.
+  const text = await readText(request, MAX_CHARS, tooBig);
   if (!(text.length > MAGIC.length && text.startsWith(MAGIC))) throw new HttpError(415, "Solo se guardan copias cifradas.");
 
   // Si la condición ya no se cumple, se dice antes de escribir nada.

@@ -28,7 +28,7 @@ import { addToWaitlist } from "../data/waitlist";
 import { tests as GALLERY } from "../gallery/data";
 import { atMinutes } from "../schedule/layout";
 import * as C from "./cases";
-import { DEMO_KEY, DEMO_PATIENTS, demoState, type DemoMarker, type DemoMode } from "./state";
+import { DEMO_KEY, DEMO_PATIENTS, demoState, MAX_DEMO_PATIENTS, type DemoMarker, type DemoMode } from "./state";
 
 export { demoState, type DemoMarker, type DemoMode } from "./state";
 
@@ -184,13 +184,24 @@ type Visit = { startsAt: string; day: string; status: AppointmentStatus; id: str
  */
 export async function generateDemo(
   realDb: Db,
-  opts: { mode: DemoMode; me?: { email: string; name: string } | null; clinicName?: string; now?: Date; seed?: number; onProgress?: DemoProgress },
+  opts: { mode: DemoMode; me?: { email: string; name: string } | null; clinicName?: string; now?: Date; seed?: number; onProgress?: DemoProgress; extend?: boolean },
 ): Promise<DemoSummary> {
   const started = Date.now();
   const state = await demoState(realDb);
-  if (state.marker) throw new RangeError("Esta clínica ya tiene los datos de prueba. Bórralos antes de volver a cargarlos.");
-  if (state.patients > 0)
-    throw new RangeError(`Esta clínica ya tiene ${state.patients === 1 ? "1 paciente" : `${state.patients} pacientes`}. Los datos de prueba solo se cargan en una clínica vacía, para no mezclarlos con pacientes de verdad.`);
+  // `extend`: otros tantos sobre una clínica de prueba que ya está cargada (y solo con pacientes de prueba), con otro
+  // equipo de fisios inventados: sus citas no chocan con las de antes y no se tocan ni la agenda de quien la cargó ni
+  // los ajustes. «Borrar» se lo lleva todo junto.
+  const old = state.marker;
+  if (opts.extend) {
+    if (!old) throw new RangeError("Primero carga los datos de prueba.");
+    if (state.patients !== old.patients.length)
+      throw new RangeError("Esta clínica tiene pacientes que no son de prueba: no se añaden más, para no mezclarlos con pacientes de verdad.");
+    if (old.patients.length + DEMO_PATIENTS[opts.mode] > MAX_DEMO_PATIENTS) throw new RangeError(`La clínica de prueba llega como mucho a ${MAX_DEMO_PATIENTS} pacientes.`);
+  } else {
+    if (old) throw new RangeError("Esta clínica ya tiene los datos de prueba. Bórralos antes de volver a cargarlos.");
+    if (state.patients > 0)
+      throw new RangeError(`Esta clínica ya tiene ${state.patients === 1 ? "1 paciente" : `${state.patients} pacientes`}. Los datos de prueba solo se cargan en una clínica vacía, para no mezclarlos con pacientes de verdad.`);
+  }
 
   const seed = opts.seed ?? Date.now();
   const r = rng(seed);
@@ -207,7 +218,7 @@ export async function generateDemo(
   const marker: DemoMarker = { v: 1, mode: opts.mode, createdAt: now.toISOString(), patients: [], staff: [], shifts: [], closures: [], previous: {} };
   const meKey = memberKey("professional");
   const calendarKey = memberKey("calendar_auto");
-  for (const k of [PRICING_KEY, PACKS_KEY, CLINIC_KEY, MODE_KEY, meKey, calendarKey]) marker.previous[k] = await rawSetting(realDb, k);
+  if (!opts.extend) for (const k of [PRICING_KEY, PACKS_KEY, CLINIC_KEY, MODE_KEY, meKey, calendarKey]) marker.previous[k] = await rawSetting(realDb, k);
 
   const { db, flush } = batched(realDb);
   const summary: DemoSummary = { patients: 0, appointments: 0, sessions: 0, staff: 0, waitlist: 0, ms: 0 };
@@ -215,17 +226,21 @@ export async function generateDemo(
     progress("Preparando la clínica", 0, total);
     // El equipo: quien carga los datos y cinco fisios inventados, con turnos de mañana o de tarde.
     const me = opts.me?.email ? { email: opts.me.email.trim().toLowerCase(), name: opts.me.name } : null;
-    const people = [...(me ? [me] : []), ...C.STAFF];
-    for (const p of C.STAFF) {
+    // Al añadir más: solo el segundo equipo inventado (quien la cargó ya tiene su agenda llena).
+    const team = opts.extend ? C.STAFF2 : C.STAFF;
+    const people = [...(me && !opts.extend ? [me] : []), ...team];
+    for (const p of team) {
       const before = await realDb.query("select 1 from staff where email = ?", [p.email]);
       await ensureStaff(realDb, p.email, p.name);
       if (!before.length) marker.staff.push(p.email);
     }
-    if (me) await ensureStaff(realDb, me.email, me.name, true);
+    if (me && !opts.extend) await ensureStaff(realDb, me.email, me.name, true);
     const fisios: Fisio[] = people.map((p, i) => ({ email: p.email, name: p.name, shift: SHIFTS[i % 2]! }));
     summary.staff = fisios.length;
 
-    // Lo de la clínica, solo si está vacío: nombre, precio de la sesión, bonos y modo con equipo.
+    // Lo de la clínica, solo si está vacío: nombre, precio de la sesión, bonos y modo con equipo (al añadir más, ya está).
+    if (!opts.extend) await setUpClinic();
+    async function setUpClinic() {
     const clinic = await getClinic(realDb);
     if (!clinic.name) await saveClinic(realDb, { ...clinic, name: opts.clinicName?.trim() || "Clínica de prueba", email: clinic.email || "recepcion@example.com" });
     if (!(await getPricing(realDb)).periods.length) await setSessionPrice(realDb, 4000, addDays(from, -30));
@@ -243,6 +258,7 @@ export async function generateDemo(
       ]);
     }
     if (marker.previous[MODE_KEY] === JSON.stringify("solo")) await realDb.transaction([{ sql: "update settings set value = ? where key = ?", bind: [JSON.stringify("team"), MODE_KEY] }]);
+    }
     const pricing = await getPricing(realDb);
     const presets = await getPackPresets(realDb);
     const clinicInfo = await getClinic(realDb);
@@ -260,7 +276,7 @@ export async function generateDemo(
     // Vacaciones de una fisio: dos días del mes que viene, sin citas.
     const off = new Set<string>();
     const nextDays = days.filter((d) => d > addDays(today, 7));
-    const holidayFisio = fisios.find((f) => f.email === C.STAFF[2]!.email)!;
+    const holidayFisio = fisios.find((f) => f.email === team[2]!.email)!;
     if (nextDays.length > 6) {
       const d1 = nextDays[r.int(0, nextDays.length - 3)]!;
       const d2 = nextDays[nextDays.indexOf(d1) + 1]!;
@@ -286,8 +302,15 @@ export async function generateDemo(
 
     const catalog = await loadCatalog();
     const titleOf = new Map(catalog.map((e) => [e.code, e.title]));
+    // Al añadir más, sin repetir los nombres ni los teléfonos de los que ya están.
     const usedNames = new Set<string>();
     const usedPhones = new Set<number>();
+    if (opts.extend)
+      for (const p of await realDb.query<{ name: string; phone: string | null }>("select name, phone from patients")) {
+        usedNames.add(p.name);
+        const m = /900(\d{3})$/.exec(p.phone ?? "");
+        if (m) usedPhones.add(Number(m[1]));
+      }
     const sportsPatients: { id: string; sessions: string[] }[] = [];
     const closeFirst: { id: string; at: string }[] = [];
     const nowIso = now.toISOString();
@@ -644,10 +667,22 @@ export async function generateDemo(
         await saveMarksAndCompute(realDb, tid, marksFromFrames({ takeoff: 400, landing: 400 + r.int(100, 118) + n * r.int(3, 8) }));
         await realDb.transaction([{ sql: "update tests set performed_at = ? where id = ?", bind: [at, tid] }]);
       }
-    await realDb.transaction([{ sql: "insert into settings (key, value) values (?, ?) on conflict (key) do update set value = excluded.value", bind: [DEMO_KEY, JSON.stringify(marker)] }]);
+    // Al añadir más, todo junto con lo de antes: «Borrar» se lo lleva entero.
+    const saved: DemoMarker =
+      opts.extend && old
+        ? {
+            ...old,
+            patients: [...old.patients, ...marker.patients],
+            staff: [...old.staff, ...marker.staff],
+            shifts: [...old.shifts, ...marker.shifts],
+            closures: [...old.closures, ...marker.closures],
+            added: [...(old.added ?? []), { at: now.toISOString(), patients: marker.patients.length }],
+          }
+        : marker;
+    await realDb.transaction([{ sql: "insert into settings (key, value) values (?, ?) on conflict (key) do update set value = excluded.value", bind: [DEMO_KEY, JSON.stringify(saved)] }]);
   } catch (err) {
-    // A medias no se queda nada: se borra lo que ya estaba escrito.
-    await removeByMarker(realDb, marker).catch(() => {});
+    // A medias no se queda nada: se borra lo que ya estaba escrito (al añadir más, solo lo nuevo).
+    await removeByMarker(realDb, marker, { keepMarker: !!opts.extend }).catch(() => {});
     throw err;
   }
   summary.ms = Date.now() - started;
@@ -656,7 +691,7 @@ export async function generateDemo(
 
 // ---------- Borrar ----------
 
-async function removeByMarker(db: Db, m: DemoMarker): Promise<number> {
+async function removeByMarker(db: Db, m: DemoMarker, { keepMarker = false } = {}): Promise<number> {
   const chunk = <T>(list: T[], n: number) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
   // Borrar al paciente borra en cascada todo lo suyo: citas, sesiones, cuestionarios, cobros, consentimientos…
   for (const ids of chunk(m.patients, 300)) await db.transaction([{ sql: `delete from patients where id in (${ids.map(() => "?").join(",")})`, bind: ids }]);
@@ -670,7 +705,7 @@ async function removeByMarker(db: Db, m: DemoMarker): Promise<number> {
   const restore: Statement[] = Object.entries(m.previous).map(([key, value]) =>
     value === null ? { sql: "delete from settings where key = ?", bind: [key] } : { sql: "insert into settings (key, value) values (?, ?) on conflict (key) do update set value = excluded.value", bind: [key, value] },
   );
-  await db.transaction([...restore, { sql: "delete from settings where key = ?", bind: [DEMO_KEY] }]);
+  await db.transaction([...restore, ...(keepMarker ? [] : [{ sql: "delete from settings where key = ?", bind: [DEMO_KEY] }])]);
   return m.patients.length;
 }
 

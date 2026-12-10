@@ -92,6 +92,30 @@ Después, en **cada** dispositivo de la clínica:
 Cuando estén mudados todos los dispositivos, la versión de GitHub puede quedarse como está (sigue funcionando) o
 puedo hacer que avise «La app se ha mudado» y lleve a la dirección nueva. Dímelo y lo preparo.
 
+## 3 quinquies. Cloudflare: pegar el `worker.js` de la versión `2026-12-09` (unos 10 minutos)
+
+**Pendiente.** Mientras no lo pegues, la app sigue funcionando y Ajustes › Proveedor lo recuerda en naranja. Antes
+tiene que estar hecho el apartado 3 quater (las tablas `copy_uploads`, `form_doc_writes` y `member_subs`).
+
+Qué trae: el registro de cada clínica (quién hizo qué, sin contenido: Ajustes › Equipo › Cambios del equipo, con el
+aviso si alguien intenta entrar con el correo de alguien del equipo desde otra cuenta de Google); topes en las
+solicitudes de acceso (20 nuevas al día y 3 pendientes por dominio de empresa); el servidor lee lo que le llega por
+trozos; recuerda una sesión de Google ya comprobada 60 segundos (antes, 5 minutos); y `/v1/salud` ya no dice a
+cualquiera qué falta en la instalación (quien gestiona el servidor lo ve en Ajustes › Proveedor).
+
+1. **Antes, la tabla nueva.** Apunta la hora (punto de vuelta). En Cloudflare → **D1** → `cenit-datos` →
+   **Console**, pega estas dos líneas, una cada vez, y pulsa **Execute** después de cada una:
+   ```sql
+   CREATE TABLE IF NOT EXISTS audit (id INTEGER PRIMARY KEY AUTOINCREMENT, clinic_id TEXT NOT NULL, at TEXT NOT NULL, actor TEXT NOT NULL, action TEXT NOT NULL, target TEXT);
+   CREATE INDEX IF NOT EXISTS audit_by_clinic ON audit (clinic_id, at);
+   ```
+2. **Workers & Pages** → `cenit-datos` → **Edit code** → borra todo, pega `cloudflare/worker.js` → **Deploy**.
+3. Abre `https://cenit-datos.adrianolivascano05.workers.dev/v1/salud`: `"ok":true` y `"version":"2026-12-09"`. Si
+   dice `"ok":false`, mira en la app Ajustes › Proveedor qué falta.
+4. Abre la app: sincroniza, y en Ajustes › Equipo sale «Cambios del equipo».
+
+Si algo falla: **Deployments** → la versión anterior → **Rollback**. La tabla nueva puede quedarse.
+
 ## 3 quater. Cloudflare: pegar el `worker.js` de la versión `2026-11-21` (unos 10 minutos)
 
 **Pendiente.** Mientras no lo pegues, la app sigue funcionando y Ajustes › Proveedor lo recuerda en naranja.

@@ -6,7 +6,7 @@
  * La versión de este servidor (el día del último cambio; «.2» si es el segundo de ese día). La app la compara con la que espera
  * (src/cloud/serverStatus.ts) y, si es anterior, avisa a quien gestiona el servidor de que pegue el worker.js nuevo.
  */
-export const SERVER_VERSION = "2026-11-21";
+export const SERVER_VERSION = "2026-12-09";
 
 /** Las copias cifradas por la app (src/cloud/crypt.ts) empiezan por «CENITENC1»: en base64, así. */
 export const MAGIC = "Q0VOSVRFTkMx";
@@ -38,6 +38,28 @@ export const DELETE_GRACE_DAYS = 30;
 
 /** Solicitudes de acceso pendientes como mucho (para que nadie llene la base pidiendo sin parar). */
 export const MAX_PENDING_REQUESTS = 200;
+
+/** Solicitudes nuevas al día (UTC) en todo el servidor, y pendientes a la vez de un mismo dominio de empresa. */
+export const MAX_REQUESTS_PER_DAY = 20;
+export const MAX_PENDING_PER_DOMAIN = 3;
+
+/** Correos personales: muchas personas distintas comparten dominio, así que no cuentan para el tope por dominio. */
+export const PERSONAL_DOMAINS = new Set([
+  "gmail.com",
+  "googlemail.com",
+  "hotmail.com",
+  "hotmail.es",
+  "outlook.com",
+  "outlook.es",
+  "live.com",
+  "msn.com",
+  "yahoo.com",
+  "yahoo.es",
+  "icloud.com",
+  "me.com",
+  "protonmail.com",
+  "proton.me",
+]);
 
 /** Personas como mucho en el equipo de una clínica. */
 export const MAX_MEMBERS = 100;
@@ -91,7 +113,7 @@ export const DOC_PURGE_BATCH = 100;
 /** Tokens comprobados que se recuerdan, y durante cuánto como mucho (segundos). */
 export const CACHE_ENTRIES = 200;
 
-export const CACHE_SECONDS = 300;
+export const CACHE_SECONDS = 60;
 
 /** Subidas de la copia por trozos abiertas a la vez en una clínica, y días que vale una (R2 tira las que nadie acaba). */
 export const MAX_OPEN_UPLOADS = 5;

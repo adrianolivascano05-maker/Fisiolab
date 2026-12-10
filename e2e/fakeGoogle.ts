@@ -100,6 +100,8 @@ export class FakeGoogle {
   databaseBytes = 2_000_000;
   /** La versión del servidor que dice al proveedor (cloudflare/worker.js, SERVER_VERSION); null: uno anterior, que no la dice. */
   serverVersion: string | null = EXPECTED_SERVER_VERSION;
+  /** El registro de la clínica (cloudflare/src/audit.js), el más reciente primero. */
+  audit: { at: string; actor: string; action: string; target: string }[] = [];
   /** Los rechazos de las últimas 24 h (cloudflare/src/activity.js); null: falta la tabla. */
   rejected: { since: string; unauthorized: number; forbidden: number; tooMany: number } | null = { since: new Date(Date.now() - 86_400_000).toISOString(), unauthorized: 0, forbidden: 0, tooMany: 0 };
   /** Las peticiones de hoy de la cuenta (cloudflare/worker.js, /v1/proveedor/peticiones); null: sin token de Cloudflare. */
@@ -278,6 +280,7 @@ export class FakeGoogle {
     if (path.startsWith("/v1/proveedor")) {
       if (!operator) return send(403, { error: "Solo quien gestiona el servidor puede verlo." });
       const rest = path.slice("/v1/proveedor".length);
+      if (rest === "/salud") return send(200, { ok: true, problems: [], version: this.serverVersion ?? "2026-10-01" });
       if (rest === "/peticiones")
         return send(
           200,
@@ -448,6 +451,7 @@ export class FakeGoogle {
         this.recovery.set(id, body<{ blob: string }>().blob);
         return send(200, { updatedAt: new Date().toISOString() });
       }
+      if (rest === "/registro") return send(200, { entries: this.audit });
       if (rest === "/miembros") return send(200, { members: [...clinic.members].map(([e, r]) => ({ email: e, role: r, addedAt: new Date().toISOString() })) });
       const mm = /^\/miembros\/(.+)$/.exec(rest);
       if (mm) {

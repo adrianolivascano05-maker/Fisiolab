@@ -55,6 +55,8 @@
 //                                              código de recuperación de la clínica (sin el código no sirve de nada)
 //   PUT    /v1/clinicas/:id/recuperacion       { blob } → la guarda (administrador)
 //   POST   /v1/clinicas/:id/recuperar          deshace el borrado de la clínica en los 30 días siguientes (administrador)
+//   GET    /v1/clinicas/:id/registro           { entries: [{ at, actor, action, target }] | null } (administrador): quién
+//                                              hizo qué, sin contenido (audit.js); null si falta la tabla
 //   GET    /v1/proveedor                       quien gestiona el servidor (OPERATOR_EMAILS): las clínicas (nombre,
 //                                              equipo, tamaño, último uso, estado), las altas y las bajas; nunca pacientes
 //   PUT    /v1/proveedor/altas/:correo         da de alta a quien puede crear clínicas (además de ALLOWED_EMAILS)
@@ -110,6 +112,7 @@
 // Nunca se escribe en el registro el contenido de una petición ni el token.
 
 import { flushAlerts, logRequest, noteStatus, resetAlerts } from "./activity.js";
+import { audit, auditLog } from "./audit.js";
 import { authenticate, resetGoogleKeys, verifyGoogleToken } from "./auth.js";
 import { clientIp, hit, PUBLIC_PER_MINUTE, resetRateLimits } from "./ratelimit.js";
 import { accessRequest, canCreate, clinicOwner, me, normalEmail } from "./clinics.js";
@@ -241,6 +244,7 @@ async function route(request, env, deps, originAllowed) {
     (member !== null && ["PUT", "DELETE"].includes(method)) ||
     (rest === "/recuperacion" && ["GET", "PUT"].includes(method)) ||
     (rest === "/recuperar" && method === "POST") ||
+    (rest === "/registro" && method === "GET") ||
     copyMethod(rest, method) ||
     (rest === "/copia/cambios" && ["GET", "POST"].includes(method)) ||
     (upload !== null && method === (!upload[1] || upload[2] === "fin" ? "POST" : upload[2] ? "PUT" : "DELETE")) ||
@@ -269,9 +273,13 @@ async function route(request, env, deps, originAllowed) {
   if (row.sub === null || row.sub === undefined) {
     await db.prepare("INSERT OR IGNORE INTO member_subs (clinic_id, email, sub, since) VALUES (?, ?, ?, ?)").bind(id, email, who.sub, new Date(deps.now()).toISOString()).run();
   } else if (row.sub !== who.sub) {
+    // Queda en el registro de la clínica (lo ve quien la administra), una vez por hora como mucho.
+    await audit(db, { clinicId: id, actor: email, action: "otra_cuenta", now: deps.now(), oncePerHour: true });
     throw new HttpError(403, "Esta cuenta de Google no es la que se añadió a la clínica con este correo. Pide a quien la administra que te quite del equipo y te vuelva a añadir.");
   }
   const role = row.role === "admin" ? "admin" : "member";
+  /** Apunta en el registro de la clínica lo que acaba de hacer quien llama. */
+  const log = (/** @type {string} */ action, target = "") => audit(db, { clinicId: id, actor: email, action, target, now: deps.now() });
   const admin = () => {
     if (role !== "admin") throw new HttpError(403, "Solo quien administra la clínica puede hacerlo.");
   };
@@ -280,6 +288,7 @@ async function route(request, env, deps, originAllowed) {
     admin();
     if (!status?.deletedAt) return json(200, { restored: false });
     await db.prepare("UPDATE clinic_status SET deleted_at = NULL, deleted_by = NULL, declaration = NULL, purge_after = NULL WHERE clinic_id = ?").bind(id).run();
+    await log("recuperada");
     return json(200, { restored: true });
   }
   if (status?.deletedAt) throw new HttpError(410, "Esta clínica está borrada. Quien la administraba puede recuperarla durante 30 días.");
@@ -293,6 +302,7 @@ async function route(request, env, deps, originAllowed) {
     admin();
     const name = clinicName(await readJson(request));
     await db.prepare("UPDATE clinics SET name = ? WHERE id = ?").bind(name, id).run();
+    await log("nombre", name);
     return json(200, { id, name, role });
   }
   if (rest === "" && method === "DELETE") {
@@ -311,6 +321,7 @@ async function route(request, env, deps, originAllowed) {
       )
       .bind(id, at.toISOString(), who.email.trim().toLowerCase(), declaration, purge.toISOString())
       .run();
+    await log("borrada");
     return json(200, { purgeAfter: purge.toISOString() });
   }
   if (rest === "/recuperacion") {
@@ -327,6 +338,7 @@ async function route(request, env, deps, originAllowed) {
       .prepare("INSERT INTO recovery (clinic_id, blob, updated_at) VALUES (?, ?, ?) ON CONFLICT (clinic_id) DO UPDATE SET blob = excluded.blob, updated_at = excluded.updated_at")
       .bind(id, blob, at)
       .run();
+    await log("clave_recuperacion");
     return json(200, { updatedAt: at });
   }
   if (rest === "/miembros") {
@@ -345,15 +357,33 @@ async function route(request, env, deps, originAllowed) {
     }
     if (method === "PUT") {
       admin();
-      return putMember(request, db, id, email, who, deps.now);
+      const res = await putMember(request, db, id, email, who, deps.now);
+      const added = /** @type {{ role?: string }} */ (await res.clone().json());
+      await log("miembro", `${email} · ${added.role === "admin" ? "administra" : "miembro"}`);
+      return res;
     }
     if (email !== normalEmail(who.email)) admin();
-    return removeMember(db, id, email);
+    const res = await removeMember(db, id, email);
+    await log(email === normalEmail(who.email) ? "salio" : "baja", email);
+    return res;
   }
   if (rest === "/formularios" || form) return clinicForms(request, db, env.DOCS, id, form?.[1] ?? null, who, deps.now);
   if (rest === "/documentos") return docsUsage(db, env, id);
-  if (doc) return clinicDoc(request, db, env, id, /** @type {string} */ (doc[1]), !!doc[2], deps.now);
+  if (doc) {
+    const res = await clinicDoc(request, db, env, id, /** @type {string} */ (doc[1]), !!doc[2], deps.now);
+    if (method === "DELETE") await log("archivo_borrado", /** @type {string} */ (doc[1]));
+    return res;
+  }
+  if (rest === "/registro") {
+    admin();
+    return json(200, { entries: await auditLog(db, id) });
+  }
   // La copia de la clínica: todo el equipo la baja y la sube; borrarla, solo quien administra.
-  if (rest === "/copia" && method === "DELETE") admin();
+  if (rest === "/copia" && method === "DELETE") {
+    admin();
+    const res = await clinicCopy(request, db, env.DOCS, clinicOwner(id), rest, deps.now);
+    await log("copia_borrada");
+    return res;
+  }
   return clinicCopy(request, db, env.DOCS, clinicOwner(id), rest, deps.now);
 }

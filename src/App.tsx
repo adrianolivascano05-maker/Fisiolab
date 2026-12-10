@@ -41,6 +41,7 @@ const WaitlistPage = lazy(() => import("./schedule/WaitlistPage").then((m) => ({
 const DebtorsPage = lazy(() => import("./schedule/DebtorsPage").then((m) => ({ default: m.DebtorsPage })));
 const TeamPage = lazy(() => import("./cloud/TeamPage").then((m) => ({ default: m.TeamPage })));
 const AccessLogPage = lazy(() => import("./cloud/AccessLogPage").then((m) => ({ default: m.AccessLogPage })));
+const TeamLogPage = lazy(() => import("./cloud/TeamLogPage").then((m) => ({ default: m.TeamLogPage })));
 const DesignPage = lazy(() => import("./pages/DesignPage").then((m) => ({ default: m.DesignPage })));
 const EvolutionPage = lazy(() => import("./pages/EvolutionPage").then((m) => ({ default: m.EvolutionPage })));
 const NewsPage = lazy(() => import("./pages/NewsPage").then((m) => ({ default: m.NewsPage })));
@@ -132,6 +133,7 @@ const routes = [
   { path: "/ajustes/clinica", element: l(<ClinicSettingsPage />) },
   { path: "/ajustes/equipo", element: l(<TeamPage />) },
   { path: "/ajustes/equipo/accesos", element: l(<AccessLogPage />) }, // Registro de accesos (src/data/accessLog.ts)
+  { path: "/ajustes/equipo/cambios", element: l(<TeamLogPage />) }, // Cambios del equipo (registro del servidor, src/cloud/teamLog.ts)
   { path: "/ajustes/proveedor", element: l(<ProviderPage />) },
   { path: "/agenda", element: l(<SchedulePage />) },
   { path: "/agenda/recordatorios", element: l(<RemindersPage />) },

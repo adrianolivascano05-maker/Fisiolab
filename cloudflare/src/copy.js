@@ -2,7 +2,7 @@
 
 import { COPY_MAGIC, COPY_PART_BYTES, DELTAS_PER_TRIP, DELTA_TRIP_CHARS, MAGIC, MAX_COPY_BYTES, MAX_DELTAS, MAX_OPEN_UPLOADS, PART_CHARS, UPLOAD_DAYS } from "./constants.js";
 import { conflict, getHead, precondition, readCopy, writeCopy } from "./copyStore.js";
-import { HttpError, approxBytes, json, notFound, readBytes, readJson } from "./util.js";
+import { HttpError, approxBytes, json, notFound, readBytes, readJson, readText } from "./util.js";
 
 /** @typedef {import("./types.js").D1Database} D1Database */
 /** @typedef {import("./types.js").Head} Head */
@@ -78,8 +78,7 @@ export async function clinicCopy(request, db, docs, owner, rest, now) {
   if (rest === "/copia/cambios") {
     if (!base) throw new HttpError(409, "Esta clínica aún no usa la sincronización por cambios: sube primero la copia entera.");
     if (request.method === "POST") {
-      const text = await request.text();
-      if (text.length > PART_CHARS) throw new HttpError(413, "El lote de cambios es demasiado grande: la app tiene que partirlo.");
+      const text = await readText(request, PART_CHARS, () => new HttpError(413, "El lote de cambios es demasiado grande: la app tiene que partirlo."));
       if (!(text.length > MAGIC.length && text.startsWith(MAGIC))) throw new HttpError(415, "Solo se guardan copias cifradas.");
       // El número siguiente al último que hay (o al de la copia entera, si ya se borraron los anteriores).
       // Con un tope de lotes sin juntar (la app sube la copia entera mucho antes): comprobado en la misma orden.

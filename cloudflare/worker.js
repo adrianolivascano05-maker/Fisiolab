@@ -57,6 +57,8 @@
 //                                              código de recuperación de la clínica (sin el código no sirve de nada)
 //   PUT    /v1/clinicas/:id/recuperacion       { blob } → la guarda (administrador)
 //   POST   /v1/clinicas/:id/recuperar          deshace el borrado de la clínica en los 30 días siguientes (administrador)
+//   GET    /v1/clinicas/:id/registro           { entries: [{ at, actor, action, target }] | null } (administrador): quién
+//                                              hizo qué, sin contenido (audit.js); null si falta la tabla
 //   GET    /v1/proveedor                       quien gestiona el servidor (OPERATOR_EMAILS): las clínicas (nombre,
 //                                              equipo, tamaño, último uso, estado), las altas y las bajas; nunca pacientes
 //   PUT    /v1/proveedor/altas/:correo         da de alta a quien puede crear clínicas (además de ALLOWED_EMAILS)
@@ -190,7 +192,7 @@
  * La versión de este servidor (el día del último cambio; «.2» si es el segundo de ese día). La app la compara con la que espera
  * (src/cloud/serverStatus.ts) y, si es anterior, avisa a quien gestiona el servidor de que pegue el worker.js nuevo.
  */
-const SERVER_VERSION = "2026-11-21";
+const SERVER_VERSION = "2026-12-09";
 
 /** Las copias cifradas por la app (src/cloud/crypt.ts) empiezan por «CENITENC1»: en base64, así. */
 const MAGIC = "Q0VOSVRFTkMx";
@@ -222,6 +224,28 @@ const DELETE_GRACE_DAYS = 30;
 
 /** Solicitudes de acceso pendientes como mucho (para que nadie llene la base pidiendo sin parar). */
 const MAX_PENDING_REQUESTS = 200;
+
+/** Solicitudes nuevas al día (UTC) en todo el servidor, y pendientes a la vez de un mismo dominio de empresa. */
+const MAX_REQUESTS_PER_DAY = 20;
+const MAX_PENDING_PER_DOMAIN = 3;
+
+/** Correos personales: muchas personas distintas comparten dominio, así que no cuentan para el tope por dominio. */
+const PERSONAL_DOMAINS = new Set([
+  "gmail.com",
+  "googlemail.com",
+  "hotmail.com",
+  "hotmail.es",
+  "outlook.com",
+  "outlook.es",
+  "live.com",
+  "msn.com",
+  "yahoo.com",
+  "yahoo.es",
+  "icloud.com",
+  "me.com",
+  "protonmail.com",
+  "proton.me",
+]);
 
 /** Personas como mucho en el equipo de una clínica. */
 const MAX_MEMBERS = 100;
@@ -275,7 +299,7 @@ const DOC_PURGE_BATCH = 100;
 /** Tokens comprobados que se recuerdan, y durante cuánto como mucho (segundos). */
 const CACHE_ENTRIES = 200;
 
-const CACHE_SECONDS = 300;
+const CACHE_SECONDS = 60;
 
 /** Subidas de la copia por trozos abiertas a la vez en una clínica, y días que vale una (R2 tira las que nadie acaba). */
 const MAX_OPEN_UPLOADS = 5;
@@ -407,6 +431,7 @@ async function route(request, env, deps, originAllowed) {
     (member !== null && ["PUT", "DELETE"].includes(method)) ||
     (rest === "/recuperacion" && ["GET", "PUT"].includes(method)) ||
     (rest === "/recuperar" && method === "POST") ||
+    (rest === "/registro" && method === "GET") ||
     copyMethod(rest, method) ||
     (rest === "/copia/cambios" && ["GET", "POST"].includes(method)) ||
     (upload !== null && method === (!upload[1] || upload[2] === "fin" ? "POST" : upload[2] ? "PUT" : "DELETE")) ||
@@ -435,9 +460,13 @@ async function route(request, env, deps, originAllowed) {
   if (row.sub === null || row.sub === undefined) {
     await db.prepare("INSERT OR IGNORE INTO member_subs (clinic_id, email, sub, since) VALUES (?, ?, ?, ?)").bind(id, email, who.sub, new Date(deps.now()).toISOString()).run();
   } else if (row.sub !== who.sub) {
+    // Queda en el registro de la clínica (lo ve quien la administra), una vez por hora como mucho.
+    await audit(db, { clinicId: id, actor: email, action: "otra_cuenta", now: deps.now(), oncePerHour: true });
     throw new HttpError(403, "Esta cuenta de Google no es la que se añadió a la clínica con este correo. Pide a quien la administra que te quite del equipo y te vuelva a añadir.");
   }
   const role = row.role === "admin" ? "admin" : "member";
+  /** Apunta en el registro de la clínica lo que acaba de hacer quien llama. */
+  const log = (/** @type {string} */ action, target = "") => audit(db, { clinicId: id, actor: email, action, target, now: deps.now() });
   const admin = () => {
     if (role !== "admin") throw new HttpError(403, "Solo quien administra la clínica puede hacerlo.");
   };
@@ -446,6 +475,7 @@ async function route(request, env, deps, originAllowed) {
     admin();
     if (!status?.deletedAt) return json(200, { restored: false });
     await db.prepare("UPDATE clinic_status SET deleted_at = NULL, deleted_by = NULL, declaration = NULL, purge_after = NULL WHERE clinic_id = ?").bind(id).run();
+    await log("recuperada");
     return json(200, { restored: true });
   }
   if (status?.deletedAt) throw new HttpError(410, "Esta clínica está borrada. Quien la administraba puede recuperarla durante 30 días.");
@@ -459,6 +489,7 @@ async function route(request, env, deps, originAllowed) {
     admin();
     const name = clinicName(await readJson(request));
     await db.prepare("UPDATE clinics SET name = ? WHERE id = ?").bind(name, id).run();
+    await log("nombre", name);
     return json(200, { id, name, role });
   }
   if (rest === "" && method === "DELETE") {
@@ -477,6 +508,7 @@ async function route(request, env, deps, originAllowed) {
       )
       .bind(id, at.toISOString(), who.email.trim().toLowerCase(), declaration, purge.toISOString())
       .run();
+    await log("borrada");
     return json(200, { purgeAfter: purge.toISOString() });
   }
   if (rest === "/recuperacion") {
@@ -493,6 +525,7 @@ async function route(request, env, deps, originAllowed) {
       .prepare("INSERT INTO recovery (clinic_id, blob, updated_at) VALUES (?, ?, ?) ON CONFLICT (clinic_id) DO UPDATE SET blob = excluded.blob, updated_at = excluded.updated_at")
       .bind(id, blob, at)
       .run();
+    await log("clave_recuperacion");
     return json(200, { updatedAt: at });
   }
   if (rest === "/miembros") {
@@ -511,16 +544,34 @@ async function route(request, env, deps, originAllowed) {
     }
     if (method === "PUT") {
       admin();
-      return putMember(request, db, id, email, who, deps.now);
+      const res = await putMember(request, db, id, email, who, deps.now);
+      const added = /** @type {{ role?: string }} */ (await res.clone().json());
+      await log("miembro", `${email} · ${added.role === "admin" ? "administra" : "miembro"}`);
+      return res;
     }
     if (email !== normalEmail(who.email)) admin();
-    return removeMember(db, id, email);
+    const res = await removeMember(db, id, email);
+    await log(email === normalEmail(who.email) ? "salio" : "baja", email);
+    return res;
   }
   if (rest === "/formularios" || form) return clinicForms(request, db, env.DOCS, id, form?.[1] ?? null, who, deps.now);
   if (rest === "/documentos") return docsUsage(db, env, id);
-  if (doc) return clinicDoc(request, db, env, id, /** @type {string} */ (doc[1]), !!doc[2], deps.now);
+  if (doc) {
+    const res = await clinicDoc(request, db, env, id, /** @type {string} */ (doc[1]), !!doc[2], deps.now);
+    if (method === "DELETE") await log("archivo_borrado", /** @type {string} */ (doc[1]));
+    return res;
+  }
+  if (rest === "/registro") {
+    admin();
+    return json(200, { entries: await auditLog(db, id) });
+  }
   // La copia de la clínica: todo el equipo la baja y la sube; borrarla, solo quien administra.
-  if (rest === "/copia" && method === "DELETE") admin();
+  if (rest === "/copia" && method === "DELETE") {
+    admin();
+    const res = await clinicCopy(request, db, env.DOCS, clinicOwner(id), rest, deps.now);
+    await log("copia_borrada");
+    return res;
+  }
   return clinicCopy(request, db, env.DOCS, clinicOwner(id), rest, deps.now);
 }
 
@@ -594,8 +645,7 @@ async function clinicCopy(request, db, docs, owner, rest, now) {
   if (rest === "/copia/cambios") {
     if (!base) throw new HttpError(409, "Esta clínica aún no usa la sincronización por cambios: sube primero la copia entera.");
     if (request.method === "POST") {
-      const text = await request.text();
-      if (text.length > PART_CHARS) throw new HttpError(413, "El lote de cambios es demasiado grande: la app tiene que partirlo.");
+      const text = await readText(request, PART_CHARS, () => new HttpError(413, "El lote de cambios es demasiado grande: la app tiene que partirlo."));
       if (!(text.length > MAGIC.length && text.startsWith(MAGIC))) throw new HttpError(415, "Solo se guardan copias cifradas.");
       // El número siguiente al último que hay (o al de la copia entera, si ya se borraron los anteriores).
       // Con un tope de lotes sin juntar (la app sube la copia entera mucho antes): comprobado en la misma orden.
@@ -917,9 +967,8 @@ function precondition(request) {
 async function writeCopy(request, db, owner, now, docs) {
   const { expected, create } = precondition(request);
   const tooBig = () => new HttpError(413, "La copia pasa de 50 MB, el máximo que guarda este servidor.");
-  if (Number(request.headers.get("Content-Length")) > MAX_CHARS) throw tooBig();
-  const text = await request.text();
-  if (text.length > MAX_CHARS) throw tooBig();
+  // Base64: un byte por carácter. Por trozos, cortando en cuanto pasa del máximo.
+  const text = await readText(request, MAX_CHARS, tooBig);
   if (!(text.length > MAGIC.length && text.startsWith(MAGIC))) throw new HttpError(415, "Solo se guardan copias cifradas.");
 
   // Si la condición ya no se cumple, se dice antes de escribir nada.
@@ -1080,6 +1129,7 @@ async function removeClinic(db, id, docs) {
     db.prepare("DELETE FROM delta_base WHERE owner = ?").bind(owner),
     db.prepare("DELETE FROM copy_uploads WHERE owner = ?").bind(owner),
     db.prepare("DELETE FROM member_subs WHERE clinic_id = ?").bind(id),
+    db.prepare("DELETE FROM audit WHERE clinic_id = ?").bind(id),
     db.prepare("DELETE FROM members WHERE clinic_id = ?").bind(id),
     db.prepare("DELETE FROM recovery WHERE clinic_id = ?").bind(id),
     db.prepare("DELETE FROM patient_forms WHERE clinic_id = ?").bind(id),
@@ -1164,18 +1214,28 @@ async function accessRequest(request, env, who, now) {
   if (!clinic) throw new HttpError(400, "Escribe el nombre de la clínica.");
   const existing = await db.prepare("SELECT status FROM access_requests WHERE email = ?").bind(email).first();
   if (existing?.status === "rejected") throw new HttpError(409, "Tu solicitud no se ha aceptado. Si crees que es un error, habla con quien te ofreció la app.");
-  if (!existing) {
-    const pending = await db.prepare("SELECT count(*) AS n FROM access_requests WHERE status = 'pending'").first();
-    if (Number(pending?.n) >= MAX_PENDING_REQUESTS) throw new HttpError(429, "Ahora mismo hay demasiadas solicitudes. Inténtalo más tarde.");
-  }
   const at = new Date(now()).toISOString();
-  await db
-    .prepare(
-      `INSERT INTO access_requests (email, clinic, note, status, created_at) VALUES (?, ?, ?, 'pending', ?)
-       ON CONFLICT (email) DO UPDATE SET clinic = excluded.clinic, note = excluded.note`,
-    )
-    .bind(email, clinic, note, at)
-    .run();
+  if (existing) {
+    await db.prepare("UPDATE access_requests SET clinic = ?, note = ? WHERE email = ?").bind(clinic, note, email).run();
+  } else {
+    // Una nueva, con los topes comprobados en la misma orden (dos a la vez no se cuelan): pendientes en total, nuevas
+    // hoy y pendientes del mismo dominio de empresa (los correos personales, como Gmail, no cuentan por dominio).
+    const domain = email.slice(email.lastIndexOf("@") + 1);
+    const company = PERSONAL_DOMAINS.has(domain) ? "" : domain;
+    const day = `${at.slice(0, 10)}T00:00:00.000Z`;
+    const { meta } = await db
+      .prepare(
+        `INSERT INTO access_requests (email, clinic, note, status, created_at)
+         SELECT ?, ?, ?, 'pending', ?
+         WHERE (SELECT count(*) FROM access_requests WHERE status = 'pending') < ?
+           AND (SELECT count(*) FROM access_requests WHERE created_at >= ?) < ?
+           AND (? = '' OR (SELECT count(*) FROM access_requests WHERE status = 'pending' AND substr(email, instr(email, '@') + 1) = ?) < ?)
+         ON CONFLICT (email) DO NOTHING`,
+      )
+      .bind(email, clinic, note, at, MAX_PENDING_REQUESTS, day, MAX_REQUESTS_PER_DAY, company, company, MAX_PENDING_PER_DOMAIN)
+      .run();
+    if (!meta?.changes) throw new HttpError(429, "Ahora mismo hay demasiadas solicitudes. Inténtalo más tarde.");
+  }
   const row = await db.prepare("SELECT created_at FROM access_requests WHERE email = ?").bind(email).first();
   return json(200, { clinic, status: "pending", createdAt: String(row?.created_at ?? at) });
 }
@@ -1200,12 +1260,18 @@ async function operatorRoute(request, env, deps, rest) {
     (rest === "" && method === "GET") ||
     (rest === "/contrato" && method === "GET") ||
     (rest === "/peticiones" && method === "GET") ||
+    (rest === "/salud" && method === "GET") ||
     (alta !== null && ["PUT", "DELETE"].includes(method)) ||
     (clinicAction !== null && method === "POST");
   if (!known) throw notFound();
   const who = await authenticate(request, env, deps);
   const email = who.email.trim().toLowerCase();
   if (!inList(env.OPERATOR_EMAILS, email)) throw new HttpError(403, "Solo quien gestiona el servidor puede verlo.");
+  // Qué falta en la instalación, con detalle (antes de tocar la base: puede que sea eso lo que falta).
+  if (rest === "/salud") {
+    const problems = await installProblems(env);
+    return json(200, { ok: problems.length === 0, problems, version: SERVER_VERSION });
+  }
   const db = database(env);
 
   if (rest === "/contrato") return json(200, { html: CONTRACT_HTML });
@@ -1352,6 +1418,7 @@ async function createClinic(request, db, who, now) {
     db.prepare("INSERT INTO clinics (id, name, created_by, created_at) VALUES (?, ?, ?, ?)").bind(id, name, email, at),
     db.prepare("INSERT INTO members (clinic_id, email, role, added_by, added_at) VALUES (?, ?, 'admin', ?, ?)").bind(id, email, email, at),
   ]);
+  await audit(db, { clinicId: id, actor: email, action: "creada", target: name, now: now() });
   return json(201, { id, name, role: "admin" });
 }
 
@@ -1805,14 +1872,18 @@ async function publicFormDoc(request, env, formId, n, now) {
 
 // ---------- Comprobación de la instalación ----------
 
-/** @param {Env} env */
-async function health(env) {
+/**
+ * Lo que falta en la instalación (vacío si nada). Solo lo ve quien gestiona el servidor (/v1/proveedor/salud); a
+ * cualquiera, /v1/salud le dice solo si está bien y la versión (que no revela nada: el código es público).
+ * @param {Env} env
+ */
+async function installProblems(env) {
   const problems = [];
   if (!env.DB) {
     problems.push("Falta el enlace «DB» con la base de datos D1 (Settings → Bindings).");
   } else {
     try {
-      await env.DB.batch(["heads", "parts", "clinics", "members", "recovery", "creators", "clinic_status", "deltas", "delta_base", "access_requests", "patient_forms", "documents", "doc_requests", "copy_uploads", "form_doc_writes", "member_subs"].map((t) => /** @type {D1Database} */ (env.DB).prepare(`SELECT 1 FROM ${t} LIMIT 0`)));
+      await env.DB.batch(["heads", "parts", "clinics", "members", "recovery", "creators", "clinic_status", "deltas", "delta_base", "access_requests", "patient_forms", "documents", "doc_requests", "copy_uploads", "form_doc_writes", "member_subs", "audit"].map((t) => /** @type {D1Database} */ (env.DB).prepare(`SELECT 1 FROM ${t} LIMIT 0`)));
     } catch {
       problems.push("La base de datos no tiene las tablas: ejecuta schema.sql en su consola.");
     }
@@ -1820,7 +1891,15 @@ async function health(env) {
   if (!(env.GOOGLE_CLIENT_ID ?? "").trim()) problems.push("Falta la variable GOOGLE_CLIENT_ID.");
   if (!list(env.ALLOWED_EMAILS).length) problems.push("Falta la variable ALLOWED_EMAILS: sin correos nadie puede crear una clínica.");
   if (!list(env.ALLOWED_ORIGINS).length) problems.push("Falta la variable ALLOWED_ORIGINS: la app no podrá conectarse.");
-  if (problems.length) return json(500, { ok: false, error: problems.join(" "), version: SERVER_VERSION });
+  return problems;
+}
+
+/** @param {Env} env */
+async function health(env) {
+  const problems = await installProblems(env);
+  if (problems.length) {
+    return json(500, { ok: false, error: "La instalación del servidor está incompleta: quien lo gestiona ve qué falta en la app, en Ajustes › Proveedor.", version: SERVER_VERSION });
+  }
   return json(200, { ok: true, version: SERVER_VERSION });
 }
 
@@ -2208,6 +2287,54 @@ function resetAlerts() {
   lastFlush = 0;
 }
 
+// ---------- Registro de la clínica (auditoría) ----------
+//
+// Quién hizo qué y cuándo en una clínica, sin ningún contenido: altas, bajas y cambios de papel en el equipo, cambiar
+// el nombre, borrar o recuperar la clínica, guardar la clave de recuperación, borrar la copia o un archivo, y que
+// alguien intentara entrar con el correo de otra persona del equipo desde otra cuenta de Google. Lo ve quien la
+// administra (Ajustes › Equipo). Se borra a los 365 días.
+
+/** Días que se guarda cada línea. */
+const AUDIT_DAYS = 365;
+
+/**
+ * Apunta una línea. `oncePerHour`: no se repite la misma (acción y quién) en una hora (para lo que alguien de fuera
+ * puede provocar sin parar). Si la tabla aún no existe (falta ejecutar schema.sql), no se apunta y no se rompe nada.
+ * @param {D1Database} db
+ * @param {{ clinicId: string, actor: string, action: string, target?: string, now: number, oncePerHour?: boolean }} e
+ */
+async function audit(db, e) {
+  const at = new Date(e.now).toISOString();
+  try {
+    await db.batch([
+      db
+        .prepare(
+          `INSERT INTO audit (clinic_id, at, actor, action, target)
+           SELECT ?, ?, ?, ?, ?
+           WHERE NOT (? AND EXISTS (SELECT 1 FROM audit WHERE clinic_id = ? AND action = ? AND actor = ? AND at > ?))`,
+        )
+        .bind(e.clinicId, at, e.actor, e.action, (e.target ?? "").slice(0, 200), e.oncePerHour ? 1 : 0, e.clinicId, e.action, e.actor, new Date(e.now - 3_600_000).toISOString()),
+      db.prepare("DELETE FROM audit WHERE clinic_id = ? AND at < ?").bind(e.clinicId, new Date(e.now - AUDIT_DAYS * 86_400_000).toISOString()),
+    ]);
+  } catch {
+    /* sin la tabla: sin registro */
+  }
+}
+
+/**
+ * Las últimas líneas de una clínica, la más reciente primero. Null si aún no hay tabla.
+ * @param {D1Database} db
+ * @param {string} clinicId
+ */
+async function auditLog(db, clinicId) {
+  try {
+    const { results = [] } = await db.prepare("SELECT at, actor, action, target FROM audit WHERE clinic_id = ? ORDER BY at DESC, id DESC LIMIT 100").bind(clinicId).all();
+    return results.map((r) => ({ at: String(r.at), actor: String(r.actor), action: String(r.action), target: String(r.target ?? "") }));
+  } catch {
+    return null;
+  }
+}
+
 // ---------- Tope de peticiones por dirección IP ----------
 //
 // Lo que se abre sin sesión (los formularios de los pacientes y /v1/salud) y las sesiones de Google que no valen
@@ -2300,9 +2427,10 @@ function database(env) {
  * @returns {Promise<unknown>}
  */
 async function readJson(request) {
-  if (Number(request.headers.get("Content-Length")) > 10_000) throw new HttpError(413, "La petición es demasiado grande.");
-  const text = await request.text();
-  if (text.length > 10_000) throw new HttpError(413, "La petición es demasiado grande.");
+  const tooBig = () => new HttpError(413, "La petición es demasiado grande.");
+  // Por trozos: se corta en cuanto pasa del máximo (4 bytes por carácter como mucho), aunque no diga cuánto ocupa.
+  const text = await readText(request, 40_000, tooBig);
+  if (text.length > 10_000) throw tooBig();
   try {
     return JSON.parse(text);
   } catch {
@@ -2318,8 +2446,8 @@ async function readJson(request) {
  */
 async function readBigJson(request, max) {
   const tooBig = () => new HttpError(413, "La petición es demasiado grande.");
-  if (Number(request.headers.get("Content-Length")) > max + 1000) throw tooBig();
-  const text = await request.text();
+  // Lo grande es base64 (un byte por carácter): el resto, nombres y fechas.
+  const text = await readText(request, max + 4000, tooBig);
   if (text.length > max + 1000) throw tooBig();
   try {
     const body = JSON.parse(text);
@@ -2328,6 +2456,16 @@ async function readBigJson(request, max) {
     /* abajo */
   }
   throw new HttpError(400, "La petición no es JSON válido.");
+}
+
+/**
+ * El texto de una petición, de `maxBytes` bytes como mucho: por trozos, como {@link readBytes}.
+ * @param {Request} request
+ * @param {number} maxBytes
+ * @param {() => HttpError} tooBig
+ */
+async function readText(request, maxBytes, tooBig) {
+  return new TextDecoder().decode(await readBytes(request, maxBytes, tooBig));
 }
 
 /**

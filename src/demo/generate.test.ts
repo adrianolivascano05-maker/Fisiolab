@@ -140,6 +140,38 @@ describe("clínica de prueba", () => {
     }
   }, 60_000);
 
+  it("añadir más: otro equipo de fisios, sin solapes ni nombres o teléfonos repetidos, sin tocar la agenda de quien la cargó; «Borrar» se lo lleva todo", async () => {
+    const db = await createTestDb();
+    setMember("u1", ME.email);
+    try {
+      await db.transaction([{ sql: "insert into settings (key, value) values ('calendar_auto@u1', ?)", bind: [JSON.stringify({ enabled: true, names: "full" })] }]);
+      await generateDemo(db, { mode: "normal", me: ME, now: NOW, seed: 11 });
+      const mine = await count(db, "select count(*) as n from appointments where assigned_to = ?", [ME.email]);
+      const s = await generateDemo(db, { mode: "normal", me: ME, now: NOW, seed: 12, extend: true });
+      expect(s.patients).toBe(100);
+      expect(await count(db, "select count(*) as n from patients")).toBe(200);
+      expect(await count(db, "select count(*) as n from staff")).toBe(11);
+      expect(await count(db, "select count(*) as n from appointments where assigned_to = ?", [ME.email])).toBe(mine);
+      expect(await count(db, "select count(*) as n from (select assigned_to, starts_at from appointments group by 1, 2 having count(*) > 1)")).toBe(0);
+      expect(await count(db, "select count(*) - count(distinct name) as n from patients")).toBe(0);
+      expect(await count(db, "select count(*) - count(distinct phone) as n from patients")).toBe(0);
+      const { marker } = await demoState(db);
+      expect(marker!.patients).toHaveLength(200);
+      expect(marker!.added).toHaveLength(1);
+      // Con un paciente que no es de prueba, no se añaden más.
+      await db.transaction([{ sql: "insert into patients (id, name, created_at, updated_at) values ('x', 'Paciente real', '2026-01-01', '2026-01-01')" }]);
+      await expect(generateDemo(db, { mode: "normal", now: NOW, extend: true })).rejects.toThrow(/no son de prueba/);
+      await db.transaction([{ sql: "delete from patients where id = 'x'" }]);
+      // Borrar: los 200, los diez fisios inventados, y el calendario como estaba.
+      expect(await removeDemo(db)).toBe(200);
+      expect(await count(db, "select count(*) as n from patients")).toBe(0);
+      expect(await count(db, "select count(*) as n from staff where email like '%@example.com' and email <> ?", [ME.email])).toBe(0);
+      expect(await getCalendarSettings(db)).toEqual({ enabled: true, names: "full" });
+    } finally {
+      setMember(null);
+    }
+  }, 120_000);
+
   it("en una clínica con pacientes no se carga", async () => {
     const db = await createTestDb();
     await db.transaction([{ sql: "insert into patients (id, name, created_at, updated_at) values ('x', 'Paciente real', '2026-01-01', '2026-01-01')" }]);

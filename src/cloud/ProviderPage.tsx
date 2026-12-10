@@ -44,6 +44,12 @@ export function ProviderPage() {
     if (!api || !token) return null;
     return api.requests(token).catch(() => null);
   }, [!!api]);
+  // Lo que falta en la instalación del servidor (un servidor anterior no lo sabe decir: nada).
+  const health = useAsync(async () => {
+    const token = getToken();
+    if (!api || !token) return null;
+    return api.health(token).catch(() => null);
+  }, [!!api]);
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState<string | null>(null);
   const [contract, setContract] = useState<string | null>(null);
@@ -147,6 +153,15 @@ export function ProviderPage() {
         )}
       </section>
 
+      {health.data && !health.data.ok && (
+        <Alert tone="danger" title="A la instalación del servidor le falta algo">
+          <ul className="list-disc pl-5">
+            {health.data.problems.map((p) => (
+              <li key={p}>{p}</li>
+            ))}
+          </ul>
+        </Alert>
+      )}
       {/* Al 70 % de cada límite: qué pasa al llegar y qué hacer antes. */}
       {data.data &&
         limitWarnings({ ...data.data, requests: usage.data }).map((w) => (

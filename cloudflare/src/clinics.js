@@ -1,6 +1,6 @@
 // @ts-check
 
-import { MAX_PENDING_REQUESTS, SERVER_VERSION } from "./constants.js";
+import { MAX_PENDING_PER_DOMAIN, MAX_PENDING_REQUESTS, MAX_REQUESTS_PER_DAY, PERSONAL_DOMAINS, SERVER_VERSION } from "./constants.js";
 import { copyKey } from "./copy.js";
 import { getHead } from "./copyStore.js";
 import { deleteDocs, docKey } from "./documents.js";
@@ -89,6 +89,7 @@ async function removeClinic(db, id, docs) {
     db.prepare("DELETE FROM delta_base WHERE owner = ?").bind(owner),
     db.prepare("DELETE FROM copy_uploads WHERE owner = ?").bind(owner),
     db.prepare("DELETE FROM member_subs WHERE clinic_id = ?").bind(id),
+    db.prepare("DELETE FROM audit WHERE clinic_id = ?").bind(id),
     db.prepare("DELETE FROM members WHERE clinic_id = ?").bind(id),
     db.prepare("DELETE FROM recovery WHERE clinic_id = ?").bind(id),
     db.prepare("DELETE FROM patient_forms WHERE clinic_id = ?").bind(id),
@@ -173,18 +174,28 @@ export async function accessRequest(request, env, who, now) {
   if (!clinic) throw new HttpError(400, "Escribe el nombre de la clínica.");
   const existing = await db.prepare("SELECT status FROM access_requests WHERE email = ?").bind(email).first();
   if (existing?.status === "rejected") throw new HttpError(409, "Tu solicitud no se ha aceptado. Si crees que es un error, habla con quien te ofreció la app.");
-  if (!existing) {
-    const pending = await db.prepare("SELECT count(*) AS n FROM access_requests WHERE status = 'pending'").first();
-    if (Number(pending?.n) >= MAX_PENDING_REQUESTS) throw new HttpError(429, "Ahora mismo hay demasiadas solicitudes. Inténtalo más tarde.");
-  }
   const at = new Date(now()).toISOString();
-  await db
-    .prepare(
-      `INSERT INTO access_requests (email, clinic, note, status, created_at) VALUES (?, ?, ?, 'pending', ?)
-       ON CONFLICT (email) DO UPDATE SET clinic = excluded.clinic, note = excluded.note`,
-    )
-    .bind(email, clinic, note, at)
-    .run();
+  if (existing) {
+    await db.prepare("UPDATE access_requests SET clinic = ?, note = ? WHERE email = ?").bind(clinic, note, email).run();
+  } else {
+    // Una nueva, con los topes comprobados en la misma orden (dos a la vez no se cuelan): pendientes en total, nuevas
+    // hoy y pendientes del mismo dominio de empresa (los correos personales, como Gmail, no cuentan por dominio).
+    const domain = email.slice(email.lastIndexOf("@") + 1);
+    const company = PERSONAL_DOMAINS.has(domain) ? "" : domain;
+    const day = `${at.slice(0, 10)}T00:00:00.000Z`;
+    const { meta } = await db
+      .prepare(
+        `INSERT INTO access_requests (email, clinic, note, status, created_at)
+         SELECT ?, ?, ?, 'pending', ?
+         WHERE (SELECT count(*) FROM access_requests WHERE status = 'pending') < ?
+           AND (SELECT count(*) FROM access_requests WHERE created_at >= ?) < ?
+           AND (? = '' OR (SELECT count(*) FROM access_requests WHERE status = 'pending' AND substr(email, instr(email, '@') + 1) = ?) < ?)
+         ON CONFLICT (email) DO NOTHING`,
+      )
+      .bind(email, clinic, note, at, MAX_PENDING_REQUESTS, day, MAX_REQUESTS_PER_DAY, company, company, MAX_PENDING_PER_DOMAIN)
+      .run();
+    if (!meta?.changes) throw new HttpError(429, "Ahora mismo hay demasiadas solicitudes. Inténtalo más tarde.");
+  }
   const row = await db.prepare("SELECT created_at FROM access_requests WHERE email = ?").bind(email).first();
   return json(200, { clinic, status: "pending", createdAt: String(row?.created_at ?? at) });
 }

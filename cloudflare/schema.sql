@@ -168,3 +168,15 @@ CREATE TABLE IF NOT EXISTS member_subs (
   since TEXT NOT NULL,
   PRIMARY KEY (clinic_id, email)
 );
+
+-- El registro de cada clínica (cloudflare/src/audit.js): quién hizo qué y cuándo, sin ningún contenido. Lo ve quien
+-- la administra. Se borra a los 365 días.
+CREATE TABLE IF NOT EXISTS audit (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  clinic_id TEXT NOT NULL,
+  at TEXT NOT NULL,
+  actor TEXT NOT NULL,
+  action TEXT NOT NULL,
+  target TEXT
+);
+CREATE INDEX IF NOT EXISTS audit_by_clinic ON audit (clinic_id, at);

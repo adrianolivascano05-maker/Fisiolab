@@ -98,19 +98,26 @@ describe("salud", () => {
     expect(verifyToken).not.toHaveBeenCalled();
   });
 
-  it("dice qué falta en la instalación", async () => {
+  it("a cualquiera, solo que falta algo; el detalle, a quien gestiona el servidor", async () => {
     const res = await call("GET", "/v1/salud", {}, { DB: undefined, ALLOWED_EMAILS: "" });
     expect(res.status).toBe(500);
     const body = (await res.json()) as { ok: boolean; error: string };
     expect(body.ok).toBe(false);
-    expect(body.error).toContain("«DB»");
-    expect(body.error).toContain("ALLOWED_EMAILS");
+    expect(body.error).toContain("Ajustes › Proveedor");
+    expect(body.error).not.toContain("ALLOWED_EMAILS");
+    const op = { DB: undefined, ALLOWED_EMAILS: "", OPERATOR_EMAILS: "luis@clinica.es" };
+    expect((await call("GET", "/v1/proveedor/salud", { token: "tok-ana" }, op)).status).toBe(403);
+    const detail = (await (await call("GET", "/v1/proveedor/salud", { token: "tok-luis" }, op)).json()) as { ok: boolean; problems: string[] };
+    expect(detail.ok).toBe(false);
+    expect(detail.problems.join(" ")).toContain("«DB»");
+    expect(detail.problems.join(" ")).toContain("ALLOWED_EMAILS");
   });
 
   it("avisa si faltan las tablas (también las de clínicas, de una versión anterior)", async () => {
     db.db.exec("DROP TABLE clinic_status");
-    const body = (await (await call("GET", "/v1/salud")).json()) as { error: string };
-    expect(body.error).toContain("schema.sql");
+    expect((await call("GET", "/v1/salud")).status).toBe(500);
+    const detail = (await (await call("GET", "/v1/proveedor/salud", { token: "tok-luis" }, { OPERATOR_EMAILS: "luis@clinica.es" })).json()) as { problems: string[] };
+    expect(detail.problems.join(" ")).toContain("schema.sql");
   });
 });
 
@@ -785,6 +792,27 @@ describe("clínicas", () => {
     expect((await send("POST", "/v1/solicitud", "tok-eva", { clinic: "Una más" })).status).toBe(429);
   });
 
+  it("como mucho 20 solicitudes nuevas al día y 3 pendientes por dominio de empresa (los correos personales no cuentan)", async () => {
+    const add = (email: string, at: string) =>
+      db.prepare("INSERT INTO access_requests (email, clinic, note, status, created_at) VALUES (?, 'x', '', 'pending', ?)").bind(email, at).run();
+    // Tres de clinica.es pendientes (de otro día): Eva, del mismo dominio, no.
+    for (let i = 0; i < 3; i++) await add(`c${i}@clinica.es`, "2026-01-01T10:00:00.000Z");
+    expect((await send("POST", "/v1/solicitud", "tok-eva", { clinic: "Una más" })).status).toBe(429);
+    // Con Gmail, aunque haya muchas de Gmail pendientes, sí.
+    for (let i = 0; i < 5; i++) await add(`g${i}@gmail.com`, "2026-01-01T10:00:00.000Z");
+    USERS["tok-gmail"] = { sub: "555", email: "fisio.nueva@gmail.com" };
+    try {
+      expect((await send("POST", "/v1/solicitud", "tok-gmail", { clinic: "La mía" })).status).toBe(200);
+    } finally {
+      delete USERS["tok-gmail"];
+    }
+    // Veinte nuevas hoy (de cualquiera): la siguiente, no.
+    await db.prepare("DELETE FROM access_requests").run();
+    const today = new Date().toISOString();
+    for (let i = 0; i < 20; i++) await add(`d${i}@d${i}.es`, today);
+    expect((await send("POST", "/v1/solicitud", "tok-intrusa", { clinic: "Otra" })).status).toBe(429);
+  });
+
   it("la clave de recuperación: la guarda y la lee solo quien administra; se va con la clínica", async () => {
     const c = await clinic();
     await send("PUT", `/v1/clinicas/${c.id}/miembros/eva@clinica.es`, "tok-ana", { role: "member" });
@@ -907,6 +935,43 @@ describe("clínicas", () => {
     } finally {
       delete USERS["tok-otra-eva"];
     }
+  });
+
+  it("el registro de la clínica: quién hizo qué, sin contenido; solo lo ve quien administra", async () => {
+    const c = await clinic();
+    await send("PUT", `/v1/clinicas/${c.id}/miembros/eva%40clinica.es`, "tok-ana", { role: "member" });
+    await send("PATCH", `/v1/clinicas/${c.id}`, "tok-ana", { name: "Fisiolab Norte" });
+    await send("DELETE", `/v1/clinicas/${c.id}/miembros/eva%40clinica.es`, "tok-ana");
+    await send("PUT", `/v1/clinicas/${c.id}/miembros/eva%40clinica.es`, "tok-ana", { role: "member" });
+    expect((await call("GET", `/v1/clinicas/${c.id}/registro`, { token: "tok-eva" })).status).toBe(403);
+    // Eva entra (queda su cuenta); otra cuenta de Google con su correo, no: queda en el registro, una vez por hora.
+    await call("GET", `/v1/clinicas/${c.id}/miembros`, { token: "tok-eva" });
+    USERS["tok-otra-eva"] = { sub: "999", email: "eva@clinica.es" };
+    try {
+      for (let i = 0; i < 3; i++) expect((await call("GET", `/v1/clinicas/${c.id}/miembros`, { token: "tok-otra-eva" })).status).toBe(403);
+    } finally {
+      delete USERS["tok-otra-eva"];
+    }
+    const log = (await (await call("GET", `/v1/clinicas/${c.id}/registro`, { token: "tok-ana" })).json()) as { entries: { actor: string; action: string; target: string }[] };
+    expect(log.entries.map((e) => [e.actor, e.action, e.target]).reverse()).toEqual([
+      ["ana@clinica.es", "creada", "Fisiolab Centro"],
+      ["ana@clinica.es", "miembro", "eva@clinica.es · miembro"],
+      ["ana@clinica.es", "nombre", "Fisiolab Norte"],
+      ["ana@clinica.es", "baja", "eva@clinica.es"],
+      ["ana@clinica.es", "miembro", "eva@clinica.es · miembro"],
+      ["eva@clinica.es", "otra_cuenta", ""],
+    ]);
+  });
+
+  it("quitar a alguien del equipo vale al momento, aunque el servidor recuerde aún su sesión de Google", async () => {
+    const c = await clinic();
+    await send("PUT", `/v1/clinicas/${c.id}/miembros/eva%40clinica.es`, "tok-ana", { role: "member" });
+    expect((await call("GET", `/v1/clinicas/${c.id}/copia/info`, { token: "tok-eva" })).status).toBe(200);
+    const checks = verifyToken.mock.calls.length;
+    await send("DELETE", `/v1/clinicas/${c.id}/miembros/eva%40clinica.es`, "tok-ana");
+    // Su sesión sigue recordada (no se pregunta otra vez a Google), pero ya no es del equipo.
+    expect((await call("GET", `/v1/clinicas/${c.id}/copia/info`, { token: "tok-eva" })).status).toBe(403);
+    expect(verifyToken.mock.calls.length).toBe(checks);
   });
 
   it("suspendida: se bajan los cambios, no se suben", async () => {
@@ -1293,6 +1358,16 @@ describe("documentos", () => {
     expect(await count("SELECT count(*) AS n FROM doc_requests")).toBe(0);
   });
 
+  it("un miembro del equipo puede borrar un archivo, y queda en el registro de la clínica", async () => {
+    const id = await clinic();
+    await go("PUT", `/v1/clinicas/${id}/miembros/eva%40clinica.es`, { token: "tok-ana", json: { role: "member" } });
+    expect((await go("PUT", `/v1/clinicas/${id}/documentos/${DOC}`, { token: "tok-ana", body: sealedDoc(100) })).status).toBe(201);
+    expect((await go("DELETE", `/v1/clinicas/${id}/documentos/${DOC}`, { token: "tok-eva" })).status).toBe(204);
+    expect(r2.objects.size).toBe(0);
+    const log = (await (await go("GET", `/v1/clinicas/${id}/registro`, { token: "tok-ana" })).json()) as { entries: { actor: string; action: string; target: string }[] };
+    expect(log.entries[0]).toEqual({ at: expect.any(String), actor: "eva@clinica.es", action: "archivo_borrado", target: DOC });
+  });
+
   it("cada clínica tiene su tope (CLINIC_DOCS_CAP_GB, 5 GB si no se dice): no puede llenar el almacén de todas", async () => {
     const id = await clinic();
     await db.prepare("INSERT INTO documents (clinic_id, id, form_id, size, created_at) VALUES (?, ?, NULL, ?, '2026-10-01')").bind(id, "y".repeat(22), 1_999_999_500).run();
@@ -1378,8 +1453,9 @@ describe("documentos", () => {
 
   it("la comprobación de la instalación avisa si faltan las tablas de los documentos", async () => {
     db.db.exec("DROP TABLE documents");
-    const body = (await (await go("GET", "/v1/salud")).json()) as { error: string };
-    expect(body.error).toContain("schema.sql");
+    expect((await go("GET", "/v1/salud")).status).toBe(500);
+    const detail = (await (await go("GET", "/v1/proveedor/salud", { token: "tok-luis" }, { OPERATOR_EMAILS: "luis@clinica.es" })).json()) as { problems: string[] };
+    expect(detail.problems.join(" ")).toContain("schema.sql");
   });
 });
 

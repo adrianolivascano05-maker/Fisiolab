@@ -344,7 +344,12 @@ copia por trozos se apuntan en `copy_uploads` (solo se aceptan esas; como mucho 
 terminar, al dejarlas o a los 7 días). Cada clínica tiene un tope de documentos (`CLINIC_DOCS_CAP_GB`, 5 GB si no se
 dice, nunca más que `DOCS_CAP_GB`), un tope de 2.000 lotes de cambios sin juntar (507 a partir de ahí) y el paciente
 puede cambiar cada documento 5 veces como mucho (`form_doc_writes`). La pertenencia a una clínica se comprueba por
-correo y por la cuenta de Google (`member_subs`: el `sub` de la primera vez que entra; quitar del equipo lo olvida). Lo que puede hacer cada cuenta depende de la ruta:
+correo y por la cuenta de Google (`member_subs`: el `sub` de la primera vez que entra; quitar del equipo lo olvida). Cada clínica tiene un registro (`audit`, `src/audit.js`): quién hizo qué, sin contenido (altas, bajas,
+papeles, nombre, borrado y recuperación, clave de recuperación, copia y archivos borrados, intentos desde otra cuenta de
+Google, una vez por hora como mucho), 365 días; `GET /v1/clinicas/:id/registro` (administrador). Las solicitudes de
+acceso tienen tope (20 nuevas al día, 3 pendientes por dominio de empresa, comprobado en la misma orden). Los cuerpos de
+las peticiones se leen por trozos y se cortan al pasar del máximo. Una sesión comprobada se recuerda 60 s. `/v1/salud`
+solo dice `ok` y la versión; lo que falta en la instalación, `GET /v1/proveedor/salud` (OPERATOR_EMAILS). Lo que puede hacer cada cuenta depende de la ruta:
 dar de alta clínicas, si su correo está en `ALLOWED_EMAILS`; usar una clínica, si es de su equipo (tabla
 `members`, por correo en minúsculas). La copia de cada clínica va en `heads`/`parts` con `owner = "clinic:<id>"`.
 Todas las respuestas llevan `Cache-Control: no-store`. Los errores son JSON `{ "error": "…" }` en español. El servidor se edita en `cloudflare/src/*.js` y después `npm run worker` vuelve a generar `worker.js` (una

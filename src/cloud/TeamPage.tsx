@@ -4,7 +4,7 @@
 // anular los enlaces de formularios pendientes (todo el equipo tiene sus claves). Y, para quien administra, cuántos
 // días puede estar un dispositivo sin comprobar que sigue en el equipo (offlineExpiry.ts) y el registro de accesos.
 import { setClinicMode, useTeamMode } from "./teamMode";
-import { Building2, ClipboardList, KeyRound, LogOut, Pencil, Repeat, ShieldCheck, Trash, UserPlus, UserRound } from "lucide-react";
+import { Building2, ClipboardList, History, KeyRound, LogOut, Pencil, Repeat, ShieldCheck, Trash, UserPlus, UserRound } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { Navigate, useNavigate } from "react-router";
 import { Page } from "../app/Page";
@@ -26,6 +26,7 @@ import { FullExportButton } from "../export/FullExportButton";
 import { getToken } from "./auth";
 import { chooseClinic, ROLE_LABELS, type Member, type Role } from "./clinic";
 import { errText, useCloud } from "./cloudContext";
+import { otherAccountAttempts } from "./teamLog";
 
 
 export function TeamPage() {
@@ -56,6 +57,12 @@ export function TeamPage() {
   const [cancelled, setCancelled] = useState<{ patientName: string; kind: string }[] | null>(null);
   const pending = useAsync(() => (closing ? listPendingForms(getDb()) : Promise.resolve([])), [closing?.email]);
   const days = useAsync(async () => offlineDays(await getSetting<number>(getDb(), OFFLINE_DAYS_KEY)), []);
+  // Quien administra: si alguien ha intentado entrar con el correo de alguien del equipo desde otra cuenta de Google.
+  const attempts = useAsync(async () => {
+    const token = getToken();
+    if (!clinic || !api || clinic.role !== "admin" || !token || !navigator.onLine) return [];
+    return otherAccountAttempts((await api.log(token, clinic.id).catch(() => null)) ?? []);
+  }, [clinic?.id]);
   const navigate = useNavigate();
   if (!cloud || !clinic || !api) return <Navigate to="/ajustes" replace />;
   const admin = clinic.role === "admin";
@@ -194,9 +201,16 @@ export function TeamPage() {
         )}
       </Card>
 
-      {admin && !solo && (
+      {admin && (attempts.data?.length ?? 0) > 0 && (
+        <Alert tone="warning" title="Alguien ha intentado entrar con el correo de tu equipo desde otra cuenta de Google">
+          {attempts.data!.join(", ")}: no se le ha dejado entrar. Si es esa persona con una cuenta nueva, quítala del equipo y vuelve a añadirla; si no, no
+          hagas nada (y avísala). Lo tienes en «Cambios del equipo».
+        </Alert>
+      )}
+      {admin && (
         <Group title="Registro">
-          <RowLink icon={ClipboardList} to="/ajustes/equipo/accesos" title="Registro de accesos" subtitle="Quién abrió qué ficha, la exportó o la imprimió" />
+          {!solo && <RowLink icon={ClipboardList} to="/ajustes/equipo/accesos" title="Registro de accesos" subtitle="Quién abrió qué ficha, la exportó o la imprimió" />}
+          <RowLink icon={History} to="/ajustes/equipo/cambios" title="Cambios del equipo" subtitle="Altas, bajas, papeles y borrados en el servidor" />
         </Group>
       )}
 

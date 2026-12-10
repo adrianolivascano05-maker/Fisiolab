@@ -31,9 +31,10 @@ export function database(env) {
  * @returns {Promise<unknown>}
  */
 export async function readJson(request) {
-  if (Number(request.headers.get("Content-Length")) > 10_000) throw new HttpError(413, "La petición es demasiado grande.");
-  const text = await request.text();
-  if (text.length > 10_000) throw new HttpError(413, "La petición es demasiado grande.");
+  const tooBig = () => new HttpError(413, "La petición es demasiado grande.");
+  // Por trozos: se corta en cuanto pasa del máximo (4 bytes por carácter como mucho), aunque no diga cuánto ocupa.
+  const text = await readText(request, 40_000, tooBig);
+  if (text.length > 10_000) throw tooBig();
   try {
     return JSON.parse(text);
   } catch {
@@ -49,8 +50,8 @@ export async function readJson(request) {
  */
 export async function readBigJson(request, max) {
   const tooBig = () => new HttpError(413, "La petición es demasiado grande.");
-  if (Number(request.headers.get("Content-Length")) > max + 1000) throw tooBig();
-  const text = await request.text();
+  // Lo grande es base64 (un byte por carácter): el resto, nombres y fechas.
+  const text = await readText(request, max + 4000, tooBig);
   if (text.length > max + 1000) throw tooBig();
   try {
     const body = JSON.parse(text);
@@ -59,6 +60,16 @@ export async function readBigJson(request, max) {
     /* abajo */
   }
   throw new HttpError(400, "La petición no es JSON válido.");
+}
+
+/**
+ * El texto de una petición, de `maxBytes` bytes como mucho: por trozos, como {@link readBytes}.
+ * @param {Request} request
+ * @param {number} maxBytes
+ * @param {() => HttpError} tooBig
+ */
+export async function readText(request, maxBytes, tooBig) {
+  return new TextDecoder().decode(await readBytes(request, maxBytes, tooBig));
 }
 
 /**

@@ -321,6 +321,21 @@ test.describe("Nube: clínicas en el servidor de Cloudflare", () => {
     await bruno.getByRole("button", { name: "Mostrar" }).click();
     await expect(bruno.getByRole("link", { name: /Lucía Equipo/ })).toBeVisible();
 
+    // Cambios del equipo (registro del servidor) y el aviso de alguien con su correo desde otra cuenta de Google.
+    google.audit = [
+      { at: new Date().toISOString(), actor: "bruno@clinica.test", action: "otra_cuenta", target: "" },
+      { at: new Date(Date.now() - 3_600_000).toISOString(), actor: "ana@clinica.test", action: "miembro", target: "bruno@clinica.test · miembro" },
+    ];
+    await page.goto("./ajustes/equipo");
+    await expect(page.getByText("Alguien ha intentado entrar con el correo de tu equipo desde otra cuenta de Google")).toBeVisible();
+    await page.getByRole("link", { name: /Cambios del equipo/ }).click();
+    const changes = page.getByRole("list", { name: "Cambios del equipo" });
+    await expect(changes).toContainText("Alguien intentó entrar con el correo bruno@clinica.test desde otra cuenta de Google");
+    await expect(changes).toContainText("ana@clinica.test añadió o cambió a bruno@clinica.test · miembro");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width);
+    await expectAccessible(page);
+    google.audit = [];
+
     // Registro de accesos: Ana (administra) ve quién abrió qué ficha; desde la ficha, «Quién ha abierto esta ficha».
     await page.goto("./ajustes/equipo");
     await page.getByRole("link", { name: /Registro de accesos/ }).click();

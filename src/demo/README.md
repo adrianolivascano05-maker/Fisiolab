@@ -39,6 +39,14 @@ volumen y ver cómo responde, y los borra de una vez.
   que se va) y alguna prueba o consulta médica. Sale de otra serie de números al azar (`re`): con la misma semilla,
   el resto de la clínica no cambia.
 
+## Añadir más
+
+Con la clínica de prueba ya cargada, **«Añadir 100 (o 500) pacientes más»** carga otros tantos sobre los que hay
+(hasta 1000 en total: los teléfonos de ficción son 1000), con su historia y su agenda, repartidos entre un segundo
+equipo de cinco fisios inventados (`STAFF2`): sus citas no chocan con las de antes y no se tocan ni la agenda de quien
+la cargó ni los ajustes. Sin repetir nombres ni teléfonos. Solo si en la clínica no hay pacientes que no sean de
+prueba. «Borrar» se lo lleva todo junto; si falla a medias, se borra solo lo nuevo.
+
 ## Cuidados
 
 - Solo en una clínica **sin pacientes** (para no mezclarlos nunca con pacientes de verdad) y, en una clínica del

@@ -660,6 +660,15 @@ export const OBJECTIVE = ["Mejor movilidad que la sesión anterior.", "Menos dol
 export const NEXT_PLAN = ["Progresar la carga.", "Mantener el programa y revisar en la próxima.", "Introducir gesto específico.", "Reducir frecuencia a una sesión por semana."];
 
 /** Los fisios de la clínica de prueba (correos de example.com, que no son de nadie). */
+/** El segundo equipo inventado, para los pacientes que se añaden después (citas sin chocar con las del primero). */
+export const STAFF2 = [
+  { email: "ines.navarro@example.com", name: "Inés Navarro" },
+  { email: "diego.romero@example.com", name: "Diego Romero" },
+  { email: "lucia.prieto@example.com", name: "Lucía Prieto" },
+  { email: "andres.vidal@example.com", name: "Andrés Vidal" },
+  { email: "nuria.castro@example.com", name: "Nuria Castro" },
+];
+
 export const STAFF = [
   { email: "laura.ortega@example.com", name: "Laura Ortega" },
   { email: "javier.molina@example.com", name: "Javier Molina" },

@@ -12,7 +12,7 @@ import { Button } from "../ui/Button";
 import { Card } from "../ui/Card";
 import { Sheet } from "../ui/Sheet";
 import { useToast } from "../ui/Toast";
-import { demoState, type DemoMode } from "./state";
+import { DEMO_PATIENTS, demoState, MAX_DEMO_PATIENTS, type DemoMode } from "./state";
 
 // El generador (con sus casos y la galería de tests) solo se carga al usarlo.
 const load = () => import("./generate");
@@ -24,19 +24,19 @@ const MODES: Record<DemoMode, { title: string; text: string }> = {
 export function DemoSection() {
   const cloud = useCloud();
   const toast = useToast();
-  const [ask, setAsk] = useState<DemoMode | "remove" | null>(null);
+  const [ask, setAsk] = useState<DemoMode | "remove" | "more" | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
   const state = useAsync(() => demoState(getDb()), []);
   // En una clínica, solo quien la administra.
   if (cloud?.clinic && cloud.clinic.role !== "admin") return null;
 
-  const run = async (mode: DemoMode) => {
+  const run = async (mode: DemoMode, extend = false) => {
     setAsk(null);
     setBusy("Preparando la clínica");
     try {
       const { generateDemo } = await load();
       const me = cloud?.clinic ? { email: cloud.account.email, name: cloud.account.name } : null;
-      const s = await generateDemo(getDb(), { mode, me, clinicName: cloud?.clinic?.name, onProgress: (text, done, total) => setBusy(done < total ? `${text}: ${done} de ${total}` : text) });
+      const s = await generateDemo(getDb(), { mode, me, extend, clinicName: cloud?.clinic?.name, onProgress: (text, done, total) => setBusy(done < total ? `${text}: ${done} de ${total}` : text) });
       toast(`${s.patients} pacientes, ${s.appointments} citas y ${s.sessions} sesiones en ${Math.max(1, Math.round(s.ms / 1000))} s`, "success");
     } catch (e) {
       toast(e instanceof Error ? e.message : "No se pudieron cargar los datos de prueba", "danger");
@@ -63,6 +63,9 @@ export function DemoSection() {
 
   const marker = state.data?.marker;
   const patients = state.data?.patients ?? 0;
+  // Añadir otros tantos: solo si en la clínica no hay más pacientes que los de prueba, hasta el máximo.
+  const moreCount = marker ? DEMO_PATIENTS[marker.mode] : 0;
+  const canAddMore = !!marker && patients === marker.patients.length && marker.patients.length + moreCount <= MAX_DEMO_PATIENTS;
   return (
     <section className="flex flex-col gap-3" aria-labelledby="h-prueba">
       <h2 id="h-prueba" className="text-lg">
@@ -82,8 +85,14 @@ export function DemoSection() {
         <Card className="flex flex-col gap-3">
           <p>
             Cargados el {fmtDateTime(marker.createdAt)}: <span className="font-semibold">{marker.patients.length} pacientes de prueba</span>
-            {marker.mode === "stress" ? " (modo estrés)" : ""}.
+            {marker.mode === "stress" ? " (modo estrés)" : ""}
+            {marker.added?.length ? `, ${marker.added.length === 1 ? "una vez añadidos más" : `${marker.added.length} veces añadidos más`}` : ""}.
           </p>
+          {canAddMore && (
+            <Button variant="secondary" icon={<FlaskConical aria-hidden="true" className="size-5" />} onClick={() => setAsk("more")}>
+              Añadir {moreCount} pacientes más
+            </Button>
+          )}
           <Button variant="danger" icon={<Trash2 aria-hidden="true" className="size-5" />} onClick={() => setAsk("remove")}>
             Borrar los datos de prueba
           </Button>
@@ -109,8 +118,17 @@ export function DemoSection() {
           Todo inventado: fichas completas, sesiones, cuestionarios, cobros, consentimientos y la agenda repartida por igual entre los fisios. Se
           sincroniza con tus otros dispositivos. Se borra entero con un botón.
         </p>
-        <Button block onClick={() => ask && ask !== "remove" && void run(ask)}>
+        <Button block onClick={() => (ask === "normal" || ask === "stress") && void run(ask)}>
           Cargar los datos de prueba
+        </Button>
+      </Sheet>
+      <Sheet open={ask === "more"} onClose={() => setAsk(null)} title={`Añadir ${moreCount} pacientes más`}>
+        <p>
+          Otros {moreCount} pacientes inventados, con su historia y su agenda, repartidos entre cinco fisios inventados nuevos: sus citas no chocan con las
+          que ya hay y tu agenda no se toca. «Borrar los datos de prueba» se lo lleva todo junto.
+        </p>
+        <Button block onClick={() => marker && void run(marker.mode, true)}>
+          Añadir los pacientes
         </Button>
       </Sheet>
       <Sheet open={ask === "remove"} onClose={() => setAsk(null)} title="¿Borrar los datos de prueba?">

@@ -76,12 +76,15 @@ test.describe("Clínica de prueba", () => {
     await expect(some).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 
-    // No se puede cargar dos veces, y se borra todo.
+    // No se puede cargar dos veces, pero sí añadir otros tantos (con otro equipo); y se borra todo junto.
     await page.goto("./ajustes/datos");
     await expect(page.getByRole("button", { name: "100 pacientes de prueba" })).toHaveCount(0);
+    await page.getByRole("button", { name: "Añadir 100 pacientes más" }).click();
+    await page.getByRole("dialog", { name: "Añadir 100 pacientes más" }).getByRole("button", { name: "Añadir los pacientes" }).click();
+    await expect(page.getByRole("region", { name: "Clínica de prueba" })).toContainText(/200 pacientes de prueba.*una vez añadidos más/, { timeout: 120_000 });
     await page.getByRole("button", { name: "Borrar los datos de prueba" }).click();
     await page.getByRole("dialog", { name: "¿Borrar los datos de prueba?" }).getByRole("button", { name: "Borrar los datos de prueba" }).click();
-    await expect(page.getByText("100 pacientes de prueba borrados")).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByText("200 pacientes de prueba borrados")).toBeVisible({ timeout: 30_000 });
     await expect(page.getByRole("button", { name: "100 pacientes de prueba" })).toBeVisible();
     await page.goto("./");
     await expect(page.getByRole("list", { name: "Pacientes" })).toHaveCount(0);
