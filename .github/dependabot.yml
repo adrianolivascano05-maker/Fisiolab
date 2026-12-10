@@ -1,0 +1,18 @@
+# Avisos de actualizaciones (S20 de la revisión de seguridad): una vez por semana, Dependabot abre una propuesta (PR)
+# con lo que haya nuevo en las dependencias de npm y en las acciones de GitHub (que van fijadas por su SHA). Nada se
+# instala solo: cada propuesta pasa las pruebas y hay que aceptarla a mano.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    versioning-strategy: increase
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5

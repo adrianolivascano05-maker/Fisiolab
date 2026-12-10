@@ -29,6 +29,36 @@ function entries(zip: Uint8Array): Map<string, Entry> {
   return out;
 }
 
+/**
+ * Lo más que puede ocupar un archivo de dentro, ya descomprimido. Un .xlsx de pacientes ocupa mucho menos; un archivo
+ * trucado (pocos KB que se descomprimen en gigas) se corta aquí en vez de llenar la memoria y colgar la app.
+ */
+export const MAX_UNZIPPED = 50 * 1024 * 1024;
+
+/** Descomprime por trozos y corta en cuanto pasa de {@link MAX_UNZIPPED}. */
+async function inflate(data: Uint8Array): Promise<Uint8Array> {
+  const reader = new Blob([data as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate-raw")).getReader();
+  const parts: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_UNZIPPED) {
+      await reader.cancel();
+      throw new Error("El archivo es demasiado grande por dentro (más de 50 MB): guárdalo como CSV o pártelo.");
+    }
+    parts.push(value);
+  }
+  const out = new Uint8Array(size);
+  let at = 0;
+  for (const p of parts) {
+    out.set(p, at);
+    at += p.byteLength;
+  }
+  return out;
+}
+
 async function read(zip: Uint8Array, e: Entry): Promise<string> {
   const local = e.offset;
   if (u32(zip, local) !== 0x04034b50) throw new Error("El archivo Excel está dañado.");
@@ -36,8 +66,7 @@ async function read(zip: Uint8Array, e: Entry): Promise<string> {
   const data = zip.subarray(start, start + e.size);
   if (e.method === 0) return new TextDecoder().decode(data);
   if (e.method !== 8) throw new Error("Este Excel usa una compresión que la app no sabe leer: guárdalo como CSV.");
-  const stream = new Blob([data as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-  return new TextDecoder().decode(await new Response(stream).arrayBuffer());
+  return new TextDecoder().decode(await inflate(data));
 }
 
 /** Todos los archivos de un zip, descomprimidos. */
@@ -49,7 +78,7 @@ export async function readZip(bytes: Uint8Array): Promise<Map<string, Uint8Array
     const data = bytes.subarray(start, start + e.size);
     out.set(
       e.name,
-      e.method === 0 ? data.slice() : new Uint8Array(await new Response(new Blob([data as BlobPart]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).arrayBuffer()),
+      e.method === 0 ? data.slice() : await inflate(data),
     );
   }
   return out;
@@ -86,8 +115,10 @@ export async function readXlsx(bytes: Uint8Array): Promise<string[][]> {
   const rels = await get("xl/_rels/workbook.xml.rels");
   const firstId = workbook && /<sheet\b[^>]*\br:id="([^"]+)"/.exec(workbook)?.[1];
   if (firstId && rels) {
-    const target = new RegExp(`<Relationship\\b[^>]*\\bId="${firstId}"[^>]*\\bTarget="([^"]+)"`).exec(rels)?.[1] ??
-      new RegExp(`<Relationship\\b[^>]*\\bTarget="([^"]+)"[^>]*\\bId="${firstId}"`).exec(rels)?.[1];
+    // El id sale del propio archivo: se escapa para que no cambie el sentido de la búsqueda.
+    const id = firstId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const target = new RegExp(`<Relationship\\b[^>]*\\bId="${id}"[^>]*\\bTarget="([^"]+)"`).exec(rels)?.[1] ??
+      new RegExp(`<Relationship\\b[^>]*\\bTarget="([^"]+)"[^>]*\\bId="${id}"`).exec(rels)?.[1];
     if (target) sheetPath = target.startsWith("/") ? target.slice(1) : `xl/${target.replace(/^\.\//, "")}`;
   }
   const sheet = await get(sheetPath);

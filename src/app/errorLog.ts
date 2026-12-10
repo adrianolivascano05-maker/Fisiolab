@@ -31,6 +31,18 @@ export function clearErrors() {
   }
 }
 
+/**
+ * La pantalla donde pasó, sin nada que identifique a nadie: la clave de los enlaces de formularios, reservas y citas, y
+ * los ids (de pacientes, tests, sesiones…: «/pacientes/…/tests/…») se cambian por «…».
+ */
+export function safePath(pathname: string): string {
+  return pathname
+    .replace(/\/(formulario|reserva|cita)\/[^/#?]+/, "/$1/…")
+    .split("/")
+    .map((seg) => (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(seg) || (/^[A-Za-z0-9_-]{16,}$/.test(seg) && /\d/.test(seg)) ? "…" : seg))
+    .join("/");
+}
+
 /** Anota un error. `where`: en qué parte («sincronización», «pantalla», «sin capturar»…). */
 export function logError(where: string, error: unknown) {
   const e = error instanceof Error ? error : null;
@@ -39,7 +51,7 @@ export function logError(where: string, error: unknown) {
     where,
     message: clip(e ? `${e.name}: ${e.message}` : String(error)),
     stack: e?.stack ? clip(e.stack, 1500) : undefined,
-    path: typeof location !== "undefined" ? location.pathname.replace(/\/(formulario|reserva|cita)\/[^/#?]+/, "/$1/…") : undefined,
+    path: typeof location !== "undefined" ? safePath(location.pathname) : undefined,
   };
   try {
     const list = readErrors();

@@ -6,7 +6,7 @@ import { createTestDb } from "./testDb";
 const enc = (s: string) => new TextEncoder().encode(s);
 
 /** Un .xlsx mínimo (zip con la hoja y los textos compartidos), con o sin compresión. */
-async function xlsx(rows: (string | number)[][], deflate = true): Promise<Uint8Array> {
+async function xlsx(rows: (string | number)[][], deflate = true, tweak: (files: [string, string][]) => [string, string][] = (f) => f): Promise<Uint8Array> {
   const shared: string[] = [];
   const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const col = (i: number) => String.fromCharCode(65 + i);
@@ -23,12 +23,12 @@ async function xlsx(rows: (string | number)[][], deflate = true): Promise<Uint8A
           .join("")}</row>`,
     )
     .join("")}</sheetData></worksheet>`;
-  const files: [string, string][] = [
+  const files: [string, string][] = tweak([
     ["xl/workbook.xml", `<workbook><sheets><sheet name="Pacientes" sheetId="1" r:id="rId7"/></sheets></workbook>`],
     ["xl/_rels/workbook.xml.rels", `<Relationships><Relationship Id="rId7" Type="ws" Target="worksheets/hoja.xml"/></Relationships>`],
     ["xl/sharedStrings.xml", `<sst>${shared.map((s, i) => (i === 0 ? `<si><r><t>${esc(s.slice(0, 2))}</t></r><r><t>${esc(s.slice(2))}</t></r></si>` : `<si><t>${esc(s)}</t></si>`)).join("")}</sst>`],
     ["xl/worksheets/hoja.xml", sheet],
-  ];
+  ]);
   const parts: Uint8Array[] = [];
   const central: Uint8Array[] = [];
   let offset = 0;
@@ -106,6 +106,13 @@ describe("leer el archivo", () => {
   it("lo que no se puede leer lo dice", async () => {
     await expect(readTable(enc("hola"), "viejo.xls")).rejects.toThrow(/guárdalo como \.xlsx o como CSV/);
     await expect(readTable(enc("no es un zip"), "roto.xlsx")).rejects.toThrow(/no es un Excel/);
+    // Un id de hoja con caracteres que en una búsqueda significan otra cosa: se lee igual (antes rompía la búsqueda).
+    const odd = await xlsx([["Nombre"], ["Ana Ruiz"]], true, (f) => f.map(([n, t]) => [n, t.replaceAll("rId7", "rId(7")]));
+    expect(await readTable(odd, "raro.xlsx")).toEqual([["Nombre"], ["Ana Ruiz"]]);
+    // Un archivo trucado: pocos KB que por dentro son más de 50 MB. Se corta sin llenar la memoria.
+    const bomb = await xlsx([["Nombre"]], true, (f) => f.map(([n, t]) => [n, n === "xl/sharedStrings.xml" ? `<sst><si><t>${"a".repeat(51 * 1024 * 1024)}</t></si></sst>` : t]));
+    expect(bomb.length).toBeLessThan(1024 * 1024);
+    await expect(readTable(bomb, "trucado.xlsx")).rejects.toThrow(/más de 50 MB/);
   });
 });
 

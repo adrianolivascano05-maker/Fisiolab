@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { clearErrors, errorReport, logError, readErrors } from "./errorLog";
+import { clearErrors, errorReport, logError, readErrors, safePath } from "./errorLog";
 
 // Un almacenamiento en memoria en lugar del del navegador.
 function memoryStorage() {
@@ -41,6 +41,13 @@ describe("registro de fallos", () => {
     vi.stubGlobal("location", { pathname: "/cita/tok-secreto" });
     logError("pantalla", "y");
     expect(readErrors().map((e) => e.path)).toEqual(["/formulario/…", "/cita/…"]);
+  });
+
+  it("tampoco los ids de pacientes, tests o sesiones en la pantalla donde pasó", () => {
+    expect(safePath("/pacientes/2bd8ac56-a422-454a-bec3-1f150a71b500/tests/9f1c0e2a-0b5e-4c3e-9a51-2a1c8c1f6e3d")).toBe("/pacientes/…/tests/…");
+    expect(safePath("/pacientes/2bd8ac56-a422-454a-bec3-1f150a71b500/ciclos/aB3dEf6hIj9kLm2nOp")).toBe("/pacientes/…/ciclos/…");
+    expect(safePath("/ajustes/equipo/accesos")).toBe("/ajustes/equipo/accesos");
+    expect(safePath("/formulario/abc123")).toBe("/formulario/…");
   });
 
   it("el informe lleva lo que cuenta la persona, el dispositivo y los últimos errores, el más reciente primero", () => {

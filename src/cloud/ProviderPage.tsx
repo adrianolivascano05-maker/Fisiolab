@@ -24,6 +24,7 @@ import { errText, useCloud } from "./cloudContext";
 import { limitWarnings, rejectedText, requestsText } from "./limits";
 import { cloudflarePending } from "./serverStatus";
 import { saveFile } from "../app/download";
+import { SafeHtml } from "./SafeHtml";
 
 const mb = (bytes: number) => (bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1).replace(".", ",")} MB`);
 const day = (iso: string) => new Date(iso).toLocaleDateString("es-ES", { day: "numeric", month: "short", year: "numeric" });
@@ -326,9 +327,10 @@ export function ProviderPage() {
               ref={contractRef}
               aria-label="Borrador del contrato"
               className="prose-sm flex max-h-[60vh] flex-col gap-2 overflow-y-auto rounded-md border border-border bg-bg p-4 text-sm [&_h2]:text-base [&_h2]:font-semibold [&_h3]:font-semibold [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5"
-              // Lo escribe el propio servidor (cloudflare/worker.js); no lleva nada de nadie más.
-              dangerouslySetInnerHTML={{ __html: contract }}
-            />
+            >
+              {/* Lo escribe el servidor (cloudflare/src/contract.js); la app solo dibuja lo permitido (SafeHtml). */}
+              <SafeHtml html={contract} />
+            </article>
             <Button
               loading={busy === "pdf"}
               icon={<Download aria-hidden="true" className="size-5" />}
