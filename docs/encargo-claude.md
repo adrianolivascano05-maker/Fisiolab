@@ -99,7 +99,7 @@ la app.** Lo que no pasa el filtro está en la sección 5.
    una a la semana, que se fusiona sola si pasa.
 4. **Mudar la clínica a Cloudflare Pages (I7)** y dejar GitHub Pages como redirección. Una sola dirección, con las
    cabeceras de seguridad completas. Pasos en `docs/pasos-pendientes.md` §2; la parte de código es pequeña.
-5. **Dominio propio** (unos 10 € al año, decisión del titular). Desbloquea la regla de Cloudflare que frena de verdad
+5. **Dominio propio** (unos 10 € al año, decisión del titular; **aplazado** el 23-12-2026). Desbloquea la regla de Cloudflare que frena de verdad
    el gasto de las 100.000 peticiones diarias (lo único que S1 no pudo cubrir), una dirección seria para otras
    clínicas y que Google pase a producción con una dirección estable. Si se hace, el punto 4 se hace directamente con
    el dominio.
