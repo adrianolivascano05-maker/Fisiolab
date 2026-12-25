@@ -15,6 +15,7 @@ test.describe("Galería de tests", () => {
     await page.getByRole("link", { name: /^Rodilla/ }).click();
     await expect(page.getByRole("heading", { name: "Rodilla", level: 1 })).toBeVisible();
     await expectAccessible(page);
+    await page.getByRole("button", { name: "Todos los tests" }).click();
     // La primera patología está abierta; las demás se despliegan.
     await page.getByText("Menisco", { exact: true }).click();
     await expect(page.getByRole("link", { name: /McMurray/ })).toBeVisible();
@@ -76,12 +77,12 @@ test.describe("Galería de tests", () => {
   });
 
   test("G4 vídeo del test: se para, se va a un momento, pasa a 3D y vuelve", async ({ page }) => {
-    await page.goto("./biblioteca/rodilla/rod-lachman");
+    await page.goto("./biblioteca/rodilla/rod-cajon-anterior");
     // Algunos Chromium de pruebas no traen H.264 (los navegadores de verdad, sí): ahí sale la figura en 3D.
     test.skip(!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"'))), "este navegador no reproduce H.264");
     const video = page.locator("video");
     await expect(video).toBeVisible(SCENE);
-    await expect(video).toHaveAccessibleName("Test de Lachman");
+    await expect(video).toHaveAccessibleName("Cajón anterior");
     await expect(page.locator("canvas")).toHaveCount(0);
     // Arranca solo y sin sonido.
     const time = () => video.evaluate((v: HTMLVideoElement) => v.currentTime);
@@ -104,20 +105,21 @@ test.describe("Galería de tests", () => {
   test("G4 si el vídeo no se puede bajar, sale la figura en 3D", async ({ page, consoleErrors }) => {
     test.slow();
     await page.route(/\.mp4/, (r) => r.abort());
-    await page.goto("./biblioteca/rodilla/rod-lachman");
+    await page.goto("./biblioteca/rodilla/rod-cajon-anterior");
     await expect(page.getByRole("button", { name: "Girar la vista a la derecha" })).toBeVisible(SCENE);
     await expect(page.locator("canvas")).toHaveCount(1);
-    // El fallo de red provocado sale en la consola: es el esperado.
-    expect(consoleErrors.filter((e) => !e.includes(".mp4"))).toEqual([]);
+    // El fallo de red provocado sale en la consola: es el esperado (y en GitHub Pages, el 404 de abrir una dirección interna).
+    const pageNav = (e: string) => (process.env.E2E_BASE ?? "/") !== "/" && e.includes("status of 404") && e.endsWith("/rod-cajon-anterior");
+    expect(consoleErrors.filter((e) => !e.includes(".mp4") && !pageNav(e))).toEqual([]);
     consoleErrors.length = 0;
   });
 
   test("G4 figura en 3D: se gira un poco y vuelve a la vista inicial", async ({ page }) => {
     test.slow();
-    await page.goto("./biblioteca/rodilla/rod-lachman");
+    await page.goto("./biblioteca/rodilla/rod-cajon-anterior");
     await page.getByRole("button", { name: "3D", exact: true }).click();
     await expect(page.locator("canvas")).toHaveCount(1, SCENE);
-    await expect(page.getByRole("img", { name: "Test de Lachman" })).toBeVisible(SCENE);
+    await expect(page.getByRole("img", { name: "Cajón anterior" })).toBeVisible(SCENE);
     await page.getByRole("button", { name: "Pausar la animación" }).click(SCENE);
     await page.getByRole("button", { name: "Girar la vista a la derecha" }).click();
     await page.getByRole("button", { name: "Girar la vista a la izquierda" }).click();
@@ -130,13 +132,18 @@ test.describe("Galería de tests", () => {
     test.slow();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("./biblioteca/rodilla");
+    await page.getByRole("button", { name: "Todos los tests" }).click();
     const links = page.getByRole("main").getByRole("link").filter({ hasText: /\S/ });
     await links.first().waitFor();
     const n = Math.min(5, await links.count());
     for (let i = 0; i < n; i++) {
       await links.nth(i).click();
-      await page.getByRole("button", { name: "3D", exact: true }).first().click();
-      await expect(page.getByRole("button", { name: "Girar la vista a la izquierda" }).first()).toBeVisible(SCENE);
+      // Con vídeo, se pasa a 3D; los que aún no lo tienen ya salen en 3D.
+      const to3D = page.getByRole("button", { name: "3D", exact: true }).first();
+      const turn = page.getByRole("button", { name: "Girar la vista a la izquierda" }).first();
+      await expect(to3D.or(turn).first()).toBeVisible(SCENE);
+      if (await to3D.isVisible()) await to3D.click();
+      await expect(turn).toBeVisible(SCENE);
       await expect(page.locator("figure [class*='aspect-'] > div > svg")).toHaveCount(0);
       await page.goBack();
       await links.first().waitFor();

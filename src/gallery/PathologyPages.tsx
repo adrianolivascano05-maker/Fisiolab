@@ -372,7 +372,7 @@ export function ReviewContent({ r, i }: { r: RegionReview; i: ReviewItem }) {
             ))}
           </ul>
         ) : (
-          <p className="text-sm text-text-muted">{i.testId ? "La revisión todavía no ha contrastado cifras de este test. Las de la ficha siguen en «Evidencia y fuentes»." : "Todavía sin contrastar."}</p>
+          <p className="text-sm text-text-muted">{i.testId ? "La revisión todavía no ha contrastado cifras de este test. Las de la ficha siguen ahí, en su apartado." : "Todavía sin contrastar."}</p>
         )}
       </div>
       {others.length > 0 && (

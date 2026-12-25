@@ -155,6 +155,7 @@ test.describe("Ordenador", () => {
     expect(new Set(tops).size, "cuatro en la misma fila").toBe(1);
     expect((await regions.nth(4).boundingBox())!.y, "la quinta, debajo").toBeGreaterThan(tops[0]!);
     await page.getByRole("link", { name: /Rodilla/ }).click();
+    await page.getByRole("button", { name: "Todos los tests" }).click();
     await page.getByRole("link", { name: /Lachman/ }).first().click();
     const figure = page.getByRole("button", { name: /^(Reproducir|Pausar|Parar)/ }).first();
     await expect(figure).toBeVisible();
