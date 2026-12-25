@@ -92,7 +92,10 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
       });
     return () => {
       stop.abort();
-      if (url) URL.revokeObjectURL(url);
+      if (!url) return;
+      // Sin esto, al volver de 3D el vídeo arrancaba con la dirección ya liberada y daba error.
+      setSrc(null);
+      URL.revokeObjectURL(url);
     };
   }, [clip, wants, title]);
 
