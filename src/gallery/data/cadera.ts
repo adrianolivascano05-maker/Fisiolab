@@ -336,7 +336,7 @@ export const caderaTests: SpecialTest[] = [
         caption: "Compresión axial del fémur y barrido en arco.",
         side: "r",
         script: {
-          start: { r_hip: { flex: 90, abd: 0 }, r_knee: { flex: 110 } },
+          start: { r_hip: { flex: 90, abd: 0 }, r_knee: { flex: 135 } },
           steps: [
             { by: "examiner", dur: 0.8, hold: 0.3, path: false, marks: [{ kind: "push", at: "r_knee", dir: "posterior", label: "Compresión hacia la cadera" }], text: "Empuja a lo largo del fémur hacia la cadera." },
             { to: { r_hip: { abd: -15 } }, by: "examiner", dur: 1.2, marks: [{ kind: "push", at: "r_knee", dir: "posterior", label: "" }], text: "Manteniendo la compresión, lleva la cadera a aducción…" },
@@ -555,7 +555,7 @@ export const caderaTests: SpecialTest[] = [
         side: "r",
         script: {
           start: { r_hip: { flex: 90 }, r_knee: { flex: 90 } },
-          steps: [{ to: { r_hip: { flex: 115 }, r_knee: { flex: 120 } }, by: "examiner", dur: 1.8, hold: 1.2, text: "Mide la flexión pasiva de cadera: en la opción B cuenta si es de 115° o menos." }],
+          steps: [{ to: { r_hip: { flex: 115 }, r_knee: { flex: 120 } }, by: "examiner", dur: 1.8, hold: 1.2, label: "Flexión de cadera 115°", text: "Mide la flexión pasiva de cadera: en la opción B cuenta si es de 115° o menos." }],
         },
         text: {
           setup: "Paciente en supino con la cadera y la rodilla derechas a 90°.",
@@ -773,7 +773,7 @@ export const caderaTests: SpecialTest[] = [
         side: "r",
         script: {
           steps: [
-            { to: { l_hip: { flex: 30 }, l_knee: { flex: 45 }, l_ankle: { flex: 15 } }, by: "patient", dur: 1.4, path: false, text: "Se apoya sobre la pierna derecha y levanta la izquierda." },
+            { to: { l_hip: { flex: 30 }, l_knee: { flex: 85 }, l_ankle: { flex: 5 } }, by: "patient", dur: 1.4, path: false, text: "Se apoya sobre la pierna derecha y levanta la izquierda." },
             { to: { pelvis: { lat: -8 } }, dur: 1.4, hold: 1.6, label: "Cae la pelvis izquierda", text: "Si fallan los abductores derechos, cae la pelvis del lado izquierdo (el de la pierna levantada)." },
           ],
         },
@@ -782,7 +782,7 @@ export const caderaTests: SpecialTest[] = [
           look: "Positivo si cae la pelvis del lado de la pierna levantada o el paciente compensa inclinando el tronco hacia el lado de apoyo.",
         },
         supuestos: ["Se enseña un positivo sin compensar: la pelvis cae 8° y el tronco va con ella."],
-        camera: { from: [0, 0.05, -1], zoom: 1.1 },
+        camera: { from: [0.45, 0.08, -0.9], zoom: 1.1 },
       },
     ],
     related: ["cad-apoyo-monopodal"],
@@ -820,7 +820,7 @@ export const caderaTests: SpecialTest[] = [
         side: "r",
         script: {
           steps: [
-            { to: { l_hip: { flex: 120 }, l_knee: { flex: 130 } }, by: "patient", dur: 1.8, text: "El paciente abraza la rodilla izquierda contra el pecho para aplanar la lumbar." },
+            { to: { l_hip: { flex: 120 }, l_knee: { flex: 130 } }, by: "patient", dur: 1.8, label: "Rodilla al pecho", text: "El paciente abraza la rodilla izquierda contra el pecho para aplanar la lumbar." },
             { to: { r_hip: { flex: 15 }, r_knee: { flex: 30 } }, dur: 1.4, hold: 1.4, label: "El muslo se despega", text: "Si el psoasilíaco derecho está acortado, el muslo derecho se despega de la camilla." },
           ],
         },
@@ -1118,17 +1118,18 @@ export const caderaTests: SpecialTest[] = [
         grips: [{ kind: "press", face: "lateral" }, { kind: "tips", face: "posterior" }],
         arrows: [{ at: "l_knee", dir: "medial", label: "resistencia" }],
         pain: ["l_hip"],
+        place: { stance: "stand", from: "behind" },
         caption: "Test activo del piriforme: abducción y rotación externa contra resistencia.",
         side: "l",
         script: {
-          start: { l_hip: { flex: 15 } },
+          start: { l_hip: { flex: 75, abd: -20, rot: -10 }, l_knee: { flex: 90 }, l_shoulder: { flex: 55, abd: -10 }, l_elbow: { flex: 60 } },
           steps: [{ dur: 0.8, hold: 1.6, pain: true, marks: [{ kind: "resist", joint: "l_hip", dof: "abd", sign: 1, label: "Abducción contra resistencia" }], text: "El paciente empuja el talón contra la camilla y lleva la pierna a abducción y rotación externa contra tu resistencia, mientras palpas." }],
         },
         text: {
-          setup: "Test activo: paciente en decúbito lateral sobre el lado sano. Una mano resiste en la rodilla y la otra palpa la zona glútea.",
+          setup: "Test activo: paciente en decúbito lateral sobre el lado sano, con la cadera y la rodilla de arriba dobladas y el talón en la camilla. Una mano resiste en la rodilla y la otra palpa la zona glútea.",
           look: "Positivo si reproduce el dolor glúteo profundo en la zona palpada.",
         },
-        supuestos: ["Solo se dibuja la resistencia a la abducción; la rotación externa va en el texto.", "Se explora la cadera izquierda (la de arriba)."],
+        supuestos: ["Solo se dibuja la resistencia a la abducción; la rotación externa va en el texto.", "Cadera a 75° y rodilla a 90° (la fuente no da grados).", "Se explora la cadera izquierda (la de arriba)."],
       },
     ],
     related: ["cad-fair"],

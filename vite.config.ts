@@ -120,7 +120,7 @@ export default defineConfig({
       },
       workbox: {
         // Todo lo necesario para abrir sin conexión, incluido el motor SQLite (.wasm) y sus workers.
-        globPatterns: ["**/*.{js,css,html,wasm,woff2,png,svg}", "licencias.json"],
+        globPatterns: ["**/*.{js,css,html,wasm,woff2,png,svg}", "licencias.json", "assets/mannequin-*.bin"],
         // Sin el motor de pose, que va aparte (abajo), sin el worker de ejemplo de sqlite-wasm (la app usa el suyo,
         // src/data/sqlite.worker.ts), sin las letras que puede elegir una clínica (src/brand/options.ts: se bajan al
         // elegirlas y quedan guardadas, abajo) y, de las dos de OmniClin, solo el alfabeto latino (el navegador baja
@@ -139,6 +139,12 @@ export default defineConfig({
             urlPattern: /\/assets\/(fraunces|manrope|lora|dm-sans)-.*\.woff2$/,
             handler: "CacheFirst",
             options: { cacheName: "letras", expiration: { maxEntries: 30, purgeOnQuotaError: true } },
+          },
+          // Vídeos de los tests: cada uno se baja al abrir su test y queda guardado para verlo sin conexión.
+          {
+            urlPattern: /\/assets\/[a-z0-9-]+-\d+-[\w-]+\.mp4$/,
+            handler: "CacheFirst",
+            options: { cacheName: "videos-tests", expiration: { maxEntries: 300, purgeOnQuotaError: true } },
           },
         ],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,

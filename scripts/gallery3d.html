@@ -15,7 +15,12 @@
   import { tests } from "/src/gallery/data/index.ts";
   import { Stage } from "/src/gallery/three/stage.ts";
   import { cameraKey } from "/src/gallery/three/cameras.ts";
+  import { loadMannequin, ROLE_COLORS, ROOM } from "/src/gallery/three/mannequin.ts";
   const q = new URLSearchParams(location.search);
+  if (q.has("mannequin")) await loadMannequin();
+  // &paciente=d2a941: probar otro color.
+  if (q.get("camilla")) ROOM.table = "#" + q.get("camilla");
+  if (q.get("paciente")) ROLE_COLORS.patient = "#" + q.get("paciente");
   const region = q.get("region");
   const ids = q.get("ids")?.split(",");
   const t = Number(q.get("t") ?? "0.6");
@@ -44,11 +49,18 @@
     document.body.append(fig);
     try {
       const t0 = performance.now();
-      const st = new Stage(host, it.spec, it.name, { fresh: q.has("cameras") || q.has("fresh") });
+      const st = new Stage(host, it.spec, it.name, { fresh: q.has("cameras") || q.has("fresh"), style: q.has("mannequin") ? "mannequin" : undefined });
       if (q.has("cameras")) {
         cams[cameraKey(it.spec)] = st.cameraState();
         st.dispose();
         continue;
+      }
+      // &cam=az,el,x,y,z,dist (relativo a la vista elegida): para mirar el cuerpo de cerca al revisarlo.
+      if (q.get("cam")) {
+        const [az, el, x, y, z, d] = q.get("cam").split(",").map(Number);
+        st.view.az += (az * Math.PI) / 180; st.view.el += (el * Math.PI) / 180;
+        st.view.center.x += x; st.view.center.y += y; st.view.center.z += z; st.view.dist *= d;
+        st.updateCamera();
       }
       const t1 = performance.now();
       st.render(it.t ?? t, ts ? false : still);

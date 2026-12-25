@@ -228,7 +228,7 @@ export const HEAD: [number, number, number, number][] = [
 const HEAD_EXT = { x: 7.7, up: 13, down: 11.3, front: 9.4, back: 9.9 };
 
 /** Eje de la mandíbula (las dos ATM, delante de las orejas), en coordenadas de la cabeza. */
-const JAW_PIVOT = { y: -1.6, z: 0.6 };
+export const JAW_PIVOT = { y: -1.6, z: 0.6 };
 /** Altura de los labios (comisura) en la cara. */
 export const LIPS_Y = -6.2;
 
@@ -262,6 +262,12 @@ export type HandState = {
   grip: "press" | "grasp" | "tips" | "rest";
   /** Flexión total (grados) de cada dedo, del índice al meñique (si falta, la de `curl`). */
   fingers?: number[];
+  /** Flexión de cada articulación de cada dedo [nudillo, proximal, distal]; manda sobre `fingers` en el maniquí. */
+  joints?: [number, number, number][];
+  /** Oposición del pulgar (grados), si no es la de la toma. */
+  opp?: number;
+  /** Aducción del pulgar hacia el índice (grados), si no es la de la toma. */
+  add?: number;
   /** Flexión del pulgar (grados, entre sus dos articulaciones). */
   thumb?: number;
   /** Dónde va el pulgar si no es donde lo pone la toma (p. ej. junto a los dedos si al otro lado no cabe). */
@@ -522,7 +528,7 @@ const BASE: Record<Posture, Partial<Record<JointKey, number>>> = {
   hooklying: { r_hip: 45, l_hip: 45, r_knee: 90, l_knee: 90 },
   prone: {},
   sidelying: {},
-  quadruped: { trunk: 75, r_shoulder: 75, l_shoulder: 75, r_wrist: 90, l_wrist: 90, r_hip: 75, l_hip: 75, r_knee: 90, l_knee: 90, r_ankle: -90, l_ankle: -90 },
+  quadruped: { trunk: 75, r_shoulder: 75, l_shoulder: 75, r_wrist: 90, l_wrist: 90, r_hip: 75, l_hip: 75, r_knee: 90, l_knee: 90, r_ankle: -75, l_ankle: -75 },
 };
 
 /** En decúbito lateral, el lado que queda arriba: el de las manos, flechas y articulaciones que se mueven. */
@@ -842,6 +848,7 @@ export function anchorInfo(pose: Pose3, anchor: Anchor): AnchorInfo | null {
     sec: circle(r),
     limb: false,
   });
+  if (name === "forehead") return face(new Vector3(0, 5.2, 1), 7, new Vector3(0, 1, 0));
   if (name === "jaw") return face(jawPoint(new Vector3(0, -9.0, 6.2), pose.jaw), 1.8);
   if (name === "mouth") {
     const lower = jawPoint(new Vector3(0, LIPS_Y - 0.3, faceZ(LIPS_Y - 0.3) - 1.2), pose.jaw);

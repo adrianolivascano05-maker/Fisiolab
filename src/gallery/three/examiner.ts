@@ -13,7 +13,7 @@ import { extremeU, mixAt, planKeys } from "../script";
 import { keysOf } from "./anatomy";
 import { planKey } from "./cameras";
 import { bodySDF, handPoints, skinPoints, tableD, type BodySDF } from "./collide";
-import { patientPose, type Layout, type Table } from "./layout";
+import { layoutPatient, patientPose, type Layout, type Table } from "./layout";
 import stored from "./plans.json";
 import {
   anatDir,
@@ -41,7 +41,7 @@ import {
 
 /** Punto de apoyo de una mano: dónde toca (p, en la superficie), hacia dónde mira la palma (−n), el eje y
  *  el radio del segmento en ese punto (a, axis, r) y la toma. */
-export type Contact = { anchor: Anchor; p: Vector3; n: Vector3; part: string; a: Vector3; axis: Vector3; r: number; grip: GripKind; frame: Quaternion };
+export type Contact = { anchor: Anchor; p: Vector3; n: Vector3; part: string; a: Vector3; axis: Vector3; r: number; grip: GripKind; frame: Quaternion; fist?: true };
 type GripKind = "press" | "grasp" | "tips";
 
 /**
@@ -62,16 +62,19 @@ export type ArmPlan = {
   spin1?: number;
   wrap1?: number;
   ap?: number;
+  /** Abarcando: por qué lado de la cara de la toma rodean los dedos, fijo toda la maniobra (la mano no puede darse la
+   *  vuelta aunque el segmento gire dentro de ella). Sin él, el lado que diga `wrap` en cada momento. */
+  turn?: 1 | -1;
   /** La toma, desplazada unos centímetros a lo largo del segmento (para no pisar la articulación de al lado). */
   slide?: number;
 };
 
 /** Orientación de la mano de un brazo en el momento m (pasa poco a poco de la del principio a la del final). */
-export function handAt(arm: Pick<ArmPlan, "spin" | "wrap" | "spin1" | "wrap1">, m: number): { spin: number; wrap?: number } {
+export function handAt(arm: Pick<ArmPlan, "spin" | "wrap" | "spin1" | "wrap1" | "turn">, m: number): { spin: number; wrap?: number; turn?: 1 | -1 } {
   const k = ease(m);
   const spin = arm.spin1 === undefined ? arm.spin : arm.spin + angleDiff(arm.spin, arm.spin1) * k;
   const wrap = arm.wrap === undefined ? undefined : arm.wrap1 === undefined ? arm.wrap : arm.wrap + angleDiff(arm.wrap, arm.wrap1) * k;
-  return { spin, ...(wrap !== undefined ? { wrap } : {}) };
+  return { spin, ...(wrap !== undefined ? { wrap } : {}), ...(arm.turn ? { turn: arm.turn } : {}) };
 }
 
 /** Hacia dónde apunta el codo en el momento m (curva suave por los valores del plan). */
@@ -119,6 +122,9 @@ const FREE = [
   { flex: 14, abd: 14, rot: 58, elbow: 96 },
 ];
 
+/** Flexión dorsal del tobillo del examinador en carga (grados). */
+const ANKLE_MAX = 36;
+
 function stanceAngles(kind: Stance, lean: number, neck: number, free = 0): BodyAngles {
   // Los brazos cuelgan con la gravedad aunque el tronco se incline.
   const f = FREE[free] ?? FREE[0]!;
@@ -136,7 +142,8 @@ function stanceAngles(kind: Stance, lean: number, neck: number, free = 0): BodyA
     for (const s of ["r", "l"] as const) {
       A[s].hip.flex = lean + kf / 2;
       A[s].knee.flex = kf;
-      A[s].ankle.flex = kf / 2;
+      // En cuclillas profundas el tobillo no da para apoyar el talón: queda algo levantado.
+      A[s].ankle.flex = Math.min(ANKLE_MAX, kf / 2);
       A[s].hip.abd = 9;
     }
   }
@@ -153,8 +160,8 @@ function stanceAngles(kind: Stance, lean: number, neck: number, free = 0): BodyA
     // De rodillas, sentado sobre los talones.
     for (const s of ["r", "l"] as const) {
       A[s].hip.flex = lean + 50;
-      A[s].knee.flex = 140;
-      A[s].ankle.flex = -80;
+      A[s].knee.flex = 145;
+      A[s].ankle.flex = -68;
       A[s].hip.abd = 10;
     }
   }
@@ -218,14 +225,14 @@ function blendPlan(a: ExaminerPlan, b: ExaminerPlan, k: number): ExaminerPlan {
     const up = Math.sin(Math.PI * (ph - Math.floor(ph)));
     angles[leg].hip.flex += 8 * up;
     angles[leg].knee.flex += 34 * up;
-    angles[leg].ankle.flex += 10 * up;
+    angles[leg].ankle.flex = Math.min(Math.max(ANKLE_MAX, angles[leg].ankle.flex), angles[leg].ankle.flex + 10 * up);
   }
   return { ...a, rootXZ: a.rootXZ.clone().lerp(b.rootXZ, t), yaw: a.yaw + dy * t, angles, lift: mix(a.lift, b.lift) };
 }
 
 // ---------- Colocaciones precalculadas ----------
 
-type StoredArm = { s: Side; h: number; p: number[]; sp: number; w?: number; sp1?: number; w1?: number; ap?: number; sl?: number };
+type StoredArm = { s: Side; h: number; p: number[]; sp: number; w?: number; sp1?: number; w1?: number; ap?: number; sl?: number; t?: 1 | -1 };
 type StoredPlan = { r: [number, number]; y: number; s: Stance; l: number; n: number; h: number; f?: number; a: StoredArm[]; alt?: StoredPlan };
 const PLANS = stored as unknown as Record<string, StoredPlan>;
 
@@ -250,6 +257,7 @@ export function packPlan(p: ExaminerPlan): StoredPlan {
       ...(x.wrap1 !== undefined ? { w1: x.wrap1 } : {}),
       ...(x.ap ? { ap: x.ap } : {}),
       ...(x.slide ? { sl: x.slide } : {}),
+      ...(x.turn ? { t: x.turn } : {}),
     })),
     ...(p.alt ? { alt: packPlan(p.alt) } : {}),
   };
@@ -273,6 +281,7 @@ function unpack(s: StoredPlan): ExaminerPlan {
       ...(a.w1 !== undefined ? { wrap1: a.w1 } : {}),
       ...(a.ap ? { ap: a.ap } : {}),
       ...(a.sl ? { slide: a.sl } : {}),
+      ...(a.t ? { turn: a.t } : {}),
     })),
     ...(s.alt ? { alt: unpack(s.alt) } : {}),
   };
@@ -607,7 +616,7 @@ function approach(spec: FigureSpec, poses: Pose3[], c: Vector3): Vector3 {
     const f = dirOf(from === "front" ? new Vector3(0, 0, 1) : from === "behind" ? new Vector3(0, 0, -1) : new Vector3(sgn(side), 0, 0));
     if (f) return f;
   }
-  const FACE = /^(head|neck|jaw|mouth|depressor|[rl]_tmj)/;
+  const FACE = /^(head|forehead|neck|jaw|mouth|depressor|[rl]_tmj)/;
   const headish = hands.every((h) => FACE.test(h));
   const midline = sides.every((s) => s === null);
   let d: Vector3 | null = null;
@@ -1068,6 +1077,20 @@ function groundLift(plan: ExaminerPlan): number {
 // ---------- Tomas ----------
 
 /** Contactos de las manos sobre el paciente en esta pose. */
+/** Cara de cada toma `stick`, en coordenadas del segmento, tal como está al empezar. */
+const START_FACES = new WeakMap<FigureSpec, (Vector3 | null)[]>();
+function startFace(spec: FigureSpec, i: number): Vector3 | null {
+  let faces = START_FACES.get(spec);
+  if (!faces) {
+    // Las mismas tomas sin `stick`, en la posición de partida.
+    const p0 = patientPose(layoutPatient(spec), 0, 0);
+    const plain = { ...spec, grips: spec.grips!.map((g) => g && { ...g, stick: undefined }) } as FigureSpec;
+    faces = contacts(plain, p0, null, null).map((c) => c.n.clone().applyQuaternion(c.frame.clone().invert()));
+    START_FACES.set(spec, faces);
+  }
+  return faces[i]?.clone() ?? null;
+}
+
 export function contacts(spec: FigureSpec, pose: Pose3, examiner: Pose3 | null, plan: ExaminerPlan | null): Contact[] {
   const hands = (spec.hands ?? []).slice(0, 2);
   return hands.map((h, i) => {
@@ -1090,6 +1113,7 @@ export function contacts(spec: FigureSpec, pose: Pose3, examiner: Pose3 | null, 
       const along = Math.abs(body.dot(info.axis)) > 0.8;
       n = (along && info.limb && limbSide && !/foot/.test(info.part) ? limbFace(info, grip.face, limbSide) : null) ?? body;
     }
+    if (n && grip?.stick) n = startFace(spec, i)?.applyQuaternion(info.frame) ?? n;
     // Si hay una flecha en ese punto, la mano empuja desde el lado contrario.
     const [hn, ht] = h.split("@");
     for (const ar of n ? [] : (spec.arrows ?? [])) {
@@ -1110,7 +1134,7 @@ export function contacts(spec: FigureSpec, pose: Pose3, examiner: Pose3 | null, 
     const slide = plan?.arms.find((a) => a.hand === i)?.slide;
     if (slide) info.p.addScaledVector(info.axis, slide);
     const r = surfaceRadius(info, n);
-    return { anchor: h, p: info.p.clone().addScaledVector(n, r), n, part: info.part, a: info.p.clone(), axis: info.axis.clone(), r, grip: kind, frame: info.frame.clone() };
+    return { anchor: h, p: info.p.clone().addScaledVector(n, r), n, part: info.part, a: info.p.clone(), axis: info.axis.clone(), r, grip: kind, frame: info.frame.clone(), ...(grip?.fist ? { fist: true as const } : {}) };
   });
 }
 
@@ -1173,7 +1197,7 @@ const basis = (bx: Vector3, by: Vector3, bz: Vector3) => new Quaternion().setFro
  * - tips: los dedos doblados y las yemas sobre el punto.
  * `hand`: la orientación elegida para este brazo (ArmPlan); sin ella, la natural.
  */
-export function handTarget(ct: Contact, S: Vector3, hand?: { spin: number; wrap?: number }): { W: Vector3; q: Quaternion; curl: number } {
+export function handTarget(ct: Contact, S: Vector3, hand?: { spin: number; wrap?: number; turn?: 1 | -1 }): { W: Vector3; q: Quaternion; curl: number } {
   if (ct.grip === "grasp") {
     // La palma, en la cara elegida girada `spin` grados alrededor del segmento.
     const n = hand?.spin ? ct.n.clone().applyAxisAngle(ct.axis, rad(hand.spin)) : ct.n;
@@ -1184,7 +1208,7 @@ export function handTarget(ct: Contact, S: Vector3, hand?: { spin: number; wrap?
     // Los dedos rodean el segmento por el lado elegido (referido al segmento: no salta durante la maniobra);
     // si no se ha elegido, por el lado de fuera, lejos del examinador.
     const side = hand?.wrap !== undefined ? new Vector3(Math.cos(rad(hand.wrap)), 0, Math.sin(rad(hand.wrap))).applyQuaternion(ct.frame) : ct.a.clone().sub(S);
-    if (t.dot(side) < 0) t.negate();
+    if (hand?.turn ? hand.turn < 0 : t.dot(side) < 0) t.negate();
     const R = Math.min(10, Math.max(3.5, ct.r + 1.3));
     const y = t.clone().negate();
     const q = basis(new Vector3().crossVectors(y, z), y, z);
@@ -1194,6 +1218,8 @@ export function handTarget(ct: Contact, S: Vector3, hand?: { spin: number; wrap?
   const fd = hand ? surfaceAxis(ct).applyAxisAngle(ct.n, rad(hand.spin)) : fingers(ct, S);
   const y = fd.clone().negate();
   const q = basis(new Vector3().crossVectors(y, z), y, z);
+  // El puño: tocan los nudillos de en medio y el dorso de las falanges medias.
+  if (ct.fist) return { W: ct.p.clone().sub(new Vector3(0, -7.6, FIST_DEPTH).applyQuaternion(q)), q, curl: 8 };
   if (ct.grip === "tips") {
     const curl = 8;
     const [ty, tz] = bendPoint(-18.4, 0.8, curl);
@@ -1211,6 +1237,10 @@ const PALM_PTS: [number, number, number][] = [-3.1, -1, 1, 3.1].flatMap((x) => [
   [x, -8.8, 1.35] as [number, number, number],
 ]);
 
+/** El puño cerrado (percutir): los dedos doblados del todo y el pulgar por delante. */
+const FIST: { fingers: number[]; thumb: number; joints: [number, number, number][]; opp: number } = { fingers: [235, 240, 240, 240], thumb: 62, joints: [[80, 98, 56], [82, 98, 58], [82, 98, 58], [82, 98, 58]], opp: 40 };
+/** Del plano de la muñeca a lo que toca del puño (cm). */
+const FIST_DEPTH = 5;
 /** Mano abierta mientras llega a la toma (flexión de los dedos y del pulgar, grados). */
 const OPEN: Record<GripKind, { fingers: number[]; thumb: number }> = {
   press: { fingers: [6, 6, 8, 10], thumb: 0 },
@@ -1327,6 +1357,79 @@ function fingersOn(ct: Contact, W: Vector3, q: Quaternion, sdf: BodySDF, side: S
   return { fingers, thumb };
 }
 
+/** Al preparar los vídeos: la piel de verdad (skin.ts) y la mano de verdad (grip.ts) en lugar de las aproximadas. */
+export type Fine = { skin: (pose: Pose3) => BodySDF; hold: typeof import("./grip").holdOn; closing: typeof import("./grip").closing };
+let fine: Fine | null = null;
+export function setFine(f: Fine | null) {
+  fine = f;
+}
+
+/** Lo que un brazo pasa de lo cómodo en cada articulación (grados al cuadrado). */
+function strain(st: ArmState, trunkQ: Quaternion, s: Side): number {
+  const sh = shoulderAngles(st, trunkQ, s);
+  const w = wristAngles(st.faQ, st.handQ, s);
+  const over = (x: number, lo: number, hi: number) => Math.max(0, x - hi, lo - x) ** 2;
+  const elbow = deg(Math.acos(clamp1(st.E.clone().sub(st.S).normalize().dot(st.W.clone().sub(st.E).normalize()))));
+  return over(w.flex, -65, 70) + over(w.dev, -17, 28) + over(w.pron > -90 ? w.pron : w.pron + 360, -2, 178) + (sh.elev < 165 ? over(sh.rot, -65, 85) : 0) + over(sh.back, 0, 52) + over(sh.cross, 0, 62) + over(elbow, 0, 145);
+}
+
+/** Cuánto se meten el antebrazo y la mano en el cuerpo del paciente (cm al cuadrado), sin contar la parte que toma. */
+function crossing(st: ArmState, ct: Contact, sdf: BodySDF): number {
+  let c = 0;
+  for (const [f, r] of [[0.08, 2.6], [0.3, 3], [0.55, 3.8], [0.8, 4.2]] as const) c += Math.max(0, r - sdf(st.W.clone().lerp(st.E, f)).d) ** 2;
+  const other = (part: string) => part === ct.part;
+  for (const [x, y] of [[0, -4], [-3, -8.5], [3, -8.5], [0, -13]] as const) c += Math.max(0, 0.9 - sdf(new Vector3(x, y, 0.3).applyQuaternion(st.handQ).add(st.W), other).d) ** 2;
+  return c;
+}
+
+/** Último ajuste de cada brazo: el instante siguiente parte de él, para que el vídeo no cambie de golpe de solución. */
+const lastRelax = new WeakMap<ArmPlan, number[][]>();
+
+/** Giros de la mano sobre su apoyo (sobre la piel, levantando el talón o un canto) y del codo que quitan lo que
+ *  sobra: lo menos posible y sin saltos. */
+function relax(S0: Vector3, hold: { W: Vector3; q: Quaternion }, away: Vector3, ct: Contact, pole: number, trunkQ: Quaternion, s: Side, arm: ArmPlan, it: number, sdf: BodySDF): { W: Vector3; q: Quaternion; pole: number } | null {
+  const X = new Vector3(1, 0, 0).applyQuaternion(hold.q);
+  const Y = new Vector3(0, 1, 0).applyQuaternion(hold.q);
+  // Abarcando, la mano rueda alrededor del segmento sin soltarlo; apoyada, gira sobre la piel o levanta el talón.
+  const round = ct.grip === "grasp" && ct.r < 9;
+  const turned = (x: number[]) => {
+    const r = new Quaternion().setFromAxisAngle(ct.n, rad(x[0]!)).multiply(new Quaternion().setFromAxisAngle(X, rad(x[2]!))).multiply(new Quaternion().setFromAxisAngle(Y, rad(x[3]!)));
+    const h = { W: hold.W.clone().sub(ct.p).applyQuaternion(r).add(ct.p), q: r.multiply(hold.q) };
+    if (!x[4]) return h;
+    const roll = new Quaternion().setFromAxisAngle(ct.axis, rad(x[4]));
+    return { W: h.W.sub(ct.a).applyQuaternion(roll).add(ct.a), q: roll.multiply(h.q) };
+  };
+  const most = round ? [28, 70, 14, 12, 60] : [45, 70, 40, 20, 0];
+  const price = round ? [0.08, 0.005, 0.3, 0.3, 0.012] : [0.02, 0.005, 0.03, 0.08, 1];
+  const cost = (x: number[]) => {
+    const h = turned(x);
+    const st = solveArm(S0, h.W.add(away), h.q, pole + x[1]!, trunkQ, s);
+    return 3 * strain(st, trunkQ, s) + 25 * crossing(st, ct, sdf) + x.reduce((a, v, i) => a + price[i]! * v * v, 0);
+  };
+  const seen = lastRelax.get(arm) ?? [];
+  lastRelax.set(arm, seen);
+  const before = seen[it];
+  let x = before ?? [0, 0, 0, 0, 0];
+  let c = cost(x);
+  if (!before && c < 1.5) return null;
+  // De un paso grande a uno pequeño, siempre desde donde está.
+  for (let step = before ? 4 : 16; step > 0.2; step /= 2)
+    for (let k = 0; k < 8; k++) {
+      let best: { x: number[]; c: number } | null = null;
+      for (let i = 0; i < 5; i++)
+        for (const d of [step, -step]) {
+          const y = x.map((v, n) => (n === i ? v + d : v));
+          if (Math.abs(y[i]!) > most[i]!) continue;
+          const e = cost(y);
+          if (e < c - 1e-3 && (!best || e < best.c)) best = { x: y, c: e };
+        }
+      if (!best) break;
+      ({ x, c } = best);
+    }
+  seen[it] = x;
+  return { ...turned(x), pole: x[1]! };
+}
+
 /**
  * Pose del examinador en este momento: la mano llega desde fuera de la superficie (reach 0: separada, a
  * punto de tomar; 1: apoyada) y los dedos se cierran sobre la piel. `pat`: el paciente en este momento (para
@@ -1334,7 +1437,7 @@ function fingersOn(ct: Contact, W: Vector3, q: Quaternion, sdf: BodySDF, side: S
  */
 export function examinerPose(plan: ExaminerPlan, cts: Contact[], reachAll: number, m = 1, pat?: Pose3 | null, gaps?: Partial<Record<Side, number>>, mix = m, handsReach?: number[]): Pose3 {
   const pose = baseExaminerPose(plan, mix);
-  const sdf = pat ? bodySDF(pat) : null;
+  const sdf = pat ? (fine?.skin ?? bodySDF)(pat) : null;
   const hands: Partial<Record<Side, HandState>> = { ...pose.hands };
   for (const arm of plan.arms) {
     const ct = cts[arm.hand];
@@ -1346,13 +1449,36 @@ export function examinerPose(plan: ExaminerPlan, cts: Contact[], reachAll: numbe
     const S0 = shoulder0(pose, s);
     const tg = handTarget(ct, S0, handAt(arm, mix));
     const open = OPEN[ct.grip];
-    const fit: ReturnType<typeof fitHand> = sdf ? fitHand(ct, tg, sdf, s) : { W: tg.W, q: tg.q, fingers: open.fingers.map((f) => f + 20), thumb: open.thumb + 15 };
+    const pole = { extra: 0 };
+    let held = fine && sdf && !ct.fist ? fine.hold(ct.grip, tg, ct.p, sdf, s) : null;
+    // Con la mano de verdad ya apoyada: si alguna articulación pasa de su tope, la mano gira un poco sobre lo que
+    // toca y el codo cambia de sitio, y se vuelve a apoyar.
+    for (let it = 0; held && sdf && it < 2; it++) {
+      const away = reach < 1 ? approachDir(arm.ap ?? 0, held.q, held.W, S0).multiplyScalar(hoverOf(ct.grip) * (1 - land)) : new Vector3();
+      const fix = relax(S0, held, away, ct, poleAt(arm, m) + pole.extra, pose.trunkQ, s, arm, it, sdf);
+      if (!fix) break;
+      pole.extra += fix.pole;
+      held = fine!.hold(ct.grip, { W: fix.W, q: fix.q }, ct.p, sdf, s, false);
+    }
+    const fit: ReturnType<typeof fitHand> = held ? { ...held, fingers: [0, 0, 0, 0], thumb: 0 } : ct.fist ? { W: tg.W, q: tg.q, fingers: FIST.fingers, thumb: FIST.thumb } : sdf ? fitHand(ct, tg, sdf, s) : { W: tg.W, q: tg.q, fingers: open.fingers.map((f) => f + 20), thumb: open.thumb + 15 };
     let W = fit.W;
     let shape: HandState = { curl: tg.curl, grip: ct.grip, fingers: fit.fingers, thumb: fit.thumb, ...(fit.thumbAt ? { thumbAt: fit.thumbAt } : {}) };
-    if (reach < 1) {
+    if (held) shape = held.state;
+    if (ct.fist) shape = { ...shape, joints: FIST.joints, opp: FIST.opp };
+    if (held && sdf && reach < 1) {
+      const v = approachDir(arm.ap ?? 0, fit.q, fit.W, S0);
+      let out = hoverOf(ct.grip) * (1 - land);
+      for (let it = 0; it < 4; it++) {
+        W = fit.W.clone().addScaledVector(v, out);
+        const c = fine!.closing(held, W, land * land, sdf, s);
+        shape = c.state;
+        if (c.deep < 0.05) break;
+        out += c.deep * (1 - land) + 0.02;
+      }
+    } else if (reach < 1) {
       const v = approachDir(arm.ap ?? 0, fit.q, fit.W, S0);
       W = fit.W.clone().addScaledVector(v, hoverOf(ct.grip) * (1 - land));
-      if (sdf) {
+      if (sdf && !ct.fist) {
         // Mientras llega (o se va), cada dedo va hacia su forma final, pero se queda donde toca la piel.
         const rest = (at: Vector3) => fingersOn(ct, at, fit.q, sdf, s, tg.curl, open, fit);
         shape = { ...shape, ...rest(W) };
@@ -1378,11 +1504,11 @@ export function examinerPose(plan: ExaminerPlan, cts: Contact[], reachAll: numbe
           shape = shape2;
           deep = deep2;
         }
-      } else {
+      } else if (!ct.fist) {
         shape = { ...shape, fingers: open.fingers, thumb: open.thumb };
       }
     }
-    const st = solveArm(S0, W, fit.q, poleAt(arm, m), pose.trunkQ, s);
+    const st = solveArm(S0, W, fit.q, poleAt(arm, m) + pole.extra, pose.trunkQ, s);
     // Lo que le falta a la muñeca para llegar (si el brazo no da más de sí).
     if (gaps) gaps[s] = st.W.distanceTo(W);
     hands[s] = shape;

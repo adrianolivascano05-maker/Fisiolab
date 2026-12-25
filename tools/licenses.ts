@@ -28,6 +28,15 @@ const EXTRA: ThirdParty[] = [
     text: readFileSync(new URL("../licenses/Apache-2.0.txt", import.meta.url), "utf8"),
     note: "Va dentro de la app para detectar la postura en el propio dispositivo. Texto oficial de la licencia Apache 2.0 (apache.org).",
   },
+  {
+    name: "MakeHuman (malla del maniquí 3D)",
+    version: "a8bc2d54",
+    license: "CC0-1.0",
+    author: "MakeHuman team",
+    homepage: "https://github.com/makehumancommunity/makehuman",
+    text: readFileSync(new URL("../licenses/MakeHuman-assets-CC0.md", import.meta.url), "utf8"),
+    note: "El cuerpo de las figuras 3D de la galería sale de su malla, simplificada y ajustada (tools/mannequin). Texto que trae el proyecto para sus recursos.",
+  },
 ];
 
 const LICENSE_FILE = /^(licen[cs]e|copying|ofl)([-._].*)?$/i;

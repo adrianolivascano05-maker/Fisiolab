@@ -19,6 +19,10 @@ export type Layout = {
   arms: Record<Side, ArmFix>;
   /** De pie con guion: el pie que apoya (o los dos) y dónde está su tobillo al principio (no se desliza si el cuerpo gira o se agacha). */
   planted?: { side: Side | "both"; at: Vector3; ball?: Vector3; heel?: number } | null;
+  /** A cuatro patas con guion: dónde están las rodillas (a lo largo del cuerpo), que no se mueven del suelo. */
+  knees?: number;
+  /** Con reposabrazos: dónde están las muñecas (el punto medio) mientras el cuerpo sube. */
+  grip?: Vector3;
 };
 
 /** Ángulos del paciente en el momento m: los del guion, si lo tiene, o los de la descripción de siempre. */
@@ -76,6 +80,11 @@ export function layoutPatient(spec: FigureSpec): Layout {
       const torso = all.filter((s) => s.part === "torso").map((s) => s.p.z);
       const zc = torso.reduce((a, b) => a + b, 0) / torso.length;
       const t: Table = { x0: Math.min(...xs) - 8, x1: Math.max(...xs) + (prone ? -1 : 8), z0: zc - 33, z1: zc + 33, top };
+      // Sentado con las piernas estiradas: el cuerpo no va a lo largo de x sino hacia delante (z), y la camilla con él.
+      if (posture === "longsitting") {
+        const zs = all.filter((s) => /torso|thigh|shank/.test(s.part)).map((s) => s.p.z);
+        Object.assign(t, { x0: -33, x1: 33, z0: Math.min(...zs) - 45, z1: Math.max(...zs) + 14 });
+      }
       // Una pierna que cuelga (Gaenslen, choque posterior): si la otra no apoya más abajo, el paciente queda
       // con las nalgas en el extremo de la camilla; si no, al borde de ese lado.
       for (const sd of ["r", "l"] as const) {
@@ -101,6 +110,12 @@ export function layoutPatient(spec: FigureSpec): Layout {
           else t.x1 = Math.min(t.x1, nb.x + 2);
         }
       }
+      // Tronco fuera de la camilla (Sorensen): el borde queda a la altura de las crestas ilíacas.
+      if (spec.prop === "overhang") {
+        const edge = pose.root.p.x + 6 * Math.sign(pose.pt.head!.x - pose.root.p.x);
+        if (pose.pt.head!.x < pose.root.p.x) t.x0 = edge;
+        else t.x1 = edge;
+      }
       L.table = t;
     } else {
       // Sentado en el borde: el hueco de la rodilla en el canto, con las pantorrillas por delante de él.
@@ -108,6 +123,13 @@ export function layoutPatient(spec: FigureSpec): Layout {
       const front = Math.min(pose.pt.r_knee!.z - 2, ...calves.map((z) => z - 0.8));
       L.table = { x0: -75, x1: 75, z0: front - 64, z1: front, top };
     }
+  }
+  if (spec.prop === "chair") {
+    // La silla de la que se levanta: el asiento, bajo los muslos y los glúteos al empezar.
+    const pose = patientPose(L, 0, 0);
+    const top = Math.min(...skinPoints(pose, (part) => /thigh/.test(part)).map((x) => x.p.y)) + 0.3;
+    const front = pose.pt.r_knee!.z - 9;
+    L.table = { x0: -24, x1: 24, z0: front - 44, z1: front, top };
   }
   settleArms(L);
   return L;
@@ -171,10 +193,15 @@ export function patientPose(L: Layout, m: number, nudge: number, edit?: (A: Body
     const p = fk(new Vector3(), L.rootQ, A);
     const low = Math.min(...surfaceSamples(p, (part) => /foot/.test(part) || (spec.posture === "quadruped" && /hand|shank/.test(part))).map((s) => s.p.y));
     root = new Vector3(0, -low, 0);
+    if (spec.script && spec.posture === "quadruped") {
+      const z = p.pt.r_knee!.z;
+      L.knees ??= m === 0 ? z : fk(new Vector3(), L.rootQ, anglesOf(spec, 0)).pt.r_knee!.z;
+      root.z = L.knees - z;
+    }
     // Con guion, el pie que apoya no se desliza aunque el cuerpo gire sobre él (Thessaly); con los dos pies en
     // el suelo, el punto medio de los tobillos (sentadillas). De puntillas, el pie pivota sobre la bola (las
     // cabezas de los metatarsianos), no sobre el tobillo.
-    if (spec.script && spec.posture === "standing") {
+    if (spec.script && spec.posture === "standing" && !spec.script.steps.some((st) => st.flow)) {
       const ankle = (q: Pose3, sd: Side | "both") => (sd === "both" ? q.pt.r_ankle!.clone().lerp(q.pt.l_ankle!, 0.5) : q.pt[`${sd}_ankle`]!.clone());
       const ball = (q: Pose3, sd: Side) => new Vector3(0, -5.6, 13).applyQuaternion(q.seg[`${sd}_foot`].q).add(q.pt[`${sd}_ankle`]!);
       if (L.planted === undefined) {
@@ -208,6 +235,12 @@ export function patientPose(L: Layout, m: number, nudge: number, edit?: (A: Body
         root.z += d.z;
       }
     }
+  }
+  if (spec.prop === "armrests") {
+    // Se levanta con los brazos: las manos no se mueven del reposabrazos y es el cuerpo el que sube.
+    const wrists = (q: Pose3) => q.pt.r_wrist!.clone().lerp(q.pt.l_wrist!, 0.5);
+    L.grip ??= wrists(fk(L.rootP, L.rootQ, anglesOf(spec, 0)));
+    root = root.clone().add(L.grip.clone().sub(wrists(fk(root, L.rootQ, A))));
   }
   let pose = fk(root, L.rootQ, A);
   if (spec.script) {

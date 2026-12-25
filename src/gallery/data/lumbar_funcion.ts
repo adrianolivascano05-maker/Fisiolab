@@ -1,6 +1,7 @@
 // Columna lumbar: tests de control del movimiento (Luomajoki) y pruebas funcionales (Denteneer et al., 2018).
 // Datos comprobados en PubMed el 03-11-2026 (resúmenes y texto completo de PMC). Lo que la fuente no da va en
 // `supuestos` de cada figura o se dice en el texto («sin verificar»); nada de esto está validado clínicamente.
+import { marcha } from "./marcha";
 import type { Accuracy, SpecialTest } from "../types";
 
 const CONTROL = "Control del movimiento (Luomajoki)";
@@ -59,7 +60,7 @@ const CONTROL_INTERPRETATION =
   "Test de observación del control lumbopélvico, sin patrón de referencia: no tiene sensibilidad ni especificidad publicadas. Una revisión concluye que no se puede afirmar nada sobre la validez de estos tests (Salvioli et al., 2019). Forma parte de la batería de Luomajoki.";
 /** Cuadrupedia con la zona lumbar neutra: la pelvis inclinada 90° hacia delante (tronco horizontal), caderas, rodillas
  *  y hombros a 90° y muñecas en extensión, con los brazos algo separados para no rozar los muslos. */
-const quad = (pelvis: number, hip: number, knee: number, shoulder: number) => ({
+const quad = (pelvis: number, hip: number, knee: number, shoulder: number, elbow = 3, wrist = -80) => ({
   pelvis: { flex: pelvis },
   trunk: { flex: 0 },
   r_hip: { flex: hip },
@@ -68,8 +69,10 @@ const quad = (pelvis: number, hip: number, knee: number, shoulder: number) => ({
   l_knee: { flex: knee },
   r_shoulder: { flex: shoulder, abd: 5 },
   l_shoulder: { flex: shoulder, abd: 5 },
-  r_wrist: { flex: -80 },
-  l_wrist: { flex: -80 },
+  r_elbow: { flex: elbow },
+  l_elbow: { flex: elbow },
+  r_wrist: { flex: wrist },
+  l_wrist: { flex: wrist },
 });
 const CONTROL_RULE = "Solo cuenta como incorrecto si la alteración es clara; si mejora al explicarlo o corregirlo, se considera correcto (Luomajoki et al., 2007).";
 
@@ -125,7 +128,7 @@ export const lumbarFuncionTests: SpecialTest[] = [
               by: "patient",
               dur: 2.2,
               hold: 1.2,
-              text: "Ejemplo, primer test: inclinarse hacia delante desde las caderas sin mover la zona lumbar.",
+              label: "Se inclina desde las caderas", text: "Ejemplo, primer test: inclinarse hacia delante desde las caderas sin mover la zona lumbar.",
             },
           ],
         },
@@ -175,7 +178,7 @@ export const lumbarFuncionTests: SpecialTest[] = [
               by: "patient",
               dur: 2.2,
               hold: 1.2,
-              text: "Pide que se incline hacia delante desde las caderas sin mover la zona lumbar.",
+              label: "Se inclina desde las caderas", text: "Pide que se incline hacia delante desde las caderas sin mover la zona lumbar.",
             },
           ],
         },
@@ -216,7 +219,7 @@ export const lumbarFuncionTests: SpecialTest[] = [
               by: "patient",
               dur: 1.8,
               hold: 1.2,
-              text: "Pide que bascule la pelvis hacia atrás apretando los glúteos, sin mover el tórax.",
+              label: "Pelvis hacia atrás", text: "Pide que bascule la pelvis hacia atrás apretando los glúteos, sin mover el tórax.",
             },
           ],
         },
@@ -265,7 +268,7 @@ export const lumbarFuncionTests: SpecialTest[] = [
               by: "patient",
               dur: 1.6,
               hold: 1.4,
-              text: "Pide que se apoye sobre la pierna derecha. Mide el desplazamiento lateral del ombligo y repite sobre la izquierda.",
+              label: "Levanta la otra pierna", text: "Pide que se apoye sobre la pierna derecha. Mide el desplazamiento lateral del ombligo y repite sobre la izquierda.",
             },
           ],
         },
@@ -334,10 +337,12 @@ export const lumbarFuncionTests: SpecialTest[] = [
         caption: "La pelvis va hacia atrás con la zona lumbar neutra",
         side: "both",
         script: {
-          start: quad(90, 90, 90, 90),
+          start: quad(78, 90, 96, 76),
           steps: [
             {
-              to: quad(85, 115, 125, 105),
+              to: quad(66, 115, 130, 93, 0),
+              label: "Pelvis hacia atrás",
+              path: ["pelvis"],
               by: "patient",
               dur: 2.2,
               hold: 1.2,
@@ -349,7 +354,7 @@ export const lumbarFuncionTests: SpecialTest[] = [
           setup: "Paciente en cuadrupedia, con la zona lumbar neutra. El examinador, de lado.",
           look: "Incorrecto si la zona lumbar se flexiona antes de llegar a unos 120° de flexión de cadera.",
         },
-        supuestos: ["Cuadrupedia de partida con el tronco horizontal, caderas, hombros y rodillas a 90° y los brazos algo separados (5°).", "Balanceo hasta 115° de flexión de cadera; la figura no apoya rodillas y manos con precisión sobre el suelo."],
+        supuestos: ["Cuadrupedia de partida con las caderas a 90° y las manos y las rodillas apoyadas; los brazos, algo separados (5°).", "Balanceo hasta 115° de flexión de cadera."],
       },
     ],
     related: ["lum-luomajoki-bateria", "lum-luomajoki-balanceo-delante"],
@@ -376,10 +381,12 @@ export const lumbarFuncionTests: SpecialTest[] = [
         caption: "La pelvis va hacia delante sin extender la zona lumbar",
         side: "both",
         script: {
-          start: quad(90, 90, 90, 90),
+          start: quad(78, 90, 96, 76),
           steps: [
             {
-              to: quad(90, 70, 70, 70),
+              to: quad(78, 70, 79, 59, 8, -73),
+              label: "Pelvis hacia delante",
+              path: ["pelvis"],
               by: "patient",
               dur: 2.0,
               hold: 1.2,
@@ -391,7 +398,7 @@ export const lumbarFuncionTests: SpecialTest[] = [
           setup: "Paciente en cuadrupedia. El examinador, de lado.",
           look: "Incorrecto si la zona lumbar se extiende al llevar la pelvis hacia delante.",
         },
-        supuestos: ["Cuadrupedia de partida con el tronco horizontal, caderas, hombros y rodillas a 90° y los brazos algo separados (5°).", "Recorrido de unos 20° de cadera; la fuente no da grados."],
+        supuestos: ["Cuadrupedia de partida con las caderas a 90° y las manos y las rodillas apoyadas; los brazos, algo separados (5°).", "Recorrido de unos 20° de cadera; la fuente no da grados."],
       },
     ],
     related: ["lum-luomajoki-bateria", "lum-luomajoki-balanceo-atras"],
@@ -506,6 +513,7 @@ export const lumbarFuncionTests: SpecialTest[] = [
         posture: "prone",
         caption: "Tronco horizontal sin apoyo: se cronometra",
         side: "both",
+        prop: "overhang",
         script: {
           steps: [{ by: "patient", dur: 0.6, hold: 2.4, text: "Pide que mantenga el tronco horizontal todo el tiempo que pueda. Para el cronómetro cuando ya no lo mantenga." }],
         },
@@ -513,7 +521,7 @@ export const lumbarFuncionTests: SpecialTest[] = [
           setup: "Paciente en prono con la parte inferior del cuerpo fijada a la camilla y la superior fuera, sin apoyo. El examinador, con un cronómetro.",
           look: "Se apuntan los segundos que mantiene el tronco horizontal.",
         },
-        supuestos: ["La figura no dibuja el tronco fuera de la camilla ni las correas: solo la postura en prono.", "No se dibuja el cronómetro."],
+        supuestos: ["No se dibujan las correas ni el cronómetro.", "Los brazos se dibujan a los lados del cuerpo."],
       },
     ],
     related: ["lum-flexores-resistencia"],
@@ -599,10 +607,10 @@ export const lumbarFuncionTests: SpecialTest[] = [
         caption: "Marcha: se mide la distancia en 5 minutos",
         side: "both",
         script: {
-          steps: [{ to: { r_hip: { flex: 25 }, l_hip: { flex: -10 }, r_knee: { flex: 10 } }, by: "patient", dur: 1.0, hold: 1.4, text: "Pide que camine durante 5 minutos; mide la distancia recorrida." }],
+          steps: marcha("Pide que camine durante 5 minutos; mide la distancia recorrida."),
         },
         text: { setup: "Paciente de pie al inicio de un recorrido medido. El examinador, con un cronómetro.", look: "Se apuntan los metros recorridos en 5 minutos." },
-        supuestos: ["La marcha no se anima: solo se dibuja un paso.", "No se dibujan el recorrido ni el cronómetro."],
+        supuestos: ["El paciente camina sin avanzar por la pantalla.", "No se dibujan el recorrido ni el cronómetro."],
       },
     ],
     related: ["lum-marcha-50-pies", "lum-shuttle-walk"],
@@ -630,10 +638,10 @@ export const lumbarFuncionTests: SpecialTest[] = [
         caption: "Marcha rápida: se cronometra el recorrido",
         side: "both",
         script: {
-          steps: [{ to: { r_hip: { flex: 30 }, l_hip: { flex: -12 }, r_knee: { flex: 15 } }, by: "patient", dur: 0.8, hold: 1.4, text: "Pide que recorra los 50 pies (15,24 m) lo más rápido que pueda; cronometra el recorrido." }],
+          steps: marcha("Pide que recorra los 50 pies (15,24 m) lo más rápido que pueda; cronometra el recorrido.", { cycles: 3, size: 1.15, dur: 0.24 }),
         },
         text: { setup: "Paciente de pie al inicio de un recorrido de 15,24 m. El examinador, con un cronómetro.", look: "Se apuntan los segundos que tarda." },
-        supuestos: ["La marcha no se anima: solo se dibuja un paso.", "No se dibujan el recorrido ni el cronómetro."],
+        supuestos: ["El paciente camina sin avanzar por la pantalla.", "No se dibujan el recorrido ni el cronómetro."],
       },
     ],
     related: ["lum-marcha-5-minutos", "lum-shuttle-walk"],
@@ -671,10 +679,13 @@ export const lumbarFuncionTests: SpecialTest[] = [
         caption: "Marcha al ritmo de las señales: se apuntan los metros",
         side: "both",
         script: {
-          steps: [{ to: { r_hip: { flex: 25 }, l_hip: { flex: -10 }, r_knee: { flex: 10 } }, by: "patient", dur: 1.0, hold: 1.4, text: "Pide que camine de un extremo a otro al ritmo de las señales, que se aceleran por niveles; apunta los metros al parar." }],
+          steps: [
+            ...marcha("Pide que camine de un extremo a otro al ritmo de las señales…", { cycles: 1, dur: 0.36 }),
+            ...marcha("…que se aceleran por niveles; apunta los metros al parar.", { cycles: 2, dur: 0.25 }).slice(1),
+          ],
         },
         text: { setup: "Paciente de pie al inicio del recorrido. El ritmo lo marcan señales sonoras.", look: "Se apuntan los metros caminados." },
-        supuestos: ["La marcha no se anima: solo se dibuja un paso.", "No se dibujan los conos ni el recorrido."],
+        supuestos: ["El paciente camina sin avanzar por la pantalla.", "No se dibujan los conos ni el recorrido."],
       },
     ],
     related: ["lum-marcha-5-minutos", "lum-marcha-50-pies"],
@@ -698,14 +709,21 @@ export const lumbarFuncionTests: SpecialTest[] = [
     figures: [
       {
         view: "side",
-        posture: "sitting",
-        caption: "Inicio del gesto de levantarse",
+        posture: "standing",
+        prop: "chair",
+        caption: "Se levanta de la silla y se vuelve a sentar",
         side: "both",
         script: {
-          steps: [{ to: { pelvis: { flex: 30 }, r_hip: { flex: 120 }, l_hip: { flex: 120 } }, by: "patient", dur: 1.2, hold: 1.0, text: "Pide que se levante y se siente 5 veces seguidas; cronometra el total." }],
+          start: { pelvis: { flex: 0 }, trunk: { flex: 0 }, r_hip: { flex: 90 }, l_hip: { flex: 90 }, r_knee: { flex: 90 }, l_knee: { flex: 90 }, r_ankle: { flex: 0 }, l_ankle: { flex: 0 }, r_shoulder: { flex: 15, abd: 8 }, l_shoulder: { flex: 15, abd: 8 }, r_elbow: { flex: 65 }, l_elbow: { flex: 65 } },
+          steps: [
+            { to: { pelvis: { flex: 35 }, trunk: { flex: 10 }, r_hip: { flex: 122 }, l_hip: { flex: 122 }, r_knee: { flex: 100 }, l_knee: { flex: 100 }, r_ankle: { flex: 13 }, l_ankle: { flex: 13 }, r_shoulder: { flex: 45, abd: 8 }, l_shoulder: { flex: 45, abd: 8 }, r_elbow: { flex: 45 }, l_elbow: { flex: 45 } }, by: "patient", dur: 0.9, label: "Se inclina", text: "Pide que se levante de la silla: primero lleva el tronco hacia delante." },
+            { to: { pelvis: { flex: 0 }, trunk: { flex: 0 }, r_hip: { flex: 0 }, l_hip: { flex: 0 }, r_knee: { flex: 0 }, l_knee: { flex: 0 }, r_ankle: { flex: 0 }, l_ankle: { flex: 0 }, r_shoulder: { flex: 5, abd: 8 }, l_shoulder: { flex: 5, abd: 8 }, r_elbow: { flex: 12 }, l_elbow: { flex: 12 } }, by: "patient", dur: 1.1, hold: 0.6, label: "Se levanta", text: "Se pone de pie del todo." },
+            { to: { pelvis: { flex: 35 }, trunk: { flex: 10 }, r_hip: { flex: 122 }, l_hip: { flex: 122 }, r_knee: { flex: 100 }, l_knee: { flex: 100 }, r_ankle: { flex: 13 }, l_ankle: { flex: 13 }, r_shoulder: { flex: 45, abd: 8 }, l_shoulder: { flex: 45, abd: 8 }, r_elbow: { flex: 45 }, l_elbow: { flex: 45 } }, by: "patient", dur: 1.1, label: "Se sienta", text: "Vuelve a sentarse." },
+            { to: { pelvis: { flex: 0 }, trunk: { flex: 0 }, r_hip: { flex: 90 }, l_hip: { flex: 90 }, r_knee: { flex: 90 }, l_knee: { flex: 90 }, r_ankle: { flex: 0 }, l_ankle: { flex: 0 }, r_shoulder: { flex: 15, abd: 8 }, l_shoulder: { flex: 15, abd: 8 }, r_elbow: { flex: 65 }, l_elbow: { flex: 65 } }, by: "patient", dur: 0.8, hold: 0.8, path: false, text: "Repite hasta 5 veces seguidas; cronometra el total." },
+          ],
         },
         text: { setup: "Paciente sentado en una silla. El examinador, con un cronómetro.", look: "Se apuntan los segundos que tarda en las 5 repeticiones." },
-        supuestos: ["Solo se dibuja la inclinación hacia delante del inicio del gesto, no el paso a de pie."],
+        supuestos: ["Se dibuja una repetición de las cinco.", "La fuente no concreta la altura de la silla ni si se usan los brazos: se dibuja sin apoyarlos."],
       },
     ],
   },
@@ -745,16 +763,16 @@ export const lumbarFuncionTests: SpecialTest[] = [
           start: { r_shoulder: { flex: 90 }, l_shoulder: { flex: 90 } },
           steps: [
             {
-              to: { pelvis: { flex: 25 }, r_hip: { flex: 25 }, l_hip: { flex: 25 }, trunk: { flex: 15 } },
+              to: { pelvis: { flex: 25 }, r_hip: { flex: 25 }, l_hip: { flex: 25 }, trunk: { flex: 15 }, r_shoulder: { flex: 130 }, l_shoulder: { flex: 130 } },
               by: "patient",
               dur: 2.0,
               hold: 1.2,
-              text: "Con el peso en las manos, pide que se incline hacia delante todo lo que pueda; mide el alcance.",
+              label: "Alcanza hacia delante", text: "Con el peso en las manos, pide que se incline hacia delante todo lo que pueda; mide el alcance.",
             },
           ],
         },
         text: { setup: "Paciente de pie, sosteniendo un peso del 5 % de su peso corporal. El examinador, al lado.", look: "Se apunta la distancia de alcance." },
-        supuestos: ["Brazos a 90° de flexión (no está en la fuente).", "No se dibujan el peso ni la regla."],
+        supuestos: ["Brazos horizontales, también al inclinarse (no está en la fuente).", "No se dibujan el peso ni la regla."],
       },
     ],
   },

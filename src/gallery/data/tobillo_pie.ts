@@ -43,13 +43,13 @@ export const tobilloPieTests: SpecialTest[] = [
         view: "side",
         posture: "supine",
         joints: { r_hip: 30, r_knee: 60, r_ankle: -15 },
-        hands: ["r_shank@0.85", "r_ankle"],
+        hands: ["r_shank@0.85", "r_foot@0.05"],
         grips: [{ kind: "press", face: "anterior" }, { kind: "grasp", face: "posterior" }],
         arrows: [{ at: "r_foot@0.15", dir: "anterior", label: "anterior" }],
         pain: ["r_ankle"],
         side: "r",
         script: {
-          start: { r_hip: { flex: 30 }, r_knee: { flex: 60 }, r_ankle: { flex: -15 } },
+          start: { r_hip: { flex: 60 }, r_knee: { flex: 60 }, r_ankle: { flex: -15 } },
           steps: [
             { shift: { seg: "r_foot", dir: "anterior", cm: 1.0 }, by: "examiner", dur: 0.8, hold: 1.2, path: false, text: "Fija la tibia distal y, con la mano en el talón, lleva el pie hacia delante." },
           ],
@@ -91,7 +91,7 @@ export const tobilloPieTests: SpecialTest[] = [
         view: "side",
         posture: "supine",
         joints: { r_hip: 30, r_knee: 60, r_ankle: -15 },
-        hands: ["r_shank@0.85", "r_ankle"],
+        hands: ["r_shank@0.85", "r_foot@0.05"],
         grips: [{ kind: "press", face: "anterior" }, { kind: "grasp", face: "posterior" }],
         arrows: [
           { at: "r_foot@0.15", dir: "anterior", label: "anterior" },
@@ -100,7 +100,7 @@ export const tobilloPieTests: SpecialTest[] = [
         pain: ["r_ankle"],
         side: "r",
         script: {
-          start: { r_hip: { flex: 30 }, r_knee: { flex: 60 }, r_ankle: { flex: -15, rot: 0 } },
+          start: { r_hip: { flex: 60 }, r_knee: { flex: 60 }, r_ankle: { flex: -15, rot: 0 } },
           steps: [
             {
               to: { r_ankle: { rot: 15 } },
@@ -542,14 +542,14 @@ export const tobilloPieTests: SpecialTest[] = [
       {
         view: "front",
         posture: "supine",
-        hands: ["r_shank@0.7"],
+        hands: ["r_shank@0.78"],
         grips: [{ kind: "press", face: "lateral" }],
-        arrows: [{ at: "r_shank@0.7", dir: "medial", label: "compresión" }],
+        arrows: [{ at: "r_shank@0.78", dir: "medial", label: "compresión" }],
         pain: ["r_shank@0.97"],
         caption: "Estrés indirecto del peroné",
         side: "r",
         script: {
-          steps: [{ by: "examiner", dur: 1.0, hold: 1.4, path: false, pain: true, marks: [{ kind: "push", at: "r_shank@0.7", dir: "medial", label: "Comprime el peroné contra la tibia" }], text: "Estrés indirecto del peroné: comprime peroné contra tibia unos 10 cm por encima de la punta del maléolo." }],
+          steps: [{ by: "examiner", dur: 1.0, hold: 1.4, path: false, pain: true, marks: [{ kind: "push", at: "r_shank@0.78", dir: "medial", label: "Comprime el peroné contra la tibia" }], text: "Estrés indirecto del peroné: comprime peroné contra tibia unos 10 cm por encima de la punta del maléolo." }],
         },
         text: {
           setup: "Paciente en supino con la pierna derecha relajada. Sin palpar directamente la zona dolorosa.",
@@ -643,7 +643,7 @@ export const tobilloPieTests: SpecialTest[] = [
         grips: [{ kind: "grasp", face: "posterior" }],
         arrows: [{ at: "r_shank@0.35", dir: "medial", label: "apretar" }],
         pain: ["r_shank@0.85"],
-        caption: "Discontinua: respuesta normal",
+        caption: "Respuesta normal: el pie hace flexión plantar",
         side: "r",
         script: {
           start: { r_ankle: { flex: -30 } },
@@ -688,7 +688,7 @@ export const tobilloPieTests: SpecialTest[] = [
         side: "r",
         script: {
           start: { r_knee: { flex: 0 }, l_knee: { flex: 0 }, r_ankle: { flex: -40 }, l_ankle: { flex: -40 } },
-          steps: [{ to: { r_knee: { flex: 90 }, l_knee: { flex: 90 }, r_ankle: { flex: 5 }, l_ankle: { flex: -25 } }, by: "patient", dur: 2.2, hold: 1.6, text: "El paciente flexiona las dos rodillas a 90°: compara la posición de los dos tobillos." }],
+          steps: [{ to: { r_knee: { flex: 90 }, l_knee: { flex: 90 }, r_ankle: { flex: 5 }, l_ankle: { flex: -25 } }, by: "patient", dur: 2.2, hold: 1.6, label: "Rodillas a 90°", text: "El paciente flexiona las dos rodillas a 90°: compara la posición de los dos tobillos." }],
         },
         text: {
           setup: "Paciente en prono con los dos pies fuera de la camilla. El examinador observa desde el lateral.",
@@ -722,13 +722,13 @@ export const tobilloPieTests: SpecialTest[] = [
       {
         view: "side",
         posture: "prone",
-        hands: ["r_shank@0.88"],
+        hands: ["r_shank@0.95"],
         grips: [{ kind: "tips", face: "posterior" }],
-        pain: ["r_shank@0.88"],
+        pain: ["r_shank@0.95"],
         side: "r",
         script: {
           start: { r_ankle: { flex: -30 } },
-          steps: [{ dur: 1.4, hold: 1.2, path: false, marks: [{ kind: "slide", at: "r_shank@0.9", face: "posterior", dir: "cranial", label: "Recorre el tendón hacia arriba" }], text: "Recorre el tendón con pulgar e índice desde la inserción hacia arriba, insistiendo 2-6 cm por encima." }],
+          steps: [{ dur: 1.4, hold: 1.2, path: false, marks: [{ kind: "slide", at: "r_shank@0.95", face: "posterior", dir: "cranial", label: "Recorre el tendón hacia arriba" }], text: "Recorre el tendón con pulgar e índice desde la inserción hacia arriba, insistiendo 2-6 cm por encima." }],
         },
         text: {
           setup: "Paciente en prono con los pies fuera de la camilla.",
@@ -1114,8 +1114,8 @@ export const tobilloPieTests: SpecialTest[] = [
         view: "side",
         posture: "supine",
         joints: { r_ankle: 0 },
-        hands: ["r_ankle", "r_foot@0.65"],
-        grips: [{ kind: "grasp", face: "posterior" }, { kind: "press", face: "caudal" }],
+        hands: ["r_foot@0.05", "r_foot@0.65"],
+        grips: [{ kind: "grasp", face: "posterior", stick: true }, { kind: "press", face: "caudal" }],
         arrows: [{ at: "r_ankle", rotate: "ccw", label: "flex. dorsal" }],
         caption: "Rodilla extendida",
         side: "r",
@@ -1133,8 +1133,8 @@ export const tobilloPieTests: SpecialTest[] = [
         view: "side",
         posture: "supine",
         joints: { r_hip: 60, r_knee: 90, r_ankle: 15 },
-        hands: ["r_ankle", "r_foot@0.65"],
-        grips: [{ kind: "grasp", face: "posterior" }, { kind: "press", face: "caudal" }],
+        hands: ["r_foot@0.05", "r_foot@0.65"],
+        grips: [{ kind: "grasp", face: "posterior", stick: true }, { kind: "press", face: "caudal" }],
         arrows: [{ at: "r_ankle", rotate: "ccw", label: "flex. dorsal" }],
         caption: "Rodilla flexionada",
         side: "r",

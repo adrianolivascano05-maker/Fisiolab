@@ -1,3 +1,4 @@
+import { marcha } from "./marcha";
 import type { SpecialTest } from "../types";
 
 const WAINNER = {
@@ -165,7 +166,7 @@ export const cervicalTests: SpecialTest[] = [
           { at: "r_hand", dir: "posterior", label: "ext. muñeca" },
         ],
         pain: ["r_forearm@0.5"],
-        caption: "Vista desde arriba. En discontinua, inclinación contralateral del cuello para sensibilizar.",
+        caption: "Extensión de codo con el hombro en abducción; después, inclinación contralateral del cuello para sensibilizar.",
         side: "r",
         script: {
           start: { r_shoulder: { flex: 0, abd: 110, rot: -60 }, r_elbow: { flex: 90, pron: -80 }, r_wrist: { flex: -60 }, neck: { lat: 0 } },
@@ -669,7 +670,7 @@ export const cervicalTests: SpecialTest[] = [
         caption: "Percusión del radio distal; positivo si se flexionan los dedos.",
         side: "r",
         script: {
-          start: { r_elbow: { flex: 90 } },
+          start: { r_elbow: { flex: 90, pron: 0 } },
           steps: [{ by: "examiner", dur: 0.25, hold: 1.6, path: false, marks: [{ kind: "push", at: "r_forearm@0.85", dir: "caudal", label: "Percute el radio distal" }], text: "Con el martillo de reflejos, percute el radio distal." }],
         },
         text: {
@@ -715,13 +716,14 @@ export const cervicalTests: SpecialTest[] = [
         caption: "Observa la marcha y explora Hoffmann, supinador invertido y Babinski.",
         side: "both",
         script: {
-          steps: [{ to: { r_hip: { flex: 25 }, r_knee: { flex: 15 }, l_hip: { flex: -10 }, r_shoulder: { flex: -15 }, l_shoulder: { flex: 15 } }, by: "patient", dur: 1.4, hold: 1.0, path: false, text: "Observa la marcha (inestable, con la base ancha) y explora después Hoffmann, supinador invertido y Babinski." }],
+          start: { r_hip: { abd: 12 }, l_hip: { abd: 12 } },
+          steps: marcha("Observa la marcha (inestable, con la base ancha) y explora después Hoffmann, supinador invertido y Babinski.", { abd: 12, size: 0.7, dur: 0.42 }),
         },
         text: {
           setup: "Exploración neurológica completa: marcha y reflejos de los miembros superiores e inferiores.",
           look: "Para confirmar la mielopatía: 3 o más de 5 hallazgos. Para descartarla: como mucho 1 de 5.",
         },
-        supuestos: ["Solo se dibuja un paso de la marcha; los reflejos están en sus propias figuras."],
+        supuestos: ["Base ancha: caderas a 12° de abducción (la fuente no da grados).", "El paciente camina sin avanzar por la pantalla; los reflejos están en sus propias figuras."],
       },
     ],
     related: ["cer-hoffmann", "cer-supinador-invertido", "cer-babinski", "cer-clonus", "cer-lhermitte"],
@@ -765,14 +767,14 @@ export const cervicalTests: SpecialTest[] = [
         view: "side",
         posture: "sitting",
         joints: { neck: 15 },
-        hands: ["head", "neck@0.8"],
+        hands: ["forehead", "neck@0.8"],
         grips: [{ kind: "press", face: "anterior" }, { kind: "tips", face: "posterior" }],
-        arrows: [{ at: "head", dir: "posterior", label: "posterior" }],
+        arrows: [{ at: "forehead", dir: "posterior", label: "posterior" }],
         caption: "C2 fijada; la cabeza se desliza suavemente hacia atrás.",
         side: "both",
         script: {
           start: { neck: { flex: 15 } },
-          steps: [{ by: "examiner", dur: 1.0, hold: 1.6, path: false, marks: [{ kind: "push", at: "head", dir: "posterior", label: "Empuja la frente hacia atrás" }], text: "Con C2 pinzada, empuja suavemente la frente hacia atrás." }],
+          steps: [{ by: "examiner", dur: 1.0, hold: 1.6, path: false, marks: [{ kind: "push", at: "forehead", dir: "posterior", label: "Empuja la frente hacia atrás" }], text: "Con C2 pinzada, empuja suavemente la frente hacia atrás." }],
         },
         text: {
           setup: "Paciente sentado con el cuello relajado en ligera flexión. El examinador, al lado, con una mano en la frente y la otra pinzando la espinosa de C2.",
@@ -856,7 +858,7 @@ export const cervicalTests: SpecialTest[] = [
         posture: "sitting",
         to: { neck: 15 },
         hands: ["neck@0.8", "head"],
-        grips: [{ kind: "tips", face: "posterior" }, { kind: "press", face: "lateral" }],
+        grips: [{ kind: "tips", face: "posterior" }, { kind: "grasp", face: "cranial" }],
         caption: "C2 fijada; la cabeza se inclina: debería notarse tope enseguida.",
         side: "r",
         script: {
@@ -1110,7 +1112,7 @@ export const cervicalTests: SpecialTest[] = [
         caption: "Extensión y rotación mantenidas; se vigilan síntomas vertebrobasilares.",
         side: "r",
         script: {
-          steps: [{ to: { neck: { flex: -30, rot: 45 } }, by: "examiner", dur: 2.4, hold: 2.0, pain: true, text: "Lleva el cuello a extensión y rotación y mantén unos 10 segundos vigilando los síntomas." }],
+          steps: [{ to: { neck: { flex: -30, rot: 45 } }, by: "examiner", dur: 2.4, hold: 2.0, pain: true, text: "Lleva el cuello a extensión y rotación y mantén unos 10-30 segundos vigilando los síntomas." }],
         },
         text: {
           setup: "Paciente en supino. El examinador, a la cabecera, sujeta la cabeza.",

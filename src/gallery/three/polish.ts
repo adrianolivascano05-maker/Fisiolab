@@ -3,7 +3,7 @@
 // variantes de cada brazo (por dónde llega la mano, cómo gira y hacia dónde apunta el codo) y se queda la mejor. Cuesta unos segundos por
 // figura: lo usa la tabla precalculada (scripts/gallery3d-plans.mjs), no la escena.
 import type { FigureSpec } from "../figure";
-import { figureFaults } from "./audit";
+import { figureFaults, handJumps } from "./audit";
 import { nudgePlan, type ArmPlan, type ExaminerPlan } from "./examiner";
 import type { Layout } from "./layout";
 
@@ -11,10 +11,16 @@ import type { Layout } from "./layout";
  * Cuánto falla una colocación a lo largo de la animación: cm de lo que se mete en algo y grados de lo que las
  * articulaciones de los brazos pasan de sus topes (10° cuentan como 1 cm).
  */
-export function planScore(spec: FigureSpec, L: Layout, plan: ExaminerPlan): number {
-  const { issues, joints } = figureFaults(spec, L, plan);
+export function planScore(spec: FigureSpec, L: Layout, plan: ExaminerPlan, give?: { up: number; first?: number }): number {
+  const { issues, joints } = figureFaults(spec, L, plan, 0.025, give);
   return issues.reduce((a, is) => a + is.depth, 0) + [...joints.values()].reduce((a, d) => a + d / 10, 0);
 }
+
+/** Instante en el que más falla. */
+const worstAt = (spec: FigureSpec, L: Layout, plan: ExaminerPlan) => {
+  const f = figureFaults(spec, L, plan);
+  return f.issues[0]?.t ?? f.jointAt;
+};
 
 const withArm = (plan: ExaminerPlan, i: number, arm: ArmPlan): ExaminerPlan => {
   const arms = plan.arms.map((a, k) => (k === i ? arm : a));
@@ -59,17 +65,25 @@ function wideVariants(arm: ArmPlan): ArmPlan[] {
 }
 
 export function polishPlan(spec: FigureSpec, L: Layout, plan: ExaminerPlan, wide = true): ExaminerPlan {
+  // Si una mano se da la vuelta de golpe, se fija por qué lado rodean los dedos (los dos lados, y se queda el mejor).
+  const flips = handJumps(spec, L, plan).map((j) => j.side);
+  const i = plan.arms.findIndex((a) => flips.includes(a.side) && a.wrap !== undefined && !a.turn);
+  if (i >= 0) {
+    const [a, b] = ([1, -1] as const).map((turn) => polishPlan(spec, L, withArm(plan, i, { ...plan.arms[i]!, turn }), wide));
+    return planScore(spec, L, a!) <= planScore(spec, L, b!) ? a! : b!;
+  }
   const best = narrowPolish(spec, L, plan);
   if (!wide || planScore(spec, L, best) <= 0) return best;
   // Si aún falla, variantes amplias de cada brazo (hasta cuatro rondas) y otro repaso fino.
   let wider = best;
   let score = planScore(spec, L, wider);
+  const at = worstAt(spec, L, wider);
   for (let round = 0; round < 4 && score > 0; round++) {
     let improved = false;
     for (let i = 0; i < wider.arms.length && score > 0; i++)
       for (const v of wideVariants(wider.arms[i]!)) {
         const cand = withArm(wider, i, v);
-        const sc = planScore(spec, L, cand);
+        const sc = planScore(spec, L, cand, { up: score, ...(at !== undefined ? { first: at } : {}) });
         if (sc < score - 0.05) {
           wider = cand;
           score = sc;
@@ -84,6 +98,7 @@ export function polishPlan(spec: FigureSpec, L: Layout, plan: ExaminerPlan, wide
 function narrowPolish(spec: FigureSpec, L: Layout, plan: ExaminerPlan): ExaminerPlan {
   let best = plan;
   let score = planScore(spec, L, plan);
+  const at = score > 0 ? worstAt(spec, L, plan) : undefined;
   for (let round = 0; round < 3 && score > 0; round++) {
     let improved = false;
     for (let i = 0; i < best.arms.length && score > 0; i++) {
@@ -91,7 +106,7 @@ function narrowPolish(spec: FigureSpec, L: Layout, plan: ExaminerPlan): Examiner
         // Cada grupo, a partir del brazo como haya quedado con los anteriores.
         for (const v of variants(best.arms[i]!)[g]!) {
           const cand = withArm(best, i, v);
-          const sc = planScore(spec, L, cand);
+          const sc = planScore(spec, L, cand, { up: score, ...(at !== undefined ? { first: at } : {}) });
           if (sc < score - 0.05) {
             best = cand;
             score = sc;
@@ -104,7 +119,7 @@ function narrowPolish(spec: FigureSpec, L: Layout, plan: ExaminerPlan): Examiner
     if (!best.alt && score > 0) {
       for (const [f, r, l, n] of [[-5, 0, 0, 0], [5, 0, 0, 0], [0, -5, 0, 0], [0, 5, 0, 0], [0, 0, -5, 0], [0, 0, 5, 0], [-8, 0, 5, 0], [-8, 0, -5, 0], [0, 0, 0, -15], [0, 0, 0, -30], [-8, 0, 0, -20]] as const) {
         const cand = nudgePlan(best, f, r, l, n);
-        const sc = planScore(spec, L, cand);
+        const sc = planScore(spec, L, cand, { up: score, ...(at !== undefined ? { first: at } : {}) });
         if (sc < score - 0.05) {
           best = cand;
           score = sc;

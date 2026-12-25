@@ -2,12 +2,13 @@
 // el examinador contra el paciente, la camilla, su propio cuerpo y su otro brazo, y el paciente contra sí
 // mismo y la camilla. La usan las pruebas (ningún instante con algo metido en otra cosa) y la búsqueda de
 // la colocación del examinador.
+import type { Quaternion } from "three";
 import type { FigureSpec } from "../figure";
 import { clockOf, sampleTimes, type Moment as ClockMoment } from "../script";
-import { keysOf } from "./anatomy";
+import { keysOf, quatAngle } from "./anatomy";
 import { bodySDF, skinPoints, tableD } from "./collide";
-import { shoulderAngles, wristAngles, wristExcess, type ExaminerPlan } from "./examiner";
-import type { Layout } from "./layout";
+import { baseExaminerPose, contacts, handAt, handTarget, shoulderAngles, wristAngles, wristExcess, type ExaminerPlan } from "./examiner";
+import { patientPose, type Layout } from "./layout";
 import { scenePoses, type Moment } from "./scene";
 import type { Pose3, Side } from "./rig";
 
@@ -40,6 +41,45 @@ const isArm = (p: string) => /upperarm|forearm/.test(p);
 const isHand = (p: string) => /hand/.test(p);
 const sideOf = (p: string) => p.slice(0, 1);
 
+/** Lo que se deja pasar a la muñeca de su rango cómodo (grados): el fin de rango de quien empuja o abarca. */
+const WRIST_EXTRA = 6;
+
+/** La mano más rápida que puede girar entre dos imágenes seguidas (grados): más es darse la vuelta de golpe. */
+const HAND_STEP = 25;
+
+/** Giros de golpe de las manos del examinador (grados de más en un paso de la animación). */
+export function handJumps(spec: FigureSpec, L: Layout, plan: ExaminerPlan | null): { t: number; side: Side; deg: number }[] {
+  if (!plan) return [];
+  const clock = clockOf(spec, spec.script ? keysOf(spec) : undefined);
+  // Solo mientras la mano está apoyada o llegando, y con pasos cortos: un salto se ve en uno solo.
+  const n = Math.round(clock.duration * 12);
+  const worst = new Map<Side, { t: number; side: Side; deg: number }>();
+  const prev = new Map<Side, Quaternion>();
+  for (let i = 0; i <= n; i++) {
+    const t = i / n;
+    const tl = clock.at(Math.min(t, 0.9999));
+    const mix = tl.mix ?? tl.m;
+    const pat = patientPose(L, tl.m, 0);
+    const base = baseExaminerPose(plan, mix);
+    const cts = contacts(spec, pat, base, plan);
+    for (const arm of plan.arms) {
+      const ct = cts[arm.hand];
+      if (!ct) continue;
+      // Si la ha soltado, no está en la toma: no cuenta.
+      if ((tl.hands?.[arm.hand] ?? 1) < 0.5) {
+        prev.delete(arm.side);
+        continue;
+      }
+      const q = handTarget(ct, base.pt[`${arm.side}_shoulder`]!, handAt(arm, mix)).q;
+      const p = prev.get(arm.side);
+      const d = p ? quatAngle(p, q) - HAND_STEP : 0;
+      if (d > (worst.get(arm.side)?.deg ?? 0)) worst.set(arm.side, { t, side: arm.side, deg: d });
+      prev.set(arm.side, q);
+    }
+  }
+  return [...worst.values()];
+}
+
 /** Problemas en un instante (lo más hondo de cada tipo). */
 function auditPoses(spec: FigureSpec, L: Layout, pat: Pose3, ex: Pose3 | null, contactParts: string[], t = 0): Issue[] {
   const out = new Map<string, Issue>();
@@ -59,7 +99,7 @@ function auditPoses(spec: FigureSpec, L: Layout, pat: Pose3, ex: Pose3 | null, c
   if (L.table) {
     const t0 = L.table;
     // Sentado, los glúteos se aplastan contra el tablero (quedan dentro, no se ven).
-    const seated = spec.posture === "sitting";
+    const seated = spec.posture === "sitting" || spec.prop === "chair";
     for (const sp of skinPoints(pat, undefined, 2)) add(`paciente: ${sp.part} dentro de la camilla`, -tableD(t0, sp.p), seated && sp.part === "torso" ? 7.5 : TOLERANCE.table + 0.6);
   }
   if (!ex) return [...out.values()];
@@ -102,7 +142,7 @@ function jointExcess(ex: Pose3, sides: Side[]): { what: string; deg: number }[] 
     add("hombro hacia atrás", sh.back - 60);
     add("hombro cruzado", sh.cross - 70);
     add("codo", elbow - 152);
-    add("muñeca", wristExcess(w, "press") - 15);
+    add("muñeca", wristExcess(w, "press") - WRIST_EXTRA);
   }
   return out;
 }
@@ -113,11 +153,19 @@ export function auditFigure(spec: FigureSpec, L: Layout, plan: ExaminerPlan | nu
 }
 
 /** Choques (lo más hondo de cada tipo) y lo que cada articulación pasa de su tope (lo más), en una sola pasada. */
-export function figureFaults(spec: FigureSpec, L: Layout, plan: ExaminerPlan | null, step = 0.025): { issues: Issue[]; joints: Map<string, number> } {
+export function figureFaults(spec: FigureSpec, L: Layout, plan: ExaminerPlan | null, step = 0.025, give?: { up: number; first?: number }): { issues: Issue[]; joints: Map<string, number>; /** Instante en que más se pasa una articulación. */ jointAt?: number } {
+  let jointAt: number | undefined;
+  let most = 0;
   const worst = new Map<string, Issue>();
   const joints = new Map<string, number>();
   const sides = plan?.arms.map((a) => a.side) ?? [];
-  for (const { t, tl } of auditMoments(spec, step)) {
+  const total = () => [...worst.values()].reduce((a, is) => a + is.depth, 0) + [...joints.values()].reduce((a, d) => a + d / 10, 0);
+  for (const j of handJumps(spec, L, plan)) worst.set(`salto ${j.side}`, { t: j.t, what: `examinador: la mano ${j.side} se da la vuelta de golpe`, depth: +(j.deg / 10).toFixed(2) });
+  let moments = auditMoments(spec, step);
+  // Buscando la mejor colocación: se empieza por donde fallaba y se deja en cuanto ya es peor que la que hay.
+  if (give?.first !== undefined) moments = moments.sort((a, b) => Math.abs(a.t - give.first!) - Math.abs(b.t - give.first!));
+  for (const { t, tl } of moments) {
+    if (give && total() >= give.up) break;
     const { pat, ex, cts, gaps } = scenePoses(spec, L, plan, tl);
     const found = auditPoses(spec, L, pat, ex, cts.map((c) => c.part), t);
     // Con la mano apoyada, la muñeca tiene que llegar a su sitio.
@@ -126,7 +174,11 @@ export function figureFaults(spec: FigureSpec, L: Layout, plan: ExaminerPlan | n
       const prev = worst.get(is.what);
       if (!prev || prev.depth < is.depth) worst.set(is.what, is);
     }
-    if (ex) for (const j of jointExcess(ex, sides)) joints.set(j.what, Math.max(joints.get(j.what) ?? 0, j.deg));
+    if (ex)
+      for (const j of jointExcess(ex, sides)) {
+        joints.set(j.what, Math.max(joints.get(j.what) ?? 0, j.deg));
+        if (j.deg > most) [most, jointAt] = [j.deg, t];
+      }
   }
-  return { issues: [...worst.values()].sort((a, b) => b.depth - a.depth), joints };
+  return { issues: [...worst.values()].sort((a, b) => b.depth - a.depth), joints, ...(jointAt !== undefined ? { jointAt } : {}) };
 }

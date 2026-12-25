@@ -19,6 +19,7 @@ import {
   PCFShadowMap,
   PerspectiveCamera,
   PlaneGeometry,
+  PMREMGenerator,
   Quaternion,
   Raycaster,
   Scene,
@@ -38,21 +39,41 @@ import { CAMERAS, cameraKey, type CamState } from "./cameras";
 import { buildMarks, MARK_COLORS, type BuiltMark } from "./marks";
 import { mixFor, planExaminer, stoolOf, type ExaminerPlan } from "./examiner";
 import { layoutPatient, patientPose, type Layout, type Table } from "./layout";
-import { Person, type Style } from "./person";
+import { Person, type Look, type Style } from "./person";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { bodySDF, type BodySDF } from "./collide";
+import { MannequinPerson, ROOM } from "./mannequin";
 import { applyNatural, naturalAt } from "./natural";
 import { scenePoses } from "./scene";
 import { anatDir, anchorInfo, LYING, sgn, surfaceRadius, surfaceSamples, type Pose3 } from "./rig";
 
+export { figureStyle } from "./mannequin";
+
 const COLORS = { force: "#1f6f54", move: "#6f675b", pain: "#d43a2a", table: "#c2b08f", tableSide: "#a8987a", tableLeg: "#7c7262", floor: "#efe6d6" };
 /** Escena «clean» (por defecto): fondo neutro que contrasta con la piel y la ropa, camilla tapizada en gris pizarra. */
 const CLEAN = { bg: "#e9ecef", floor: "#dde1e5", table: "#5b6673", tableSide: "#47505b", tableLeg: "#383e46" };
+
+/** ¿Tapa el cuerpo la línea desde la cámara? Avanza a saltos de lo que falta hasta la piel (barato). */
+function blocked(sdf: BodySDF, from: Vector3, dir: Vector3, far: number): boolean {
+  const p = new Vector3();
+  for (let d = 0, i = 0; d < far && i < 60; i++) {
+    const h = sdf(p.copy(from).addScaledVector(dir, d)).d;
+    if (h < 0.3) return true;
+    d += Math.min(12, Math.max(0.8, h * 0.8));
+  }
+  return false;
+}
 
 /**
  * Sombreado de contacto: la piel y la ropa se oscurecen un poco junto a la camilla y el suelo (como la luz
  * que no llega a los apoyos), para que los cuerpos no parezcan flotar. Solo cambia el color.
  */
 function contactShade(m: MeshStandardMaterial, table: Table | null) {
-  m.onBeforeCompile = (sh) => {
+  const own = m.onBeforeCompile;
+  const key = m.customProgramCacheKey();
+  m.onBeforeCompile = (sh, r) => {
+    own.call(m, sh, r);
     sh.uniforms.uTable = { value: table ? [table.x0, table.x1, table.z0, table.z1] : [0, 0, 0, 0] };
     sh.uniforms.uTop = { value: table?.top ?? -1000 };
     sh.vertexShader = sh.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vCW;").replace("#include <project_vertex>", "#include <project_vertex>\nvCW = (modelMatrix * vec4(transformed, 1.0)).xyz;");
@@ -67,7 +88,7 @@ function contactShade(m: MeshStandardMaterial, table: Table | null) {
         #include <opaque_fragment>`,
       );
   };
-  m.customProgramCacheKey = () => "contact";
+  m.customProgramCacheKey = () => `contact|${key}`;
   m.needsUpdate = true;
 }
 const FOV = 30;
@@ -117,8 +138,8 @@ export function sideSegment(spec: FigureSpec, side: "r" | "l" | "both"): string 
 }
 
 export type StageOptions = {
-  /** Aspecto: «clean» (maniquí con la ropa de la clínica, luz de tres puntos, sombreado de contacto) o «classic». */
-  style?: Style;
+  /** «mannequin»: maniquí liso de un color por persona (hay que esperar antes a loadMannequin); si no, el aspecto de siempre: «clean» (maniquí con la ropa de la clínica, luz de tres puntos, sombreado de contacto) o «classic». */
+  style?: Style | "mannequin";
   /** Capa natural (respiración, mirada del examinador): por defecto, sí. Nunca cambia los ángulos del paciente. */
   natural?: boolean;
   /** Quien mira ha girado la figura. */
@@ -151,10 +172,10 @@ export class Stage {
   private readonly renderer: WebGLRenderer;
   private readonly scene = new Scene();
   private readonly camera = new PerspectiveCamera(FOV, 4 / 3, 5, 5000);
-  private readonly patient: Person;
+  private readonly patient: Person | MannequinPerson;
   private readonly rim = new DirectionalLight("#ffffff", 0.9);
   private natural: boolean;
-  private readonly examiner: Person | null;
+  private readonly examiner: Person | MannequinPerson | null;
   private readonly plan: ExaminerPlan | null;
   private readonly rootQ: Quaternion;
   private readonly layout: Layout;
@@ -193,16 +214,18 @@ export class Stage {
   ) {
     const style = opts.style ?? "clean";
     this.natural = opts.natural ?? true;
-    this.patient = new Person("patient", style);
-    const clean = style === "clean";
-    const bg = clean ? CLEAN.bg : getComputedStyle(host).getPropertyValue("--color-bg").trim() || "#fbf7f0";
+    const person = (look: Look) => (style === "mannequin" ? new MannequinPerson(look) : new Person(look, style));
+    this.patient = person("patient");
+    const clean = style !== "classic";
+    const bg = style === "mannequin" ? ROOM.bg : clean ? CLEAN.bg : getComputedStyle(host).getPropertyValue("--color-bg").trim() || "#fbf7f0";
     this.renderer = new WebGLRenderer({ antialias: true, alpha: false, preserveDrawingBuffer: false });
     const r = this.renderer;
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    // (El maniquí se ve igual de limpio con algo menos de resolución, y en el móvil cuesta casi la mitad.)
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, style === "mannequin" ? 1.5 : 2));
     r.outputColorSpace = SRGBColorSpace;
     r.toneMapping = NeutralToneMapping;
     r.toneMappingExposure = 1.05;
-    r.shadowMap.enabled = true;
+    r.shadowMap.enabled = style !== "mannequin";
     r.shadowMap.type = PCFShadowMap;
     r.setClearColor(new Color(bg));
     const canvas = r.domElement;
@@ -227,7 +250,7 @@ export class Stage {
     // silueta del fondo; más cielo y suelo.
     this.scene.add(clean ? new HemisphereLight("#ffffff", "#b8b3aa", 1.0) : new HemisphereLight("#ffffff", "#d8c9ae", 1.25), new AmbientLight("#ffffff", clean ? 0.16 : 0.25));
     if (clean) this.key.intensity = 2.5;
-    this.key.castShadow = true;
+    this.key.castShadow = style !== "mannequin";
     this.key.shadow.mapSize.set(1024, 1024);
     this.key.shadow.bias = -0.0006;
     this.key.shadow.normalBias = 0.6;
@@ -237,6 +260,20 @@ export class Stage {
     fill.position.set(-200, 120, -150);
     this.scene.add(fill);
     if (clean) this.scene.add(this.rim, this.rim.target);
+    if (style === "mannequin") {
+      // Luz de sala: reflejos suaves en piel, ojos y tela, en lugar de un relleno plano.
+      const pm = new PMREMGenerator(r);
+      const env = pm.fromScene(new RoomEnvironment(), 0.04);
+      pm.dispose();
+      this.scene.environment = env.texture;
+      this.scene.environmentIntensity = 0.5;
+      this.scene.traverse((o) => {
+        if (o instanceof HemisphereLight) o.intensity = 0.35;
+        if (o instanceof AmbientLight) o.intensity = 0;
+      });
+      this.key.intensity = 2.0;
+      this.disposables.push(env);
+    }
 
     const anchors = [...(spec.hands ?? []), ...(spec.pain ?? []), ...(spec.arrows ?? []).map((a) => a.at)];
     this.faceOnly = anchors.length > 0 && anchors.every((a) => /^(jaw|mouth|depressor|[rl]_tmj)$/.test(a));
@@ -249,17 +286,19 @@ export class Stage {
     this.rootQ = this.layout.rootQ;
     this.table = this.layout.table;
     if (this.table) this.addTable(this.table, clean);
+    else if (spec.posture === "quadruped") this.addMat();
 
     this.plan = planExaminer(spec, this.layout);
-    this.examiner = this.plan ? new Person("examiner", style) : null;
-    if (clean) for (const p of [this.patient, this.examiner]) for (const m of p?.materials() ?? []) contactShade(m, this.table);
+    this.examiner = this.plan ? person("examiner") : null;
+    if (clean && style !== "mannequin") for (const p of [this.patient, this.examiner]) for (const m of p?.materials() ?? []) contactShade(m, this.table);
     const stool = this.plan ? stoolOf(this.plan) : null;
     if (stool) this.addStool(stool);
     if (spec.prop === "depressor") this.patient.addDepressor();
+    if (spec.prop === "armrests") this.addArmrests();
     this.scene.add(this.patient.group);
     if (this.examiner) this.scene.add(this.examiner.group);
 
-    const floor = new Mesh(new PlaneGeometry(4000, 4000), new MeshStandardMaterial({ color: clean ? CLEAN.floor : COLORS.floor, roughness: 1 }));
+    const floor = new Mesh(new PlaneGeometry(4000, 4000), new MeshStandardMaterial({ color: style === "mannequin" ? ROOM.floor : clean ? CLEAN.floor : COLORS.floor, roughness: 1 }));
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     this.scene.add(floor);
@@ -287,10 +326,23 @@ export class Stage {
     return patientPose(this.layout, m, nudge);
   }
 
+  /** Colchoneta bajo las manos y las rodillas a cuatro patas. */
+  private addMat() {
+    const at = [0, 0.5, 1].flatMap((m) => surfaceSamples(this.patientPose(m, 0), (part) => /hand|shank|foot/.test(part)).map((x) => x.p));
+    const [x, z] = [at.map((p) => p.x), at.map((p) => p.z)];
+    const [x0, x1, z0, z1] = [Math.min(...x) - 14, Math.max(...x) + 14, Math.min(...z) - 12, Math.max(...z) + 16];
+    const mat = new Mesh(new RoundedBoxGeometry(x1 - x0, 4, z1 - z0, 4, 1.6), new MeshStandardMaterial({ color: ROOM.table, roughness: 0.95 }));
+    mat.position.set((x0 + x1) / 2, -2, (z0 + z1) / 2);
+    mat.receiveShadow = true;
+    this.disposables.push(mat.geometry, mat.material);
+    this.tableGroup = new Group().add(mat);
+    this.scene.add(this.tableGroup);
+  }
+
   private addTable(t: Table, clean: boolean) {
     const g = new Group();
-    const C = clean ? CLEAN : COLORS;
-    const top = new Mesh(new BoxGeometry(t.x1 - t.x0, 9, t.z1 - t.z0), new MeshStandardMaterial({ color: C.table, roughness: 0.9 }));
+    const C = this.opts.style === "mannequin" ? ROOM : clean ? CLEAN : COLORS;
+    const top = new Mesh(this.opts.style === "mannequin" ? new RoundedBoxGeometry(t.x1 - t.x0, 9, t.z1 - t.z0, 5, 3) : new BoxGeometry(t.x1 - t.x0, 9, t.z1 - t.z0), new MeshStandardMaterial({ color: C.table, roughness: 0.9 }));
     top.position.set((t.x0 + t.x1) / 2, t.top - 4.5, (t.z0 + t.z1) / 2);
     const base = new Mesh(new BoxGeometry(t.x1 - t.x0 - 4, 4, t.z1 - t.z0 - 4), new MeshStandardMaterial({ color: C.tableSide, roughness: 0.8 }));
     base.position.set(top.position.x, t.top - 11, top.position.z);
@@ -316,6 +368,29 @@ export class Stage {
   }
 
   /** Taburete del examinador cuando explora sentado. */
+  /** Dos reposabrazos bajo las manos, con su pie sobre la camilla. */
+  private addArmrests() {
+    const p = patientPose(this.layout, 0, 0);
+    const top = this.layout.table?.top ?? 0;
+    const pad = new MeshStandardMaterial({ color: ROOM.tableSide, roughness: 0.85 });
+    const metal = new MeshStandardMaterial({ color: ROOM.tableLeg, roughness: 0.6 });
+    for (const s of ["r", "l"] as const) {
+      const hand = surfaceSamples(p, (part) => part === `${s}_hand`).map((x) => x.p);
+      const y = Math.min(...hand.map((q) => q.y));
+      const c = hand.reduce((a, q) => a.add(q), new Vector3()).multiplyScalar(1 / hand.length);
+      const rest = new Mesh(new RoundedBoxGeometry(8, 4, 34, 4, 1.8), pad);
+      rest.position.set(c.x, y - 1.6, c.z);
+      const post = new Mesh(new CylinderGeometry(1.6, 1.6, Math.max(1, y - 3 - top), 14), metal);
+      post.position.set(c.x, (y - 3 + top) / 2, c.z);
+      for (const o of [rest, post]) {
+        o.castShadow = o.receiveShadow = true;
+        this.disposables.push(o.geometry);
+        this.scene.add(o);
+      }
+    }
+    this.disposables.push(pad, metal);
+  }
+
   private addStool(st: { x: number; z: number; h: number }) {
     const g = new Group();
     const seatMat = new MeshStandardMaterial({ color: "#3b3b3e", roughness: 0.7 });
@@ -358,7 +433,7 @@ export class Stage {
 
   /** Marcas de una figura con guion: recorrido de cada paso, empujes y resistencias. */
   private buildScriptMarks() {
-    const built = buildMarks(this.spec, this.layout);
+    const built = buildMarks(this.spec, this.layout, this.faceOnly ? 0.4 : 1);
     this.disposables.push(...built.geos);
     for (const mk of [...built.steps.flat(), ...built.always]) {
       this.disposables.push(...mk.mats);
@@ -553,9 +628,15 @@ export class Stage {
       if (at && this.examiner) {
         const cam = this.camera.position;
         const to = at.clone().sub(cam);
-        const ray = new Raycaster(cam.clone(), to.clone().normalize(), 0, to.length() - 6);
-        this.scene.updateMatrixWorld();
-        if (ray.intersectObject(this.examiner.group, true).length) this.sideTag.style.opacity = "0";
+        const far = to.length() - 6;
+        let hidden: boolean;
+        if (this.examiner instanceof MannequinPerson) hidden = !!shown.ex && blocked(bodySDF(shown.ex), cam, to.normalize(), far);
+        else {
+          const ray = new Raycaster(cam.clone(), to.clone().normalize(), 0, far);
+          this.scene.updateMatrixWorld();
+          hidden = ray.intersectObject(this.examiner.group, true).length > 0;
+        }
+        if (hidden) this.sideTag.style.opacity = "0";
         else this.place(this.sideTag, at, 1);
       } else if (at) this.place(this.sideTag, at, 1);
       else this.sideTag.style.opacity = "0";
@@ -693,6 +774,17 @@ export class Stage {
         placed.push({ x: ((this.mirrored ? 1 - v.x : v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, hw: 9, hh: 9 });
       }
     }
+    // Con el maniquí, las etiquetas tampoco tapan las caras ni las manos del examinador.
+    if (this.opts.style === "mannequin") {
+      const k = h / (2 * Math.tan(rad(FOV) / 2));
+      const spot = (p: Vector3, r: number) => {
+        const R = (r * k) / p.distanceTo(this.camera.position);
+        v.copy(p).project(this.camera);
+        placed.push({ x: ((this.mirrored ? 1 - v.x : v.x + 1) / 2) * w, y: ((1 - v.y) / 2) * h, hw: R, hh: R });
+      };
+      for (const p of [this.patient, this.examiner]) if (p instanceof MannequinPerson) spot(p.at("hd", 0, 2), 10);
+      if (this.examiner instanceof MannequinPerson) for (const s of ["r", "l"] as const) spot(this.examiner.at(`${s}_ha`, -8), 7);
+    }
     const els = [...(this.overlay.children as HTMLCollectionOf<HTMLSpanElement>)];
     // La letra del lado, primero: las etiquetas se apartan de ella.
     if (this.sideTag) els.sort((a, b) => Number(b === this.sideTag) - Number(a === this.sideTag));
@@ -714,7 +806,7 @@ export class Stage {
       let x = x0;
       let y = y0;
       let least = overlap(x0, y0);
-      search: for (const dx of [0, -1, 1]) {
+      search: for (const dx of [0, -1, 1, -2, 2]) {
         for (const k of [0, 1, -1, 2, -2, 3, -3, 4, -4]) {
           const cx = Math.min(w - hw, Math.max(hw, x0 + dx * (hw + 6)));
           const cy = y0 + k * (2 * hh + 2);

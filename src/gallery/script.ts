@@ -229,7 +229,8 @@ export function clockOf(spec: FigureSpec, keys?: Key[]): Clock {
       const i = spans.findIndex((sp) => x < sp.e);
       const sp = spans[i]!;
       step = markStep = i;
-      u = (i + minJerk((x - sp.s) / (sp.m - sp.s))) / S;
+      const f = (x - sp.s) / (sp.m - sp.s);
+      u = (i + (sp.step.flow ? Math.min(1, f) : minJerk(f))) / S;
       // Las marcas de cada paso, mientras dura (y su pausa); la del último sigue durante «qué buscar».
       arrows = fade(x, sp.s, i === spans.length - 1 ? lookEnd - 0.3 : sp.e - 0.05, 0.2);
     } else if (x >= moveEnd && x < lookEnd) {

@@ -98,7 +98,7 @@ export const codoTests: SpecialTest[] = [
         joints: { r_shoulder: 40, r_elbow: 50, r_wrist: -60 },
         to: { r_elbow: 0 },
         hands: ["r_hand@0.6"],
-        grips: [{ kind: "grasp", face: "posterior" }],
+        grips: [{ kind: "grasp", face: "lateral" }],
         arrows: [
           { at: "r_forearm@0.7", rotate: "ccw", label: "pronación" },
           { at: "r_wrist", dir: "anterior", kind: "move", label: "extensión" },
@@ -147,7 +147,7 @@ export const codoTests: SpecialTest[] = [
         view: "side",
         posture: "sitting",
         joints: { r_shoulder: 70, r_elbow: 10 },
-        hands: ["r_hand@0.8"],
+        hands: ["r_hand@0.6"],
         grips: [{ kind: "tips", face: "cranial" }],
         arrows: [{ at: "r_hand@0.8", dir: "caudal", label: "3.er dedo" }],
         pain: ["r_elbow"],
@@ -162,8 +162,8 @@ export const codoTests: SpecialTest[] = [
               hold: 1.6,
               pain: true,
               marks: [
-                { kind: "push", at: "r_hand@0.85", dir: "caudal", label: "Empuja el dedo medio" },
-                { kind: "resist", at: "r_hand@0.85", dir: "cranial", label: "Extiende el dedo medio contra la mano" },
+                { kind: "push", at: "r_hand@0.6", dir: "caudal", label: "Empuja el dedo medio" },
+                { kind: "resist", at: "r_hand@0.6", dir: "cranial", label: "Extiende el dedo medio contra la mano" },
               ],
               text: "Pide que extienda el dedo medio y empújalo hacia la flexión mientras resiste.",
             },
@@ -420,7 +420,7 @@ export const codoTests: SpecialTest[] = [
         posture: "sitting",
         joints: { r_shoulder: 90, r_elbow: 90 },
         hands: ["r_hand", "r_elbow"],
-        grips: [{ kind: "grasp", face: "lateral" }, { kind: "tips", face: "medial" }],
+        grips: [{ kind: "grasp", face: "posterior" }, { kind: "tips", face: "anterior" }],
         arrows: [{ at: "r_hand", dir: "posterior", label: "valgo" }],
         pain: ["r_elbow"],
         caption: "Tirón del pulgar hacia atrás con el codo flexionado.",
@@ -470,7 +470,7 @@ export const codoTests: SpecialTest[] = [
         grips: [{ kind: "grasp", face: "posterior" }, { kind: "grasp", face: "lateral" }],
         arrows: [{ at: "r_forearm@0.5", rotate: "cw", label: "supinación" }],
         pain: ["r_elbow"],
-        caption: "Supinación, valgo y compresión axial mientras se flexiona el codo (discontinuo).",
+        caption: "Supinación, valgo y compresión axial mientras se flexiona el codo.",
         side: "r",
         script: {
           start: { r_shoulder: { flex: 160, abd: 0, rot: 0 }, r_elbow: { flex: 0, abd: 0, pron: 0 } },
@@ -478,7 +478,7 @@ export const codoTests: SpecialTest[] = [
             { to: { r_elbow: { pron: -80 } }, by: "examiner", dur: 1.2, text: "Con el codo extendido, supina el antebrazo." },
             { to: { r_elbow: { abd: 6 } }, by: "examiner", dur: 1.0, marks: [{ kind: "push", at: "r_forearm@0.85", dir: "caudal", label: "Compresión axial" }], text: "Aplica valgo y compresión axial." },
             { to: { r_elbow: { flex: 30 } }, by: "examiner", dur: 1.8, hold: 0.8, pain: true, marks: [{ kind: "push", at: "r_forearm@0.85", dir: "caudal", label: "" }], text: "Flexiona poco a poco el codo manteniendo esas fuerzas: hacia 20-30° aparece la aprensión (la cabeza radial se subluxa)…" },
-            { to: { r_elbow: { flex: 60 } }, by: "examiner", dur: 1.2, hold: 1.0, painEnd: true, marks: [{ kind: "push", at: "r_forearm@0.85", dir: "caudal", label: "" }], text: "…y pasados unos 40° se reduce con un resalte que se nota con la mano." },
+            { to: { r_elbow: { flex: 50 } }, by: "examiner", dur: 1.2, hold: 1.0, painEnd: true, marks: [{ kind: "push", at: "r_forearm@0.85", dir: "caudal", label: "" }], text: "…y pasados unos 40° se reduce con un resalte que se nota con la mano." },
           ],
         },
         text: {
@@ -519,6 +519,28 @@ export const codoTests: SpecialTest[] = [
         arrows: [{ at: "shoulder", dir: "cranial", kind: "move", label: "empujar" }],
         pain: ["r_elbow"],
         caption: "Levantarse de la silla empujando con los antebrazos supinados.",
+        prop: "armrests",
+        side: "both",
+        script: {
+          start: { r_shoulder: { flex: -50, abd: 12, rot: 0 }, l_shoulder: { flex: -50, abd: 12, rot: 0 }, r_elbow: { flex: 90, pron: -80 }, l_elbow: { flex: 90, pron: -80 }, r_wrist: { flex: -75 }, l_wrist: { flex: -75 } },
+          steps: [
+            {
+              to: { r_shoulder: { flex: -16 }, l_shoulder: { flex: -16 }, r_elbow: { flex: 20 }, l_elbow: { flex: 20 }, r_wrist: { flex: -80 }, l_wrist: { flex: -80 } },
+              by: "patient",
+              dur: 2.4,
+              hold: 1.4,
+              pain: true,
+              path: false,
+              label: "Se levanta con los brazos",
+              text: "Pide que se levante empujando solo con los brazos. Mira si aparece aprensión o si no quiere extender del todo los codos.",
+            },
+          ],
+        },
+        text: {
+          setup: "Paciente sentado con los codos a 90°, los antebrazos en supinación y las manos en los reposabrazos.",
+          look: "Positivo si hay aprensión, dolor lateral o rechazo a extender el codo bajo carga.",
+        },
+        supuestos: ["No se dibuja la silla: el paciente se apoya en dos reposabrazos sobre la camilla.", "Los codos acaban a 20° de flexión (la fuente no da grados)."],
       },
     ],
     related: ["cod-pivot-shift-lateral"],
@@ -775,7 +797,7 @@ export const codoTests: SpecialTest[] = [
         side: "r",
         script: {
           start: { r_shoulder: { flex: 90, abd: 0 }, l_shoulder: { flex: 90, abd: 0 }, r_elbow: { flex: 40, pron: -80 }, l_elbow: { flex: 40, pron: -80 } },
-          steps: [{ to: { r_elbow: { flex: 12 }, l_elbow: { flex: 0 } }, by: "patient", dur: 1.6, hold: 1.4, pain: true, text: "Pide que extienda a la vez los dos codos todo lo que pueda y compara." }],
+          steps: [{ to: { r_elbow: { flex: 12 }, l_elbow: { flex: 0 } }, by: "patient", dur: 1.6, hold: 1.4, pain: true, label: "Estira los dos codos", text: "Pide que extienda a la vez los dos codos todo lo que pueda y compara." }],
         },
         text: {
           setup: "Paciente sentado con los dos hombros a 90° de flexión y los antebrazos en supinación.",

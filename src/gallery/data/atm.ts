@@ -49,7 +49,7 @@ export const atmTests: SpecialTest[] = [
           start: { jaw: { flex: 0 } },
           steps: [
             { to: { jaw: { flex: 30 } }, by: "patient", dur: 1.6, hold: 1.0, pain: true, text: "Pide que abra la boca al máximo y mide la distancia entre los incisivos; mira si la mandíbula se desvía." },
-            { to: { jaw: { flex: 33 } }, dur: 0.8, hold: 1.4, label: "Apertura asistida", text: "Apertura asistida: con el pulgar y el índice en tijera sobre los incisivos, ábrela un poco más, nota el tope final y vuelve a medir." },
+            { to: { jaw: { flex: 33 } }, by: "examiner", dur: 0.8, hold: 1.4, label: "Apertura asistida", text: "Apertura asistida: con el pulgar y el índice en tijera sobre los incisivos, ábrela un poco más, nota el tope final y vuelve a medir." },
           ],
         },
         text: {
@@ -151,6 +151,7 @@ export const atmTests: SpecialTest[] = [
           setup: "Paciente sentado. El examinador, delante, coloca un depresor lingual (o un rollo de algodón) entre los molares de un lado.",
           look: "Dolor en la ATM del lado contrario al depresor (la articulación cargada): origen articular. Dolor del mismo lado o en los músculos que cierran: origen muscular.",
         },
+        supuestos: ["Se marca el dolor del mismo lado que el depresor (la lectura muscular); la articular sería en el lado contrario."],
       },
     ],
     related: ["atm-palpacion", "atm-isometrico"],

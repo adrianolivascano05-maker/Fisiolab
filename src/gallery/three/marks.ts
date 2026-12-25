@@ -101,12 +101,13 @@ function track(joint: BodyKey, lm: (p: Pose3) => Vector3, poses: Pose3[], floor 
   });
 }
 
-/** Flecha curva por unos puntos: tubo, punta y contorno. */
-function curved(pts: Vector3[], color: string, radius: number, stop = false): { group: Group; mats: MeshStandardMaterial[]; geos: BufferGeometry[] } {
+/** Flecha curva por unos puntos: tubo, punta y contorno. `k`: tamaño (en los primeros planos de la cara, menos de la mitad). */
+function curved(pts: Vector3[], color: string, k: number, stop = false): { group: Group; mats: MeshStandardMaterial[]; geos: BufferGeometry[] } {
   const group = new Group();
   const m = mat(color);
   const o = mat(MARK_COLORS.outline, BackSide);
-  const head = 6;
+  const head = 6 * k;
+  const radius = 1.1 * k;
   // El tubo acaba donde empieza la punta.
   let acc = 0;
   const total = len(pts);
@@ -127,13 +128,13 @@ function curved(pts: Vector3[], color: string, radius: number, stop = false): { 
   if (body.length >= 2 && len(body) > 0.5) {
     const curve = new CatmullRomCurve3(body);
     const g = new TubeGeometry(curve, Math.max(8, body.length * 3), radius, 10, false);
-    const go = new TubeGeometry(curve, Math.max(8, body.length * 3), radius + 0.75, 10, false);
+    const go = new TubeGeometry(curve, Math.max(8, body.length * 3), radius + 0.75 * k, 10, false);
     group.add(new Mesh(g, m), new Mesh(go, o));
     geos.push(g, go);
   }
   const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), dir);
   const cone = new ConeGeometry(radius * 2.8, head, 18);
-  const coneO = new ConeGeometry(radius * 2.8 + 0.8, head + 1.4, 18);
+  const coneO = new ConeGeometry(radius * 2.8 + 0.8 * k, head + 1.4 * k, 18);
   const c = new Mesh(cone, m);
   const co = new Mesh(coneO, o);
   for (const x of [c, co]) {
@@ -159,16 +160,16 @@ function curved(pts: Vector3[], color: string, radius: number, stop = false): { 
 }
 
 /** Flecha recta (empuja o resiste) que se recoloca en cada instante. */
-function straight(color: string, stop: boolean): { group: Group; mats: MeshStandardMaterial[]; geos: BufferGeometry[]; set: (tail: Vector3, tip: Vector3) => void } {
+function straight(color: string, stop: boolean, k: number): { group: Group; mats: MeshStandardMaterial[]; geos: BufferGeometry[]; set: (tail: Vector3, tip: Vector3) => void } {
   const group = new Group();
   const m = mat(color);
   const o = mat(MARK_COLORS.outline, BackSide);
-  const shaft = new CylinderGeometry(0.85, 0.85, 1, 12);
-  const shaftO = new CylinderGeometry(1.4, 1.4, 1, 12);
-  const head = new ConeGeometry(2.6, 6, 18);
-  const headO = new ConeGeometry(3.2, 7.2, 18);
-  const bar = new BoxGeometry(7, 1.2, 7);
-  const barO = new BoxGeometry(8, 2.2, 8);
+  const shaft = new CylinderGeometry(0.85 * k, 0.85 * k, 1, 12);
+  const shaftO = new CylinderGeometry(1.4 * k, 1.4 * k, 1, 12);
+  const head = new ConeGeometry(2.6 * k, 6 * k, 18);
+  const headO = new ConeGeometry(3.2 * k, 7.2 * k, 18);
+  const bar = new BoxGeometry(7 * k, 1.2 * k, 7 * k);
+  const barO = new BoxGeometry(8 * k, 2.2 * k, 8 * k);
   const parts = [new Mesh(shaft, m), new Mesh(shaftO, o), new Mesh(head, m), new Mesh(headO, o), ...(stop ? [new Mesh(bar, m), new Mesh(barO, o)] : [])];
   group.add(...parts);
   const set = (tail: Vector3, tip: Vector3) => {
@@ -176,15 +177,15 @@ function straight(color: string, stop: boolean): { group: Group; mats: MeshStand
     const L = d.length();
     d.normalize();
     const q = new Quaternion().setFromUnitVectors(new Vector3(0, 1, 0), d);
-    const shaftEnd = tip.clone().addScaledVector(d, -6);
+    const shaftEnd = tip.clone().addScaledVector(d, -6 * k);
     const sl = Math.max(0.5, tail.distanceTo(shaftEnd));
     for (const p of parts) p.quaternion.copy(q);
     for (const p of parts.slice(0, 2)) {
       p.scale.set(1, sl, 1);
       p.position.copy(tail).lerp(shaftEnd, 0.5);
     }
-    for (const p of parts.slice(2, 4)) p.position.copy(tip).addScaledVector(d, -3);
-    for (const p of parts.slice(4)) p.position.copy(tip).addScaledVector(d, 0.6);
+    for (const p of parts.slice(2, 4)) p.position.copy(tip).addScaledVector(d, -3 * k);
+    for (const p of parts.slice(4)) p.position.copy(tip).addScaledVector(d, 0.6 * k);
     void L;
   };
   return { group, mats: [m, o], geos: [shaft, shaftO, head, headO, bar, barO], set };
@@ -233,7 +234,7 @@ function mainChange(keys: Key[], i: number, joint: BodyKey): { dof: Dof; sign: n
 }
 
 /** Las marcas de cada paso de una figura con guion (y las de toda la maniobra, en el índice −1). */
-export function buildMarks(spec: FigureSpec, L: Layout): { steps: BuiltMark[][]; always: BuiltMark[]; geos: BufferGeometry[] } {
+export function buildMarks(spec: FigureSpec, L: Layout, size = 1): { steps: BuiltMark[][]; always: BuiltMark[]; geos: BufferGeometry[] } {
   const script = spec.script!;
   const keys = keysOf(spec);
   const S = keys.length - 1;
@@ -261,7 +262,7 @@ export function buildMarks(spec: FigureSpec, L: Layout): { steps: BuiltMark[][];
       const label = stepLabel(spec, keys, i);
       tracks.slice(0, 2).forEach(({ k, pts }, n) => {
         if (len(pts) < 3) return;
-        const c = curved(pts, MARK_COLORS.path, 1.1);
+        const c = curved(pts, MARK_COLORS.path, size);
         geos.push(...c.geos);
         const mc = mainChange(keys, i, k);
         // (Si el paso mueve varias cosas a la vez, el punto se mueve por todas: se comprueba con todas.)
@@ -277,14 +278,14 @@ export function buildMarks(spec: FigureSpec, L: Layout): { steps: BuiltMark[][];
       const grow = (sb?.cm ?? 0) > (sa?.cm ?? 0);
       const dir = grow ? ref.dir : OPPOSITE[ref.dir];
       // (Por la cara que mire a la cámara: la de fuera o la de dentro, la de delante o la de detrás.)
-      const mk = markOf(L, { kind: "slide", at: `${ref.seg}@0.12`, face: ref.dir === "anterior" || ref.dir === "posterior" ? "lateral" : "anterior", dir, label: shiftLabel(ref.seg, dir) }, (i + 1) / S, geos, true);
+      const mk = markOf(L, { kind: "slide", at: `${ref.seg}@0.12`, face: ref.dir === "anterior" || ref.dir === "posterior" ? "lateral" : "anterior", dir, label: shiftLabel(ref.seg, dir) }, (i + 1) / S, geos, size, true);
       mk.kind = "path";
       out.push(mk);
     }
-    for (const mk of st.marks ?? []) out.push(markOf(L, mk, (i + 1) / S, geos));
+    for (const mk of st.marks ?? []) out.push(markOf(L, mk, (i + 1) / S, geos, size));
     steps.push(out);
   });
-  const always = (spec.marks ?? []).map((mk) => markOf(L, mk, 0, geos));
+  const always = (spec.marks ?? []).map((mk) => markOf(L, mk, 0, geos, size));
   return { steps, always, geos };
 }
 
@@ -294,18 +295,18 @@ const DIR_NAME: Record<Direction, string> = { anterior: "hacia delante", posteri
 const shiftLabel = (seg: string, dir: Direction) => `${SEG_NAME[seg.slice(2)] ?? seg} ${DIR_NAME[dir]}`;
 
 /** Una marca de empuje, tirón, barrido o resistencia. `u`: momento de la maniobra en el que se dibuja (para las curvas). */
-function markOf(L: Layout, mk: Mark, u: number, geos: BufferGeometry[], faceToCam = false): BuiltMark {
+function markOf(L: Layout, mk: Mark, u: number, geos: BufferGeometry[], size: number, faceToCam = false): BuiltMark {
   const color = mk.kind === "push" || mk.kind === "pull" ? MARK_COLORS.push : mk.kind === "slide" ? MARK_COLORS.path : MARK_COLORS.resist;
   const label = mk.label ?? (mk.kind === "push" ? "El examinador empuja" : mk.kind === "pull" ? "El examinador tira" : mk.kind === "slide" ? "Desliza la mano" : "El paciente empuja; el examinador resiste");
   if ("joint" in mk) {
     // Isométrico de una articulación: el recorrido que haría si se le dejara (25°), con tope.
     const poses = Array.from({ length: 13 }, (_, j) => patientPose(L, u, 0, (A) => bump(A, mk.joint, mk.dof, (mk.sign * 25 * j) / 12)));
     const pts = bestTrack(mk.joint, poses, mk.dof);
-    const c = curved(pts, color, 1.1, true);
+    const c = curved(pts, color, size, true);
     geos.push(...c.geos);
     return { kind: "resist", group: c.group, mats: c.mats, label, labelAt: beside(pts, center(poses[0]!, mk.joint)), keep: [pts[pts.length - 1]!, pts[Math.floor(pts.length / 2)]!], path: { pts, joint: mk.joint, dof: mk.dof, sign: mk.sign, virtual: true } };
   }
-  const a = straight(color, mk.kind === "resist");
+  const a = straight(color, mk.kind === "resist", size);
   const face = mk.kind === "slide" ? mk.face : null;
   geos.push(...a.geos);
   const built: BuiltMark = { kind: mk.kind, group: a.group, mats: a.mats, label, labelAt: new Vector3() };
@@ -317,7 +318,7 @@ function markOf(L: Layout, mk: Mark, u: number, geos: BufferGeometry[], faceToCa
     const info = anchorInfo(pat, mk.at);
     if (!info) return;
     const d = anatDir(pat, mk.dir, mk.at, info);
-    const Lr = 15;
+    const Lr = 15 * size;
     let tip: Vector3;
     let tail: Vector3;
     // A lo largo del miembro (vaciar el receso, la rótula hacia abajo): por encima de la piel de la cara que
@@ -336,7 +337,7 @@ function markOf(L: Layout, mk: Mark, u: number, geos: BufferGeometry[], faceToCa
         tail = tip.clone().addScaledVector(d, -Lr);
       } else {
         tail = at;
-        tip = tail.clone().addScaledVector(d, Lr - 3);
+        tip = tail.clone().addScaledVector(d, Lr - 3 * size);
       }
     } else if (mk.kind === "push") {
       // Llega desde fuera hasta la piel, en el sentido de la fuerza.
@@ -350,7 +351,7 @@ function markOf(L: Layout, mk: Mark, u: number, geos: BufferGeometry[], faceToCa
     } else {
       // Sale de la piel hacia donde empuja el paciente y choca con un tope.
       tail = info.p.clone().addScaledVector(d, surfaceRadius(info, d) + 1.5);
-      tip = tail.clone().addScaledVector(d, Lr - 3);
+      tip = tail.clone().addScaledVector(d, Lr - 3 * size);
     }
     // A un lado si una mano está justo ahí (empuja a un lado, resiste al otro, para que no se pisen).
     if (contactsAt.some((c) => c.distanceTo(tip) < 7 || c.distanceTo(tail) < 7)) {

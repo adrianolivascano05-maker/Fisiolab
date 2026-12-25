@@ -1,0 +1,137 @@
+<!doctype html>
+<!-- Mide sobre la piel de verdad del maniquí si algo se atraviesa (cm) y lo que cuesta dibujar. Ver gallery3d-touch.mjs. -->
+<meta charset="utf-8" />
+<body>
+<div id="h" style="width:400px;height:300px;position:relative"></div>
+<script type="module">
+  import { Vector3 } from "/node_modules/.vite/deps/three.js";
+  import { tests } from "/src/gallery/data/index.ts";
+  import { Stage } from "/src/gallery/three/stage.ts";
+  import { loadMannequin } from "/src/gallery/three/mannequin.ts";
+  import { setFine } from "/src/gallery/three/examiner.ts";
+  import { closing, holdOn } from "/src/gallery/three/grip.ts";
+  import { skinOf } from "/src/gallery/three/skin.ts";
+  const host = document.getElementById("h");
+  await loadMannequin();
+  // Con ?piel, las manos se apoyan en la piel de verdad (como en los vídeos).
+  if (location.search.includes("piel")) setFine({ skin: skinOf(), hold: holdOn, closing });
+  window.ids = tests.filter((x) => x.figures.length).map((x) => x.id);
+  const C = 2;
+  const key = (x, y, z) => ((x + 512) << 20) | ((y + 512) << 10) | (z + 512);
+  /** Vértices colocados, normales y a qué parte pertenece cada uno. */
+  function posed(person) {
+    const m = person.group.children[0];
+    const g = m.geometry;
+    const bones = person.meta.bones;
+    const n = g.attributes.position.count;
+    const P = new Float32Array(n * 3);
+    const N = new Float32Array(n * 3);
+    m.skeleton.update();
+    const v = new Vector3();
+    for (let i = 0; i < n; i++) {
+      v.fromBufferAttribute(g.attributes.position, i);
+      m.applyBoneTransform(i, v);
+      v.toArray(P, i * 3);
+    }
+    const ix = g.index.array;
+    const a = new Vector3(), b = new Vector3(), c = new Vector3();
+    for (let t = 0; t < ix.length; t += 3) {
+      a.fromArray(P, ix[t] * 3); b.fromArray(P, ix[t + 1] * 3); c.fromArray(P, ix[t + 2] * 3);
+      b.sub(a); c.sub(a); b.cross(c);
+      for (let k = 0; k < 3; k++) { N[ix[t + k] * 3] += b.x; N[ix[t + k] * 3 + 1] += b.y; N[ix[t + k] * 3 + 2] += b.z; }
+    }
+    for (let i = 0; i < n; i++) { const l = Math.hypot(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]) || 1; for (let k = 0; k < 3; k++) N[i * 3 + k] /= l; }
+    if (!person.partOf) {
+      const si = g.attributes.skinIndex.array, sw = g.attributes.skinWeight.array;
+      person.partOf = Array.from({ length: n }, (_, i) => {
+        let best = 0;
+        for (let k = 1; k < 4; k++) if (sw[i * 4 + k] > sw[i * 4 + best]) best = k;
+        const b = bones[si[i * 4 + best]];
+        return b.startsWith("sp") ? "tronco" : b === "hd" || b === "jw" ? "cabeza" : b === "nk" ? "cuello" : b[0] + "_" + ({ c: "hombro", s: b[3] === "c" ? "hombro" : "pierna", u: "brazo", f: b[3] === "a" ? "antebrazo" : b[3] === "t" ? "pie" : "mano", h: "mano", t: "muslo" })[b[2]];
+      });
+    }
+    return { P, N, part: person.partOf };
+  }
+  function grid(m, ok) {
+    const G = new Map();
+    for (let i = 0; i < m.P.length / 3; i++) {
+      if (ok && !ok(m.part[i])) continue;
+      const k = key(Math.floor(m.P[i * 3] / C), Math.floor(m.P[i * 3 + 1] / C), Math.floor(m.P[i * 3 + 2] / C));
+      const l = G.get(k);
+      if (l) l.push(i); else G.set(k, [i]);
+    }
+    return G;
+  }
+  /** Distancia con signo a la piel (negativa, dentro) y parte más cercana. */
+  function near(m, G, x, y, z, R = 3) {
+    const cx = Math.floor(x / C), cy = Math.floor(y / C), cz = Math.floor(z / C);
+    let bd = 1e9, bi = -1;
+    if (R > 1) { const h = near(m, G, x, y, z, R - 1); if (h && h.r < (R - 1) * C) return h; }
+    for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) for (let k = -R; k <= R; k++) {
+      const l = G.get(key(cx + i, cy + j, cz + k));
+      if (l) for (const q of l) { const d = (m.P[q * 3] - x) ** 2 + (m.P[q * 3 + 1] - y) ** 2 + (m.P[q * 3 + 2] - z) ** 2; if (d < bd) { bd = d; bi = q; } }
+    }
+    if (bi < 0) return null;
+    const s = (x - m.P[bi * 3]) * m.N[bi * 3] + (y - m.P[bi * 3 + 1]) * m.N[bi * 3 + 1] + (z - m.P[bi * 3 + 2]) * m.N[bi * 3 + 2];
+    return { d: s, part: m.part[bi], r: Math.sqrt(bd) };
+  }
+  function pen(A, B, okA, okB, tag, out) {
+    const G = grid(B, okB);
+    const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9];
+    for (let i = 0; i < B.P.length; i++) { lo[i % 3] = Math.min(lo[i % 3], B.P[i]); hi[i % 3] = Math.max(hi[i % 3], B.P[i]); }
+    for (let i = 0; i < A.P.length / 3; i += 2) {
+      if (okA && !okA(A.part[i])) continue;
+      if ([0, 1, 2].some((k) => A.P[i * 3 + k] < lo[k] || A.P[i * 3 + k] > hi[k])) continue;
+      const h = near(B, G, A.P[i * 3], A.P[i * 3 + 1], A.P[i * 3 + 2]);
+      if (!h || h.d > -0.3) continue;
+      const k = `${tag}:${A.part[i]}>${h.part}`;
+      out[k] = Math.max(out[k] ?? 0, +(-h.d).toFixed(2));
+    }
+  }
+  window.touch = (id, ts = [0, 0.25, 0.5, 0.75], natural = true) => {
+    const x = tests.find((q) => q.id === id);
+    return x.figures.map((f, n) => {
+      const st = new Stage(host, f, id, { style: "mannequin", natural });
+      const out = {};
+      for (const t of ts) {
+        st.pose(st.clock.at(t), t * st.clock.duration);
+        const p = posed(st.patient);
+        const e = st.examiner && posed(st.examiner);
+        const pre = { ...out };
+        if (e) {
+          pen(e, p, null, null, "fisio>pac", out);
+          const hand = (q) => /mano|antebrazo/.test(q);
+          pen(e, e, hand, (q) => /cabeza|cuello|tronco|muslo|pierna/.test(q), "fisio>fisio", out);
+        }
+        if (location.search.includes("cuando")) for (const k in out) if (out[k] !== pre[k]) (out.__t ??= {})[k] = t;
+        const T = st.table;
+        if (T) for (const [w, m] of [["pac", p], ["fisio", e]]) if (m) for (let i = 0; i < m.P.length / 3; i++) {
+          const [a, b, c] = [m.P[i * 3], m.P[i * 3 + 1], m.P[i * 3 + 2]];
+          const d = Math.min(T.top - b, b - T.top + 9, a - T.x0, T.x1 - a, c - T.z0, T.z1 - c);
+          if (d > 0.3) { const k = `${w}>camilla:${m.part[i]}`; out[k] = Math.max(out[k] ?? 0, +d.toFixed(2)); }
+        }
+        // Hueco de las manos que tocan: la yema más cercana de cada mano.
+        if (e && t === 0.5) {
+          const G = grid(p);
+          for (const s of ["r", "l"]) { let m = 9; for (let i = 0; i < e.P.length / 3; i++) if (e.part[i] === s + "_mano") { const h = near(p, G, e.P[i * 3], e.P[i * 3 + 1], e.P[i * 3 + 2], 2); if (h && h.r < m) m = h.r; } out["hueco_" + s] = +m.toFixed(2); }
+        }
+      }
+      st.dispose();
+      return [id + (x.figures.length > 1 ? "#" + n : ""), out];
+    });
+  };
+  window.cost = (id, style) => {
+    const f = tests.find((q) => q.id === id).figures[0];
+    const a = performance.now();
+    const st = new Stage(host, f, id, { style });
+    const b = performance.now();
+    st.render(0.3);
+    let cpu = performance.now();
+    for (let i = 0; i < 60; i++) st.pose(st.clock.at(i / 60), i / 10);
+    cpu = (performance.now() - cpu) / 60;
+    const r = { montar: Math.round(b - a), cpuPorFotograma: +cpu.toFixed(2), triangulos: st.renderer.info.render.triangles, llamadas: st.renderer.info.render.calls };
+    st.dispose();
+    return r;
+  };
+  window.done = 1;
+</script>

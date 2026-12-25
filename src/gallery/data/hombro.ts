@@ -799,7 +799,7 @@ export const hombroTests: SpecialTest[] = [
         posture: "supine",
         joints: { r_shoulder: 90, r_elbow: 90 },
         hands: ["r_wrist", "r_elbow"],
-        grips: [{ kind: "grasp", face: "anterior" }, { kind: "grasp", face: "posterior" }],
+        grips: [{ kind: "grasp", face: "anterior", stick: true }, { kind: "grasp", face: "posterior", stick: true }],
         arrows: [{ at: "r_forearm@0.8", rotate: "ccw", label: "RE" }],
         pain: ["r_shoulder"],
         caption: "Supino, 90° de abducción: rotación externa progresiva",
@@ -844,7 +844,7 @@ export const hombroTests: SpecialTest[] = [
         posture: "supine",
         joints: { r_shoulder: 90, r_elbow: 90 },
         hands: ["r_wrist", "r_shoulder"],
-        grips: [{ kind: "grasp", face: "anterior" }, { kind: "press", face: "anterior" }],
+        grips: [{ kind: "grasp", face: "anterior", stick: true }, { kind: "press", face: "anterior" }],
         arrows: [
           { at: "r_shoulder", dir: "posterior", label: "posterior" },
           { at: "r_forearm@0.8", rotate: "ccw", label: "RE" },
@@ -1034,7 +1034,7 @@ export const hombroTests: SpecialTest[] = [
         joints: { r_shoulder: 90 },
         to: { r_shoulder: 135 },
         hands: ["r_elbow", "r_upperarm@0.3"],
-        grips: [{ kind: "grasp", face: "posterior" }, { kind: "press", face: "cranial" }],
+        grips: [{ kind: "grasp", face: "posterior", stick: true }, { kind: "press", face: "cranial" }],
         arrows: [
           { at: "r_elbow", dir: "posterior", label: "carga axial" },
           { at: "r_upperarm@0.3", dir: "caudal", label: "abajo-atrás" },
@@ -1197,7 +1197,7 @@ export const hombroTests: SpecialTest[] = [
         joints: { r_shoulder: 160, r_elbow: 90 },
         pose3d: { r_shoulder: { abd: 160 }, r_elbow: { flex: 90 } },
         hands: ["r_elbow", "r_wrist"],
-        grips: [{ kind: "grasp", face: "cranial" }, { kind: "grasp", face: "anterior" }],
+        grips: [{ kind: "grasp", face: "cranial" }, { kind: "grasp", face: "anterior", stick: true }],
         arrows: [
           { at: "r_elbow", dir: "caudal", label: "carga axial" },
           { at: "r_forearm@0.7", rotate: "cw", label: "RI/RE" },
@@ -1248,7 +1248,7 @@ export const hombroTests: SpecialTest[] = [
         posture: "supine",
         joints: { r_shoulder: 90, r_elbow: 90 },
         hands: ["r_elbow", "r_wrist"],
-        grips: [{ kind: "press", face: "lateral" }, { kind: "grasp", face: "anterior" }],
+        grips: [{ kind: "press", face: "lateral" }, { kind: "grasp", face: "anterior", stick: true }],
         arrows: [
           { at: "r_elbow", dir: "medial", label: "compresión" },
           { at: "r_forearm@0.6", rotate: "cw", label: "rotación" },
@@ -1590,7 +1590,7 @@ export const hombroTests: SpecialTest[] = [
     figures: [
       {
         view: "front",
-        posture: "standing",
+        posture: "sitting",
         joints: { r_elbow: 30, l_elbow: 90 },
         hands: ["r_wrist", "r_elbow"],
         grips: [{ kind: "grasp", face: "anterior" }, { kind: "press", face: "lateral" }],
@@ -1603,7 +1603,7 @@ export const hombroTests: SpecialTest[] = [
           steps: [{ to: { r_shoulder: { rot: -25 } }, by: "examiner", dur: 1.8, hold: 1.2, pain: true, text: "Con el codo pegado al costado, lleva el hombro a rotación externa pasiva: se para pronto, con un tope firme y doloroso.", label: "RE 25°" }],
         },
         text: {
-          setup: "Paciente de pie con el codo derecho a 90° pegado al costado. El examinador sujeta el codo y la muñeca.",
+          setup: "Paciente sentado con el codo derecho a 90° pegado al costado. El examinador sujeta el codo y la muñeca.",
           look: "Positivo si la rotación externa pasiva está muy reducida (a menudo menos de la mitad que en el lado sano), igual en activo que en pasivo, y también se limitan la abducción y la rotación interna.",
         },
         supuestos: ["Se enseña un positivo: 25° de rotación externa (en un hombro sano, unos 60° o más)."],
@@ -1702,7 +1702,7 @@ export const hombroTests: SpecialTest[] = [
           setup: "Paciente sentado con los dos hombros a 90° de abducción y rotación externa y los codos a 90°, con los hombros un poco hacia atrás.",
           look: "Positivo si reproduce sus síntomas (hormigueo, pesadez, dolor, fatiga) o no completa los 3 minutos. Observa el color de las manos.",
         },
-        supuestos: ["Los dedos del maniquí no se abren ni se cierran: va en el texto."],
+        supuestos: ["Los brazos van en el plano del tronco: no se dibujan los hombros un poco hacia atrás.", "Los dedos del maniquí no se abren ni se cierran: va en el texto."],
       },
     ],
     related: ["hom-adson", "hom-wright"],
@@ -1826,7 +1826,7 @@ export const hombroTests: SpecialTest[] = [
         posture: "sitting",
         joints: { r_shoulder: 90, r_elbow: 90 },
         hands: ["r_elbow", "r_wrist"],
-        grips: [{ kind: "grasp", face: "caudal" }, { kind: "grasp", face: "posterior" }],
+        grips: [{ kind: "grasp", face: "caudal" }, { kind: "grasp", face: "posterior", stick: true }],
         arrows: [{ at: "r_wrist", dir: "caudal", kind: "move", label: "cae a RI" }],
         caption: "Brazo a 90° en rotación externa: al soltar la muñeca, el antebrazo cae hacia delante",
         side: "r",

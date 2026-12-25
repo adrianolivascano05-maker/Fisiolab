@@ -1,12 +1,13 @@
 // Rehace la tabla de cámaras de la galería 3D (src/gallery/three/cameras.json).
 // Uso: con el servidor de desarrollo en marcha (npx vite --port 5199), node scripts/gallery3d-cameras.mjs [ids,separados,por,comas]
+// Si Playwright no encuentra su navegador, CHROMIUM=ruta del ejecutable.
 // Con ids, solo rehace las cámaras de esos tests y conserva las demás (y quita las de figuras que ya no existen).
 import { createRequire } from "node:module";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 const require = createRequire(import.meta.url);
 const { chromium } = require("playwright");
 const ids = process.argv[2] ?? "";
-const b = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const b = await chromium.launch({ ...(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {}), args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
 const p = await b.newPage({ viewport: { width: 1500, height: 900 } });
 p.on("pageerror", (e) => console.log("pageerror:", e.message));
 // Mismo tamaño y proporción (4:3) que en la app.

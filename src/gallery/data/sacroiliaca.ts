@@ -140,14 +140,14 @@ export const sacroiliacaTests: SpecialTest[] = [
         caption: "Cadera a 90°: empuje a lo largo del fémur hacia la camilla",
         side: "r",
         script: {
-          start: { r_hip: { flex: 90, abd: 0 }, r_knee: { flex: 90 } },
-          steps: [{ by: "examiner", dur: 0.8, hold: 1.6, path: false, pain: true, marks: [{ kind: "push", at: "r_knee", dir: "posterior", label: "Empuje a lo largo del fémur" }], text: "Con una mano bajo el sacro, empuja la rodilla a lo largo del fémur hacia la camilla." }],
+          start: { r_hip: { flex: 90, abd: -10 }, r_knee: { flex: 90 } },
+          steps: [{ by: "examiner", dur: 0.8, hold: 1.6, path: false, pain: true, marks: [{ kind: "push", at: "r_knee", dir: "posterior", label: "Empuje a lo largo del fémur" }], text: "Con una mano bajo el sacro, y la cadera a 90° en ligera aducción, empuja la rodilla a lo largo del fémur hacia la camilla." }],
         },
         text: {
           setup: "Paciente en supino con la cadera y la rodilla derechas a 90°. El examinador, del mismo lado, con una mano bajo el sacro y otra sobre la rodilla.",
           look: "Positivo si reproduce su dolor habitual en la región sacroilíaca o glútea posterior del lado explorado.",
         },
-        supuestos: ["La mano bajo el sacro no se dibuja."],
+        supuestos: ["Aducción de 10° (la fuente dice «ligera»).", "La mano bajo el sacro no se dibuja."],
       },
     ],
     related: ["sac-cluster-laslett", "sac-p4"],
@@ -234,7 +234,7 @@ export const sacroiliacaTests: SpecialTest[] = [
         side: "r",
         script: {
           start: { l_hip: { flex: 120 }, l_knee: { flex: 120 }, r_hip: { flex: -10 } },
-          steps: [{ to: { r_hip: { flex: -30 } }, by: "examiner", dur: 1.6, hold: 1.2, pain: true, marks: [{ kind: "push", at: "r_thigh@0.85", dir: "posterior", label: "Extensión fuera de la camilla" }, { kind: "push", at: "l_knee", dir: "posterior", label: "Flexión máxima" }], text: "Con la otra cadera en flexión máxima, lleva la pierna que cuelga a extensión." }],
+          steps: [{ to: { r_hip: { flex: -30 } }, by: "examiner", dur: 1.6, hold: 1.2, pain: true, marks: [{ kind: "push", at: "r_thigh@0.85", dir: "posterior", label: "Extensión fuera de la camilla" }, { kind: "push", at: "l_knee", dir: "cranial", label: "Flexión máxima" }], text: "Con la otra cadera en flexión máxima, lleva la pierna que cuelga a extensión." }],
         },
         text: {
           setup: "Paciente en supino al borde de la camilla, con la pierna derecha colgando fuera y la izquierda abrazada en flexión máxima. El examinador, a ese lado.",
@@ -339,14 +339,14 @@ export const sacroiliacaTests: SpecialTest[] = [
         caption: "Ejemplo: empuje del muslo, uno de los cuatro tests del cluster",
         side: "r",
         script: {
-          start: { r_hip: { flex: 90, abd: 0 }, r_knee: { flex: 90 } },
+          start: { r_hip: { flex: 90, abd: -10 }, r_knee: { flex: 90 } },
           steps: [{ by: "examiner", dur: 0.8, hold: 1.6, path: false, pain: true, marks: [{ kind: "push", at: "r_knee", dir: "posterior", label: "Empuje a lo largo del fémur" }], text: "Ejemplo: empuje del muslo, uno de los cuatro tests del cluster." }],
         },
         text: {
           setup: "Se hacen en orden los tests de provocación: distracción y empuje del muslo, y si hace falta compresión y empuje sacro. Aquí, empuje del muslo.",
           look: "Positivo con dos o más de los cuatro tests (o tres o más de seis si se añade Gaenslen a los dos lados).",
         },
-        supuestos: ["Solo se dibuja uno de los tests (empuje del muslo)."],
+        supuestos: ["Aducción de 10° (la fuente dice «ligera»).", "Solo se dibuja uno de los tests (empuje del muslo)."],
       },
     ],
     related: ["sac-distraccion", "sac-empuje-muslo", "sac-compresion", "sac-empuje-sacro", "sac-gaenslen"],

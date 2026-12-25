@@ -1,3 +1,4 @@
+import { marcha } from "./marcha";
 import type { SpecialTest } from "../types";
 
 const DEVILLE_2000 =
@@ -63,7 +64,7 @@ export const lumbarTests: SpecialTest[] = [
         posture: "supine",
         to: { r_hip: 70 },
         hands: ["r_shank@0.95", "r_knee"],
-        grips: [{ kind: "press", face: "posterior" }, { kind: "press", face: "anterior" }],
+        grips: [{ kind: "grasp", face: "posterior" }, { kind: "press", face: "anterior" }],
         arrows: [{ at: "r_shank@0.9", dir: "anterior", kind: "move", label: "flexión" }],
         pain: ["lumbar", "r_shank@0.5"],
         caption: "Elevación pasiva de la pierna con la rodilla extendida",
@@ -73,14 +74,15 @@ export const lumbarTests: SpecialTest[] = [
           steps: [
             { to: { r_hip: { flex: 35 } }, by: "examiner", dur: 1.6, text: "Eleva pasivamente la pierna con la rodilla extendida…" },
             { to: { r_hip: { flex: 60 } }, by: "examiner", dur: 1.4, hold: 0.6, pain: true, text: "…entre 30° y 70° aparece el dolor irradiado por debajo de la rodilla." },
-            { to: { r_ankle: { flex: 15 } }, by: "examiner", dur: 0.9, hold: 1.0, text: "Sensibilización: la flexión dorsal del tobillo lo aumenta." },
+            { to: { r_hip: { flex: 50 } }, by: "examiner", dur: 0.8, hold: 0.3, painEnd: true, text: "Baja unos grados, hasta que ceda…" },
+            { to: { r_ankle: { flex: 15 } }, by: "examiner", dur: 0.9, hold: 1.0, pain: true, text: "…y añade flexión dorsal del tobillo: comprueba si el dolor vuelve." },
           ],
         },
         text: {
           setup: "Paciente en supino, sin almohada y con las piernas extendidas. El examinador, del lado que explora, sujeta el talón y apoya la otra mano sobre la rodilla para mantenerla extendida.",
           look: "Positivo si reproduce el dolor irradiado por la pierna (por debajo de la rodilla), típicamente entre 30° y 70°, y aumenta con la sensibilización.",
         },
-        supuestos: ["Se enseña un positivo: el dolor aparece a 60°.", "Flexión dorsal de 15° para sensibilizar."],
+        supuestos: ["Se enseña un positivo: el dolor aparece a 60° y cede a 50°.", "Flexión dorsal de 15° para sensibilizar."],
       },
     ],
     related: ["lum-slr-cruzado", "lum-slump", "lum-bragard"],
@@ -126,7 +128,7 @@ export const lumbarTests: SpecialTest[] = [
         posture: "supine",
         to: { r_hip: 70 },
         hands: ["r_shank@0.95", "r_knee"],
-        grips: [{ kind: "press", face: "posterior" }, { kind: "press", face: "anterior" }],
+        grips: [{ kind: "grasp", face: "posterior" }, { kind: "press", face: "anterior" }],
         arrows: [{ at: "r_shank@0.9", dir: "anterior", kind: "move", label: "pierna sana" }],
         pain: ["l_shank@0.5", "lumbar"],
         caption: "Se eleva la pierna sana; el dolor aparece en la contraria",
@@ -198,10 +200,10 @@ export const lumbarTests: SpecialTest[] = [
           start: { trunk: { flex: 0 }, neck: { flex: 0 }, r_knee: { flex: 90 }, r_ankle: { flex: 0 } },
           steps: [
             { to: { trunk: { flex: 30 } }, by: "patient", dur: 1.4, text: "Pide que se desplome: flexión de la columna dorsal y lumbar." },
-            { to: { neck: { flex: 40 } }, by: "examiner", dur: 1.2, marks: [{ kind: "push", at: "head", dir: "caudal", label: "Flexión del cuello" }], text: "Añade flexión del cuello y mantenla." },
+            { to: { neck: { flex: 40 } }, by: "patient", dur: 1.2, marks: [{ kind: "push", at: "head", dir: "caudal", label: "Flexión del cuello" }], text: "Pide que lleve la barbilla al pecho y mantén la presión." },
             { to: { r_knee: { flex: 10 } }, by: "patient", dur: 1.6, text: "Pide que extienda la rodilla…" },
             { to: { r_ankle: { flex: 15 } }, by: "patient", dur: 1.0, hold: 0.8, pain: true, text: "…y que lleve el pie a flexión dorsal." },
-            { to: { neck: { flex: 0 } }, by: "examiner", dur: 1.2, hold: 1.0, painEnd: true, text: "Diferenciación: al soltar la flexión del cuello, los síntomas cambian." },
+            { to: { neck: { flex: 0 } }, by: "patient", dur: 1.2, hold: 1.0, painEnd: true, text: "Diferenciación: pide que suelte la flexión del cuello; los síntomas cambian." },
           ],
         },
         text: {
@@ -267,10 +269,10 @@ export const lumbarTests: SpecialTest[] = [
           ],
         },
         text: {
-          setup: "Paciente en supino. El examinador sujeta el antepié de la pierna derecha y apoya la otra mano sobre la rodilla para mantenerla extendida.",
+          setup: "Paciente en supino. El examinador sujeta el talón y el antepié de la pierna derecha.",
           look: "Positivo si la flexión dorsal del tobillo hace reaparecer el dolor irradiado que había cedido al bajar la pierna.",
         },
-        supuestos: ["Se enseña un positivo: dolor a 60°, cede a 50°."],
+        supuestos: ["Se enseña un positivo: dolor a 60°, cede a 50°.", "La mano del talón se dibuja sobre la rodilla, que hay que mantener extendida."],
       },
     ],
     related: ["lum-slr"],
@@ -325,6 +327,7 @@ export const lumbarTests: SpecialTest[] = [
           setup: "Paciente en prono con la cabeza en posición neutra. El examinador, al lado, con una mano en la pelvis y otra en el tobillo.",
           look: "Positivo si aparece dolor o parestesias en la cara anterior del muslo o en la zona lumbar, distinto de la simple tirantez del cuádriceps.",
         },
+        supuestos: ["La cabeza se dibuja girada: la camilla de la figura no tiene hueco para la cara."],
       },
     ],
     related: ["lum-exploracion-neurologica", "lum-slr"],
@@ -439,13 +442,13 @@ export const lumbarTests: SpecialTest[] = [
         caption: "Dolor en ambas piernas al caminar o estar de pie",
         side: "both",
         script: {
-          steps: [{ to: { r_hip: { flex: 25 }, r_knee: { flex: 15 }, l_hip: { flex: -10 } }, by: "patient", dur: 1.4, hold: 1.0, path: false, pain: true, text: "Dolor en las dos piernas al caminar o estar de pie, que mejora al sentarse." }],
+          steps: marcha("Dolor en las dos piernas al caminar o estar de pie, que mejora al sentarse.").map((st, i) => (i ? st : { ...st, pain: true })),
         },
         text: {
           setup: "Entrevista y observación del paciente, de pie y sentado.",
           look: "Los cinco hallazgos: dolor en las dos piernas, más dolor de piernas que de espalda, dolor al caminar o estar de pie, alivio al sentarse y edad > 48. Cuatro o más apoyan la estenosis; ninguno la hace muy improbable.",
         },
-        supuestos: ["Solo se dibuja un paso de la marcha."],
+        supuestos: ["El paciente camina sin avanzar por la pantalla."],
       },
     ],
     related: ["lum-marcha-cinta", "lum-alivio-sedestacion"],
@@ -491,8 +494,8 @@ export const lumbarTests: SpecialTest[] = [
         side: "both",
         script: {
           steps: [
-            { to: { r_hip: { flex: 25 }, r_knee: { flex: 15 }, l_hip: { flex: -10 } }, by: "patient", dur: 1.4, hold: 0.6, path: false, pain: true, text: "En llano, los síntomas aparecen antes…" },
-            { to: { trunk: { flex: 12 }, r_hip: { flex: 37 }, l_hip: { flex: 2 } }, by: "patient", dur: 1.4, hold: 1.0, path: false, painEnd: true, text: "…y en pendiente, con el tronco inclinado hacia delante, tarda más en aparecer." },
+            ...marcha("En llano, los síntomas aparecen antes…").map((st, i) => (i ? st : { ...st, pain: true })),
+            ...marcha("…y en pendiente, con el tronco inclinado hacia delante, tarda más en aparecer.", { lean: 12, size: 0.9, dur: 0.36 }).slice(1).map((st, i) => (i ? st : { ...st, painEnd: true })),
           ],
         },
         text: {
@@ -543,7 +546,7 @@ export const lumbarTests: SpecialTest[] = [
           start: { trunk: { flex: 0 } },
           steps: [
             { by: "patient", dur: 0.6, hold: 1.0, path: false, pain: true, text: "Con el tronco erguido, los síntomas de las piernas están presentes." },
-            { to: { trunk: { flex: 25 }, r_shoulder: { flex: 30 }, l_shoulder: { flex: 30 } }, by: "patient", dur: 1.8, hold: 1.2, painEnd: true, text: "Al sentarse o inclinarse hacia delante, ceden." },
+            { to: { trunk: { flex: 25 }, r_shoulder: { flex: 30 }, l_shoulder: { flex: 30 } }, by: "patient", dur: 1.8, hold: 1.2, painEnd: true, label: "Se inclina hacia delante", text: "Al sentarse o inclinarse hacia delante, ceden." },
           ],
         },
         text: {
@@ -722,9 +725,9 @@ export const lumbarTests: SpecialTest[] = [
         script: {
           start: { pelvis: { flex: 50 }, trunk: { flex: 30 }, r_hip: { flex: 50 }, l_hip: { flex: 50 } },
           steps: [
-            { to: { pelvis: { flex: 30 }, trunk: { flex: 18 }, r_hip: { flex: 30 }, l_hip: { flex: 30 } }, by: "patient", dur: 1.2, text: "Desde la flexión, pide que vuelva a la posición erguida…" },
-            { to: { pelvis: { flex: 15 }, trunk: { flex: 8 }, r_hip: { flex: 15 }, l_hip: { flex: 15 } }, by: "patient", dur: 1.2, pain: true, text: "…a mitad de camino aparece el dolor (arco doloroso)…" },
-            { to: { pelvis: { flex: 0 }, trunk: { flex: 0 }, r_hip: { flex: 0 }, l_hip: { flex: 0 } }, by: "patient", dur: 1.2, hold: 1.0, painEnd: true, text: "…y cede al llegar arriba. Busca también enganches, el signo de Gowers o un ritmo lumbopélvico invertido." },
+            { to: { pelvis: { flex: 30 }, trunk: { flex: 18 }, r_hip: { flex: 30 }, l_hip: { flex: 30 } }, by: "patient", dur: 1.2, label: "Se incorpora", text: "Desde la flexión, pide que vuelva a la posición erguida…" },
+            { to: { pelvis: { flex: 15 }, trunk: { flex: 8 }, r_hip: { flex: 15 }, l_hip: { flex: 15 } }, by: "patient", dur: 1.2, pain: true, label: "Se incorpora", text: "…a mitad de camino aparece el dolor (arco doloroso)…" },
+            { to: { pelvis: { flex: 0 }, trunk: { flex: 0 }, r_hip: { flex: 0 }, l_hip: { flex: 0 } }, by: "patient", dur: 1.2, hold: 1.0, painEnd: true, label: "Se incorpora", text: "…y cede al llegar arriba. Busca también enganches, el signo de Gowers o un ritmo lumbopélvico invertido." },
           ],
         },
         text: {
@@ -769,7 +772,7 @@ export const lumbarTests: SpecialTest[] = [
         posture: "supine",
         to: { r_hip: 95 },
         hands: ["r_shank@0.95", "r_knee"],
-        grips: [{ kind: "press", face: "posterior" }, { kind: "press", face: "anterior" }],
+        grips: [{ kind: "grasp", face: "posterior" }, { kind: "press", face: "anterior" }],
         arrows: [{ at: "r_shank@0.9", dir: "anterior", kind: "move", label: "> 91°" }],
         caption: "Uno de los criterios: SLR mayor de 91°",
         side: "r",
@@ -839,7 +842,7 @@ export const lumbarTests: SpecialTest[] = [
         side: "r",
         script: {
           steps: [
-            { to: { l_hip: { flex: 60 }, l_knee: { flex: 90 }, l_ankle: { flex: 20 } }, by: "patient", dur: 1.4, text: "Pide que se apoye en la pierna derecha y levante la otra." },
+            { to: { l_hip: { flex: 60 }, l_knee: { flex: 90 }, l_ankle: { flex: 20 } }, by: "patient", dur: 1.4, label: "Levanta la pierna", text: "Pide que se apoye en la pierna derecha y levante la otra." },
             { to: { trunk: { flex: -25 } }, by: "patient", dur: 1.6, hold: 1.2, pain: true, text: "Sobre una pierna, pide que extienda la espalda hacia atrás." },
           ],
         },
@@ -947,7 +950,7 @@ export const lumbarTests: SpecialTest[] = [
         side: "both",
         script: {
           start: { pelvis: { flex: 0 }, trunk: { flex: 0 }, r_hip: { flex: 0 }, l_hip: { flex: 0 } },
-          steps: [{ to: { pelvis: { flex: 50 }, trunk: { flex: 35 }, r_hip: { flex: 50 }, l_hip: { flex: 50 } }, by: "patient", dur: 2.4, hold: 1.2, text: "Con las marcas hechas (5 cm por debajo y 10 cm por encima de la línea de las EIPS), pide que se incline hacia delante todo lo que pueda y mide la nueva distancia." }],
+          steps: [{ to: { pelvis: { flex: 50 }, trunk: { flex: 35 }, r_hip: { flex: 50 }, l_hip: { flex: 50 } }, by: "patient", dur: 2.4, hold: 1.2, label: "Se inclina hacia delante", text: "Con las marcas hechas (5 cm por debajo y 10 cm por encima de la línea de las EIPS), pide que se incline hacia delante todo lo que pueda y mide la nueva distancia." }],
         },
         text: {
           setup: "Paciente de pie con los pies a la anchura de las caderas. El examinador, detrás, con una cinta métrica.",

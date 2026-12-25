@@ -75,11 +75,49 @@ test.describe("Galería de tests", () => {
     await expect(page.getByText(/Tu sospecha|Si es positivo|casi confirma|casi descarta/)).toHaveCount(0);
   });
 
+  test("G4 vídeo del test: se para, se va a un momento, pasa a 3D y vuelve", async ({ page }) => {
+    await page.goto("./biblioteca/rodilla/rod-lachman");
+    // Algunos Chromium de pruebas no traen H.264 (los navegadores de verdad, sí): ahí sale la figura en 3D.
+    test.skip(!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"'))), "este navegador no reproduce H.264");
+    const video = page.locator("video");
+    await expect(video).toBeVisible(SCENE);
+    await expect(video).toHaveAccessibleName("Test de Lachman");
+    await expect(page.locator("canvas")).toHaveCount(0);
+    // Arranca solo y sin sonido.
+    const time = () => video.evaluate((v: HTMLVideoElement) => v.currentTime);
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.muted && !v.paused && v.currentTime > 0), SCENE).toBe(true);
+    await page.getByRole("button", { name: "Pausar la animación" }).click();
+    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await page.getByRole("slider", { name: "Momento de la maniobra" }).fill("900");
+    await expect.poll(async () => (await time()) / (await video.evaluate((v: HTMLVideoElement) => v.duration))).toBeCloseTo(0.9, 1);
+    await page.getByRole("button", { name: "1. Colocación" }).click();
+    await expect(page.locator("figcaption").first()).toContainText(/supino/i);
+    await expectAccessible(page);
+    await page.getByRole("button", { name: "3D", exact: true }).click();
+    await expect(page.locator("canvas")).toHaveCount(1, SCENE);
+    await expect(page.getByRole("group", { name: "Lado del test" })).toBeVisible(SCENE);
+    await page.getByRole("button", { name: "Vídeo", exact: true }).click();
+    await expect(video).toBeVisible(SCENE);
+    await expect(page.locator("canvas")).toHaveCount(0);
+  });
+
+  test("G4 si el vídeo no se puede bajar, sale la figura en 3D", async ({ page, consoleErrors }) => {
+    test.slow();
+    await page.route(/\.mp4/, (r) => r.abort());
+    await page.goto("./biblioteca/rodilla/rod-lachman");
+    await expect(page.getByRole("button", { name: "Girar la vista a la derecha" })).toBeVisible(SCENE);
+    await expect(page.locator("canvas")).toHaveCount(1);
+    // El fallo de red provocado sale en la consola: es el esperado.
+    expect(consoleErrors.filter((e) => !e.includes(".mp4"))).toEqual([]);
+    consoleErrors.length = 0;
+  });
+
   test("G4 figura en 3D: se gira un poco y vuelve a la vista inicial", async ({ page }) => {
     test.slow();
     await page.goto("./biblioteca/rodilla/rod-lachman");
+    await page.getByRole("button", { name: "3D", exact: true }).click();
+    await expect(page.locator("canvas")).toHaveCount(1, SCENE);
     await expect(page.getByRole("img", { name: "Test de Lachman" })).toBeVisible(SCENE);
-    await expect(page.locator("canvas")).toHaveCount(1);
     await page.getByRole("button", { name: "Pausar la animación" }).click(SCENE);
     await page.getByRole("button", { name: "Girar la vista a la derecha" }).click();
     await page.getByRole("button", { name: "Girar la vista a la izquierda" }).click();
@@ -97,6 +135,7 @@ test.describe("Galería de tests", () => {
     const n = Math.min(5, await links.count());
     for (let i = 0; i < n; i++) {
       await links.nth(i).click();
+      await page.getByRole("button", { name: "3D", exact: true }).first().click();
       await expect(page.getByRole("button", { name: "Girar la vista a la izquierda" }).first()).toBeVisible(SCENE);
       await expect(page.locator("figure [class*='aspect-'] > div > svg")).toHaveCount(0);
       await page.goBack();

@@ -34,7 +34,8 @@ la base de datos: solo los favoritos, en el navegador.
 | `three/marks.ts` | marcas de las figuras con guion: recorrido real de cada paso (gris), «el examinador empuja» o «tira» (azul), «el paciente empuja y el examinador lo frena» (naranja, con tope), barridos y desplazamientos |
 | `three/natural.ts` | capa natural (respiración, mirada del examinador, dedos relajados): se puede apagar y no toca ningún ángulo del paciente (lo comprueba una prueba) |
 | `three/clinical.test.ts`, `three/anatomy.test.ts`, `script.test.ts` | pruebas clínicas: sentido de cada flecha, etiquetas frente al movimiento, convenio de cada articulación, nada se mueve que el guion no mueva, isométricos quietos, capa natural invariante y lado D/I |
-| `AnimatedFigure.tsx` | reproductor: 3D (o dibujo plano si el navegador no tiene WebGL; si el móvil cierra el contexto 3D por falta de memoria, se vuelve a montar hasta dos veces, y desde el dibujo plano «Ver en 3D» lo intenta otra vez; el aviso de contexto perdido que deja una figura al cerrarse no afecta a la siguiente), pausa, avance manual, giro, texto de cada paso («Paso n de N», con la línea técnica de grados y quién mueve en modo Clínico), interruptores Clínico/Natural y lado D/I (espejo exacto de la escena y de los textos); respeta «reducir movimiento» |
+| `videos.ts`, `videos/*.mp4`, `videos/claves.json` | lo primero que se ve: un vídeo por figura (dibujo animado, 720 px, 12 imágenes por segundo, sin sonido) con primeros planos de las manos. Se baja solo el del test que se abre y queda guardado para verlo sin conexión. `claves.json` guarda la huella de la figura con que se grabó: si la figura cambia, `videos.test.ts` avisa |
+| `AnimatedFigure.tsx` | reproductor: vídeo y, a un toque (o si el vídeo no se puede bajar), 3D (o dibujo plano si el navegador no tiene WebGL; si el móvil cierra el contexto 3D por falta de memoria, se vuelve a montar hasta dos veces, y desde el dibujo plano «Ver en 3D» lo intenta otra vez; el aviso de contexto perdido que deja una figura al cerrarse no afecta a la siguiente), pausa, avance manual, giro, texto de cada paso («Paso n de N», con la línea técnica de grados y quién mueve en modo Clínico), interruptores Clínico/Natural y lado D/I (espejo exacto de la escena y de los textos); respeta «reducir movimiento» |
 | `Disclosure.tsx` | desplegables que recuerdan si se dejaron abiertos |
 | `data/*.ts` | contenido, un archivo por región; `data/index.ts` los junta |
 | `evidence.ts` | razones de verosimilitud y probabilidad tras el test |
@@ -42,6 +43,7 @@ la base de datos: solo los favoritos, en el navegador.
 | `GalleryPages.tsx`, `routes.tsx`, `useFavorites.ts` | pantallas, rutas y favoritos |
 | `scripts/gallery-sheet.mjs` | hoja de contacto de las figuras planas |
 | `scripts/gallery3d.html`, `scripts/gallery3d-shot.mjs` | hoja de contacto de las figuras 3D (con `npx vite --port 5199`): `node scripts/gallery3d-shot.mjs hoja.png "region=rodilla"` |
+| `scripts/gallery-videos/` | graba los vídeos (`grabar.mjs <ids>`, con `npx vite --port 5199` y `ffmpeg`; alrededor de un minuto por figura). La escena es la del 3D, con las manos apoyadas en la piel de verdad (`three/skin.ts`, `three/grip.ts`): demasiado lento para hacerlo en directo |
 | `scripts/gallery3d-visibility.mjs` | comprobación de visibilidad (con el servidor de desarrollo): al final de cada paso, las articulaciones que se mueven y las marcas del paso, dentro del encuadre y sin que nada las tape (`node scripts/gallery3d-visibility.mjs vis.json rodilla`) |
 | `scripts/gallery3d-review.mjs` | datos para la revisión clínica: por figura con guion, lado, postura, ángulos de partida, pasos con grados y quién mueve, marcas, cámara y supuestos (`node scripts/gallery3d-review.mjs revision.json`) |
 
@@ -52,22 +54,26 @@ pasos con quién mueve, desplazamientos, marcas, textos y `supuestos` (lo que la
 pendiente de revisión por un fisioterapeuta). Los ángulos del guion son la única verdad: la capa natural, la
 cámara y el ajuste de los brazos no los cambian (lo comprueban las pruebas). Las figuras sin `script` se ven
 como siempre. Si se cambia un guion: `node scripts/gallery3d-plans.mjs <ids>`, después
-`node scripts/gallery3d-cameras.mjs <ids>` (con el servidor de desarrollo) y `npx vitest run`.
+`node scripts/gallery3d-cameras.mjs <ids>`, `node scripts/gallery-videos/grabar.mjs <ids>` (con el servidor de
+desarrollo) y `npx vitest run`.
 
 **Nada de esto está validado clínicamente**: los guiones los ha escrito un asistente de IA a partir del texto de
 cada test. Los supuestos de cada figura dicen qué hay que revisar.
 
 ## Cómo quitarlo
 
-1. Borrar `src/gallery/`, `scripts/gallery-sheet.mjs`, `scripts/gallery-samples.mjs`, `scripts/gallery3d*` y `e2e/gallery.spec.ts`,
+1. Borrar `src/gallery/`, `scripts/gallery-sheet.mjs`, `scripts/gallery-samples.mjs`, `scripts/gallery3d*`, `scripts/gallery-videos/` y `e2e/gallery.spec.ts`,
    y quitar `three` y `@types/three` de `package.json` (`npm uninstall three @types/three`).
 2. `src/App.tsx`: quitar la línea `import { galleryRoutes } …` y la línea `...galleryRoutes,`.
 3. `src/ui/AppBar.tsx`: quitar la línea de la pestaña «Exploración» y `BookOpen` del import.
 
 ## Recursos externos y licencias
 
-Las figuras 3D no usan modelos, texturas ni otros recursos externos: el cuerpo, la camilla y las marcas se
-generan por código (three.js, licencia MIT, ya incluida como dependencia). No hay nada que citar aparte.
+El cuerpo del maniquí sale de la malla humana de MakeHuman (recursos CC0, dominio público), simplificada, sin cara
+y ajustada a las medidas de `rig.ts` con `tools/mannequin/` (está también en «Licencias», `tools/licenses.ts`). La
+cabeza, la camilla y las marcas se generan por código (three.js, licencia MIT, ya incluida como dependencia). Verde es
+siempre el fisio y azul, el paciente. Si el maniquí no se puede descargar se usa la figura anterior, hecha por código.
+Los vídeos se graban de esa misma escena: no llevan nada de terceros.
 
 ## Fuentes
 

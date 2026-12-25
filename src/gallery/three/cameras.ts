@@ -29,6 +29,13 @@ export function cameraKey(spec: FigureSpec): string {
   return fnv(JSON.stringify({ ...rest, script: { ...rest.script, steps: rest.script!.steps.map(({ text: _x, label: _l, dur: _d, hold: _h, ...st }) => st) } }));
 }
 
+/** Huella de lo que se ve en el vídeo de una figura: todo menos los textos que van fuera de la imagen. */
+export function videoKey(spec: FigureSpec): string {
+  const { caption: _c, text: _t, supuestos: _s, ...rest } = spec;
+  const script = rest.script && { ...rest.script, steps: rest.script.steps.map(({ text: _x, ...st }) => st) };
+  return "v" + fnv(JSON.stringify({ ...rest, script }));
+}
+
 /** Huella de lo que decide la colocación del examinador (con guion: la postura, las tomas y los ángulos de cada paso). */
 export function planKey(spec: FigureSpec): string {
   if (!spec.script) return cameraKey(spec);

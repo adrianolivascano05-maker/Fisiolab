@@ -33,8 +33,8 @@ export type Posture = "standing" | "sitting" | "supine" | "prone" | "sidelying" 
 
 /** Punto de anclaje: una articulación ("r_knee", "pelvis", "head", "neck", "lumbar", "thoracic") o un
  *  punto a lo largo de un segmento ("r_shank@0.8": al 80 % de la pierna desde la rodilla). Segmentos:
- *  trunk, neck, r_upperarm, r_forearm, r_hand, r_thigh, r_shank, r_foot (y los l_). En la cara: "jaw"
- *  (mentón), "mouth", "r_tmj" y "l_tmj" (articulación temporomandibular) y "depressor" (extremo del
+ *  trunk, neck, r_upperarm, r_forearm, r_hand, r_thigh, r_shank, r_foot (y los l_). En la cara: "forehead"
+ *  (frente), "jaw" (mentón), "mouth", "r_tmj" y "l_tmj" (articulación temporomandibular) y "depressor" (extremo del
  *  depresor lingual, si la figura lo lleva). */
 export type Anchor = string;
 
@@ -49,8 +49,11 @@ export type Arrow =
 /** Toma de una mano del examinador. press: palma apoyada (estabilizar, empujar); grasp: la mano abarca el
  *  segmento con los dedos alrededor; tips: yemas de los dedos (palpar, percutir, presión localizada).
  *  `face`: cara del cuerpo donde apoya la palma o las yemas (si no, la contraria a la flecha de ese punto,
- *  o la que mira al examinador). Solo cambia la figura 3D. */
-export type Grip = { kind: "press" | "grasp" | "tips"; face?: Direction };
+ *  o la que mira al examinador).
+ *  `stick`: la palma sigue en la piel que tocaba al empezar aunque el segmento gire mucho (si no, la cara se
+ *  vuelve a mirar respecto al tronco en cada momento). Solo cambia la figura 3D.
+ *  `fist`: con el puño cerrado (percutir). Solo cambia la figura 3D. */
+export type Grip = { kind: "press" | "grasp" | "tips"; face?: Direction; stick?: true; fist?: true };
 
 /**
  * Ángulos 3D de una articulación con el convenio anatómico (src/gallery/three/CONVENIO.md), en grados desde la
@@ -105,6 +108,8 @@ export type Step = {
   painEnd?: boolean;
   /** Manos del examinador (su número en `hands`) que se separan al empezar este paso (vuelven para la vuelta). */
   release?: number[];
+  /** Enlaza con el siguiente sin frenar (la marcha) y los pies no se quedan clavados. */
+  flow?: true;
   /** Etiqueta de la flecha de recorrido del paso (si no, se escribe sola con los grados). */
   label?: string;
   /** Qué se hace en este paso (texto bajo la figura). */
@@ -136,8 +141,8 @@ export type FigureSpec = {
   arrows?: Arrow[];
   /** Zona de dolor o síntoma que busca el test. */
   pain?: Anchor[];
-  /** Objeto en la escena: un depresor lingual entre los molares del lado derecho (solo en 3D). */
-  prop?: "depressor";
+  /** Objeto en la escena: un depresor lingual entre los molares del lado derecho, dos reposabrazos en los que se apoya para levantarse sentado, o la camilla solo hasta la pelvis, con el tronco fuera (estas dos, solo en 3D), o la silla de la que se levanta (con la postura de pie y las caderas y rodillas dobladas al empezar). */
+  prop?: "depressor" | "armrests" | "overhang" | "chair";
   /** Solo 3D: ángulos de las dos vistas a la vez para lo que el dibujo plano no puede expresar (la mano en el
    *  hombro contrario, la aducción horizontal, el codo doblado hacia delante con el brazo en alto). flex: en
    *  el plano sagital; abd: separación (negativa, aducción); rot: rotación del hombro o la cadera (interna +).
@@ -341,6 +346,7 @@ function anchorPoint(p: Pose, anchor: Anchor): V | null {
   if (name === "head") return p.head;
   // Cara: respecto al centro de la cabeza (en la vista frontal, `across` va hacia la izquierda del paciente).
   const face = (down: number, fwd: number, left = 0): V => add(add(add(p.head, p.up, -down), p.fwd, fwd), p.across, left);
+  if (name === "forehead") return face(-4.5, 5);
   if (name === "jaw") return face(9, 4.5);
   if (name === "mouth") return face(5.5, 7);
   if (name === "r_tmj" || name === "l_tmj") return face(1.5, 0.5, name === "r_tmj" ? -6.5 : 6.5);
@@ -467,7 +473,7 @@ function furniture(spec: FigureSpec, a: Scene, b: Scene): Furniture {
   }
   const foot = [a, b].flatMap((s) => ["r_ankle", "l_ankle", "r_foottip", "l_foottip", "r_knee", "l_knee"].map((k) => s.tf(s.pose.points[k]!)));
   const floor = Math.max(...foot.map((p) => p.y)) + 4;
-  if (spec.posture === "sitting" && spec.view === "side") {
+  if ((spec.posture === "sitting" || spec.prop === "chair") && spec.view === "side") {
     const pel = a.tf(a.pose.points.pelvis!);
     const fwd = a.tfv({ x: 1, y: 0 });
     return { floor, chair: { x: pel.x, seat: pel.y + 9, back: fwd.x >= 0 ? -1 : 1 } };
