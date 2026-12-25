@@ -1,0 +1,494 @@
+{
+ "region": "sacroiliaca",
+ "version": "1.1.1",
+ "date": "2026-12-25",
+ "pathologies": [
+  {
+   "id": "sacroiliaca-ingle-aductores",
+   "name": "Dolor inguinal deportivo y aductores (Doha)",
+   "phase": "P1"
+  },
+  {
+   "id": "sacroiliaca-dolor-sij",
+   "name": "Dolor sacroilíaco (SIJ)",
+   "phase": "P2"
+  },
+  {
+   "id": "sacroiliaca-pgp",
+   "name": "Dolor de cintura pélvica (embarazo y posparto)",
+   "phase": "P2"
+  }
+ ],
+ "items": [
+  {
+   "id": "orig_126",
+   "testId": "lum-centralizacion",
+   "name": "Centralización y preferencia direccional (McKenzie)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "apoyo"
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "15996606",
+    "19119403"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "orig_149",
+   "testId": "sac-distraccion",
+   "name": "Test de distracción sacroilíaca",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "apoyo",
+     "note": "Componente de clusters de Laslett y van der Wurff."
+    }
+   ],
+   "pmids": [
+    "16038856",
+    "16401431"
+   ]
+  },
+  {
+   "id": "orig_150",
+   "testId": "sac-compresion",
+   "name": "Test de compresión sacroilíaca",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "apoyo",
+     "note": "Componente de clusters de Laslett y van der Wurff."
+    }
+   ],
+   "pmids": [
+    "19101212"
+   ]
+  },
+  {
+   "id": "orig_151",
+   "testId": "sac-empuje-muslo",
+   "name": "Empuje del muslo",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "apoyo",
+     "note": "Mejor prueba individual de provocación dentro del cluster SIJ."
+    }
+   ],
+   "pmids": [
+    "19101212",
+    "27498748"
+   ]
+  },
+  {
+   "id": "orig_152",
+   "testId": "sac-empuje-sacro",
+   "name": "Empuje sacro",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "apoyo",
+     "note": "Componente del cluster de Laslett."
+    }
+   ],
+   "pmids": [
+    "16038856"
+   ]
+  },
+  {
+   "id": "orig_153",
+   "testId": "sac-gaenslen",
+   "name": "Test de Gaenslen",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "apoyo",
+     "note": "Componente de clusters de Laslett y van der Wurff."
+    }
+   ],
+   "pmids": [
+    "16038856",
+    "16401431"
+   ]
+  },
+  {
+   "id": "orig_154",
+   "testId": "sac-faber",
+   "name": "FABER (Patrick) para la sacroilíaca",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "apoyo",
+     "note": "Dolor posterior glúteo/sacroilíaco dentro del cluster SIJ."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "16401431",
+    "31131990"
+   ]
+  },
+  {
+   "id": "orig_155",
+   "testId": "sac-p4",
+   "name": "Test de provocación de dolor pélvico posterior (P4)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-pgp",
+     "role": "confirmar",
+     "note": "Test de provocación de dolor pélvico posterior en embarazo/posparto."
+    }
+   ],
+   "pmids": [
+    "19390876"
+   ]
+  },
+  {
+   "id": "orig_156",
+   "testId": "sac-aslr",
+   "name": "Elevación activa de la pierna recta (ASLR)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-pgp",
+     "role": "seguimiento",
+     "note": "Control de transferencia de carga pélvica."
+    }
+   ],
+   "pmids": [
+    "10664304",
+    "22365484"
+   ]
+  },
+  {
+   "id": "orig_157",
+   "testId": "sac-ligamento-dorsal-largo",
+   "name": "Palpación del ligamento sacroilíaco dorsal largo",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-pgp",
+     "role": "apoyo"
+    }
+   ],
+   "pmids": [
+    "27498748",
+    "31131990"
+   ]
+  },
+  {
+   "id": "orig_158",
+   "testId": "sac-squeeze",
+   "name": "Test de compresión de aductores (squeeze test)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-ingle-aductores",
+     "role": "confirmar",
+     "note": "Reproducción de dolor inguinal en aductores."
+    }
+   ],
+   "pmids": [
+    "27531521",
+    "30815497"
+   ]
+  },
+  {
+   "id": "orig_159",
+   "testId": "sac-aduccion-resistida",
+   "name": "Aducción resistida",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-ingle-aductores",
+     "role": "confirmar",
+     "note": "Criterio clínico en entidades relacionadas con aductores (Doha)."
+    }
+   ],
+   "pmids": [
+    "26031643",
+    "27531521"
+   ]
+  },
+  {
+   "id": "orig_160",
+   "testId": "sac-cluster-laslett",
+   "name": "Cluster: Laslett",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "descartar",
+     "note": "<3/6 positivos: mayor certeza para descartar (metaanálisis 2021: LR− 0,33; 8 % prob. post-test con prevalencia 20 %)."
+    },
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "confirmar",
+     "note": "≥3/6 positivos: metaanálisis 2021 LR+ 2,13 (35 % prob. post-test, certeza GRADE muy baja)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "<3 positivos (metaanálisis 2021)",
+     "role": "descartar",
+     "lrNeg": 0.33
+    },
+    {
+     "text": "≥3 positivos (metaanálisis 2021)",
+     "role": "confirmar",
+     "lrPos": 2.13
+    }
+   ],
+   "parts": [
+    {
+     "text": "Distracción sacroilíaca",
+     "testId": "sac-distraccion"
+    },
+    {
+     "text": "Empuje del muslo",
+     "testId": "sac-empuje-muslo"
+    },
+    {
+     "text": "Test de Gaenslen",
+     "testId": "sac-gaenslen"
+    },
+    {
+     "text": "Compresión sacroilíaca",
+     "testId": "sac-compresion"
+    },
+    {
+     "text": "Empuje sacro",
+     "testId": "sac-empuje-sacro"
+    },
+    {
+     "text": "FABER (Patrick)",
+     "testId": "sac-faber"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 94,
+     "spec": 78,
+     "n": 48,
+     "context": "Estudio cegado frente a bloqueo anestésico intraarticular de SIJ (n=48). Criterio ≥3/6 tests positivos de provocación. En esta muestra el AUC máximo de 2 de los 4 mejores tests fue 0.842.",
+     "source": "Laslett et al., 2005",
+     "citation": "Laslett M, Aprill CN, McDonald B, et al. Diagnosis of sacroiliac joint pain: validity of individual provocation tests and composites of tests. Manual therapy. 2005 Aug.",
+     "pmid": "16038856"
+    },
+    {
+     "sens": 91,
+     "spec": 78,
+     "context": "Revisión de Laslett (2008): ≥3 tests de provocación positivos (Sn 91%, Sp 78%); la especificidad subió al 87% cuando no existía centralización.",
+     "source": "Laslett, 2008",
+     "citation": "Laslett M. Evidence-based diagnosis and treatment of the painful sacroiliac joint. The Journal of manual & manipulative therapy. 2008.",
+     "pmid": "19119403"
+    },
+    {
+     "lrPos": 2.13,
+     "lrNeg": 0.33,
+     "ci": "LR+ 1.2-3.9, LR- 0.11-0.72",
+     "context": "Metaanálisis de 5 estudios de clusters de provocación SIJ (certeza GRADE muy baja). Con prevalencia del 20%: probabilidad post-test positiva 35% (32-37%) y negativa 8% (6-10%).",
+     "source": "Saueressig et al., 2021",
+     "citation": "Saueressig T, Owen PJ, Diemer F, et al. Diagnostic Accuracy of Clusters of Pain Provocation Tests for Detecting Sacroiliac Joint Pain: Systematic Review With Meta-analysis. The Journal of orthopaedic and sports physical therapy. 2021 Sep.",
+     "pmid": "34210160",
+     "doi": "10.2519/jospt.2021.10469"
+    }
+   ],
+   "pmids": [
+    "16038856",
+    "19119403",
+    "34210160"
+   ]
+  },
+  {
+   "id": "orig_162",
+   "testId": "cad-faber",
+   "name": "FABER (Patrick)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "apoyo",
+     "note": "Dolor posterior orienta a articulación sacroilíaca."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "33685306",
+    "40692936"
+   ]
+  },
+  {
+   "id": "new_064",
+   "name": "5-Second Squeeze Test (Copenhague, semáforo)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-ingle-aductores",
+     "role": "seguimiento",
+     "note": "Monitorización rápida EVA 0-2 / 3-5 / 6-10 en deportistas."
+    }
+   ],
+   "pmids": [
+    "30815497",
+    "35176620"
+   ]
+  },
+  {
+   "id": "new_065",
+   "name": "Fortin Finger Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "apoyo",
+     "note": "Localización a <1 cm inferomedial de la EIPS."
+    }
+   ],
+   "pmids": [
+    "32900669",
+    "9247654"
+   ]
+  },
+  {
+   "id": "new_066",
+   "name": "Batería aguda inguinal de palpación, resistencia externa y estiramiento pasivo (Serner 2016)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "sacroiliaca-ingle-aductores",
+     "role": "descartar",
+     "note": "Batería aguda para diferenciar aductores vs flexores de cadera."
+    }
+   ],
+   "pmids": [
+    "27531521"
+   ]
+  },
+  {
+   "id": "new_067",
+   "name": "Régimen multitest de van der Wurff (2006) para dolor sacroilíaco",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "descartar",
+     "note": "<3/5 positivos frente a doble bloqueo fluoroscópico: Sn 85 %, LR− 0,19 (van der Wurff 2006)."
+    },
+    {
+     "pathology": "sacroiliaca-dolor-sij",
+     "role": "confirmar",
+     "note": "≥3/5 positivos frente a doble bloqueo fluoroscópico: Sp 79 %, LR+ 4,02 (van der Wurff 2006)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "<3/5 positivos",
+     "role": "descartar",
+     "lrNeg": 0.19
+    },
+    {
+     "text": "≥3/5 positivos",
+     "role": "confirmar",
+     "lrPos": 4.02
+    }
+   ],
+   "parts": [
+    {
+     "text": "Distracción sacroilíaca",
+     "testId": "sac-distraccion"
+    },
+    {
+     "text": "Compresión sacroilíaca",
+     "testId": "sac-compresion"
+    },
+    {
+     "text": "Empuje del muslo",
+     "testId": "sac-empuje-muslo"
+    },
+    {
+     "text": "Test de Gaenslen",
+     "testId": "sac-gaenslen"
+    },
+    {
+     "text": "FABER (Patrick)",
+     "testId": "sac-faber"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 85,
+     "spec": 79,
+     "lrPos": 4.02,
+     "lrNeg": 0.19,
+     "ci": "Sn 72-99%, Sp 65-93%, LR+ 2.04-7.89, LR- 0.07-0.47",
+     "n": 60,
+     "context": "Estudio prospectivo observacional frente a doble bloqueo fluoroscópico de SIJ (n=60 con dolor lumbar crónico; 27 respondedores). Corte ≥3/5 tests positivos (AUC 0.799, VPP 77%, VPN 87%).",
+     "source": "van der Wurff et al., 2006",
+     "citation": "van der Wurff P, Buijs EJ, Groen GJ. A multitest regimen of pain provocation tests as an aid to reduce unnecessary minimally invasive sacroiliac joint procedures. Archives of physical medicine and rehabilitation. 2006 Jan.",
+     "pmid": "16401431"
+    }
+   ],
+   "pmids": [
+    "11898017",
+    "16401431"
+   ],
+   "ruleOut": true
+  },
+  {
+   "id": "new_068",
+   "name": "Clasificación clínica del Acuerdo de Doha (Weir 2015)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "sacroiliaca-ingle-aductores",
+     "role": "clasificacion",
+     "note": "Taxonomía clínica internacional en 3 grupos para dolor inguinal deportivo."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Taxonomía clínica de consenso",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Entidades definidas (aductor, iliopsoas, inguinal, púbico)"
+    },
+    {
+     "text": "Dolor inguinal relacionado con cadera"
+    },
+    {
+     "text": "Otras causas de dolor inguinal"
+    }
+   ],
+   "figures": [
+    {
+     "n": 48,
+     "context": "Estudio de fiabilidad interexaminador en 48 atletas masculinos (66 lados sintomáticos). Acuerdo del 100% cuando hubo un solo diagnóstico unilateral (n=7), menor cuando coexistieron varias entidades.",
+     "source": "Heijboer et al., 2023",
+     "citation": "Heijboer WMP, Weir A, Vuckovic Z, et al. Inter-examiner reliability of the Doha agreement meeting classification system of groin pain in male athletes. Scandinavian journal of medicine & science in sports. 2023 Feb.",
+     "pmid": "36259124",
+     "doi": "10.1111/sms.14248"
+    }
+   ],
+   "pmids": [
+    "26031643",
+    "36259124"
+   ]
+  }
+ ]
+}

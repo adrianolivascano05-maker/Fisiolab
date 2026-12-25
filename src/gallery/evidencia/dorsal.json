@@ -1,0 +1,390 @@
+{
+ "region": "dorsal",
+ "version": "1.1.1",
+ "date": "2026-12-25",
+ "pathologies": [
+  {
+   "id": "dorsal-coronario-urgente",
+   "name": "Dolor torácico coronario vs musculoesquelético",
+   "phase": "P0"
+  },
+  {
+   "id": "dorsal-fractura-vertebral",
+   "name": "Fractura vertebral osteoporótica aguda",
+   "phase": "P0"
+  },
+  {
+   "id": "dorsal-costillas",
+   "name": "Patología costal y fractura costal",
+   "phase": "P0"
+  },
+  {
+   "id": "dorsal-costilla-deslizante",
+   "name": "Síndrome de la costilla deslizante",
+   "phase": "P2"
+  },
+  {
+   "id": "dorsal-primera-costilla",
+   "name": "Disfunción de la primera costilla / salida torácica",
+   "phase": "P2"
+  },
+  {
+   "id": "dorsal-neurodinamica",
+   "name": "Mecanosensibilidad neural torácica",
+   "phase": "P2"
+  },
+  {
+   "id": "dorsal-espondiloartritis",
+   "name": "Espondiloartritis axial y metrología torácica",
+   "phase": "P3"
+  },
+  {
+   "id": "dorsal-movilidad-escoliosis",
+   "name": "Movilidad torácica y cribado de escoliosis",
+   "phase": "P3"
+  }
+ ],
+ "items": [
+  {
+   "id": "orig_107",
+   "testId": "dor-crlf",
+   "name": "Test de rotación-inclinación cervical (CRLF)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "dorsal-primera-costilla",
+     "role": "confirmar",
+     "note": "Asimetría de inclinación lateral contralateral en rotación cervical máxima."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "1998455",
+    "21272763"
+   ]
+  },
+  {
+   "id": "orig_108",
+   "testId": "dor-compresion-costal",
+   "name": "Compresión costal y springing de costillas",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "dorsal-costillas",
+     "role": "cribado",
+     "note": "Palpación y compresión de pared costal; muy sensible pero inespecífica."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 100,
+     "n": 99,
+     "context": "Estudio transversal en urgencias (n=99 politraumatizados, solo 8 fracturas costales aisladas). Sensibilidad a la palpación torácica (chest tenderness) 100%; especificidad no reportada claramente para palpación. El abstract contiene una errata de redacción en las cifras de disnea.",
+     "source": "Kalani et al., 2020",
+     "citation": "Kalani N, Habibzadeh SR, Ghahremanizadeh R, et al. Diagnostic Accuracy of Physical Examination and History Taking in Traumatic Rib Fracture; A Single Center Experience. Bulletin of emergency and trauma. 2020 Apr.",
+     "pmid": "32420396",
+     "doi": "10.30476/BEAT.2020.46451"
+    }
+   ],
+   "warnings": [
+    "El estudio PMID 32420396 solo incluyó 8 fracturas costales aisladas (de n=99) y su abstract contiene una errata de redacción al repetir 'sensitivity' en el dato de disnea (62.50%)."
+   ],
+   "pmids": [
+    "32420396"
+   ]
+  },
+  {
+   "id": "orig_109",
+   "testId": "dor-slump",
+   "name": "Slump test (sedestación)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "dorsal-neurodinamica",
+     "role": "descartar",
+     "note": "Mecanosensibilidad neural en sedestación."
+    }
+   ],
+   "pmids": [
+    "18391677",
+    "20166095"
+   ]
+  },
+  {
+   "id": "orig_110",
+   "testId": "dor-expansion-toracica",
+   "name": "Expansión torácica",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "dorsal-espondiloartritis",
+     "role": "seguimiento",
+     "note": "Seguimiento de movilidad torácica en espondiloartritis axial."
+    }
+   ],
+   "pmids": [
+    "25399387"
+   ]
+  },
+  {
+   "id": "orig_111",
+   "testId": "dor-rotacion-toracica",
+   "name": "Test de flexión-rotación torácica en sedestación",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "dorsal-movilidad-escoliosis",
+     "role": "seguimiento",
+     "note": "Medición de rotación torácica en sedestación."
+    }
+   ],
+   "pmids": [
+    "28357922"
+   ]
+  },
+  {
+   "id": "orig_112",
+   "testId": "dor-percusion-puno",
+   "name": "Signo de la percusión con puño cerrado",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "dorsal-fractura-vertebral",
+     "role": "confirmar",
+     "note": "Estudio frente a RM en fractura vertebral osteoporótica aguda."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 87.5,
+     "spec": 90,
+     "n": 83,
+     "context": "Estudio prospectivo frente a RM en sospecha de fractura vertebral osteoporótica aguda por compresión (n=83).",
+     "source": "Langdon et al., 2010",
+     "citation": "Langdon J, Way A, Heaton S, et al. Vertebral compression fractures--new clinical signs to aid diagnosis. Annals of the Royal College of Surgeons of England. 2010 Mar.",
+     "pmid": "19995486",
+     "doi": "10.1308/003588410X12518836440162"
+    }
+   ],
+   "pmids": [
+    "19995486"
+   ]
+  },
+  {
+   "id": "orig_113",
+   "testId": "dor-signo-supino",
+   "name": "Signo del decúbito supino",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "dorsal-fractura-vertebral",
+     "role": "confirmar",
+     "note": "Incapacidad de tumbarse en supino con una sola almohada."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 81.25,
+     "spec": 93.33,
+     "n": 83,
+     "context": "Estudio prospectivo frente a RM en sospecha de fractura vertebral osteoporótica aguda por compresión (n=83).",
+     "source": "Langdon et al., 2010",
+     "citation": "Langdon J, Way A, Heaton S, et al. Vertebral compression fractures--new clinical signs to aid diagnosis. Annals of the Royal College of Surgeons of England. 2010 Mar.",
+     "pmid": "19995486",
+     "doi": "10.1308/003588410X12518836440162"
+    }
+   ],
+   "pmids": [
+    "19995486"
+   ]
+  },
+  {
+   "id": "orig_116",
+   "testId": "lum-slump",
+   "name": "Slump test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "dorsal-neurodinamica",
+     "role": "descartar",
+     "note": "Evalúa mecanosensibilidad neural en todo el raquis."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "18391677",
+    "20166095"
+   ]
+  },
+  {
+   "id": "new_050",
+   "name": "Hooking Maneuver (maniobra del gancho)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "dorsal-costilla-deslizante",
+     "role": "confirmar",
+     "note": "Reproducción de dolor/chasquido en cartílagos costales 8.º-10.º."
+    }
+   ],
+   "pmids": [
+    "29023277",
+    "33655998"
+   ]
+  },
+  {
+   "id": "new_051",
+   "name": "Adam's Forward Bend Test + Escoliómetro",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "dorsal-movilidad-escoliosis",
+     "role": "cribado",
+     "note": "Cribado de asimetría rotacional del tronco."
+    }
+   ],
+   "pmids": [
+    "24506121",
+    "9563110"
+   ]
+  },
+  {
+   "id": "new_052",
+   "name": "Distancia Occipucio-Pared (Occiput-to-Wall Distance, OWD)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "dorsal-espondiloartritis",
+     "role": "seguimiento",
+     "note": "Cribado postural de hipercifosis / fractura vertebral y seguimiento axial."
+    }
+   ],
+   "pmids": [
+    "30820733"
+   ]
+  },
+  {
+   "id": "new_053",
+   "name": "Cluster de banderas rojas de fractura vertebral",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "dorsal-fractura-vertebral",
+     "role": "confirmar",
+     "note": "Combinación de banderas rojas (edad >70, corticoides, trauma, contusión)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "4/5 positivos (secundaria, Cochrane)",
+     "role": "confirmar",
+     "lrPos": 9.62
+    },
+    {
+     "text": "Múltiples banderas rojas (Downie 2013)",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Edad avanzada (>70 años)"
+    },
+    {
+     "text": "Sexo femenino"
+    },
+    {
+     "text": "Traumatismo"
+    },
+    {
+     "text": "Uso prolongado de corticoides"
+    },
+    {
+     "text": "Contusión o abrasión"
+    }
+   ],
+   "figures": [
+    {
+     "lrPos": 9.62,
+     "ci": "LR+ 5.88-15.73",
+     "context": "Revisión Cochrane (14 estudios, sin metaanálisis). En atención secundaria (estudio único), 4 de 5 tests positivos mostraron LR+ 9.62 para fractura vertebral osteoporótica. Contusión/abrasión en terciaria: LR+ 31.09 (18.25-52.96); edad >70 en primaria: LR+ 11.19 (5.33-23.51); corticoides en primaria: LR+ 3.97-48.50.",
+     "source": "Han et al., 2023",
+     "citation": "Han CS, Hancock MJ, Downie A, et al. Red flags to screen for vertebral fracture in people presenting with low back pain. The Cochrane database of systematic reviews. 2023 Aug 24.",
+     "pmid": "37615643",
+     "doi": "10.1002/14651858.CD014461.pub2"
+    },
+    {
+     "ci": "Probabilidad post-test múltiples banderas: 34-99%",
+     "context": "Revisión sistemática (14 estudios). Probabilidades post-test publicadas para fractura vertebral: múltiples banderas rojas 90% (34-99%), contusión/abrasión 62% (49-74%), corticoides prolongados 33% (10-67%), trauma grave 11% (8-16%), edad avanzada 9% (3-25%).",
+     "source": "Downie et al., 2013",
+     "citation": "Downie A, Williams CM, Henschke N, et al. Red flags to screen for malignancy and fracture in patients with low back pain: systematic review. BMJ (Clinical research ed.). 2013 Dec 11.",
+     "pmid": "24335669",
+     "doi": "10.1136/bmj.f7095"
+    }
+   ],
+   "pmids": [
+    "24335669",
+    "37615643"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "new_054",
+   "name": "Marburg Heart Score (e INTERCHEST)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "dorsal-coronario-urgente",
+     "role": "descartar",
+     "note": "Estratificación de riesgo coronario en atención primaria antes de atribuir dolor a pared torácica."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Puntuación baja (cribado coronario en primaria)",
+     "role": "descartar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Marburg Heart Score (5 ítems clínicos)"
+    },
+    {
+     "text": "Regla INTERCHEST"
+    }
+   ],
+   "warnings": [
+    "Recomendación de práctica clínica sobre cribado coronario en atención primaria; no aporta cifras agrupadas de precisión diagnóstica en el abstract citado."
+   ],
+   "pmids": [
+    "33320506",
+    "33331950"
+   ]
+  },
+  {
+   "id": "new_055",
+   "name": "BASMI (Bath Ankylosing Spondylitis Metrology Index)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "dorsal-espondiloartritis",
+     "role": "seguimiento",
+     "note": "Índice metrológico estandarizado para seguimiento en espondiloartritis axial."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Seguimiento longitudinal de movilidad axial",
+     "role": "seguimiento"
+    }
+   ],
+   "parts": [
+    {
+     "text": "5 medidas metrológicas espinales y de cadera (incluye trago-pared, flexión lumbar, lateral, rotación cervical, intermaledolar)"
+    }
+   ],
+   "pmids": [
+    "36369692"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,967 @@
+{
+ "region": "rodilla",
+ "version": "1.1.1",
+ "date": "2026-12-25",
+ "pathologies": [
+  {
+   "id": "rodilla-fractura-aguda",
+   "name": "Fractura aguda de rodilla (reglas de decisión)",
+   "phase": "P0"
+  },
+  {
+   "id": "rodilla-lca",
+   "name": "Lesión del ligamento cruzado anterior (LCA)",
+   "phase": "P2"
+  },
+  {
+   "id": "rodilla-lcp-plc",
+   "name": "Ligamento cruzado posterior (LCP) y esquina posterolateral (PLC)",
+   "phase": "P2"
+  },
+  {
+   "id": "rodilla-colaterales",
+   "name": "Ligamentos colaterales (LCM / LCL)",
+   "phase": "P2"
+  },
+  {
+   "id": "rodilla-menisco",
+   "name": "Lesión meniscal",
+   "phase": "P2"
+  },
+  {
+   "id": "rodilla-femoropatelar",
+   "name": "Dolor femoropatelar (PFP)",
+   "phase": "P2"
+  },
+  {
+   "id": "rodilla-inestabilidad-rotuliana",
+   "name": "Inestabilidad rotuliana lateral",
+   "phase": "P2"
+  },
+  {
+   "id": "rodilla-derrame",
+   "name": "Derrame articular de rodilla",
+   "phase": "P2"
+  },
+  {
+   "id": "rodilla-tendinopatia-rotuliana",
+   "name": "Tendinopatía rotuliana",
+   "phase": "P2"
+  },
+  {
+   "id": "rodilla-cintilla-iliotibial",
+   "name": "Síndrome de la cintilla iliotibial (BIT)",
+   "phase": "P2"
+  },
+  {
+   "id": "rodilla-artrosis",
+   "name": "Artrosis de rodilla",
+   "phase": "P2"
+  },
+  {
+   "id": "rodilla-rts-lca",
+   "name": "Retorno al deporte tras reconstrucción de LCA",
+   "phase": "P3"
+  }
+ ],
+ "items": [
+  {
+   "id": "orig_185",
+   "testId": "rod-lachman",
+   "name": "Test de Lachman",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-lca",
+     "role": "descartar"
+    }
+   ],
+   "pmids": [
+    "16715828",
+    "25763847",
+    "35150292"
+   ]
+  },
+  {
+   "id": "orig_186",
+   "testId": "rod-cajon-anterior",
+   "name": "Cajón anterior",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-lca",
+     "role": "confirmar",
+     "note": "Más útil en lesiones crónicas que en agudas."
+    }
+   ],
+   "pmids": [
+    "16715828",
+    "35150292"
+   ]
+  },
+  {
+   "id": "orig_187",
+   "testId": "rod-pivot-shift",
+   "name": "Pivot shift",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-lca",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "16715828",
+    "35150292"
+   ]
+  },
+  {
+   "id": "orig_188",
+   "testId": "rod-lever-sign",
+   "name": "Lever sign (test de Lelli)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-lca",
+     "role": "descartar",
+     "note": "Buen rendimiento global publicado frente a Lachman."
+    }
+   ],
+   "pmids": [
+    "35150292"
+   ]
+  },
+  {
+   "id": "orig_189",
+   "testId": "rod-cajon-posterior",
+   "name": "Cajón posterior",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-lcp-plc",
+     "role": "apoyo",
+     "note": "Evidencia diagnóstica limitada para LCP aislado."
+    }
+   ],
+   "pmids": [
+    "24175598"
+   ]
+  },
+  {
+   "id": "orig_190",
+   "testId": "rod-sag-godfrey",
+   "name": "Signo del hundimiento (sag de Godfrey)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-lcp-plc",
+     "role": "apoyo",
+     "note": "Desplazamiento posterior tibial por gravedad."
+    }
+   ],
+   "pmids": [
+    "24175598"
+   ]
+  },
+  {
+   "id": "orig_191",
+   "testId": "rod-cuadriceps-activo",
+   "name": "Test activo del cuádriceps",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-lcp-plc",
+     "role": "apoyo",
+     "note": "Contracción de cuádriceps reduce la subluxación posterior."
+    }
+   ],
+   "pmids": [
+    "24175598"
+   ]
+  },
+  {
+   "id": "orig_192",
+   "testId": "rod-reverse-pivot-shift",
+   "name": "Pivot shift inverso",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-lcp-plc",
+     "role": "apoyo",
+     "note": "Apoyo para inestabilidad posterolateral."
+    }
+   ],
+   "pmids": [
+    "12218476"
+   ]
+  },
+  {
+   "id": "orig_193",
+   "testId": "rod-valgo",
+   "name": "Estrés en valgo a 0° y 30°",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-colaterales",
+     "role": "apoyo",
+     "note": "Kastelein 2008: dolor a 30° LR+ 2.3; dolor+laxitud añadidos a historia LR+ 6.4."
+    }
+   ],
+   "figures": [
+    {
+     "lrPos": 2.3,
+     "n": 134,
+     "context": "Estudio diagnóstico en atención primaria frente a RM (n=134, 35 lesiones de LCM). LR+ 2.3 para dolor en estrés valgo a 30° aislado; añadir dolor y laxitud a 30° a la historia clínica elevó el LR+ a 6.4. Las cifras de Sn/Sp no aparecen en el abstract (pendiente revisar texto completo).",
+     "source": "Kastelein et al., 2008",
+     "citation": "Kastelein M, Wagemakers HP, Luijsterburg PA, et al. Assessing medial collateral ligament knee lesions in general practice. The American journal of medicine. 2008 Nov.",
+     "pmid": "18954845",
+     "doi": "10.1016/j.amjmed.2008.05.041"
+    }
+   ],
+   "pmids": [
+    "18954845"
+   ]
+  },
+  {
+   "id": "orig_194",
+   "testId": "rod-varo",
+   "name": "Estrés en varo a 0° y 30°",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-colaterales",
+     "role": "apoyo",
+     "note": "Orientativo de LCL y esquina posterolateral."
+    }
+   ],
+   "pmids": [
+    "12218476",
+    "29198355"
+   ]
+  },
+  {
+   "id": "orig_195",
+   "testId": "rod-dial",
+   "name": "Dial test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-lcp-plc",
+     "role": "confirmar",
+     "note": "Asimetría ≥10° en rotación externa a 30° (y 90° si LCP asociado); vigilar falso positivo por LCA."
+    }
+   ],
+   "pmids": [
+    "12218476",
+    "28343807",
+    "28669472"
+   ]
+  },
+  {
+   "id": "orig_196",
+   "testId": "rod-mcmurray",
+   "name": "Test de McMurray",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-menisco",
+     "role": "apoyo",
+     "note": "Componente del cluster compuesto de Lowery."
+    }
+   ],
+   "pmids": [
+    "17939613",
+    "25724195"
+   ]
+  },
+  {
+   "id": "orig_197",
+   "testId": "rod-thessaly",
+   "name": "Test de Thessaly",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-menisco",
+     "role": "apoyo",
+     "note": "Más útil en combinación que de forma aislada."
+    }
+   ],
+   "pmids": [
+    "18212035",
+    "25724195"
+   ]
+  },
+  {
+   "id": "orig_198",
+   "testId": "rod-apley",
+   "name": "Test de Apley",
+   "kind": "test",
+   "retired": "Rendimiento diagnóstico inferior frente a interlínea articular, McMurray y Thessaly.",
+   "replacedBy": [
+    "rod-mcmurray",
+    "rod-thessaly",
+    "rod-interlinea"
+   ],
+   "links": [
+    {
+     "pathology": "rodilla-menisco",
+     "role": "apoyo",
+     "note": "Retirado: rendimiento inferior a McMurray, interlínea y Thessaly."
+    }
+   ],
+   "pmids": [
+    "17939613",
+    "18212035"
+   ]
+  },
+  {
+   "id": "orig_199",
+   "testId": "rod-interlinea",
+   "name": "Dolor a la palpación de la interlínea articular",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-menisco",
+     "role": "cribado"
+    }
+   ],
+   "pmids": [
+    "18212035",
+    "25724195"
+   ]
+  },
+  {
+   "id": "orig_200",
+   "testId": "rod-ege",
+   "name": "Test de Ege",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-menisco",
+     "role": "apoyo",
+     "note": "Prueba meniscal en carga."
+    }
+   ],
+   "pmids": [
+    "15525928"
+   ]
+  },
+  {
+   "id": "orig_201",
+   "testId": "rod-clarke",
+   "name": "Signo de Clarke",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-femoropatelar",
+     "role": "apoyo"
+    }
+   ],
+   "pmids": [
+    "22507358",
+    "23232069",
+    "34197060"
+   ]
+  },
+  {
+   "id": "orig_202",
+   "testId": "rod-aprension-rotuliana",
+   "name": "Aprensión rotuliana (Fairbank)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-inestabilidad-rotuliana",
+     "role": "apoyo",
+     "note": "Superado por la maniobra dinámica MPAT."
+    }
+   ],
+   "pmids": [
+    "19193601"
+   ]
+  },
+  {
+   "id": "orig_203",
+   "testId": "rod-inclinacion-rotuliana",
+   "name": "Test de inclinación rotuliana",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-femoropatelar",
+     "role": "apoyo",
+     "note": "Tendencia favorable en estudios con limitaciones metodológicas."
+    }
+   ],
+   "pmids": [
+    "23232069"
+   ]
+  },
+  {
+   "id": "orig_204",
+   "testId": "rod-signo-j",
+   "name": "Signo de la J",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-femoropatelar",
+     "role": "apoyo",
+     "note": "Descriptivo del recorrido rotuliano."
+    }
+   ],
+   "pmids": [
+    "22507358"
+   ]
+  },
+  {
+   "id": "orig_205",
+   "testId": "rod-sentadilla-dolor",
+   "name": "Sentadilla con dolor",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-femoropatelar",
+     "role": "descartar",
+     "note": "Orientativo de carga femoropatelar."
+    }
+   ],
+   "pmids": [
+    "23232069"
+   ]
+  },
+  {
+   "id": "orig_206",
+   "testId": "rod-barrido",
+   "name": "Test del barrido",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-derrame",
+     "role": "cribado",
+     "note": "Detección de derrames leves-moderados."
+    }
+   ],
+   "pmids": [
+    "15878903"
+   ]
+  },
+  {
+   "id": "orig_207",
+   "testId": "rod-choque-rotuliano",
+   "name": "Choque rotuliano",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-derrame",
+     "role": "cribado",
+     "note": "Detección de derrames moderados-grandes."
+    }
+   ],
+   "pmids": [
+    "15878903"
+   ]
+  },
+  {
+   "id": "orig_208",
+   "testId": "rod-sentadilla-declinada",
+   "name": "Sentadilla monopodal en plano declinado",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-tendinopatia-rotuliana",
+     "role": "apoyo",
+     "note": "Prueba de provocación de carga tendinosa."
+    }
+   ],
+   "pmids": [
+    "29264343"
+   ]
+  },
+  {
+   "id": "orig_209",
+   "testId": "rod-palpacion-polo-inferior",
+   "name": "Palpación del polo inferior de la rótula",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-tendinopatia-rotuliana",
+     "role": "confirmar",
+     "note": "Complementar con palpación tendinosa específica y Royal London Hospital."
+    }
+   ],
+   "pmids": [
+    "29264343"
+   ]
+  },
+  {
+   "id": "orig_210",
+   "testId": "rod-noble",
+   "name": "Test de compresión de Noble",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-cintilla-iliotibial",
+     "role": "apoyo",
+     "note": "Sin estudio DTA específico recuperado en PubMed."
+    }
+   ]
+  },
+  {
+   "id": "orig_211",
+   "testId": "rod-cluster-lowery",
+   "name": "Cluster: Lowery para lesión meniscal",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "rodilla-menisco",
+     "role": "confirmar",
+     "note": "5/5: VPP 92.3% (baja a 67% si coexiste lesión de LCA)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "5/5 positivos (sin LCA ni artrosis)",
+     "role": "confirmar"
+    },
+    {
+     "text": "≥3/5 positivos (sin LCA ni artrosis)",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Historia de bloqueo o chasquido mecánico"
+    },
+    {
+     "text": "Dolor en hiperextensión forzada"
+    },
+    {
+     "text": "Dolor en flexión máxima"
+    },
+    {
+     "text": "Maniobra de McMurray",
+     "testId": "rod-mcmurray"
+    },
+    {
+     "text": "Dolor a la palpación de la interlínea articular",
+     "testId": "rod-interlinea"
+    }
+   ],
+   "figures": [
+    {
+     "n": 635,
+     "context": "Cohorte prospectiva (635 rodillas en 576 pacientes; 209 artroscopias). 5/5 positivos: VPP 92.3% (≥3/5: VPP >75% sin LCA ni artrosis). Con lesión concomitante del LCA el VPP de 5/5 baja al 67%; con artrosis degenerativa sube al 100%.",
+     "source": "Lowery et al., 2006",
+     "citation": "Lowery DJ, Farley TD, Wing DW, et al. A clinical composite score accurately detects meniscal pathology. Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association. 2006 Nov.",
+     "pmid": "17084293"
+    },
+    {
+     "sens": 85,
+     "spec": 95,
+     "n": 1643,
+     "context": "Metaanálisis de diseño pareado frente a artroscopia (10 estudios, 1.643 rodillas): exploración clínica compuesta para menisco medial (Sn 85%, Sp 95%; frente a RM Sn 90%, Sp 91%).",
+     "source": "Rana et al., 2026",
+     "citation": "Rana R, Mehan N, Hassan R, et al. Diagnostic accuracy of clinical examination versus MRI for meniscal tears: a systematic review and meta-analysis. British medical bulletin. 2026 Jul 03.",
+     "pmid": "42544509",
+     "doi": "10.1093/bmb/ldag023"
+    },
+    {
+     "sens": 75,
+     "spec": 93,
+     "n": 1643,
+     "context": "Mismo metaanálisis (10 estudios, 1.643 rodillas): exploración clínica compuesta para menisco lateral (Sn 75%, Sp 93%; frente a RM Sn 81%, Sp 82%).",
+     "source": "Rana et al., 2026",
+     "citation": "Rana R, Mehan N, Hassan R, et al. Diagnostic accuracy of clinical examination versus MRI for meniscal tears: a systematic review and meta-analysis. British medical bulletin. 2026 Jul 03.",
+     "pmid": "42544509",
+     "doi": "10.1093/bmb/ldag023"
+    }
+   ],
+   "warnings": [
+    "En Lowery et al. (2006; PMID 17084293), el VPP del 92,3% con 5/5 positivos baja al 67% si coexiste lesión del LCA (y sube al 100% con artrosis degenerativa)."
+   ],
+   "pmids": [
+    "17084293",
+    "42544509"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "orig_212",
+   "testId": "rod-cluster-cook-femoropatelar",
+   "name": "Cluster: Cook para dolor femoropatelar",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "rodilla-femoropatelar",
+     "role": "apoyo",
+     "note": "Solo 1/9 estudios con alta calidad QUADAS en Cook 2012."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Sin corte validado de alta calidad (QUADAS)",
+     "role": "apoyo"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Sentadilla con dolor",
+     "testId": "rod-sentadilla-dolor"
+    },
+    {
+     "text": "Inclinación rotuliana",
+     "testId": "rod-inclinacion-rotuliana"
+    },
+    {
+     "text": "Signo de Clarke",
+     "testId": "rod-clarke"
+    },
+    {
+     "text": "Dolor al arrodillarse / escaleras"
+    }
+   ],
+   "figures": [
+    {
+     "context": "Revisión sistemática de 9 estudios (22 tests clínicos para dolor femoropatelar). Solo 1/9 estudios tuvo alta calidad QUADAS; los mejores valores aparecían en los estudios con mayor riesgo de sesgo.",
+     "source": "Cook et al., 2012",
+     "citation": "Cook C, Mabry L, Reiman MP, et al. Best tests/clinical findings for screening and diagnosis of patellofemoral pain syndrome: a systematic review. Physiotherapy. 2012 Jun.",
+     "pmid": "22507358",
+     "doi": "10.1016/j.physio.2011.09.001"
+    }
+   ],
+   "pmids": [
+    "22507358"
+   ]
+  },
+  {
+   "id": "orig_213",
+   "testId": "rod-ottawa",
+   "name": "Regla: Ottawa para la rodilla",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "rodilla-fractura-aguda",
+     "role": "descartar",
+     "note": "Regla estándar respaldada por guías (NICE)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "0/5 criterios presentes",
+     "role": "descartar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Edad ≥55 años"
+    },
+    {
+     "text": "Dolor aislado en rótula"
+    },
+    {
+     "text": "Dolor en cabeza del peroné"
+    },
+    {
+     "text": "Incapacidad de flexionar 90°"
+    },
+    {
+     "text": "Incapacidad de cargar peso 4 pasos"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 86,
+     "spec": 27,
+     "ci": "Sn 57-96%, Sp 21-35%",
+     "n": 90,
+     "context": "Estudio transversal en urgencias en adultos con traumatismo aislado de rodilla (90 lesiones, 7 fracturas [7.8%]) frente a radiografía.",
+     "source": "Cheung et al., 2013",
+     "citation": "Cheung TC, Tank Y, Breederveld RS, et al. Diagnostic accuracy and reproducibility of the Ottawa Knee Rule vs the Pittsburgh Decision Rule. The American journal of emergency medicine. 2013 Apr.",
+     "pmid": "23399332",
+     "doi": "10.1016/j.ajem.2012.11.003"
+    }
+   ],
+   "pmids": [
+    "23399332",
+    "32239993"
+   ]
+  },
+  {
+   "id": "orig_214",
+   "testId": "rod-pittsburgh",
+   "name": "Regla: Pittsburgh para la rodilla",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "rodilla-fractura-aguda",
+     "role": "descartar",
+     "note": "Igual sensibilidad y mayor especificidad que Ottawa en Cheung 2013."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Regla negativa",
+     "role": "descartar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Mecanismo de golpe directo o caída"
+    },
+    {
+     "text": "Edad <12 o >50 años"
+    },
+    {
+     "text": "Incapacidad de caminar 4 pasos en urgencias"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 86,
+     "spec": 51,
+     "ci": "Sn 57-96%, Sp 44-59%",
+     "n": 90,
+     "context": "Estudio transversal en urgencias en adultos con traumatismo aislado de rodilla (90 lesiones, 7 fracturas [7.8%]). En este estudio fue significativamente más específica que Ottawa (p=0.002).",
+     "source": "Cheung et al., 2013",
+     "citation": "Cheung TC, Tank Y, Breederveld RS, et al. Diagnostic accuracy and reproducibility of the Ottawa Knee Rule vs the Pittsburgh Decision Rule. The American journal of emergency medicine. 2013 Apr.",
+     "pmid": "23399332",
+     "doi": "10.1016/j.ajem.2012.11.003"
+    }
+   ],
+   "pmids": [
+    "23399332",
+    "32239993"
+   ]
+  },
+  {
+   "id": "orig_215",
+   "testId": "rod-criterios-acr",
+   "name": "Regla: criterios clínicos ACR de artrosis de rodilla",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "rodilla-artrosis",
+     "role": "clasificacion",
+     "note": "Criterios clásicos ACR; complementar con EULAR 2010."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "6/6 rasgos (criterios EULAR complementarios)",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Dolor persistente de rodilla"
+    },
+    {
+     "text": "Rigidez matutina limitada"
+    },
+    {
+     "text": "Reducción de función"
+    },
+    {
+     "text": "Crepitación"
+    },
+    {
+     "text": "Restricción de movimiento"
+    },
+    {
+     "text": "Engrosamiento óseo"
+    }
+   ],
+   "figures": [
+    {
+     "context": "Recomendaciones EULAR (2010): con 3 síntomas y 3 signos presentes y prevalencia base del 12.5% en ≥45 años, la probabilidad estimada de artrosis radiográfica alcanza el 99%. No reporta Sn/Sp de ACR en el abstract.",
+     "source": "Zhang et al., 2010",
+     "citation": "Zhang W, Doherty M, Peat G, et al. EULAR evidence-based recommendations for the diagnosis of knee osteoarthritis. Annals of the rheumatic diseases. 2010 Mar.",
+     "pmid": "19762361",
+     "doi": "10.1136/ard.2009.113100"
+    }
+   ],
+   "pmids": [
+    "19762361",
+    "3741515"
+   ]
+  },
+  {
+   "id": "new_084",
+   "name": "Moving Patellar Apprehension Test (MPAT)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-inestabilidad-rotuliana",
+     "role": "descartar",
+     "note": "Versión dinámica del Fairbank."
+    }
+   ],
+   "pmids": [
+    "19193601"
+   ]
+  },
+  {
+   "id": "new_085",
+   "name": "Test del Royal London Hospital para tendinopatía rotuliana",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-tendinopatia-rotuliana",
+     "role": "confirmar",
+     "note": "Aplicación al tendón rotuliano del test del Royal London Hospital."
+    }
+   ],
+   "pmids": [
+    "29264343"
+   ]
+  },
+  {
+   "id": "new_086",
+   "name": "Palpación manual específica del tendón rotuliano",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-tendinopatia-rotuliana",
+     "role": "descartar",
+     "note": "Palpación manual específica del tendón rotuliano."
+    }
+   ],
+   "pmids": [
+    "29264343"
+   ]
+  },
+  {
+   "id": "new_087",
+   "name": "External Rotation Recurvatum Test (y Heel Height Test)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-lcp-plc",
+     "role": "apoyo",
+     "note": "Inestabilidad rotatoria posterolateral combinada."
+    }
+   ],
+   "pmids": [
+    "18182654",
+    "29198355"
+   ]
+  },
+  {
+   "id": "new_088",
+   "name": "Single-Leg Vertical Jump (SLVJ) y batería de 4 Hop Tests evaluada por EPIC",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "rodilla-rts-lca",
+     "role": "seguimiento",
+     "note": "Batería funcional de salto en retorno al deporte tras LCA."
+    }
+   ],
+   "pmids": [
+    "28355978",
+    "30115591"
+   ]
+  },
+  {
+   "id": "new_089",
+   "name": "Criterios diagnósticos EULAR para artrosis de rodilla (Zhang 2010)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "rodilla-artrosis",
+     "role": "confirmar",
+     "note": "3 síntomas + 3 signos elevan probabilidad estimada hasta 99%."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "6/6 rasgos presentes",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "3 síntomas (dolor persistente, rigidez matutina limitada, función reducida)"
+    },
+    {
+     "text": "3 signos (crepitación, restricción de movilidad, engrosamiento óseo)"
+    }
+   ],
+   "figures": [
+    {
+     "context": "Recomendaciones EULAR (2010): 3 síntomas + 3 signos. Asumiendo prevalencia base del 12.5% en ≥45 años, la probabilidad estimada de artrosis radiográfica aumenta hasta el 99% cuando están presentes los 6 rasgos.",
+     "source": "Zhang et al., 2010",
+     "citation": "Zhang W, Doherty M, Peat G, et al. EULAR evidence-based recommendations for the diagnosis of knee osteoarthritis. Annals of the rheumatic diseases. 2010 Mar.",
+     "pmid": "19762361",
+     "doi": "10.1136/ard.2009.113100"
+    }
+   ],
+   "pmids": [
+    "19762361"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "new_090",
+   "name": "Consenso Internacional de Dolor Femoropatelar (Crossley 2016 / Collins 2018)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "rodilla-femoropatelar",
+     "role": "clasificacion",
+     "note": "Marco internacional de terminología y manejo de PFP."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Consenso clínico",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Criterios de terminología, examen clínico e intervenciones multimodales (Crossley 2016 / Collins 2018)"
+    }
+   ],
+   "pmids": [
+    "27343241",
+    "29925502"
+   ]
+  },
+  {
+   "id": "new_091",
+   "name": "ACL-RSI (ACL-Return to Sport after Injury Scale)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "rodilla-rts-lca",
+     "role": "seguimiento",
+     "note": "Escala PRO de disposición psicológica al retorno deportivo tras LCA."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Seguimiento longitudinal (SDC individual 15.8 pts)",
+     "role": "seguimiento"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Escala PRO de disposición psicológica al retorno deportivo tras LCA (12 ítems)"
+    }
+   ],
+   "figures": [
+    {
+     "n": 197,
+     "context": "Validación psicométrica (n=197 a los 9 meses pos-reconstrucción de LCA; SDC individual 15.8 puntos, grupal 2.0).",
+     "source": "Faleide et al., 2020",
+     "citation": "Faleide AGH, Inderhaug E, Vervaat W, et al. Anterior cruciate ligament-return to sport after injury scale: validation of the Norwegian language version. Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA. 2020 Aug.",
+     "pmid": "32062685",
+     "doi": "10.1007/s00167-020-05901-0"
+    }
+   ],
+   "pmids": [
+    "32062685",
+    "33856914"
+   ]
+  }
+ ]
+}

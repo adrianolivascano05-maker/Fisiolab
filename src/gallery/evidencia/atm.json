@@ -1,0 +1,293 @@
+{
+ "region": "atm",
+ "version": "1.1.1",
+ "date": "2026-12-25",
+ "pathologies": [
+  {
+   "id": "atm-fractura-mandibular",
+   "name": "Fractura mandibular",
+   "phase": "P0"
+  },
+  {
+   "id": "atm-cribado-tmd",
+   "name": "Cribado de trastornos temporomandibulares (TMD)",
+   "phase": "P1"
+  },
+  {
+   "id": "atm-tmd-doloroso",
+   "name": "TMD doloroso (mialgia y artralgia)",
+   "phase": "P2"
+  },
+  {
+   "id": "atm-tmd-intraarticular",
+   "name": "TMD intraarticular (disco y enfermedad degenerativa)",
+   "phase": "P2"
+  }
+ ],
+ "items": [
+  {
+   "id": "orig_001",
+   "testId": "atm-apertura-maxima",
+   "name": "Apertura bucal máxima y patrón de apertura",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "atm-tmd-doloroso",
+     "role": "seguimiento",
+     "note": "Mide apertura libre/asistida y patrón de deflexión o desviación."
+    },
+    {
+     "pathology": "atm-tmd-intraarticular",
+     "role": "cribado",
+     "note": "Deflexión ipsilateral orienta a limitación unilateral; desviación corregida a desplazamiento con reducción."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "11484576",
+    "24482784"
+   ]
+  },
+  {
+   "id": "orig_002",
+   "testId": "atm-palpacion",
+   "name": "Palpación de ATM y maseteros (DC/TMD)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "atm-tmd-doloroso",
+     "role": "confirmar",
+     "note": "Reproducción de dolor familiar a la palpación estandarizada (DC/TMD)."
+    }
+   ],
+   "pmids": [
+    "24482784",
+    "26922248"
+   ]
+  },
+  {
+   "id": "orig_003",
+   "testId": "atm-carga-mordida",
+   "name": "Test de carga dinámica (mordida unilateral)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "atm-tmd-doloroso",
+     "role": "apoyo",
+     "note": "Descriptivo en el diferencial articular frente a muscular."
+    }
+   ],
+   "pmids": [
+    "24572438"
+   ]
+  },
+  {
+   "id": "orig_004",
+   "testId": "atm-ruidos",
+   "name": "Clics y crepitación a la palpación o auscultación",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "atm-tmd-intraarticular",
+     "role": "cribado",
+     "note": "Clics/crepitación útiles para cribado intraarticular; confirmación con imagen."
+    }
+   ],
+   "pmids": [
+    "11484576",
+    "24482784"
+   ]
+  },
+  {
+   "id": "orig_005",
+   "testId": "atm-isometrico",
+   "name": "Test de resistencia isométrica mandibular",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "atm-tmd-doloroso",
+     "role": "apoyo",
+     "note": "Descriptivo en dolor muscular frente a carga articular."
+    }
+   ],
+   "pmids": [
+    "24572438"
+   ]
+  },
+  {
+   "id": "orig_006",
+   "testId": "atm-depresor-fractura",
+   "name": "Test del depresor lingual (fractura mandibular)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "atm-fractura-mandibular",
+     "role": "descartar",
+     "note": "Mordida bilateral intacta reduce marcadamente la probabilidad de fractura mandibular."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 95,
+     "spec": 68,
+     "lrNeg": 0.07,
+     "ci": "Sn 88-98%, Sp 57-77%, VPN 82-97%, LR- 0.03-0.18",
+     "n": 190,
+     "context": "Frente a TC facial en urgencias por traumatismo facial. En este estudio el VPN fue 92%.",
+     "source": "Caputo et al., 2013",
+     "citation": "Caputo ND, Raja A, Shields C, et al. Re-evaluating the diagnostic accuracy of the tongue blade test: still useful as a screening tool for mandibular fractures?. The Journal of emergency medicine. 2013 Jul.",
+     "pmid": "23490109",
+     "doi": "10.1016/j.jemermed.2012.11.078"
+    }
+   ],
+   "pmids": [
+    "23490109"
+   ],
+   "ruleOut": true
+  },
+  {
+   "id": "new_001",
+   "name": "TMD Pain Screener (6 ítems)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "atm-cribado-tmd",
+     "role": "descartar",
+     "note": "Cribado rápido de dolor TMD frente a dolor dental (corte ≥3 en 6 ítems)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "≥3 puntos (6 ítems)",
+     "role": "descartar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "6 preguntas de dolor mandibular en últimos 30 días y modificación con función"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 85,
+     "spec": 52,
+     "ci": "AUROC 0.61-0.82 (0.72-0.89 al añadir intensidad del dolor)",
+     "n": 100,
+     "context": "Versión de 6 preguntas con corte ≥3 frente a DC/TMD en pacientes que buscan tratamiento endodóntico (n=100). VPP 68%, VPN 75%, AUROC 0.71 (0.81 al añadir intensidad actual). Versión corta de 3 preguntas: Sn 64%, Sp 65%.",
+     "source": "Daline et al., 2024",
+     "citation": "Daline IH, Slade GD, Fouad AF, et al. Diagnostic Accuracy of a Temporomandibular Disorder Pain Screener in Patients Seeking Endodontic Treatment for Tooth Pain. Journal of endodontics. 2024 Jan.",
+     "pmid": "38379174",
+     "doi": "10.1016/j.joen.2023.10.011"
+    },
+    {
+     "sens": 94,
+     "ci": "Sn 80-97% (todo TMD); 76-98% (sin referir a dientes); 64-100% (refiriendo a dientes)",
+     "context": "Estudio de diferenciación entre dolor TMD y dolor dental frente a DC/TMD. Especificidad no reportada en el abstract.",
+     "source": "Abdul, 2024",
+     "citation": "Abdul NS. Data analysis for differentiating temporo mandibular disorders (TMD) pain from tooth pain. Bioinformation. 2024.",
+     "pmid": "39131527",
+     "doi": "10.6026/973206300200674"
+    }
+   ],
+   "pmids": [
+    "38379174",
+    "39131527"
+   ]
+  },
+  {
+   "id": "new_002",
+   "name": "3Q/TMD (tres preguntas de cribado)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "atm-cribado-tmd",
+     "role": "cribado",
+     "note": "Tres preguntas poblacionales de dolor facial, dolor en función y bloqueo."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "≥1 pregunta afirmativa",
+     "role": "cribado"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Q1 dolor semanal cara/sien"
+    },
+    {
+     "text": "Q2 dolor en función"
+    },
+    {
+     "text": "Q3 chasquido o bloqueo mandibular"
+    }
+   ],
+   "figures": [
+    {
+     "n": 800,
+     "context": "Estudio de cohortes en odontología pública (300 positivos y 500 negativos). Evalúa impacto en decisiones de manejo, no precisión frente a patrón oro: OR 12.1 (IC 95%: 6.3-23.4) de recibir manejo TMD en positivos (21.5%) vs negativos (2.2%).",
+     "source": "Lövgren et al., 2017",
+     "citation": "Lövgren A, Marklund S, Visscher CM, et al. Outcome of three screening questions for temporomandibular disorders (3Q/TMD) on clinical decision-making. Journal of oral rehabilitation. 2017 Aug.",
+     "pmid": "28452123",
+     "doi": "10.1111/joor.12518"
+    }
+   ],
+   "pmids": [
+    "28452123"
+   ]
+  },
+  {
+   "id": "new_003",
+   "name": "Protocolo completo DC/TMD (Eje I + Eje II)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "atm-tmd-doloroso",
+     "role": "confirmar",
+     "note": "Eje I estandarizado para mialgia y artralgia; Eje II para factores psicosociales."
+    },
+    {
+     "pathology": "atm-tmd-intraarticular",
+     "role": "cribado"
+    }
+   ],
+   "shared": true,
+   "cuts": [
+    {
+     "text": "Algoritmo Eje I TMD doloroso (Sn ≥86%, Sp ≥98%)",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Apertura bucal máxima y patrón",
+     "testId": "atm-apertura-maxima"
+    },
+    {
+     "text": "Palpación estandarizada ATM y masticatorios",
+     "testId": "atm-palpacion"
+    },
+    {
+     "text": "Ruidos articulares",
+     "testId": "atm-ruidos"
+    },
+    {
+     "text": "Cuestionarios Eje II (41 ítems cribado / 81 completo)"
+    }
+   ],
+   "figures": [
+    {
+     "context": "Consenso internacional DC/TMD Eje I: criterios para TMD doloroso con Sn ≥86% y Sp ≥98%; para trastorno intraarticular seleccionado Sn 80% y Sp 97% (rangos umbral en abstract, no valores puntuales de estudio aislado).",
+     "source": "Schiffman et al., 2014",
+     "citation": "Schiffman E, Ohrbach R, Truelove E, et al. Diagnostic Criteria for Temporomandibular Disorders (DC/TMD) for Clinical and Research Applications: recommendations of the International RDC/TMD Consortium Network* and Orofacial Pain Special Interest Group†. Journal of oral & facial pain and headache. 2014.",
+     "pmid": "24482784",
+     "doi": "10.11607/jop.1151"
+    }
+   ],
+   "pmids": [
+    "24482784",
+    "26922248"
+   ]
+  }
+ ]
+}

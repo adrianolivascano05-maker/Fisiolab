@@ -1,0 +1,1340 @@
+{
+ "region": "hombro",
+ "version": "1.1.1",
+ "date": "2026-12-25",
+ "pathologies": [
+  {
+   "id": "hombro-fractura-estructural",
+   "name": "Cribado óseo / fractura de hombro",
+   "phase": "P0"
+  },
+  {
+   "id": "hombro-tos",
+   "name": "Síndrome del desfiladero / opérculo torácico (TOS)",
+   "phase": "P1"
+  },
+  {
+   "id": "hombro-sais",
+   "name": "Síndrome de dolor subacromial (SAIS)",
+   "phase": "P2"
+  },
+  {
+   "id": "hombro-rotura-manguito",
+   "name": "Rotura del manguito rotador (espesor completo)",
+   "phase": "P2"
+  },
+  {
+   "id": "hombro-subescapular",
+   "name": "Tendinopatía o rotura del subescapular",
+   "phase": "P2"
+  },
+  {
+   "id": "hombro-inestabilidad-anterior",
+   "name": "Inestabilidad anterior de hombro",
+   "phase": "P2"
+  },
+  {
+   "id": "hombro-inestabilidad-posterior",
+   "name": "Inestabilidad posterior y labrum posterior",
+   "phase": "P2"
+  },
+  {
+   "id": "hombro-slap",
+   "name": "Lesión SLAP (labrum superior)",
+   "phase": "P2"
+  },
+  {
+   "id": "hombro-plb",
+   "name": "Tendinopatía de la porción larga del bíceps (PLB)",
+   "phase": "P2"
+  },
+  {
+   "id": "hombro-acromioclavicular",
+   "name": "Articulación acromioclavicular (AC)",
+   "phase": "P2"
+  },
+  {
+   "id": "hombro-capsulitis",
+   "name": "Capsulitis adhesiva y rigidez capsular",
+   "phase": "P2"
+  },
+  {
+   "id": "hombro-escapula",
+   "name": "Discinesis y contribución escapular",
+   "phase": "P3"
+  },
+  {
+   "id": "hombro-clasificacion-star",
+   "name": "Clasificación por irritabilidad tisular (STAR-Shoulder)",
+   "phase": "P4"
+  }
+ ],
+ "items": [
+  {
+   "id": "orig_029",
+   "testId": "hom-neer",
+   "name": "Test de Neer",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-sais",
+     "role": "apoyo",
+     "note": "No usar aislado; componente de clusters de síndrome subacromial."
+    }
+   ],
+   "pmids": [
+    "19887215",
+    "22773322"
+   ]
+  },
+  {
+   "id": "orig_030",
+   "testId": "hom-hawkins-kennedy",
+   "name": "Test de Hawkins-Kennedy",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-sais",
+     "role": "apoyo",
+     "note": "Componente de clusters de Park y Michener."
+    }
+   ],
+   "pmids": [
+    "22773322",
+    "28122541"
+   ]
+  },
+  {
+   "id": "orig_031",
+   "testId": "hom-arco-doloroso",
+   "name": "Arco doloroso",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-sais",
+     "role": "apoyo",
+     "note": "Dolor entre 60° y 120°; componente de Park y Michener."
+    },
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "apoyo",
+     "note": "Componente del cluster de Park para rotura completa."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "15995110",
+    "23982370"
+   ]
+  },
+  {
+   "id": "orig_032",
+   "testId": "hom-rotacion-externa-resistida",
+   "name": "Rotación externa resistida",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-sais",
+     "role": "apoyo",
+     "note": "Componente de Michener y Park para SAIS."
+    },
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "confirmar",
+     "note": "Debilidad/dolor en rotación externa; componente de Park y Murrell-Walton."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "19887215",
+    "23982370"
+   ]
+  },
+  {
+   "id": "orig_033",
+   "testId": "hom-jobe",
+   "name": "Test de Jobe (lata vacía) y lata llena",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "apoyo",
+     "note": "Componente de Michener y Murrell-Walton."
+    },
+    {
+     "pathology": "hombro-sais",
+     "role": "apoyo",
+     "note": "Útil combinado con otros tests de SAIS."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "19887215",
+    "28122541"
+   ]
+  },
+  {
+   "id": "orig_034",
+   "testId": "hom-brazo-caido",
+   "name": "Test del brazo caído",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "confirmar",
+     "note": "Componente del cluster de Park para rotura completa."
+    }
+   ],
+   "pmids": [
+    "15995110",
+    "23982370"
+   ]
+  },
+  {
+   "id": "orig_035",
+   "testId": "hom-lag-rotacion-externa",
+   "name": "Signo de retraso en rotación externa",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "23982370",
+    "39702033"
+   ]
+  },
+  {
+   "id": "orig_036",
+   "testId": "hom-hornblower",
+   "name": "Signo de Hornblower",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "17720798"
+   ]
+  },
+  {
+   "id": "orig_037",
+   "testId": "hom-lift-off",
+   "name": "Test de lift-off (Gerber)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-subescapular",
+     "role": "confirmar",
+     "note": "Mayor utilidad en roturas extensas del subescapular."
+    }
+   ],
+   "pmids": [
+    "17027405",
+    "21300808"
+   ]
+  },
+  {
+   "id": "orig_038",
+   "testId": "hom-belly-press",
+   "name": "Test de presión abdominal (belly press)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-subescapular",
+     "role": "confirmar",
+     "note": "Mayor utilidad en combinación con Bear hug."
+    }
+   ],
+   "pmids": [
+    "17027405",
+    "32822265"
+   ]
+  },
+  {
+   "id": "orig_039",
+   "testId": "hom-bear-hug",
+   "name": "Test del abrazo de oso (bear hug)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-subescapular",
+     "role": "cribado"
+    }
+   ],
+   "pmids": [
+    "17027405",
+    "27047870",
+    "32822265"
+   ]
+  },
+  {
+   "id": "orig_040",
+   "testId": "hom-aprension",
+   "name": "Test de aprensión anterior",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-inestabilidad-anterior",
+     "role": "confirmar",
+     "note": "La aprensión (no solo el dolor) orienta a inestabilidad anterior."
+    }
+   ],
+   "pmids": [
+    "17720798",
+    "36261251"
+   ]
+  },
+  {
+   "id": "orig_041",
+   "testId": "hom-recolocacion",
+   "name": "Test de recolocación (Jobe)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-inestabilidad-anterior",
+     "role": "confirmar",
+     "note": "Alivio de la aprensión al aplicar fuerza posterior."
+    },
+    {
+     "pathology": "hombro-slap",
+     "role": "apoyo"
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "17720798",
+    "22773322"
+   ]
+  },
+  {
+   "id": "orig_042",
+   "testId": "hom-sorpresa",
+   "name": "Test de sorpresa (release)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-inestabilidad-anterior",
+     "role": "confirmar",
+     "note": "Aprensión súbita al retirar el apoyo posterior."
+    }
+   ],
+   "pmids": [
+    "17720798"
+   ]
+  },
+  {
+   "id": "orig_043",
+   "testId": "hom-surco",
+   "name": "Signo del surco",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-inestabilidad-anterior",
+     "role": "apoyo",
+     "note": "Descriptivo de laxitud inferior; no confirma inestabilidad clínica por sí solo."
+    }
+   ],
+   "pmids": [
+    "34223428"
+   ]
+  },
+  {
+   "id": "orig_044",
+   "testId": "hom-jerk",
+   "name": "Jerk test (aprensión posterior)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-inestabilidad-posterior",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "40308857",
+    "40920861"
+   ]
+  },
+  {
+   "id": "orig_045",
+   "testId": "hom-kim",
+   "name": "Test de Kim",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-inestabilidad-posterior",
+     "role": "confirmar",
+     "note": "Complementa al Jerk test para labrum/inestabilidad posterior."
+    }
+   ],
+   "pmids": [
+    "35997579",
+    "40308857",
+    "40920861"
+   ]
+  },
+  {
+   "id": "orig_046",
+   "testId": "hom-obrien",
+   "name": "Test de O'Brien (compresión activa)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-slap",
+     "role": "apoyo",
+     "note": "Dolor profundo con clic; más útil en combinación (Dean 2023)."
+    },
+    {
+     "pathology": "hombro-acromioclavicular",
+     "role": "confirmar",
+     "note": "Dolor superficial en AC; combinar en serie con Paxinos (Krill 2018)."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "15090381",
+    "22773322",
+    "35997579"
+   ]
+  },
+  {
+   "id": "orig_047",
+   "testId": "hom-biceps-load-ii",
+   "name": "Test de carga del bíceps II",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-slap",
+     "role": "apoyo",
+     "note": "Evidencia mixta en revisiones recientes."
+    }
+   ],
+   "pmids": [
+    "17720798",
+    "22773322"
+   ]
+  },
+  {
+   "id": "orig_048",
+   "testId": "hom-crank",
+   "name": "Crank test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-slap",
+     "role": "apoyo",
+     "note": "Útil en combinación paralela con O'Brien (Dean 2023)."
+    }
+   ],
+   "pmids": [
+    "35997579"
+   ]
+  },
+  {
+   "id": "orig_049",
+   "testId": "hom-compresion-rotacion",
+   "name": "Test de compresión-rotación",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-slap",
+     "role": "confirmar",
+     "note": "Apoyo en combinación para sospecha de SLAP."
+    }
+   ],
+   "pmids": [
+    "22773322",
+    "28122541"
+   ]
+  },
+  {
+   "id": "orig_050",
+   "testId": "hom-speed",
+   "name": "Test de Speed",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-plb",
+     "role": "confirmar",
+     "note": "Mayor orientación hacia tendinopatía PLB que a lesión SLAP."
+    }
+   ],
+   "pmids": [
+    "17720798",
+    "31500987"
+   ]
+  },
+  {
+   "id": "orig_051",
+   "testId": "hom-yergason",
+   "name": "Test de Yergason",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-plb",
+     "role": "confirmar"
+    },
+    {
+     "pathology": "hombro-slap",
+     "role": "apoyo"
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "22773322",
+    "31500987"
+   ]
+  },
+  {
+   "id": "orig_052",
+   "testId": "hom-upper-cut",
+   "name": "Test del upper cut",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-plb",
+     "role": "descartar"
+    }
+   ],
+   "pmids": [
+    "31500987"
+   ]
+  },
+  {
+   "id": "orig_053",
+   "testId": "hom-aduccion-horizontal",
+   "name": "Aducción horizontal cruzada",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-acromioclavicular",
+     "role": "descartar",
+     "note": "Componente del cluster de Chronopoulos para AC."
+    }
+   ],
+   "pmids": [
+    "15090381"
+   ]
+  },
+  {
+   "id": "orig_054",
+   "testId": "hom-paxinos",
+   "name": "Signo de Paxinos",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-acromioclavicular",
+     "role": "confirmar"
+    },
+    {
+     "pathology": "hombro-sais",
+     "role": "apoyo",
+     "note": "Diferencial entre dolor AC y subacromial."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "15069148",
+    "29210329",
+    "35297375"
+   ]
+  },
+  {
+   "id": "orig_055",
+   "testId": "hom-patron-capsular",
+   "name": "Pérdida de rotación externa pasiva (patrón capsular)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-capsulitis",
+     "role": "cribado",
+     "note": "Restricción de RE pasiva característica de rigidez capsular."
+    }
+   ],
+   "pmids": [
+    "37737049"
+   ]
+  },
+  {
+   "id": "orig_056",
+   "testId": "hom-dolor-coracoideo",
+   "name": "Test del dolor coracoideo",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-capsulitis",
+     "role": "cribado",
+     "note": "Dolor coracoideo asociado a capsulitis adhesiva."
+    }
+   ],
+   "pmids": [
+    "37737049"
+   ]
+  },
+  {
+   "id": "orig_057",
+   "testId": "hom-roos",
+   "name": "Test de Roos (EAST)",
+   "kind": "test",
+   "retired": "Exceso de falsos positivos como prueba aislada para síndrome del desfiladero torácico.",
+   "replacedBy": [
+    "new_029"
+   ],
+   "links": [
+    {
+     "pathology": "hombro-tos",
+     "role": "cribado",
+     "note": "Retirado por alta tasa de falsos positivos aislado."
+    }
+   ],
+   "pmids": [
+    "18435210",
+    "27632823"
+   ]
+  },
+  {
+   "id": "orig_058",
+   "testId": "hom-adson",
+   "name": "Test de Adson",
+   "kind": "test",
+   "retired": "Baja especificidad y exceso de falsos positivos como prueba aislada.",
+   "replacedBy": [
+    "new_029"
+   ],
+   "links": [
+    {
+     "pathology": "hombro-tos",
+     "role": "cribado"
+    }
+   ],
+   "pmids": [
+    "17826254",
+    "18435210",
+    "27632823"
+   ]
+  },
+  {
+   "id": "orig_059",
+   "testId": "hom-wright",
+   "name": "Test de Wright (hiperabducción)",
+   "kind": "test",
+   "retired": "Baja especificidad aislado; solo contexto histórico dentro de baterías provocativas.",
+   "replacedBy": [
+    "new_029"
+   ],
+   "links": [
+    {
+     "pathology": "hombro-tos",
+     "role": "cribado",
+     "note": "Retirado como test aislado; solo contexto histórico en clusters."
+    }
+   ],
+   "pmids": [
+    "11707008",
+    "27632823"
+   ]
+  },
+  {
+   "id": "orig_060",
+   "testId": "hom-drop-sign",
+   "name": "Signo de caída (drop sign de Hertel)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "confirmar",
+     "note": "Apoyo para rotura posterosuperior de manguito."
+    }
+   ],
+   "pmids": [
+    "23982370",
+    "39702033"
+   ]
+  },
+  {
+   "id": "orig_061",
+   "testId": "hom-lag-rotacion-interna",
+   "name": "Signo de retraso en rotación interna",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-subescapular",
+     "role": "descartar",
+     "note": "Baja razón de verosimilitud negativa publicada para rotura de subescapular."
+    }
+   ],
+   "pmids": [
+    "23982370",
+    "39702033"
+   ],
+   "ruleOut": true
+  },
+  {
+   "id": "orig_062",
+   "testId": "hom-irrst",
+   "name": "Test de resistencia en rotación interna (IRRST)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-sais",
+     "role": "apoyo",
+     "note": "Diferencial interno con utilidad limitada aislada."
+    }
+   ],
+   "pmids": [
+    "22773322"
+   ]
+  },
+  {
+   "id": "orig_063",
+   "testId": "hom-distraccion-pasiva",
+   "name": "Test de distracción pasiva (PDT)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-slap",
+     "role": "confirmar",
+     "note": "Apoyo para lesión SLAP dentro de exploración combinada."
+    }
+   ],
+   "pmids": [
+    "22773322"
+   ]
+  },
+  {
+   "id": "orig_064",
+   "testId": "hom-cluster-park-subacromial",
+   "name": "Cluster: Park para síndrome subacromial",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "hombro-sais",
+     "role": "confirmar",
+     "note": "Hawkins + arco doloroso + debilidad infraespinoso."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "3/3 positivos",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Test de Hawkins-Kennedy",
+     "testId": "hom-hawkins-kennedy"
+    },
+    {
+     "text": "Arco doloroso",
+     "testId": "hom-arco-doloroso"
+    },
+    {
+     "text": "Debilidad del infraespinoso (rotación externa resistida)",
+     "testId": "hom-rotacion-externa-resistida"
+    }
+   ],
+   "figures": [
+    {
+     "context": "Estudio diagnóstico con regresión logística: la combinación de Hawkins-Kennedy + arco doloroso + debilidad del infraespinoso obtuvo una probabilidad post-test del 95% para cualquier grado de síndrome subacromial. Sn/Sp/LR exactos no detallados en el abstract.",
+     "source": "Park et al., 2005",
+     "citation": "Park HB, Yokota A, Gill HS, et al. Diagnostic accuracy of clinical tests for the different degrees of subacromial impingement syndrome. The Journal of bone and joint surgery. American volume. 2005 Jul.",
+     "pmid": "15995110"
+    }
+   ],
+   "pmids": [
+    "15995110"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "orig_065",
+   "testId": "hom-cluster-park-rotura",
+   "name": "Cluster: Park para rotura completa del manguito",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "confirmar",
+     "note": "Arco doloroso + brazo caído + debilidad infraespinoso."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "3/3 positivos",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Arco doloroso",
+     "testId": "hom-arco-doloroso"
+    },
+    {
+     "text": "Signo del brazo caído",
+     "testId": "hom-brazo-caido"
+    },
+    {
+     "text": "Debilidad del infraespinoso (rotación externa resistida)",
+     "testId": "hom-rotacion-externa-resistida"
+    }
+   ],
+   "figures": [
+    {
+     "context": "Estudio diagnóstico con regresión logística: la combinación de arco doloroso + signo del brazo caído + debilidad del infraespinoso obtuvo una probabilidad post-test del 91% para rotura de espesor completo. Sn/Sp/LR exactos no detallados en el abstract.",
+     "source": "Park et al., 2005",
+     "citation": "Park HB, Yokota A, Gill HS, et al. Diagnostic accuracy of clinical tests for the different degrees of subacromial impingement syndrome. The Journal of bone and joint surgery. American volume. 2005 Jul.",
+     "pmid": "15995110"
+    }
+   ],
+   "pmids": [
+    "15995110"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "orig_066",
+   "testId": "hom-cluster-acromioclavicular",
+   "name": "Cluster: acromioclavicular (Chronopoulos)",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "hombro-acromioclavicular",
+     "role": "descartar",
+     "note": "En paralelo, Paxinos + Hawkins-Kennedy: Sn 93,7 %, LR− 0,35 (Krill 2018); pruebas individuales de Chronopoulos VPN >94 %."
+    },
+    {
+     "pathology": "hombro-acromioclavicular",
+     "role": "confirmar",
+     "note": "En serie, Paxinos + O'Brien: Sp 95,8 %, LR+ 2,71 (Krill 2018; impacto pequeño en probabilidad post-test)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Paxinos + O'Brien en serie",
+     "role": "confirmar",
+     "lrPos": 2.71
+    },
+    {
+     "text": "Paxinos + Hawkins en paralelo",
+     "role": "descartar",
+     "lrNeg": 0.35
+    }
+   ],
+   "parts": [
+    {
+     "text": "Aducción horizontal cruzada",
+     "testId": "hom-aduccion-horizontal"
+    },
+    {
+     "text": "Extensión acromioclavicular resistida"
+    },
+    {
+     "text": "Compresión activa (O'Brien)",
+     "testId": "hom-obrien"
+    },
+    {
+     "text": "Signo de Paxinos (revisión Krill 2018)",
+     "testId": "hom-paxinos"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 77,
+     "n": 35,
+     "context": "Estudio retrospectivo de casos y controles en lesiones crónicas aisladas de AC (n=35). Cifras individuales publicadas: aducción cruzada Sn 77% (precisión 79%), extensión AC resistida Sn 72% (precisión 84%), compresión activa O'Brien Sn 41% / Sp 95% (precisión 92%); todos con VPN >94% y VPP <30%.",
+     "source": "Chronopoulos et al., 2004",
+     "citation": "Chronopoulos E, Kim TK, Park HB, et al. Diagnostic value of physical tests for isolated chronic acromioclavicular lesions. The American journal of sports medicine. 2004.",
+     "pmid": "15090381"
+    },
+    {
+     "spec": 95.8,
+     "lrPos": 2.71,
+     "context": "Revisión sistemática (nivel II): combinación Paxinos + O'Brien en serie (Sp 95.8%, LR+ 2.71). En paralelo, Paxinos + Hawkins-Kennedy: Sn 93.7%, LR- 0.35. Los autores señalan impacto pequeño en la probabilidad post-test.",
+     "source": "Krill et al., 2018",
+     "citation": "Krill MK, Rosas S, Kwon K, et al. A concise evidence-based physical examination for diagnosis of acromioclavicular joint pathology: a systematic review. The Physician and sportsmedicine. 2018 Feb.",
+     "pmid": "29210329",
+     "doi": "10.1080/00913847.2018.1413920"
+    }
+   ],
+   "pmids": [
+    "15090381",
+    "29210329"
+   ]
+  },
+  {
+   "id": "orig_067",
+   "testId": "hom-cluster-murrell-walton",
+   "name": "Cluster: Murrell y Walton (rotura del manguito)",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "descartar",
+     "note": "0/3 rasgos positivos excluyeron la rotura del manguito en la cohorte de Murrell y Walton (2001)."
+    },
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "confirmar",
+     "note": "3/3 positivos o 2 + edad ≥60 años: probabilidad publicada del 98 % (Murrell y Walton 2001)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "3/3 positivos (o 2 positivos + edad ≥60 años)",
+     "role": "confirmar"
+    },
+    {
+     "text": "0/3 positivos",
+     "role": "descartar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Debilidad del supraespinoso",
+     "testId": "hom-jobe"
+    },
+    {
+     "text": "Debilidad en rotación externa",
+     "testId": "hom-rotacion-externa-resistida"
+    },
+    {
+     "text": "Signo de pinzamiento",
+     "testId": "hom-neer"
+    }
+   ],
+   "figures": [
+    {
+     "n": 400,
+     "context": "Estudio prospectivo (n=400). Debilidad de supraespinoso + debilidad en rotación externa + pinzamiento: con 3/3 positivos (o 2 positivos y edad ≥60 años), probabilidad post-test publicada del 98%; la ausencia combinada de los 3 rasgos excluyó la rotura en esta muestra.",
+     "source": "Murrell et al., 2001",
+     "citation": "Murrell GA, Walton JR. Diagnosis of rotator cuff tears. Lancet (London, England). 2001 Mar 10.",
+     "pmid": "11253973"
+    }
+   ],
+   "pmids": [
+    "11253973"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "orig_107",
+   "testId": "dor-crlf",
+   "name": "Test de rotación-inclinación cervical (CRLF)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-tos",
+     "role": "apoyo",
+     "note": "Cribado de hipomovilidad de primera costilla en sospecha de TOS."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "1998455",
+    "21272763"
+   ]
+  },
+  {
+   "id": "new_004",
+   "name": "Arm Squeeze Test (Gumina)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-sais",
+     "role": "apoyo",
+     "note": "Diferencial entre dolor referido cervical y patología intrínseca de hombro."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "23604976",
+    "28838857"
+   ]
+  },
+  {
+   "id": "new_014",
+   "name": "Rent Test (palpación transdeltoidea)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "confirmar",
+     "note": "Palpación transdeltoidea de defecto tendinoso."
+    }
+   ],
+   "pmids": [
+    "11641706"
+   ]
+  },
+  {
+   "id": "new_015",
+   "name": "Belly-off Sign / Modified Belly Press",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-subescapular",
+     "role": "apoyo",
+     "note": "Variante que amplía el belly press clásico."
+    }
+   ],
+   "pmids": [
+    "22773322"
+   ]
+  },
+  {
+   "id": "new_016",
+   "name": "Lateral Jobe Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-rotura-manguito",
+     "role": "apoyo",
+     "note": "Alternativa al Jobe clásico para manguito rotador."
+    }
+   ],
+   "pmids": [
+    "22773322"
+   ]
+  },
+  {
+   "id": "new_017",
+   "name": "Dynamic Labral Shear Test (modificado)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-slap",
+     "role": "apoyo",
+     "note": "Cribado/apoyo para lesiones del labrum superior."
+    }
+   ],
+   "pmids": [
+    "22773322",
+    "35997579"
+   ]
+  },
+  {
+   "id": "new_018",
+   "name": "Shoulder Shrug Sign (signo de encogimiento del hombro)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-capsulitis",
+     "role": "cribado",
+     "note": "Signo de encogimiento escapular en rigidez/tendinopatía."
+    }
+   ],
+   "pmids": [
+    "22773322"
+   ]
+  },
+  {
+   "id": "new_019",
+   "name": "Scapular Assistance Test (SAT) y Scapular Retraction/Reposition Test (SRT)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-escapula",
+     "role": "apoyo",
+     "note": "Modificación de síntomas mediante asistencia o retracción escapular."
+    }
+   ],
+   "pmids": [
+    "22661566",
+    "23580420"
+   ]
+  },
+  {
+   "id": "new_020",
+   "name": "Scapular Dyskinesis Test (SDT)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-escapula",
+     "role": "cribado",
+     "note": "Detección observacional de discinesis escapular."
+    }
+   ],
+   "pmids": [
+    "23580420",
+    "38432789"
+   ]
+  },
+  {
+   "id": "new_021",
+   "name": "Anterior Slide Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-slap",
+     "role": "apoyo"
+    }
+   ],
+   "pmids": [
+    "35997579"
+   ]
+  },
+  {
+   "id": "new_022",
+   "name": "Bony Apprehension Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-inestabilidad-anterior",
+     "role": "apoyo",
+     "note": "Sospecha de defecto óseo asociado en inestabilidad anterior."
+    }
+   ],
+   "pmids": [
+    "22773322"
+   ]
+  },
+  {
+   "id": "new_023",
+   "name": "Gagey Hyperabduction Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-inestabilidad-anterior",
+     "role": "apoyo",
+     "note": "Hiperlaxitud inferior / lesión del LGHI."
+    }
+   ],
+   "pmids": [
+    "36470371"
+   ]
+  },
+  {
+   "id": "new_024",
+   "name": "Distension Test en rotación externa pasiva",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-capsulitis",
+     "role": "apoyo",
+     "note": "Distensión en rotación externa pasiva para capsulitis."
+    }
+   ],
+   "pmids": [
+    "37737049"
+   ]
+  },
+  {
+   "id": "new_025",
+   "name": "Test de rigidez posterior de hombro (Tyler)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-capsulitis",
+     "role": "seguimiento",
+     "note": "Valoración de rigidez posterior y déficit de rotación interna (GIRD)."
+    }
+   ],
+   "pmids": [
+    "10342563"
+   ]
+  },
+  {
+   "id": "new_026",
+   "name": "Olecranon-Manubrium Percussion Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "hombro-fractura-estructural",
+     "role": "cribado",
+     "note": "Auscultación/percusión ósea olécranon-manubrio."
+    }
+   ],
+   "pmids": [
+    "22773322"
+   ]
+  },
+  {
+   "id": "new_027",
+   "name": "Cluster de Michener (2009) para síndrome subacromial",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "hombro-sais",
+     "role": "descartar",
+     "note": "Corte <3/5 positivos para descartar SAIS (Michener 2009, AUC 0,79)."
+    },
+    {
+     "pathology": "hombro-sais",
+     "role": "confirmar",
+     "note": "Corte ≥3/5 positivos para apoyar SAIS (Michener 2009, AUC 0,79)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "≥3/5 positivos",
+     "role": "confirmar"
+    },
+    {
+     "text": "<3/5 positivos",
+     "role": "descartar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Neer",
+     "testId": "hom-neer"
+    },
+    {
+     "text": "Hawkins-Kennedy",
+     "testId": "hom-hawkins-kennedy"
+    },
+    {
+     "text": "Arco doloroso",
+     "testId": "hom-arco-doloroso"
+    },
+    {
+     "text": "Jobe (lata vacía)",
+     "testId": "hom-jobe"
+    },
+    {
+     "text": "Rotación externa resistida",
+     "testId": "hom-rotacion-externa-resistida"
+    }
+   ],
+   "figures": [
+    {
+     "n": 55,
+     "context": "Estudio prospectivo cegado frente a diagnóstico quirúrgico (n=55). AUC del cluster con corte ≥3/5 positivos: 0.79 (p=0.001). Sn/Sp exactas del cluster no reportadas en el abstract.",
+     "source": "Michener et al., 2009",
+     "citation": "Michener LA, Walsworth MK, Doukas WC, et al. Reliability and diagnostic accuracy of 5 physical examination tests and combination of tests for subacromial impingement. Archives of physical medicine and rehabilitation. 2009 Nov.",
+     "pmid": "19887215",
+     "doi": "10.1016/j.apmr.2009.05.015"
+    }
+   ],
+   "pmids": [
+    "19887215"
+   ]
+  },
+  {
+   "id": "new_028",
+   "name": "Combinaciones SLAP en serie/paralelo (Dean 2023)",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "hombro-slap",
+     "role": "descartar",
+     "note": "En paralelo, O'Brien + Crank fue el par más sensible de 2 tests (Dean 2023)."
+    },
+    {
+     "pathology": "hombro-slap",
+     "role": "confirmar",
+     "note": "En serie, Yergason + Anterior Slide fue el par más específico de 2 tests (Dean 2023)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "O'Brien + Crank (paralelo)",
+     "role": "descartar"
+    },
+    {
+     "text": "Yergason + Anterior Slide (serie)",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "O'Brien",
+     "testId": "hom-obrien"
+    },
+    {
+     "text": "Crank test",
+     "testId": "hom-crank"
+    },
+    {
+     "text": "Yergason",
+     "testId": "hom-yergason"
+    },
+    {
+     "text": "Anterior Slide Test"
+    }
+   ],
+   "figures": [
+    {
+     "context": "Metaanálisis de 18 estudios (nivel IV). El abstract confirma mejora de especificidad en serie y sensibilidad en paralelo (O'Brien + Crank la más sensible de 2 tests; Yergason + Anterior Slide la más específica), pero no detalla las cifras numéricas agrupadas en el abstract.",
+     "source": "Dean et al., 2023",
+     "citation": "Dean RS, Onsen L, Lima J, et al. Physical Examination Maneuvers for SLAP Lesions: A Systematic Review and Meta-analysis of Individual and Combinations of Maneuvers. The American journal of sports medicine. 2023 Sep.",
+     "pmid": "35997579",
+     "doi": "10.1177/03635465221100977"
+    }
+   ],
+   "pmids": [
+    "35997579"
+   ]
+  },
+  {
+   "id": "new_029",
+   "name": "Cluster provocativo de Gillard (2001) para TOS",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "hombro-tos",
+     "role": "cribado",
+     "note": "≥5 tests provocativos positivos orientan a evaluación Doppler."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "≥5 tests provocativos positivos",
+     "role": "cribado"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Batería de tests provocativos de TOS (incluye Adson y Wright históricos)"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 72,
+     "spec": 53,
+     "n": 48,
+     "context": "Cohorte prospectiva (n=48) con sospecha de síndrome del desfiladero torácico. Sn 72% y Sp 53% son los valores medios de los tests provocativos; el abstract no detalla Sn/Sp exactas del corte ≥5 tests positivos.",
+     "source": "Gillard et al., 2001",
+     "citation": "Gillard J, Pérez-Cousin M, Hachulla E, et al. Diagnosing thoracic outlet syndrome: contribution of provocative tests, ultrasonography, electrophysiology, and helical computed tomography in 48 patients. Joint bone spine. 2001 Oct.",
+     "pmid": "11707008"
+    }
+   ],
+   "pmids": [
+    "11707008"
+   ]
+  },
+  {
+   "id": "new_030",
+   "name": "STAR-Shoulder (McClure & Michener, 2015)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "hombro-clasificacion-star",
+     "role": "clasificacion",
+     "note": "Marco conceptual por niveles de irritabilidad tisular."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Clasificación por irritabilidad (marco conceptual)",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Evaluación de irritabilidad tisular (alta / moderada / baja)"
+    },
+    {
+     "text": "Identificación de déficits de movimiento y fuerza"
+    }
+   ],
+   "pmids": [
+    "25504491"
+   ]
+  }
+ ]
+}

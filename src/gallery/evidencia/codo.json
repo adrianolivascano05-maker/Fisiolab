@@ -1,0 +1,563 @@
+{
+ "region": "codo",
+ "version": "1.1.1",
+ "date": "2026-12-25",
+ "pathologies": [
+  {
+   "id": "codo-fractura-banderas-rojas",
+   "name": "Fractura aguda y banderas rojas de codo",
+   "phase": "P0"
+  },
+  {
+   "id": "codo-biceps-distal",
+   "name": "Rotura del tendón distal del bíceps",
+   "phase": "P2"
+  },
+  {
+   "id": "codo-epicondilalgia-lateral",
+   "name": "Tendinopatía lateral del codo (LET)",
+   "phase": "P2"
+  },
+  {
+   "id": "codo-epicondilalgia-medial",
+   "name": "Tendinopatía medial del codo",
+   "phase": "P2"
+  },
+  {
+   "id": "codo-ucl",
+   "name": "Lesión del ligamento colateral cubital (UCL)",
+   "phase": "P2"
+  },
+  {
+   "id": "codo-plri",
+   "name": "Inestabilidad rotatoria posterolateral (PLRI)",
+   "phase": "P2"
+  },
+  {
+   "id": "codo-tunel-cubital",
+   "name": "Síndrome del túnel cubital",
+   "phase": "P2"
+  },
+  {
+   "id": "codo-neuropatia-mediano",
+   "name": "Neuropatía del nervio interóseo anterior / mediano",
+   "phase": "P2"
+  }
+ ],
+ "items": [
+  {
+   "id": "orig_068",
+   "testId": "cod-cozen",
+   "name": "Test de Cozen",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-epicondilalgia-lateral",
+     "role": "cribado",
+     "note": "Extensión resistida de muñeca."
+    }
+   ],
+   "pmids": [
+    "33814224"
+   ]
+  },
+  {
+   "id": "orig_069",
+   "testId": "cod-mill",
+   "name": "Test de Mill",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-epicondilalgia-lateral",
+     "role": "apoyo",
+     "note": "Estiramiento pasivo de extensores."
+    }
+   ],
+   "pmids": [
+    "28249855",
+    "33814224"
+   ]
+  },
+  {
+   "id": "orig_070",
+   "testId": "cod-maudsley",
+   "name": "Test de Maudsley",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-epicondilalgia-lateral",
+     "role": "apoyo",
+     "note": "Extensión resistida del tercer dedo."
+    }
+   ],
+   "pmids": [
+    "28249855"
+   ]
+  },
+  {
+   "id": "orig_071",
+   "testId": "cod-prension-dolorosa",
+   "name": "Fuerza de prensión sin dolor",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-epicondilalgia-lateral",
+     "role": "seguimiento",
+     "note": "Medida cuantitativa de prensión sin dolor."
+    }
+   ],
+   "pmids": [
+    "33814224"
+   ]
+  },
+  {
+   "id": "orig_072",
+   "testId": "cod-golfista",
+   "name": "Test del codo de golfista",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-epicondilalgia-medial",
+     "role": "apoyo",
+     "note": "Maniobra clásica sin estudios robustos de precisión."
+    }
+   ],
+   "pmids": [
+    "28249855"
+   ]
+  },
+  {
+   "id": "orig_073",
+   "testId": "cod-estres-valgo",
+   "name": "Test de estrés en valgo",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-ucl",
+     "role": "apoyo",
+     "note": "Estabilidad medial clásica en valgo."
+    }
+   ],
+   "pmids": [
+    "28249855"
+   ]
+  },
+  {
+   "id": "orig_074",
+   "testId": "cod-moving-valgus",
+   "name": "Moving valgus stress test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-ucl",
+     "role": "descartar",
+     "note": "Dolor entre 120° y 70° de flexión al aplicar valgo dinámico."
+    }
+   ],
+   "pmids": [
+    "15701609"
+   ]
+  },
+  {
+   "id": "orig_075",
+   "testId": "cod-ordeno",
+   "name": "Maniobra de ordeño",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-ucl",
+     "role": "apoyo",
+     "note": "Maniobra provocativa complementaria para UCL."
+    }
+   ],
+   "pmids": [
+    "24565822"
+   ]
+  },
+  {
+   "id": "orig_076",
+   "testId": "cod-pivot-shift-lateral",
+   "name": "Pivot shift lateral del codo",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-plri",
+     "role": "apoyo",
+     "note": "Subluxación rotatoria posterolateral."
+    }
+   ],
+   "pmids": [
+    "22332515",
+    "28249855"
+   ]
+  },
+  {
+   "id": "orig_077",
+   "testId": "cod-chair-push-up",
+   "name": "Chair push-up (levantarse de la silla)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-plri",
+     "role": "apoyo",
+     "note": "Reproducción en carga al incorporarse de una silla."
+    }
+   ],
+   "pmids": [
+    "22332515",
+    "28249855"
+   ]
+  },
+  {
+   "id": "orig_078",
+   "testId": "cod-tinel",
+   "name": "Tinel en el túnel cubital",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-tunel-cubital",
+     "role": "confirmar",
+     "note": "Percusión sobre el surco epitroclear."
+    }
+   ],
+   "pmids": [
+    "23062797"
+   ]
+  },
+  {
+   "id": "orig_079",
+   "testId": "cod-flexion-codo",
+   "name": "Test de flexión del codo (con compresión)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-tunel-cubital",
+     "role": "confirmar",
+     "note": "Flexión mantenida con compresión; variante SIREF incrementa tensión cubital."
+    }
+   ],
+   "pmids": [
+    "23062797",
+    "25769906",
+    "3402126"
+   ]
+  },
+  {
+   "id": "orig_080",
+   "testId": "cod-rascado",
+   "name": "Test de rascado y colapso",
+   "kind": "test",
+   "retired": "Baja fiabilidad y escasa validez diagnóstica aislada para neuropatía cubital.",
+   "replacedBy": [
+    "cod-tinel",
+    "cod-flexion-codo"
+   ],
+   "links": [
+    {
+     "pathology": "codo-tunel-cubital",
+     "role": "apoyo",
+     "note": "Retirado por baja fiabilidad y escasa validez aislada."
+    }
+   ],
+   "pmids": [
+    "32299690",
+    "33054988",
+    "37222286"
+   ]
+  },
+  {
+   "id": "orig_081",
+   "testId": "cod-hook",
+   "name": "Hook test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-biceps-distal",
+     "role": "confirmar",
+     "note": "Base de la secuencia clínica Devereaux/Zwerus."
+    }
+   ],
+   "pmids": [
+    "23804587",
+    "34260471",
+    "36349931"
+   ]
+  },
+  {
+   "id": "orig_082",
+   "testId": "cod-extension",
+   "name": "Test de extensión del codo",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-fractura-banderas-rojas",
+     "role": "descartar",
+     "note": "Extensión completa de codo descarta la mayoría de fracturas salvo vigilancia de olécranon."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 96.8,
+     "spec": 48.5,
+     "lrNeg": 0.03,
+     "ci": "Sn 95.0-98.2%, Sp 45.6-51.4%, LR- adultos 0.03 (0.01-0.08)",
+     "n": 1740,
+     "context": "Estudio multicéntrico en 5 servicios de urgencias (cohorte elegible n=1.740 de 2.127). En adultos el VPN fue 98.4% (96.3-99.5%); en niños VPN 95.8% (92.6-97.8%) y LR- 0.11 (0.06-0.19). Vigilancia de fractura de olécranon.",
+     "source": "Appelboam et al., 2008",
+     "citation": "Appelboam A, Reuben AD, Benger JR, et al. Elbow extension test to rule out elbow fracture: multicentre, prospective validation and observational study of diagnostic accuracy in adults and children. BMJ (Clinical research ed.). 2008 Dec 09.",
+     "pmid": "19066257",
+     "doi": "10.1136/bmj.a2428"
+    }
+   ],
+   "pmids": [
+    "19066257"
+   ],
+   "ruleOut": true
+  },
+  {
+   "id": "orig_083",
+   "testId": "cod-squeeze-biceps",
+   "name": "Test de compresión del bíceps (squeeze)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-biceps-distal",
+     "role": "apoyo",
+     "note": "Inferior a la secuencia Hook + PFP + BCI."
+    }
+   ],
+   "pmids": [
+    "28249855",
+    "34260471"
+   ]
+  },
+  {
+   "id": "new_031",
+   "name": "Biceps Crease Interval (BCI) y Biceps Crease Ratio (BCR)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-biceps-distal",
+     "role": "confirmar",
+     "note": "Componente de la secuencia Devereaux/Zwerus."
+    }
+   ],
+   "pmids": [
+    "18551349"
+   ]
+  },
+  {
+   "id": "new_032",
+   "name": "Passive Forearm Pronation (PFP) Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-biceps-distal",
+     "role": "confirmar",
+     "note": "Componente de la secuencia de Devereaux (2013)."
+    }
+   ],
+   "pmids": [
+    "34260471",
+    "35512167"
+   ]
+  },
+  {
+   "id": "new_033",
+   "name": "Diferencia de fuerza de prensión (flexión vs extensión de codo)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-epicondilalgia-lateral",
+     "role": "confirmar",
+     "note": "Comparación de fuerza de prensión codo flexionado vs extendido (diferencia 5-10%)."
+    }
+   ],
+   "pmids": [
+    "33814224"
+   ]
+  },
+  {
+   "id": "new_034",
+   "name": "Tabletop Relocation Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-plri",
+     "role": "apoyo",
+     "note": "Complementa pivot shift y chair push-up en PLRI."
+    }
+   ],
+   "pmids": [
+    "17126242",
+    "22332515"
+   ]
+  },
+  {
+   "id": "new_035",
+   "name": "Palpación de la huella bicipital y debilidad en supinación activa",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-biceps-distal",
+     "role": "cribado",
+     "note": "Útil en sospecha de rotura crónica o parcial."
+    }
+   ],
+   "pmids": [
+    "36349931"
+   ]
+  },
+  {
+   "id": "new_036",
+   "name": "Estrés en varo a 0° y 30° (con antebrazo en pronación)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-plri",
+     "role": "apoyo",
+     "note": "Estabilidad del complejo colateral lateral con antebrazo pronado."
+    }
+   ],
+   "pmids": [
+    "31086726"
+   ]
+  },
+  {
+   "id": "new_037",
+   "name": "Pinch Grip Test (signo OK / Kiloh-Nevin)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-neuropatia-mediano",
+     "role": "apoyo",
+     "note": "Incapacidad para hacer pinza redonda (signo OK)."
+    }
+   ],
+   "pmids": [
+    "33664927"
+   ]
+  },
+  {
+   "id": "new_038",
+   "name": "Secuencia diagnóstica del bíceps distal (Devereaux / Zwerus)",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "codo-biceps-distal",
+     "role": "confirmar",
+     "note": "Secuencia Hook + PFP + BCI o Hook + BCI según fase."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "3/3 concordantes (Devereaux 2013)",
+     "role": "confirmar"
+    },
+    {
+     "text": "Hook + BCI positivos en aguda (Zwerus 2022)",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Hook test",
+     "testId": "cod-hook"
+    },
+    {
+     "text": "Passive Forearm Pronation (PFP)"
+    },
+    {
+     "text": "Biceps Crease Interval (BCI)"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 100,
+     "spec": 100,
+     "n": 48,
+     "context": "Cohorte prospectiva (n=48; 35 con resultados concordantes en Hook + PFP + BCI: 32 roturas completas confirmadas intraoperatoriamente y 3 negativos con rotura parcial en imagen). Solo cuando los 3 tests concuerdan.",
+     "source": "Devereaux et al., 2013",
+     "citation": "Devereaux MW, ElMaraghy AW. Improving the rapid and reliable diagnosis of complete distal biceps tendon rupture: a nuanced approach to the clinical examination. The American journal of sports medicine. 2013 Sep.",
+     "pmid": "23804587",
+     "doi": "10.1177/0363546513493383"
+    },
+    {
+     "sens": 94,
+     "spec": 100,
+     "n": 86,
+     "context": "Cohorte diagnóstica (n=86; 68 intraoperatorio, 13 RM, 5 eco). Combinación Hook + BCI ambos positivos para rotura aguda completa (≤1 mes). En roturas crónicas la especificidad también fue 100%.",
+     "source": "Zwerus et al., 2022",
+     "citation": "Zwerus EL, van Deurzen DFP, van den Bekerom MPJ, et al. Distal Biceps Tendon Ruptures: Diagnostic Strategy Through Physical Examination. The American journal of sports medicine. 2022 Dec.",
+     "pmid": "36349931",
+     "doi": "10.1177/03635465221129874"
+    }
+   ],
+   "pmids": [
+    "23804587",
+    "36349931"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "new_039",
+   "name": "Banderas rojas de patología grave en codo (Rossi 2026)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "codo-fractura-banderas-rojas",
+     "role": "cribado",
+     "note": "Cribado de hallazgos recurrentes en patología grave/oncológica de codo."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Presencia de banderas rojas (sin corte numérico)",
+     "role": "cribado"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Restricción marcada de ROM"
+    },
+    {
+     "text": "Tumefacción o dolor local inexplicable"
+    },
+    {
+     "text": "Antecedente traumático / dolor nocturno / fiebre"
+    }
+   ],
+   "pmids": [
+    "41966928"
+   ]
+  },
+  {
+   "id": "extra_002",
+   "name": "SIREF Test (Shoulder Internal Rotation Elbow Flexion)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "codo-tunel-cubital",
+     "role": "apoyo",
+     "note": "Variante con rotación interna de hombro; evidencia biomecánica intraoperatoria (n=20)."
+    }
+   ],
+   "figures": [
+    {
+     "n": 20,
+     "context": "Estudio biomecánico intraoperatorio (n=20 con síndrome del túnel cubital): deformación media del nervio cubital 24.7% ± 14.0% en SIREF frente a 18.9% ± 12.1% en flexión de codo clásica (diferencia 5.8% ± 0.9%, IC 95%: 3.90-7.73%, p<0.001). No reporta Sn/Sp en este abstract.",
+     "source": "Ochi et al., 2015",
+     "citation": "Ochi K, Horiuchi Y, Horiuchi K, et al. Shoulder position increases ulnar nerve strain at the elbow of patients with cubital tunnel syndrome. Journal of shoulder and elbow surgery. 2015 Sep.",
+     "pmid": "25769906",
+     "doi": "10.1016/j.jse.2015.01.014"
+    }
+   ],
+   "warnings": [
+    "Estudio biomecánico intraoperatorio de tamaño pequeño (n=20); no reporta sensibilidad ni especificidad en el abstract."
+   ],
+   "pmids": [
+    "25769906"
+   ]
+  }
+ ]
+}

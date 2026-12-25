@@ -1,0 +1,821 @@
+{
+ "region": "muneca_mano",
+ "version": "1.1.1",
+ "date": "2026-12-25",
+ "pathologies": [
+  {
+   "id": "muneca-fractura-radio",
+   "name": "Fractura aguda de radio distal",
+   "phase": "P0"
+  },
+  {
+   "id": "muneca-fractura-escafoides",
+   "name": "Fractura de escafoides",
+   "phase": "P0"
+  },
+  {
+   "id": "muneca-vascular",
+   "name": "Vascularización palmar (Allen)",
+   "phase": "P0"
+  },
+  {
+   "id": "muneca-tunel-carpiano",
+   "name": "Síndrome del túnel carpiano (STC)",
+   "phase": "P2"
+  },
+  {
+   "id": "muneca-de-quervain",
+   "name": "Tenosinovitis de De Quervain",
+   "phase": "P2"
+  },
+  {
+   "id": "muneca-inestabilidad-carpo",
+   "name": "Inestabilidad del carpo (escafolunar, LT, mediocarpiana)",
+   "phase": "P2"
+  },
+  {
+   "id": "muneca-dolor-cubital-tfcc",
+   "name": "Dolor cubital de muñeca (TFCC / ARCD / ECU)",
+   "phase": "P2"
+  },
+  {
+   "id": "muneca-rizartrosis",
+   "name": "Artrosis trapeciometacarpiana (rizartrosis / CMC-1)",
+   "phase": "P2"
+  },
+  {
+   "id": "muneca-lcc-pulgar",
+   "name": "Lesión del ligamento colateral cubital del pulgar",
+   "phase": "P2"
+  },
+  {
+   "id": "muneca-nervio-cubital",
+   "name": "Neuropatía cubital en la mano",
+   "phase": "P2"
+  },
+  {
+   "id": "muneca-banda-central",
+   "name": "Lesión de la banda central extensora (IFP)",
+   "phase": "P2"
+  }
+ ],
+ "items": [
+  {
+   "id": "orig_084",
+   "testId": "mm-phalen",
+   "name": "Test de Phalen",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-tunel-carpiano",
+     "role": "apoyo",
+     "note": "Usar en combinación clínica, no de forma aislada."
+    }
+   ],
+   "pmids": [
+    "23062797",
+    "37366626"
+   ]
+  },
+  {
+   "id": "orig_085",
+   "testId": "mm-phalen-invertido",
+   "name": "Phalen invertido",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-tunel-carpiano",
+     "role": "apoyo",
+     "note": "Sin ventaja demostrada frente al Phalen clásico."
+    }
+   ],
+   "pmids": [
+    "37366626"
+   ]
+  },
+  {
+   "id": "orig_086",
+   "testId": "mm-tinel",
+   "name": "Tinel en el carpo",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-tunel-carpiano",
+     "role": "confirmar",
+     "note": "Componente habitual de baterías para STC."
+    }
+   ],
+   "pmids": [
+    "23062797",
+    "37366626"
+   ]
+  },
+  {
+   "id": "orig_087",
+   "testId": "mm-compresion-carpiana",
+   "name": "Compresión carpiana (Durkan)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-tunel-carpiano",
+     "role": "confirmar",
+     "note": "Compresión directa sobre el nervio mediano en el carpo."
+    }
+   ],
+   "pmids": [
+    "20690027",
+    "23062797",
+    "28075090"
+   ]
+  },
+  {
+   "id": "orig_088",
+   "testId": "mm-diagrama-katz",
+   "name": "Diagrama de la mano de Katz",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-tunel-carpiano",
+     "role": "cribado",
+     "note": "Distribución sensitiva de síntomas en la mano."
+    }
+   ],
+   "pmids": [
+    "37366626"
+   ]
+  },
+  {
+   "id": "orig_089",
+   "testId": "mm-finkelstein",
+   "name": "Test de Finkelstein",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-de-quervain",
+     "role": "confirmar",
+     "note": "Preferible a Eichhoff por menor tasa de falsos positivos."
+    }
+   ],
+   "pmids": [
+    "15792200",
+    "30154628"
+   ]
+  },
+  {
+   "id": "orig_090",
+   "testId": "mm-eichhoff",
+   "name": "Test de Eichhoff",
+   "kind": "test",
+   "retired": "Mayor tasa de falsos positivos por estrés adicional sobre la CMC-1 frente a Finkelstein auténtico.",
+   "replacedBy": [
+    "mm-finkelstein"
+   ],
+   "links": [
+    {
+     "pathology": "muneca-de-quervain",
+     "role": "apoyo",
+     "note": "Retirado/sustituido por Finkelstein auténtico debido a falsos positivos."
+    }
+   ],
+   "pmids": [
+    "30154628",
+    "37252462"
+   ]
+  },
+  {
+   "id": "orig_091",
+   "testId": "mm-what",
+   "name": "WHAT test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-de-quervain",
+     "role": "apoyo",
+     "note": "Útil en De Quervain e inestabilidad postquirúrgica."
+    }
+   ],
+   "pmids": [
+    "29383273",
+    "37252462"
+   ]
+  },
+  {
+   "id": "orig_092",
+   "testId": "mm-tabaquera",
+   "name": "Dolor en la tabaquera anatómica",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-fractura-escafoides",
+     "role": "descartar",
+     "note": "Alta sensibilidad; especificidad muy baja aislado."
+    }
+   ],
+   "figures": [
+    {
+     "lrNeg": 0.15,
+     "context": "Metaanálisis de 75 estudios en urgencias con radiografía inicial normal (prevalencia estimada 25%). En esta revisión, la ausencia de dolor en la tabaquera anatómica redujo la probabilidad de fractura de escafoides (LR- 0.15).",
+     "source": "Carpenter et al., 2014",
+     "citation": "Carpenter CR, Pines JM, Schuur JD, et al. Adult scaphoid fracture. Academic emergency medicine : official journal of the Society for Academic Emergency Medicine. 2014 Feb.",
+     "pmid": "24673666",
+     "doi": "10.1111/acem.12317"
+    },
+    {
+     "n": 1164,
+     "context": "Revisión sistemática (8 estudios, n=1.164) sin estimación combinada por heterogeneidad. Rangos publicados: Sn 87-100%, Sp 3-98%.",
+     "source": "Mallee et al., 2014",
+     "citation": "Mallee WH, Henny EP, van Dijk CN, et al. Clinical diagnostic evaluation for scaphoid fractures: a systematic review and meta-analysis. The Journal of hand surgery. 2014 Sep.",
+     "pmid": "25091335",
+     "doi": "10.1016/j.jhsa.2014.06.004"
+    },
+    {
+     "sens": 100,
+     "spec": 9,
+     "n": 215,
+     "context": "Estudio prospectivo en exploración inicial de sospecha de fractura de escafoides (n=215).",
+     "source": "Parvizi et al., 1998",
+     "citation": "Parvizi J, Wayman J, Kelly P, et al. Combining the clinical signs improves diagnosis of scaphoid fractures. A prospective study with follow-up. Journal of hand surgery (Edinburgh, Scotland). 1998 Jun.",
+     "pmid": "9665518"
+    }
+   ],
+   "pmids": [
+    "24673666",
+    "25091335"
+   ]
+  },
+  {
+   "id": "orig_093",
+   "testId": "mm-tuberculo-escafoides",
+   "name": "Dolor en el tubérculo del escafoides",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-fractura-escafoides",
+     "role": "descartar",
+     "note": "Componente del cluster de Parvizi y de la regla de Duckworth."
+    }
+   ],
+   "figures": [
+    {
+     "context": "Revisión sistemática sin metaanálisis por heterogeneidad. Rangos publicados: Sn 82-100%, Sp 17-57%.",
+     "source": "Mallee et al., 2014",
+     "citation": "Mallee WH, Henny EP, van Dijk CN, et al. Clinical diagnostic evaluation for scaphoid fractures: a systematic review and meta-analysis. The Journal of hand surgery. 2014 Sep.",
+     "pmid": "25091335",
+     "doi": "10.1016/j.jhsa.2014.06.004"
+    },
+    {
+     "sens": 100,
+     "spec": 30,
+     "n": 215,
+     "context": "Estudio prospectivo en exploración inicial de sospecha de fractura de escafoides (n=215).",
+     "source": "Parvizi et al., 1998",
+     "citation": "Parvizi J, Wayman J, Kelly P, et al. Combining the clinical signs improves diagnosis of scaphoid fractures. A prospective study with follow-up. Journal of hand surgery (Edinburgh, Scotland). 1998 Jun.",
+     "pmid": "9665518"
+    }
+   ],
+   "pmids": [
+    "22733954",
+    "25091335"
+   ]
+  },
+  {
+   "id": "orig_094",
+   "testId": "mm-compresion-axial-pulgar",
+   "name": "Compresión axial del pulgar",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-fractura-escafoides",
+     "role": "descartar",
+     "note": "Componente del cluster de Parvizi."
+    }
+   ],
+   "figures": [
+    {
+     "n": 961,
+     "context": "Revisión sistemática (8 estudios, n=961) sin metaanálisis por heterogeneidad. Rangos publicados: Sn 48-100%, Sp 22-97%.",
+     "source": "Mallee et al., 2014",
+     "citation": "Mallee WH, Henny EP, van Dijk CN, et al. Clinical diagnostic evaluation for scaphoid fractures: a systematic review and meta-analysis. The Journal of hand surgery. 2014 Sep.",
+     "pmid": "25091335",
+     "doi": "10.1016/j.jhsa.2014.06.004"
+    },
+    {
+     "sens": 100,
+     "spec": 48,
+     "n": 215,
+     "context": "Estudio prospectivo en exploración inicial de sospecha de fractura de escafoides (n=215).",
+     "source": "Parvizi et al., 1998",
+     "citation": "Parvizi J, Wayman J, Kelly P, et al. Combining the clinical signs improves diagnosis of scaphoid fractures. A prospective study with follow-up. Journal of hand surgery (Edinburgh, Scotland). 1998 Jun.",
+     "pmid": "9665518"
+    }
+   ],
+   "pmids": [
+    "25091335",
+    "9665518"
+   ]
+  },
+  {
+   "id": "orig_095",
+   "testId": "mm-watson",
+   "name": "Test de Watson",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-inestabilidad-carpo",
+     "role": "apoyo",
+     "note": "Precaución por falsos positivos en personas laxas."
+    }
+   ],
+   "pmids": [
+    "23062797",
+    "9330136"
+   ]
+  },
+  {
+   "id": "orig_096",
+   "testId": "mm-ballottement-lt",
+   "name": "Ballottement lunopiramidal",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-inestabilidad-carpo",
+     "role": "apoyo",
+     "note": "Inestabilidad lunopiramidal."
+    }
+   ],
+   "pmids": [
+    "10955216"
+   ]
+  },
+  {
+   "id": "orig_097",
+   "testId": "mm-fovea-cubital",
+   "name": "Signo de la fóvea cubital",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-dolor-cubital-tfcc",
+     "role": "descartar",
+     "note": "Dolor focal en la fóvea cubital para lesión TFCC/UT."
+    }
+   ],
+   "pmids": [
+    "17398352",
+    "40232194"
+   ]
+  },
+  {
+   "id": "orig_098",
+   "testId": "mm-press-test",
+   "name": "Press test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-dolor-cubital-tfcc",
+     "role": "descartar",
+     "note": "Carga axial en apoyo al levantarse de una silla."
+    }
+   ],
+   "pmids": [
+    "40232194",
+    "7574285"
+   ]
+  },
+  {
+   "id": "orig_099",
+   "testId": "mm-grind-tmc",
+   "name": "Grind test de la trapeciometacarpiana",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-rizartrosis",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "29150383",
+    "36734658"
+   ]
+  },
+  {
+   "id": "orig_100",
+   "testId": "mm-lcc-pulgar",
+   "name": "Estrés del ligamento colateral cubital del pulgar",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-lcc-pulgar",
+     "role": "descartar",
+     "note": "Metaanálisis 2021 (PMID 33459856): alta sensibilidad (97%) para descartar rotura LCC."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 97,
+     "spec": 85,
+     "ci": "Sn 93-99%, Sp 78-91%",
+     "n": 519,
+     "context": "Metaanálisis PRISMA-DTA de 17 estudios (8 de exploración clínica; n=519 totales) para roturas del LCC de la metacarpofalángica del pulgar. Frente a ecografía (Sn 96%, Sp 91%) y RM (Sn 99%, Sp 100%).",
+     "source": "Rashidi et al., 2021",
+     "citation": "Rashidi A, Haj-Mirzaian A, Dalili D, et al. Evidence-based use of clinical examination, ultrasonography, and MRI for diagnosing ulnar collateral ligament tears of the metacarpophalangeal joint of the thumb: systematic review and meta-analysis. European radiology. 2021 Aug.",
+     "pmid": "33459856",
+     "doi": "10.1007/s00330-020-07666-z"
+    }
+   ],
+   "pmids": [
+    "33459856"
+   ]
+  },
+  {
+   "id": "orig_101",
+   "testId": "mm-froment",
+   "name": "Signo de Froment",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-nervio-cubital",
+     "role": "apoyo",
+     "note": "Compensación del flexor largo del pulgar por debilidad del aductor."
+    }
+   ],
+   "warnings": [
+    "El PMID 37422755 es un consenso Delphi de expertos para criterios clínicos de túnel cubital, no un estudio de precisión diagnóstica (Sn/Sp) aislado del signo de Froment."
+   ],
+   "pmids": [
+    "37422755"
+   ]
+  },
+  {
+   "id": "orig_102",
+   "testId": "mm-elson",
+   "name": "Test de Elson",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-banda-central",
+     "role": "apoyo",
+     "note": "Precaución en lesiones mixtas o crónicas."
+    }
+   ],
+   "pmids": [
+    "33616682",
+    "35415584",
+    "35811612"
+   ]
+  },
+  {
+   "id": "orig_103",
+   "testId": "mm-allen",
+   "name": "Test de Allen",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-vascular",
+     "role": "cribado",
+     "note": "Permeabilidad arterial palmar (arco cubital/radial)."
+    }
+   ],
+   "warnings": [
+    "El PMID 25684809 citado en v1.0.0 evalúa un monitor de presión arterial (CNAP) y solo menciona el test de Allen como ejemplo; no es un estudio de precisión del test de Allen."
+   ],
+   "pmids": [
+    "25684809"
+   ]
+  },
+  {
+   "id": "orig_104",
+   "testId": "mm-elevacion-mano",
+   "name": "Test de elevación de la mano",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-tunel-carpiano",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "11216604",
+    "15951075",
+    "20690027"
+   ]
+  },
+  {
+   "id": "orig_105",
+   "testId": "mm-escafoides-combinado",
+   "name": "Cluster: combinación de tests para escafoides",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "muneca-fractura-escafoides",
+     "role": "descartar",
+     "note": "3/3 negativos en ≤24 h (Sn 100 % en Parvizi 1998, n=215)."
+    },
+    {
+     "pathology": "muneca-fractura-escafoides",
+     "role": "confirmar",
+     "note": "3/3 positivos en ≤24 h mejoran la especificidad al 74 % frente a los signos aislados (Parvizi 1998)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "3/3 negativos (≤24 h)",
+     "role": "descartar"
+    },
+    {
+     "text": "3/3 positivos (≤24 h)",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Dolor en la tabaquera anatómica",
+     "testId": "mm-tabaquera"
+    },
+    {
+     "text": "Dolor en el tubérculo del escafoides",
+     "testId": "mm-tuberculo-escafoides"
+    },
+    {
+     "text": "Compresión longitudinal del pulgar",
+     "testId": "mm-compresion-axial-pulgar"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 100,
+     "spec": 74,
+     "n": 215,
+     "context": "Combinación de tabaquera anatómica + tubérculo del escafoides + compresión longitudinal del pulgar en las primeras 24 horas tras la lesión (n=215).",
+     "source": "Parvizi et al., 1998",
+     "citation": "Parvizi J, Wayman J, Kelly P, et al. Combining the clinical signs improves diagnosis of scaphoid fractures. A prospective study with follow-up. Journal of hand surgery (Edinburgh, Scotland). 1998 Jun.",
+     "pmid": "9665518"
+    }
+   ],
+   "pmids": [
+    "25091335",
+    "9665518"
+   ],
+   "ruleOut": true
+  },
+  {
+   "id": "orig_106",
+   "testId": "mm-wainner",
+   "name": "Regla: Wainner para túnel carpiano",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "muneca-tunel-carpiano",
+     "role": "cribado",
+     "note": "Pendiente contrastar cita primaria específica de STC (Wainner 2005)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "≥4/5 (pendiente fuente primaria)",
+     "role": "cribado"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Criterios clínicos de Wainner (2005) para síndrome del túnel carpiano — pendiente verificar en fuente primaria"
+    }
+   ],
+   "warnings": [
+    "El PMID 12544957 corresponde a Wainner 2003 (radiculopatía cervical). Falta recuperar la referencia primaria específica de Wainner para síndrome del túnel carpiano."
+   ],
+   "pmids": [
+    "12544957"
+   ]
+  },
+  {
+   "id": "new_040",
+   "name": "Pressure-Shear Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-rizartrosis",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "29150383",
+    "37591727"
+   ]
+  },
+  {
+   "id": "new_041",
+   "name": "ECU Synergy Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-dolor-cubital-tfcc",
+     "role": "confirmar",
+     "note": "Diferencia tendinopatía extraarticular de ECU frente a lesión intraarticular TFCC."
+    }
+   ],
+   "pmids": [
+    "19084177",
+    "26589644"
+   ]
+  },
+  {
+   "id": "new_042",
+   "name": "Flick Sign",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-tunel-carpiano",
+     "role": "apoyo",
+     "note": "Antecedente de sacudir la mano para aliviar parestesias nocturnas."
+    }
+   ],
+   "pmids": [
+    "28075090"
+   ]
+  },
+  {
+   "id": "new_043",
+   "name": "Ulnocarpal Stress Test (Nakamura)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-dolor-cubital-tfcc",
+     "role": "apoyo",
+     "note": "Patología cubital intraarticular (TFCC / impactación ulnocarpiana)."
+    }
+   ],
+   "pmids": [
+    "30376460",
+    "9457572"
+   ]
+  },
+  {
+   "id": "new_044",
+   "name": "Tests de extensión y aducción metacarpiana del pulgar (CMC-1)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-rizartrosis",
+     "role": "apoyo",
+     "note": "Tests complementarios de CMC-1."
+    }
+   ],
+   "pmids": [
+    "29150383",
+    "37591727"
+   ]
+  },
+  {
+   "id": "new_045",
+   "name": "Piano Key Test (DRUJ)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-dolor-cubital-tfcc",
+     "role": "apoyo",
+     "note": "Inestabilidad de la articulación radiocubital distal (ARCD)."
+    }
+   ],
+   "pmids": [
+    "33543376"
+   ]
+  },
+  {
+   "id": "new_046",
+   "name": "Kleinman Shear Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-inestabilidad-carpo",
+     "role": "apoyo",
+     "note": "Lesión del ligamento lunopiramidal."
+    }
+   ],
+   "pmids": [
+    "10955216"
+   ]
+  },
+  {
+   "id": "new_047",
+   "name": "Midcarpal Shift Test (Lichtman)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "muneca-inestabilidad-carpo",
+     "role": "apoyo",
+     "note": "Inestabilidad mediocarpiana cubital no disociativa."
+    }
+   ],
+   "pmids": [
+    "10509276"
+   ]
+  },
+  {
+   "id": "new_048",
+   "name": "Amsterdam Wrist Rules (AWR)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "muneca-fractura-radio",
+     "role": "descartar",
+     "note": "Indicación selectiva de radiografía en traumatismo agudo de muñeca."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Regla negativa en adultos (triaje)",
+     "role": "descartar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Edad, tumefacción volar/radio distal, deformidad visible, dolor en estiloides radial, prueba de desviación"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 100,
+     "spec": 19,
+     "n": 204,
+     "context": "Cohorte prospectiva de triaje por enfermería en urgencias en adultos (n=204). Sin fracturas clínicamente relevantes perdidas en adultos.",
+     "source": "Salentijn et al., 2020",
+     "citation": "Salentijn DA, Mulders MAM, van Veen RN, et al. [The Amsterdam Wrist Rules app: An aid for the triage of patients with wrist trauma]. Nederlands tijdschrift voor geneeskunde. 2020 Dec 17.",
+     "pmid": "33651504"
+    },
+    {
+     "sens": 99,
+     "spec": 33,
+     "n": 153,
+     "context": "Cohorte prospectiva de triaje por enfermería en urgencias en población pediátrica (n=153). En este estudio se perdió una fractura clínicamente relevante en niños.",
+     "source": "Salentijn et al., 2020",
+     "citation": "Salentijn DA, Mulders MAM, van Veen RN, et al. [The Amsterdam Wrist Rules app: An aid for the triage of patients with wrist trauma]. Nederlands tijdschrift voor geneeskunde. 2020 Dec 17.",
+     "pmid": "33651504"
+    }
+   ],
+   "pmids": [
+    "31541258",
+    "32185523",
+    "33651504"
+   ],
+   "ruleOut": true
+  },
+  {
+   "id": "new_049",
+   "name": "Regla de predicción clínica de Duckworth (escafoides)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "muneca-fractura-escafoides",
+     "role": "descartar",
+     "note": "Sin dolor en tabaquera a la desviación cubital ≤72 h: 0 fracturas en n=72 (Duckworth 2012)."
+    },
+    {
+     "pathology": "muneca-fractura-escafoides",
+     "role": "confirmar",
+     "note": "4/4 predictores positivos: probabilidad publicada de fractura del 91 % (Duckworth 2012)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Sin dolor en tabaquera ≤72 h",
+     "role": "descartar"
+    },
+    {
+     "text": "4/4 predictores positivos",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Sexo masculino"
+    },
+    {
+     "text": "Lesión deportiva"
+    },
+    {
+     "text": "Dolor en tabaquera a desviación cubital ≤72 h",
+     "testId": "mm-tabaquera"
+    },
+    {
+     "text": "Dolor en tubérculo del escafoides a las 2 semanas",
+     "testId": "mm-tuberculo-escafoides"
+    }
+   ],
+   "figures": [
+    {
+     "n": 223,
+     "context": "Estudio prospectivo de derivación (n=223 con seguimiento a 2 semanas; 62 fracturas [28%]). Sin dolor en tabaquera a la desviación cubital ≤72 h: 0 fracturas (n=72, 32%). Con los 4 predictores positivos: probabilidad de fractura del 91%.",
+     "source": "Duckworth et al., 2012",
+     "citation": "Duckworth AD, Buijze GA, Moran M, et al. Predictors of fracture following suspected injury to the scaphoid. The Journal of bone and joint surgery. British volume. 2012 Jul.",
+     "pmid": "22733954",
+     "doi": "10.1302/0301-620X.94B7.28704"
+    }
+   ],
+   "pmids": [
+    "21586765",
+    "22733954"
+   ],
+   "ruleIn": true
+  }
+ ]
+}

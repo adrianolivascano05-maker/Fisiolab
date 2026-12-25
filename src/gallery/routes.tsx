@@ -5,10 +5,14 @@ import { lazy, Suspense, type ReactNode } from "react";
 import { Navigate, useLocation } from "react-router";
 
 const pages = () => import("./GalleryPages");
+const pathology = () => import("./PathologyPages");
 const library = () => import("./LibraryPages");
 const GalleryHome = lazy(() => pages().then((m) => ({ default: m.GalleryHome })));
 const GalleryRegion = lazy(() => pages().then((m) => ({ default: m.GalleryRegion })));
 const GalleryTest = lazy(() => pages().then((m) => ({ default: m.GalleryTest })));
+const PathologyPage = lazy(() => pathology().then((m) => ({ default: m.PathologyPage })));
+const GeneralReview = lazy(() => pathology().then((m) => ({ default: m.GeneralReview })));
+const NewTestPage = lazy(() => pathology().then((m) => ({ default: m.NewTestPage })));
 const QuestionnaireShelf = lazy(() => library().then((m) => ({ default: m.QuestionnaireShelf })));
 const QuestionnaireCard = lazy(() => library().then((m) => ({ default: m.QuestionnaireCard })));
 const MeasurementShelf = lazy(() => library().then((m) => ({ default: m.MeasurementShelf })));
@@ -28,7 +32,10 @@ export const galleryRoutes = [
   { path: "/biblioteca/cuestionarios/permisos", element: <Navigate to="/biblioteca/cuestionarios" replace /> },
   { path: "/biblioteca/cuestionarios/:id", element: s(<QuestionnaireCard />) },
   { path: "/biblioteca/mediciones", element: s(<MeasurementShelf />) },
+  { path: "/biblioteca/generales", element: s(<GeneralReview />) },
   { path: "/biblioteca/:region", element: s(<GalleryRegion />) },
+  { path: "/biblioteca/:region/patologia/:patologia", element: s(<PathologyPage />) },
+  { path: "/biblioteca/:region/nuevo/:item", element: s(<NewTestPage />) },
   { path: "/biblioteca/:region/:test", element: s(<GalleryTest />) },
   { path: "/exploracion/*", element: <FromOldGuide /> },
   { path: "/exploracion", element: <FromOldGuide /> },

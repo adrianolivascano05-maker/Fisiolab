@@ -1,0 +1,1152 @@
+{
+ "region": "lumbar",
+ "version": "1.1.1",
+ "date": "2026-12-25",
+ "pathologies": [
+  {
+   "id": "lumbar-banderas-rojas",
+   "name": "Banderas rojas espinales (cáncer, infección, fractura)",
+   "phase": "P0"
+  },
+  {
+   "id": "lumbar-ces",
+   "name": "Síndrome de cola de caballo (CES)",
+   "phase": "P0"
+  },
+  {
+   "id": "lumbar-inflamatorio-asas",
+   "name": "Dolor lumbar inflamatorio / espondiloartritis axial",
+   "phase": "P1"
+  },
+  {
+   "id": "lumbar-radiculopatia",
+   "name": "Radiculopatía lumbar (L4-S1 y L2-L4)",
+   "phase": "P2"
+  },
+  {
+   "id": "lumbar-estenosis",
+   "name": "Estenosis de canal lumbar vs claudicación vascular",
+   "phase": "P2"
+  },
+  {
+   "id": "lumbar-discogenico",
+   "name": "Dolor discogénico y preferencia direccional",
+   "phase": "P2"
+  },
+  {
+   "id": "lumbar-inestabilidad",
+   "name": "Inestabilidad clínica lumbar",
+   "phase": "P2"
+  },
+  {
+   "id": "lumbar-espondilolisis",
+   "name": "Espondilólisis",
+   "phase": "P2"
+  },
+  {
+   "id": "lumbar-control-motor",
+   "name": "Control del movimiento lumbar (Luomajoki)",
+   "phase": "P3"
+  },
+  {
+   "id": "lumbar-capacidad-funcional",
+   "name": "Capacidad funcional y resistencia de tronco",
+   "phase": "P3"
+  },
+  {
+   "id": "lumbar-respuesta-tratamiento",
+   "name": "Predicción de respuesta a tratamiento y clasificación (CDRs)",
+   "phase": "P4"
+  },
+  {
+   "id": "lumbar-signos-no-organicos",
+   "name": "Signos históricos mal llamados 'no orgánicos' (Waddell)",
+   "phase": "P4"
+  }
+ ],
+ "items": [
+  {
+   "id": "orig_114",
+   "testId": "lum-slr",
+   "name": "Elevación de la pierna recta (Lasègue)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-radiculopatia",
+     "role": "apoyo"
+    }
+   ],
+   "pmids": [
+    "20166095",
+    "42843217"
+   ]
+  },
+  {
+   "id": "orig_115",
+   "testId": "lum-slr-cruzado",
+   "name": "Elevación de la pierna recta cruzada",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-radiculopatia",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "20166095",
+    "42843217"
+   ]
+  },
+  {
+   "id": "orig_116",
+   "testId": "lum-slump",
+   "name": "Slump test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-radiculopatia",
+     "role": "descartar",
+     "note": "Mayor rendimiento que SLR aislado para radiculopatía lumbar baja."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "18391677",
+    "20166095"
+   ]
+  },
+  {
+   "id": "orig_117",
+   "testId": "lum-bragard",
+   "name": "Test de Bragard",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-radiculopatia",
+     "role": "apoyo",
+     "note": "Sensibilización con dorsiflexión de tobillo tras SLR."
+    }
+   ],
+   "pmids": [
+    "20166095"
+   ]
+  },
+  {
+   "id": "orig_118",
+   "testId": "lum-nervio-femoral",
+   "name": "Test del nervio femoral (flexión de rodilla en prono)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-radiculopatia",
+     "role": "descartar",
+     "note": "Orientado a raíces lumbares altas (L2-L4)."
+    }
+   ],
+   "pmids": [
+    "11295015",
+    "28231784"
+   ]
+  },
+  {
+   "id": "orig_119",
+   "testId": "lum-exploracion-neurologica",
+   "name": "Exploración neurológica (miotomas, reflejos y sensibilidad)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-radiculopatia",
+     "role": "confirmar",
+     "note": "Miotomas, reflejos osteotendinosos y sensibilidad dermatómica."
+    }
+   ],
+   "pmids": [
+    "20166095",
+    "28231784"
+   ]
+  },
+  {
+   "id": "orig_120",
+   "testId": "lum-marcha-cinta",
+   "name": "Prueba de marcha en cinta en dos fases",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-estenosis",
+     "role": "confirmar",
+     "note": "Comparación de marcha en cinta neutra frente a inclinada en flexión."
+    }
+   ],
+   "pmids": [
+    "31312914",
+    "9355058"
+   ]
+  },
+  {
+   "id": "orig_121",
+   "testId": "lum-alivio-sedestacion",
+   "name": "Alivio en sedestación o flexión",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-estenosis",
+     "role": "confirmar",
+     "note": "Incluye evidencia de constelación carro de la compra (PMID 24284143): neurogénica LR+ 13 vs vascular LR+ 20."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 97,
+     "lrNeg": 0.05,
+     "n": 53,
+     "context": "Estudio diagnóstico en claudicación intermitente (n=53). El atributo más sensible para descartar estenosis lumbar fue la ausencia de dolor desencadenado solo al estar de pie (Sn 97%, LR- 0.050). La constelación signo del carro de la compra + síntomas proximales a rodillas + desencadenado en bipedestación + alivio al sentarse alcanzó LR+ 13; síntomas en pantorrilla aliviados en bipedestación: LR+ 20 para claudicación vascular.",
+     "source": "Nadeau et al., 2013",
+     "citation": "Nadeau M, Rosas-Arellano MP, Gurr KR, et al. The reliability of differentiating neurogenic claudication from vascular claudication based on symptomatic presentation. Canadian journal of surgery. Journal canadien de chirurgie. 2013 Dec.",
+     "pmid": "24284143"
+    }
+   ],
+   "pmids": [
+    "21077266",
+    "24284143"
+   ],
+   "ruleOut": true,
+   "ruleIn": true
+  },
+  {
+   "id": "orig_122",
+   "testId": "lum-inestabilidad-prono",
+   "name": "Test de inestabilidad en prono",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-inestabilidad",
+     "role": "apoyo",
+     "note": "Incluido en la regla preliminar de Hicks para estabilización."
+    }
+   ],
+   "pmids": [
+    "14669195",
+    "16181938",
+    "18722203"
+   ]
+  },
+  {
+   "id": "orig_123",
+   "testId": "lum-extension-pasiva",
+   "name": "Extensión lumbar pasiva (PLE)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-inestabilidad",
+     "role": "apoyo",
+     "note": "Uso limitado; la inestabilidad lumbar requiere enfoque multifactorial."
+    }
+   ],
+   "pmids": [
+    "42320684"
+   ]
+  },
+  {
+   "id": "orig_124",
+   "testId": "lum-aberraciones",
+   "name": "Aberraciones del movimiento lumbar",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-inestabilidad",
+     "role": "apoyo",
+     "note": "Incluido en la regla preliminar de Hicks para estabilización."
+    }
+   ],
+   "pmids": [
+    "14669195",
+    "16181938"
+   ]
+  },
+  {
+   "id": "orig_125",
+   "testId": "lum-ciguena",
+   "name": "Extensión monopodal (test de la cigüeña)",
+   "kind": "test",
+   "retired": "Baja validez diagnóstica para identificar espondilólisis en revisiones recientes.",
+   "links": [
+    {
+     "pathology": "lumbar-espondilolisis",
+     "role": "apoyo",
+     "note": "Retirado por falta de validez para identificar espondilólisis."
+    }
+   ],
+   "pmids": [
+    "23136176",
+    "36396506"
+   ]
+  },
+  {
+   "id": "orig_126",
+   "testId": "lum-centralizacion",
+   "name": "Centralización y preferencia direccional (McKenzie)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-discogenico",
+     "role": "confirmar"
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "15996606",
+    "19119403"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "orig_127",
+   "testId": "lum-schober",
+   "name": "Test de Schober modificado",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-inflamatorio-asas",
+     "role": "seguimiento",
+     "note": "Seguimiento de flexión lumbar; limitada validez como medida exacta en EA."
+    }
+   ],
+   "pmids": [
+    "25399387"
+   ]
+  },
+  {
+   "id": "orig_128",
+   "testId": "lum-luomajoki-camarero",
+   "name": "Reverencia del camarero",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-control-motor",
+     "role": "seguimiento",
+     "note": "Parte de la batería de control del movimiento de Luomajoki."
+    }
+   ],
+   "pmids": [
+    "17850669",
+    "39973278"
+   ]
+  },
+  {
+   "id": "orig_129",
+   "testId": "lum-luomajoki-basculacion",
+   "name": "Basculación de la pelvis de pie",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-control-motor",
+     "role": "seguimiento",
+     "note": "Parte de la batería de control del movimiento de Luomajoki."
+    }
+   ],
+   "pmids": [
+    "17850669",
+    "39973278"
+   ]
+  },
+  {
+   "id": "orig_130",
+   "testId": "lum-luomajoki-monopodal",
+   "name": "Apoyo sobre una pierna (control lumbopélvico)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-control-motor",
+     "role": "seguimiento",
+     "note": "Parte de la batería de control del movimiento de Luomajoki."
+    }
+   ],
+   "pmids": [
+    "17850669"
+   ]
+  },
+  {
+   "id": "orig_131",
+   "testId": "lum-luomajoki-rodilla-sentado",
+   "name": "Extensión de rodilla sentado (control lumbopélvico)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-control-motor",
+     "role": "seguimiento",
+     "note": "Parte de la batería de control del movimiento de Luomajoki."
+    }
+   ],
+   "pmids": [
+    "17850669"
+   ]
+  },
+  {
+   "id": "orig_132",
+   "testId": "lum-luomajoki-balanceo-atras",
+   "name": "Balanceo hacia atrás en cuadrupedia",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-control-motor",
+     "role": "seguimiento",
+     "note": "Parte de la batería de control del movimiento de Luomajoki."
+    }
+   ],
+   "pmids": [
+    "17850669"
+   ]
+  },
+  {
+   "id": "orig_133",
+   "testId": "lum-luomajoki-balanceo-delante",
+   "name": "Balanceo hacia delante en cuadrupedia",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-control-motor",
+     "role": "seguimiento",
+     "note": "Parte de la batería de control del movimiento de Luomajoki."
+    }
+   ],
+   "pmids": [
+    "17850669"
+   ]
+  },
+  {
+   "id": "orig_134",
+   "testId": "lum-luomajoki-prono-rodilla",
+   "name": "Flexión activa de rodilla en prono (control lumbopélvico)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-control-motor",
+     "role": "seguimiento",
+     "note": "Parte de la batería de control del movimiento de Luomajoki."
+    }
+   ],
+   "pmids": [
+    "17850669"
+   ]
+  },
+  {
+   "id": "orig_135",
+   "testId": "lum-luomajoki-abduccion-supino",
+   "name": "Abducción de cadera en supino con rodillas flexionadas",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-control-motor",
+     "role": "seguimiento",
+     "note": "Complementario en la batería de control del movimiento."
+    }
+   ],
+   "pmids": [
+    "17850669"
+   ]
+  },
+  {
+   "id": "orig_136",
+   "testId": "lum-sorensen",
+   "name": "Resistencia de extensores lumbares (Biering-Sørensen)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-capacidad-funcional",
+     "role": "seguimiento",
+     "note": "Resistencia isométrica de extensores lumbares."
+    }
+   ],
+   "pmids": [
+    "10543003",
+    "28882521",
+    "32365490"
+   ]
+  },
+  {
+   "id": "orig_137",
+   "testId": "lum-flexores-resistencia",
+   "name": "Resistencia de flexores del tronco",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-capacidad-funcional",
+     "role": "seguimiento",
+     "note": "Resistencia isométrica de flexores del tronco."
+    }
+   ],
+   "pmids": [
+    "10453772",
+    "28882521"
+   ]
+  },
+  {
+   "id": "orig_138",
+   "testId": "lum-marcha-5-minutos",
+   "name": "Marcha de 5 minutos",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-capacidad-funcional",
+     "role": "seguimiento",
+     "note": "Capacidad de marcha en 5 minutos."
+    }
+   ],
+   "pmids": [
+    "28882521"
+   ]
+  },
+  {
+   "id": "orig_139",
+   "testId": "lum-marcha-50-pies",
+   "name": "Marcha de 50 pies (15,24 m) a máxima velocidad",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-capacidad-funcional",
+     "role": "seguimiento",
+     "note": "Velocidad máxima en 50 pies (15,24 m)."
+    }
+   ],
+   "pmids": [
+    "28882521"
+   ]
+  },
+  {
+   "id": "orig_140",
+   "testId": "lum-shuttle-walk",
+   "name": "Prueba de marcha de lanzadera (shuttle walk)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-capacidad-funcional",
+     "role": "seguimiento",
+     "note": "Capacidad aeróbica y resistencia de marcha."
+    }
+   ],
+   "pmids": [
+    "28882521"
+   ]
+  },
+  {
+   "id": "orig_141",
+   "testId": "lum-sentarse-levantarse",
+   "name": "Sentarse y levantarse (5 repeticiones)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-capacidad-funcional",
+     "role": "seguimiento",
+     "note": "Potencia y función de miembros inferiores (5 repeticiones)."
+    }
+   ],
+   "pmids": [
+    "28882521"
+   ]
+  },
+  {
+   "id": "orig_142",
+   "testId": "lum-alcance-carga",
+   "name": "Alcance hacia delante con carga",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-capacidad-funcional",
+     "role": "seguimiento",
+     "note": "Prueba funcional de alcance con carga."
+    }
+   ],
+   "pmids": [
+    "28882521"
+   ]
+  },
+  {
+   "id": "orig_143",
+   "testId": "lum-cluster-estenosis",
+   "name": "Cluster: estenosis de canal (Cook)",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "lumbar-estenosis",
+     "role": "descartar",
+     "note": "Corte 0/5 hallazgos positivos: Sn 96 %, LR− 0,19 (Cook 2011)."
+    },
+    {
+     "pathology": "lumbar-estenosis",
+     "role": "confirmar",
+     "note": "Corte ≥4/5 hallazgos positivos: LR+ 4,6, probabilidad post-test del 76 % (Cook 2011)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "0/5 positivos",
+     "role": "descartar",
+     "lrNeg": 0.19
+    },
+    {
+     "text": "≥4/5 positivos",
+     "role": "confirmar",
+     "lrPos": 4.6
+    }
+   ],
+   "parts": [
+    {
+     "text": "Síntomas bilaterales"
+    },
+    {
+     "text": "Dolor en pierna mayor que en espalda"
+    },
+    {
+     "text": "Dolor durante la marcha o bipedestación"
+    },
+    {
+     "text": "Alivio del dolor al sentarse",
+     "testId": "lum-alivio-sedestacion"
+    },
+    {
+     "text": "Edad > 48 años"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 96,
+     "lrNeg": 0.19,
+     "ci": "Sn 94-97%, LR- 0.12-0.29",
+     "n": 1448,
+     "context": "Estudio de casos y controles en centro terciario (n=1.448). Corte 0/5 hallazgos positivos (síntomas bilaterales, dolor pierna>espalda, dolor al caminar/estar de pie, alivio sentado, edad >48 años).",
+     "source": "Cook et al., 2011",
+     "citation": "Cook C, Brown C, Michael K, et al. The clinical value of a cluster of patient history and observational findings as a diagnostic support tool for lumbar spine stenosis. Physiotherapy research international : the journal for researchers and clinicians in physical therapy. 2011 Sep.",
+     "pmid": "21077266",
+     "doi": "10.1002/pri.500"
+    },
+    {
+     "lrPos": 4.6,
+     "ci": "LR+ 2.4-8.9",
+     "n": 1448,
+     "context": "Corte ≥4/5 hallazgos positivos en el mismo estudio (n=1.448), con probabilidad post-test del 76%.",
+     "source": "Cook et al., 2011",
+     "citation": "Cook C, Brown C, Michael K, et al. The clinical value of a cluster of patient history and observational findings as a diagnostic support tool for lumbar spine stenosis. Physiotherapy research international : the journal for researchers and clinicians in physical therapy. 2011 Sep.",
+     "pmid": "21077266",
+     "doi": "10.1002/pri.500"
+    }
+   ],
+   "pmids": [
+    "21077266",
+    "31312914"
+   ],
+   "ruleOut": true,
+   "ruleIn": true
+  },
+  {
+   "id": "orig_144",
+   "testId": "lum-waddell",
+   "name": "Cluster: signos de Waddell",
+   "kind": "cluster",
+   "retired": "Revisiones estructuradas concluyen que no discrimina patología orgánica de no orgánica ni se asocia a simulación o ganancia secundaria (PMID 12911018, 15502683).",
+   "links": [
+    {
+     "pathology": "lumbar-signos-no-organicos",
+     "role": "clasificacion",
+     "note": "Retirado: no discrimina patología orgánica vs no orgánica ni simulación."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "≥3/5 categorías (no válido para distinguir orgánico vs no orgánico)",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "5 categorías históricas (8 signos físicos) — retirado del flujo principal"
+    }
+   ],
+   "figures": [
+    {
+     "context": "Revisión estructurada (61 estudios; 57 con calidad ≥75%): evidencia consistente de que los signos de Waddell no discriminan patología orgánica de no orgánica ni se asocian a distrés psicológico o ganancia secundaria; sí se asocian a mayor dolor y peor resultado conservador.",
+     "source": "Fishbain et al., 2003",
+     "citation": "Fishbain DA, Cole B, Cutler RB, et al. A structured evidence-based review on the meaning of nonorganic physical signs: Waddell signs. Pain medicine (Malden, Mass.). 2003 Jun.",
+     "pmid": "12911018"
+    },
+    {
+     "context": "Revisión estructurada (16 estudios): el 75% de los informes no encontró asociación entre signos de Waddell y ganancia secundaria o simulación.",
+     "source": "Fishbain et al., 2004",
+     "citation": "Fishbain DA, Cutler RB, Rosomoff HL, et al. Is there a relationship between nonorganic physical findings (Waddell signs) and secondary gain/malingering?. The Clinical journal of pain. 2004.",
+     "pmid": "15502683"
+    }
+   ],
+   "pmids": [
+    "12911018",
+    "15502683"
+   ]
+  },
+  {
+   "id": "orig_145",
+   "testId": "lum-luomajoki-bateria",
+   "name": "Cluster: batería de control del movimiento lumbar (Luomajoki)",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "lumbar-control-motor",
+     "role": "seguimiento",
+     "note": "Ajustar interpretación por edad e IMC (Mikkonen 2025)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "6/10 tests κ > 0.6 (fiabilidad)",
+     "role": "seguimiento"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Reverencia del camarero",
+     "testId": "lum-luomajoki-camarero"
+    },
+    {
+     "text": "Basculación de la pelvis de pie",
+     "testId": "lum-luomajoki-basculacion"
+    },
+    {
+     "text": "Apoyo monopodal",
+     "testId": "lum-luomajoki-monopodal"
+    },
+    {
+     "text": "Extensión de rodilla sentado",
+     "testId": "lum-luomajoki-rodilla-sentado"
+    },
+    {
+     "text": "Balanceo hacia atrás en cuadrupedia",
+     "testId": "lum-luomajoki-balanceo-atras"
+    },
+    {
+     "text": "Balanceo hacia delante en cuadrupedia",
+     "testId": "lum-luomajoki-balanceo-delante"
+    },
+    {
+     "text": "Flexión activa de rodilla en prono",
+     "testId": "lum-luomajoki-prono-rodilla"
+    }
+   ],
+   "figures": [
+    {
+     "n": 40,
+     "context": "Estudio de fiabilidad en vídeo (27 pacientes con dolor lumbar inespecífico y 13 controles; 4 fisioterapeutas). No evalúa precisión diagnóstica.",
+     "source": "Luomajoki et al., 2007",
+     "citation": "Luomajoki H, Kool J, de Bruin ED, et al. Reliability of movement control tests in the lumbar spine. BMC musculoskeletal disorders. 2007 Sep 12.",
+     "pmid": "17850669"
+    },
+    {
+     "n": 203,
+     "context": "Estudio transversal (161 con dolor lumbar crónico y 42 controles): mayor edad e IMC se asociaron más estrechamente con la alteración de control motor que la intensidad o duración del dolor lumbar.",
+     "source": "Mikkonen et al., 2025",
+     "citation": "Mikkonen J, Reito A, Luomajoki H, et al. Ageing and higher BMI explain movement control impairment distinctly better than chronic pain and its contributing factors: A cross-sectional study of 161 subjects with chronic low back pain and 42 pain-free controls. Journal of back and musculoskeletal rehabilitation. 2025 May.",
+     "pmid": "39973278",
+     "doi": "10.1177/10538127241308968"
+    }
+   ],
+   "pmids": [
+    "17850669",
+    "39973278"
+   ]
+  },
+  {
+   "id": "orig_146",
+   "testId": "lum-regla-estabilizacion",
+   "name": "Regla: Hicks (ejercicios de estabilización)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "lumbar-respuesta-tratamiento",
+     "role": "clasificacion",
+     "note": "Regla preliminar para respuesta a ejercicios de estabilización."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "≥3/4 positivos (respuesta a estabilización)",
+     "role": "clasificacion",
+     "lrPos": 4
+    },
+    {
+     "text": "Regla negativa (fracaso)",
+     "role": "clasificacion",
+     "lrNeg": 0.18
+    }
+   ],
+   "parts": [
+    {
+     "text": "Edad < 40 años"
+    },
+    {
+     "text": "Elevación media de pierna recta > 91°",
+     "testId": "lum-slr"
+    },
+    {
+     "text": "Test de inestabilidad en prono positivo",
+     "testId": "lum-inestabilidad-prono"
+    },
+    {
+     "text": "Movimientos aberrantes presentes",
+     "testId": "lum-aberraciones"
+    }
+   ],
+   "figures": [
+    {
+     "lrPos": 4,
+     "lrNeg": 0.18,
+     "n": 54,
+     "context": "Estudio prospectivo preliminar de derivación (n=54 con dolor lumbar no radicular tras 8 semanas de ejercicios de estabilización). Predice respuesta a tratamiento, no confirma una patología.",
+     "source": "Hicks et al., 2005",
+     "citation": "Hicks GE, Fritz JM, Delitto A, et al. Preliminary development of a clinical prediction rule for determining which patients with low back pain will respond to a stabilization exercise program. Archives of physical medicine and rehabilitation. 2005 Sep.",
+     "pmid": "16181938"
+    }
+   ],
+   "warnings": [
+    "Regla preliminar de predicción de respuesta al ejercicio de estabilización (n=54); no es una regla diagnóstica de patología."
+   ],
+   "pmids": [
+    "16181938"
+   ]
+  },
+  {
+   "id": "orig_147",
+   "testId": "lum-regla-manipulacion",
+   "name": "Regla: predicción de manipulación (Flynn/Childs)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "lumbar-respuesta-tratamiento",
+     "role": "clasificacion",
+     "note": "Predice respuesta a manipulación lumbar, no confirma una patología."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "≥4/5 positivos (respuesta a manipulación)",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Duración de síntomas < 16 días"
+    },
+    {
+     "text": "Sin síntomas distales a la rodilla"
+    },
+    {
+     "text": "FABQ trabajo < 19"
+    },
+    {
+     "text": "Hipomovilidad de un segmento lumbar"
+    },
+    {
+     "text": "Al menos una cadera con rotación interna > 35°"
+    }
+   ],
+   "figures": [
+    {
+     "n": 131,
+     "context": "ECA multicéntrico de validación (n=131). En pacientes con ≥4/5 criterios asignados a manipulación, probabilidad de éxito del 92% y NNT 1.9 (IC 95%: 1.4-3.5) a las 4 semanas; OR de éxito 60.8 (IC 95%: 5.2-704.7). Predice respuesta a manipulación, no confirma una patología.",
+     "source": "Childs et al., 2004",
+     "citation": "Childs JD, Fritz JM, Flynn TW, et al. A clinical prediction rule to identify patients with low back pain most likely to benefit from spinal manipulation: a validation study. Annals of internal medicine. 2004 Dec 21.",
+     "pmid": "15611489"
+    }
+   ],
+   "warnings": [
+    "Regla de predicción de respuesta a la manipulación lumbar (NNT 1.9 en el ECA de validación); no confirma una patología."
+   ],
+   "pmids": [
+    "15611489",
+    "16018809"
+   ]
+  },
+  {
+   "id": "orig_148",
+   "testId": "lum-dolor-inflamatorio-asas",
+   "name": "Regla: criterios ASAS de dolor lumbar inflamatorio",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "lumbar-inflamatorio-asas",
+     "role": "cribado",
+     "note": "Baja sensibilidad en espondiloartritis axial temprana."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "≥4/5 criterios",
+     "role": "cribado"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Edad de inicio < 40 años"
+    },
+    {
+     "text": "Inicio insidioso"
+    },
+    {
+     "text": "Mejora con ejercicio"
+    },
+    {
+     "text": "No mejora con reposo"
+    },
+    {
+     "text": "Dolor nocturno con mejoría al levantarse"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 79.6,
+     "spec": 72.4,
+     "n": 648,
+     "context": "Cohorte de validación (n=648; criterio ≥4/5 ítems). En el taller inicial (n=20): Sn 77.0%, Sp 91.7%.",
+     "source": "Sieper et al., 2009",
+     "citation": "Sieper J, van der Heijde D, Landewé R, et al. New criteria for inflammatory back pain in patients with chronic back pain: a real patient exercise by experts from the Assessment of SpondyloArthritis international Society (ASAS). Annals of the rheumatic diseases. 2009 Jun.",
+     "pmid": "19147614",
+     "doi": "10.1136/ard.2008.101501"
+    },
+    {
+     "sens": 27,
+     "lrPos": 2.3,
+     "n": 665,
+     "context": "Cohorte longitudinal temprana ESPeranza (n=665 axiales, 516 espondiloartritis axial). Solo el 27% refirió dolor lumbar inflamatorio según ASAS (LR+ 2.3).",
+     "source": "Joven et al., 2017",
+     "citation": "Joven BE, Navarro-Compán V, Rosas J, et al. Diagnostic Value and Validity of Early Spondyloarthritis Features: Results From a National Spanish Cohort. Arthritis care & research. 2017 Jun.",
+     "pmid": "28129460",
+     "doi": "10.1002/acr.23017"
+    },
+    {
+     "sens": 27,
+     "spec": 79,
+     "n": 107,
+     "context": "Estudio transversal en artritis psoriásica (n=107) para sacroileítis no radiográfica en RM (en radiográfica: Sn 52%, Sp 72%).",
+     "source": "Furer et al., 2021",
+     "citation": "Furer V, Levartovsky D, Wollman J, et al. Prevalence of Nonradiographic Sacroiliitis in Patients With Psoriatic Arthritis: A Real-life Observational Study. The Journal of rheumatology. 2021 Jul.",
+     "pmid": "33452174",
+     "doi": "10.3899/jrheum.200961"
+    }
+   ],
+   "pmids": [
+    "19147614",
+    "28129460",
+    "33452174"
+   ]
+  },
+  {
+   "id": "new_056",
+   "name": "Crossed Femoral Nerve Stretch Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-radiculopatia",
+     "role": "confirmar",
+     "note": "Variante cruzada para radiculopatía lumbar alta (L2-L4)."
+    }
+   ],
+   "pmids": [
+    "11295015",
+    "8817788"
+   ]
+  },
+  {
+   "id": "new_058",
+   "name": "McGill Side Bridge (puente lateral isométrico)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "lumbar-capacidad-funcional",
+     "role": "seguimiento",
+     "note": "Resistencia de estabilizadores laterales del tronco."
+    }
+   ],
+   "pmids": [
+    "10453772",
+    "22503935",
+    "24112076"
+   ]
+  },
+  {
+   "id": "new_059",
+   "name": "Marco Internacional IFOMPT de Banderas Rojas Espinales (Finucane 2020)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "lumbar-banderas-rojas",
+     "role": "cribado",
+     "note": "Marco de razonamiento contextual para cáncer, fractura, infección y CES."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Vía clínica de razonamiento (sin corte numérico)",
+     "role": "cribado"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Perfil de riesgo del paciente"
+    },
+    {
+     "text": "Contexto clínico y progresión de síntomas"
+    },
+    {
+     "text": "Razonamiento probabilístico para cáncer, fractura, infección y CES"
+    }
+   ],
+   "figures": [
+    {
+     "n": 2224,
+     "context": "Revisión descriptiva de 40 estudios sobre infección espinal (n=2.224 casos): no fue posible estimar precisión diagnóstica. Rasgos más frecuentes: dolor espinal (72%), fiebre (55%), diabetes (18%), consumo IV de drogas (9%).",
+     "source": "Yusuf et al., 2019",
+     "citation": "Yusuf M, Finucane L, Selfe J. Red flags for the early detection of spinal infection in back pain patients. BMC musculoskeletal disorders. 2019 Dec 13.",
+     "pmid": "31836000",
+     "doi": "10.1186/s12891-019-2949-6"
+    }
+   ],
+   "pmids": [
+    "31836000",
+    "32438853"
+   ]
+  },
+  {
+   "id": "new_060",
+   "name": "Cribado de Síndrome de Cola de Caballo (CES)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "lumbar-ces",
+     "role": "cribado"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Alteración sensitiva perineal / silla de montar"
+    },
+    {
+     "text": "Retención o incontinencia urinaria / intestinal"
+    },
+    {
+     "text": "Hipotonía anal / nuevo déficit motor / dolor radicular bilateral"
+    }
+   ],
+   "figures": [
+    {
+     "ci": "Rango Sn agrupada 19-43% (IC 9-56%), Sp agrupada 62-88% (IC 59-92%)",
+     "n": 569,
+     "context": "Revisión sistemática con metaanálisis frente a RM (7 estudios, n=569; 6 agrupados). Las banderas rojas individuales de CES mostraron mayor especificidad que sensibilidad en esta revisión.",
+     "source": "Dionne et al., 2019",
+     "citation": "Dionne N, Adefolarin A, Kunzelman D, et al. What is the diagnostic accuracy of red flags related to cauda equina syndrome (CES), when compared to Magnetic Resonance Imaging (MRI)? A systematic review. Musculoskeletal science & practice. 2019 Jul.",
+     "pmid": "31132655",
+     "doi": "10.1016/j.msksp.2019.05.004"
+    }
+   ],
+   "warnings": [
+    "Según Dionne et al. (2019; PMID 31132655), la sensibilidad agrupada de las banderas rojas de síndrome de cola de caballo es baja (19–43 %): la ausencia de banderas rojas no descarta el síndrome, y su presencia justifica estudio de imagen urgente (RM), no confirma por sí sola el diagnóstico."
+   ],
+   "pmids": [
+    "31132655",
+    "40000448"
+   ]
+  },
+  {
+   "id": "new_061",
+   "name": "Regla pragmática de 2 factores de Fritz (manipulación lumbar)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "lumbar-respuesta-tratamiento",
+     "role": "clasificacion",
+     "note": "Predice respuesta a manipulación lumbar (<16 días y sin síntomas distales a rodilla), no confirma patología."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "2/2 criterios positivos (respuesta a manipulación)",
+     "role": "clasificacion",
+     "lrPos": 7.2
+    }
+   ],
+   "parts": [
+    {
+     "text": "Duración de síntomas < 16 días"
+    },
+    {
+     "text": "Sin síntomas distales a la rodilla"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 56,
+     "spec": 92,
+     "lrPos": 7.2,
+     "ci": "Sn 43-67%, Sp 84-96%, LR+ 3.2-16.1",
+     "n": 141,
+     "context": "Análisis combinado de 2 estudios (n=141; mejora ≥50% en Oswestry como éxito). Duración <16 días y ausencia de síntomas distales a la rodilla. Predice respuesta a manipulación lumbar, no confirma una patología.",
+     "source": "Fritz et al., 2005",
+     "citation": "Fritz JM, Childs JD, Flynn TW. Pragmatic application of a clinical prediction rule in primary care to identify patients with low back pain with a good prognosis following a brief spinal manipulation intervention. BMC family practice. 2005 Jul 14.",
+     "pmid": "16018809"
+    }
+   ],
+   "warnings": [
+    "Regla pragmática de predicción de respuesta a la manipulación lumbar; no confirma una patología."
+   ],
+   "pmids": [
+    "16018809"
+   ]
+  },
+  {
+   "id": "new_062",
+   "name": "Lumbar Spine Instability Questionnaire (LSIQ)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "lumbar-inestabilidad",
+     "role": "cribado",
+     "note": "Cuestionario de síntomas percibidos de inestabilidad lumbar."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Enfoque multifactorial (2 de 3 dominios)",
+     "role": "cribado"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Cuestionario autorreportado de inestabilidad lumbar (LSIQ)"
+    }
+   ],
+   "pmids": [
+    "42320684"
+   ]
+  },
+  {
+   "id": "new_063",
+   "name": "Reglas de Diagnóstico Clínico (CDRs) de Petersen (2017)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "lumbar-respuesta-tratamiento",
+     "role": "clasificacion",
+     "note": "Síntesis de reglas diagnósticas clínicas (CDRs) de atención primaria."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Preliminar en atención primaria",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Combinaciones clínicas de Petersen 2017 para disco, SIJ, espondilolistesis, hernia radicular y estenosis"
+    }
+   ],
+   "pmids": [
+    "28499364"
+   ]
+  }
+ ]
+}

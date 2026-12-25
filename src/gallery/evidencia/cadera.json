@@ -1,0 +1,1058 @@
+{
+ "region": "cadera",
+ "version": "1.1.1",
+ "date": "2026-12-25",
+ "pathologies": [
+  {
+   "id": "cadera-fractura-oculta",
+   "name": "Fractura oculta de cadera / estrés y SCFE",
+   "phase": "P0"
+  },
+  {
+   "id": "cadera-clasificacion-dolor",
+   "name": "Clasificación clínica de dolor relacionado con la cadera",
+   "phase": "P1"
+  },
+  {
+   "id": "cadera-fai-labrum",
+   "name": "Choque femoroacetabular (FAI) y labrum",
+   "phase": "P2"
+  },
+  {
+   "id": "cadera-artrosis",
+   "name": "Artrosis de cadera",
+   "phase": "P2"
+  },
+  {
+   "id": "cadera-gtps",
+   "name": "Tendinopatía glútea (GTPS) y rotura de glúteo medio",
+   "phase": "P2"
+  },
+  {
+   "id": "cadera-iliopsoas",
+   "name": "Tendinopatía del iliopsoas",
+   "phase": "P2"
+  },
+  {
+   "id": "cadera-microinestabilidad",
+   "name": "Microinestabilidad de cadera",
+   "phase": "P2"
+  },
+  {
+   "id": "cadera-pht-ifi",
+   "name": "Tendinopatía proximal de isquiotibiales (PHT) y choque isquiofemoral (IFI)",
+   "phase": "P2"
+  },
+  {
+   "id": "cadera-gluteo-profundo",
+   "name": "Síndrome glúteo profundo / piriforme",
+   "phase": "P2"
+  },
+  {
+   "id": "cadera-acortamientos-alineacion",
+   "name": "Acortamientos musculares y alineación femoral",
+   "phase": "P3"
+  }
+ ],
+ "items": [
+  {
+   "id": "orig_154",
+   "testId": "sac-faber",
+   "name": "FABER (Patrick) para la sacroilíaca",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fai-labrum",
+     "role": "apoyo",
+     "note": "Dolor inguinal anterior orienta a patología intraarticular de cadera."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "16401431",
+    "31131990"
+   ]
+  },
+  {
+   "id": "orig_161",
+   "testId": "cad-fadir",
+   "name": "FADIR (test de choque anterior)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fai-labrum",
+     "role": "descartar"
+    }
+   ],
+   "pmids": [
+    "25515771",
+    "31959678",
+    "40692936"
+   ]
+  },
+  {
+   "id": "orig_162",
+   "testId": "cad-faber",
+   "name": "FABER (Patrick)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fai-labrum",
+     "role": "apoyo"
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "33685306",
+    "40692936"
+   ]
+  },
+  {
+   "id": "orig_163",
+   "testId": "cad-choque-posterior",
+   "name": "Test de choque posterior",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fai-labrum",
+     "role": "apoyo",
+     "note": "Escasa evidencia de precisión diagnóstica."
+    }
+   ],
+   "pmids": [
+    "25515771"
+   ]
+  },
+  {
+   "id": "orig_164",
+   "testId": "cad-log-roll",
+   "name": "Test de rodamiento (log roll)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fai-labrum",
+     "role": "apoyo",
+     "note": "Orientativo de irritación intraarticular."
+    }
+   ],
+   "pmids": [
+    "22773321"
+   ]
+  },
+  {
+   "id": "orig_165",
+   "testId": "cad-stinchfield",
+   "name": "Test de Stinchfield (elevación resistida de la pierna recta)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fai-labrum",
+     "role": "apoyo",
+     "note": "Diferencial entre patología intraarticular y tendinopatía de iliopsoas."
+    },
+    {
+     "pathology": "cadera-iliopsoas",
+     "role": "apoyo",
+     "note": "Menor rendimiento que HEC test en Vandeputte 2025."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "40388705"
+   ]
+  },
+  {
+   "id": "orig_166",
+   "testId": "cad-scour",
+   "name": "Test de cuadrante (scour)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fai-labrum",
+     "role": "apoyo",
+     "note": "Prueba inespecífica de compresión articular."
+    }
+   ],
+   "pmids": [
+    "22773321"
+   ]
+  },
+  {
+   "id": "orig_167",
+   "testId": "cad-dexrit-diri",
+   "name": "Tests dinámicos de choque (DEXRIT y DIRI)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fai-labrum",
+     "role": "apoyo",
+     "note": "Pruebas dinámicas de choque con evidencia limitada."
+    }
+   ],
+   "pmids": [
+    "25515771"
+   ]
+  },
+  {
+   "id": "orig_168",
+   "testId": "cad-ri-limitada",
+   "name": "Rotación interna limitada (< 24°)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-artrosis",
+     "role": "confirmar",
+     "note": "Rotación interna limitada asociada a artrosis radiográfica (Metcalfe 2019)."
+    }
+   ],
+   "pmids": [
+    "31846019",
+    "41118186"
+   ]
+  },
+  {
+   "id": "orig_169",
+   "testId": "cad-apoyo-monopodal",
+   "name": "Apoyo monopodal de 30 segundos",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-gtps",
+     "role": "confirmar",
+     "note": "Dolor trocantéreo en apoyo monopodal sostenido 30 s."
+    }
+   ],
+   "pmids": [
+    "32953132",
+    "33685306"
+   ]
+  },
+  {
+   "id": "orig_170",
+   "testId": "cad-palpacion-trocanter",
+   "name": "Palpación del trocánter mayor",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-gtps",
+     "role": "confirmar",
+     "note": "Primer paso del cluster secuencial de Kinsella (2024)."
+    }
+   ],
+   "pmids": [
+    "37561820"
+   ]
+  },
+  {
+   "id": "orig_171",
+   "testId": "cad-desrotacion-resistida",
+   "name": "Test de desrotación externa resistida",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-gtps",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "32015892"
+   ]
+  },
+  {
+   "id": "orig_172",
+   "testId": "cad-trendelenburg",
+   "name": "Signo de Trendelenburg",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-gtps",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "32015892"
+   ]
+  },
+  {
+   "id": "orig_173",
+   "testId": "cad-thomas",
+   "name": "Test de Thomas (y Thomas modificado)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-acortamientos-alineacion",
+     "role": "seguimiento",
+     "note": "Valoración de extensión de cadera; no válido para aislar iliopsoas."
+    },
+    {
+     "pathology": "cadera-iliopsoas",
+     "role": "apoyo",
+     "note": "Superado por HEC test en tendinopatía del iliopsoas."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "25562458",
+    "40388705"
+   ]
+  },
+  {
+   "id": "orig_174",
+   "testId": "cad-ober",
+   "name": "Test de Ober (y Ober modificado)",
+   "kind": "test",
+   "retired": "Estudios cadavéricos refutan que mida específicamente la rigidez de la cintilla iliotibial.",
+   "links": [
+    {
+     "pathology": "cadera-acortamientos-alineacion",
+     "role": "apoyo",
+     "note": "Retirado: estudios cadavéricos refutan que mida rigidez de la cintilla iliotibial."
+    }
+   ],
+   "pmids": [
+    "26755689",
+    "40620398"
+   ]
+  },
+  {
+   "id": "orig_175",
+   "testId": "cad-ely",
+   "name": "Test de Ely",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-acortamientos-alineacion",
+     "role": "seguimiento",
+     "note": "Estimación de acortamiento del recto femoral."
+    }
+   ],
+   "pmids": [
+    "33110697"
+   ]
+  },
+  {
+   "id": "orig_176",
+   "testId": "cad-craig",
+   "name": "Test de Craig",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-acortamientos-alineacion",
+     "role": "seguimiento",
+     "note": "Estimación clínica de anteversión femoral."
+    }
+   ],
+   "pmids": [
+    "31864570"
+   ]
+  },
+  {
+   "id": "orig_177",
+   "testId": "cad-fair",
+   "name": "FAIR (flexión, aducción y rotación interna)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-gluteo-profundo",
+     "role": "apoyo",
+     "note": "Posición provocativa clásica para síndrome glúteo profundo."
+    }
+   ],
+   "pmids": [
+    "32246173"
+   ]
+  },
+  {
+   "id": "orig_178",
+   "testId": "cad-piriforme-sentado",
+   "name": "Test del piriforme sentado (y combinación con el test activo del piriforme)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-gluteo-profundo",
+     "role": "confirmar",
+     "note": "Combinado con test activo del piriforme mejora orientación diagnóstica."
+    }
+   ],
+   "pmids": [
+    "32246173"
+   ]
+  },
+  {
+   "id": "orig_179",
+   "testId": "cad-percusion-patelar-pubica",
+   "name": "Test de percusión patelar-púbica",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fractura-oculta",
+     "role": "descartar",
+     "note": "Única prueba individual de cadera respaldada en metaanálisis (Sn 95%, Sp 86%)."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 95,
+     "spec": 86,
+     "ci": "Sn 92-97%, Sp 78-92%",
+     "context": "Metaanálisis de pruebas de exploración física de cadera (14 artículos agrupados). En esta revisión fue la única prueba individual de cadera respaldada de forma aislada.",
+     "source": "Reiman et al., 2013",
+     "citation": "Reiman MP, Goode AP, Hegedus EJ, et al. Diagnostic accuracy of clinical tests of the hip: a systematic review with meta-analysis. British journal of sports medicine. 2013 Sep.",
+     "pmid": "22773321",
+     "doi": "10.1136/bjsports-2012-091035"
+    }
+   ],
+   "pmids": [
+    "22773321"
+   ]
+  },
+  {
+   "id": "orig_180",
+   "testId": "cad-fulcro",
+   "name": "Test del fulcro (y salto monopodal)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fractura-oculta",
+     "role": "cribado",
+     "note": "Cribado clásico de fractura por estrés femoral; sin cifras DTA de fémur verificadas en PubMed (la evidencia localizada es de tibia y no se aplica aquí)."
+    }
+   ],
+   "warnings": [
+    "La evidencia DTA localizada en PubMed (Rosenthal et al., 2022, PMID 36147792) evalúa el test del fulcro tibial para fractura de estrés tibial (n=50), por lo que sus cifras no se incluyen como evidencia para fractura de cadera o fémur."
+   ]
+  },
+  {
+   "id": "orig_181",
+   "testId": "cad-ab-heer",
+   "name": "Test AB-HEER (abducción, hiperextensión y rotación externa)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-microinestabilidad",
+     "role": "confirmar",
+     "note": "Prueba individual más precisa en Hoppe 2017 (Sn 80.6%, Sp 89.4%)."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 80.6,
+     "spec": 89.4,
+     "ci": "Sn 70.8-90.5%, Sp 80.5-98.2%",
+     "n": 109,
+     "context": "Cohorte frente a confirmación intraoperatoria de microinestabilidad de cadera (n=109).",
+     "source": "Hoppe et al., 2017",
+     "citation": "Hoppe DJ, Truntzer JN, Shapiro LM, et al. Diagnostic Accuracy of 3 Physical Examination Tests in the Assessment of Hip Microinstability. Orthopaedic journal of sports medicine. 2017 Nov.",
+     "pmid": "29226163",
+     "doi": "10.1177/2325967117740121"
+    }
+   ],
+   "pmids": [
+    "29226163",
+    "40692936"
+   ]
+  },
+  {
+   "id": "orig_182",
+   "testId": "cad-inestabilidad-prono",
+   "name": "Test de inestabilidad en prono",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-microinestabilidad",
+     "role": "confirmar",
+     "note": "Muy específica (97.9%) pero baja sensibilidad (33.9%)."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 33.9,
+     "spec": 97.9,
+     "n": 109,
+     "context": "Cohorte frente a confirmación intraoperatoria de microinestabilidad de cadera (n=109).",
+     "source": "Hoppe et al., 2017",
+     "citation": "Hoppe DJ, Truntzer JN, Shapiro LM, et al. Diagnostic Accuracy of 3 Physical Examination Tests in the Assessment of Hip Microinstability. Orthopaedic journal of sports medicine. 2017 Nov.",
+     "pmid": "29226163",
+     "doi": "10.1177/2325967117740121"
+    }
+   ],
+   "pmids": [
+    "29226163",
+    "40692936"
+   ]
+  },
+  {
+   "id": "orig_183",
+   "testId": "cad-cluster-sutlive",
+   "name": "Cluster: Sutlive",
+   "kind": "cluster",
+   "retired": "Regla preliminar de derivación (n=72) sin validación externa confirmada (PMID 18758047).",
+   "replacedBy": [
+    "cad-criterios-acr",
+    "new_082"
+   ],
+   "links": [
+    {
+     "pathology": "cadera-artrosis",
+     "role": "cribado",
+     "note": "Retirado: regla preliminar sin validación externa confirmada."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "≥4/5 variables (derivación n=72)",
+     "role": "cribado",
+     "lrPos": 24.3
+    }
+   ],
+   "parts": [
+    {
+     "text": "5 variables clínicas preliminares (Sutlive 2008) — retirado por falta de validación externa"
+    }
+   ],
+   "figures": [
+    {
+     "lrPos": 24.3,
+     "ci": "LR+ 4.4-142.1",
+     "n": 72,
+     "context": "Estudio preliminar de derivación (n=72, 21 con artrosis radiográfica K-L ≥2). Con ≥4/5 variables, probabilidad post-test del 91%. Los propios autores señalan que requiere validación externa.",
+     "source": "Sutlive et al., 2008",
+     "citation": "Sutlive TG, Lopez HP, Schnitker DE, et al. Development of a clinical prediction rule for diagnosing hip osteoarthritis in individuals with unilateral hip pain. The Journal of orthopaedic and sports physical therapy. 2008 Sep.",
+     "pmid": "18758047",
+     "doi": "10.2519/jospt.2008.2753"
+    }
+   ],
+   "pmids": [
+    "18758047",
+    "31846019"
+   ]
+  },
+  {
+   "id": "orig_184",
+   "testId": "cad-criterios-acr",
+   "name": "Regla: criterios clínicos ACR de artrosis de cadera",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "cadera-artrosis",
+     "role": "clasificacion",
+     "note": "Criterios clásicos de clasificación clínica."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Criterios clínicos ACR (clasificación)",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Dolor de cadera"
+    },
+    {
+     "text": "Rotación interna limitada",
+     "testId": "cad-ri-limitada"
+    },
+    {
+     "text": "Flexión de cadera limitada / rigidez matutina / edad >50 años"
+    }
+   ],
+   "figures": [
+    {
+     "n": 1110,
+     "context": "Revisión sistemática Rational Clinical Examination (6 estudios, 1.110 pacientes, 1.324 caderas; no evalúa específicamente los criterios ACR en conjunto). Hallazgos individuales destacados: sentadilla con dolor posterior (Sn 24%, Sp 96%, LR+ 6.1), dolor inguinal ABD/ADD pasiva (Sn 33%, Sp 94%, LR+ 5.7), ADD pasiva reducida (Sn 80%, Sp 81%, LR+ 4.2; normal LR- 0.25), RI reducida (Sn 66%, Sp 79%, LR+ 3.2).",
+     "source": "Metcalfe et al., 2019",
+     "citation": "Metcalfe D, Perry DC, Claireaux HA, et al. Does This Patient Have Hip Osteoarthritis?: The Rational Clinical Examination Systematic Review. JAMA. 2019 Dec 17.",
+     "pmid": "31846019",
+     "doi": "10.1001/jama.2019.19413"
+    }
+   ],
+   "pmids": [
+    "18758047",
+    "31846019"
+   ]
+  },
+  {
+   "id": "new_069",
+   "name": "IROP (Internal Rotation Over Pressure)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fai-labrum",
+     "role": "descartar",
+     "note": "Sobresión en rotación interna para FAI."
+    }
+   ],
+   "pmids": [
+    "40692936"
+   ]
+  },
+  {
+   "id": "new_070",
+   "name": "HEER Test (Hyperextension-External Rotation)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-microinestabilidad",
+     "role": "confirmar",
+     "note": "Completa AB-HEER y Prone Instability en Hoppe 2017."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 71,
+     "spec": 85.1,
+     "n": 109,
+     "context": "Cohorte frente a confirmación intraoperatoria de microinestabilidad de cadera (n=109).",
+     "source": "Hoppe et al., 2017",
+     "citation": "Hoppe DJ, Truntzer JN, Shapiro LM, et al. Diagnostic Accuracy of 3 Physical Examination Tests in the Assessment of Hip Microinstability. Orthopaedic journal of sports medicine. 2017 Nov.",
+     "pmid": "29226163",
+     "doi": "10.1177/2325967117740121"
+    }
+   ],
+   "pmids": [
+    "29226163"
+   ]
+  },
+  {
+   "id": "new_071",
+   "name": "Modified Bent-Knee Stretch Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-pht-ifi",
+     "role": "confirmar",
+     "note": "Provocación en estiramiento para tendinopatía proximal de isquiotibiales."
+    }
+   ],
+   "pmids": [
+    "22219215"
+   ]
+  },
+  {
+   "id": "new_072",
+   "name": "Bent-Knee Stretch Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-pht-ifi",
+     "role": "confirmar",
+     "note": "Prueba de estiramiento en supino para PHT."
+    }
+   ],
+   "pmids": [
+    "22219215"
+   ]
+  },
+  {
+   "id": "new_073",
+   "name": "Puranen-Orava Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-pht-ifi",
+     "role": "confirmar",
+     "note": "Prueba de estiramiento activo para PHT."
+    }
+   ],
+   "pmids": [
+    "22219215"
+   ]
+  },
+  {
+   "id": "new_074",
+   "name": "Ischiofemoral Impingement (IFI) Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-pht-ifi",
+     "role": "apoyo",
+     "note": "Choque isquiofemoral en dolor glúteo posterior."
+    }
+   ],
+   "pmids": [
+    "31864570",
+    "34993087"
+   ]
+  },
+  {
+   "id": "new_075",
+   "name": "Long-Stride Walking (LSW) Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-pht-ifi",
+     "role": "apoyo",
+     "note": "Zancada larga para choque isquiofemoral."
+    }
+   ],
+   "pmids": [
+    "33025053",
+    "34993087"
+   ]
+  },
+  {
+   "id": "new_076",
+   "name": "Signo de Pace",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-gluteo-profundo",
+     "role": "apoyo",
+     "note": "Abducción/rotación externa resistida en sedestación."
+    }
+   ],
+   "pmids": [
+    "32246173"
+   ]
+  },
+  {
+   "id": "new_077",
+   "name": "Signo de Drehmann (población pediátrica/adolescente)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-fractura-oculta",
+     "role": "cribado",
+     "note": "Población pediátrica/adolescente: rotación externa obligatoria al flexionar cadera (SCFE)."
+    }
+   ],
+   "pmids": [
+    "28194709",
+    "41118186"
+   ]
+  },
+  {
+   "id": "new_078",
+   "name": "Cluster secuencial de Kinsella (JOSPT 2024) para GTPS",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "cadera-gtps",
+     "role": "descartar",
+     "note": "0/2 positivos (palpación glútea + abducción resistida): probabilidad post-test 14 % desde 59 % (Kinsella 2024)."
+    },
+    {
+     "pathology": "cadera-gtps",
+     "role": "confirmar",
+     "note": "2/2 positivos: probabilidad post-test 96 % desde 59 % (Kinsella 2024)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "0/2 positivos",
+     "role": "descartar"
+    },
+    {
+     "text": "2/2 positivos",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Palpación del tendón glúteo",
+     "testId": "cad-palpacion-trocanter"
+    },
+    {
+     "text": "Abducción resistida de cadera"
+    }
+   ],
+   "figures": [
+    {
+     "n": 272,
+     "context": "Metaanálisis (6 estudios, 272 participantes, 314 caderas; certeza GRADE muy baja a moderada). Con prevalencia previa del 59%: palpación glútea negativa + abducción resistida negativa bajan la probabilidad al 14%; ambas positivas la elevan al 96%. Sn/Sp/LR combinados no reportados en el abstract.",
+     "source": "Kinsella et al., 2024",
+     "citation": "Kinsella R, Semciw AI, Hawke LJ, et al. Diagnostic Accuracy of Clinical Tests for Assessing Greater Trochanteric Pain Syndrome: A Systematic Review With Meta-analysis. The Journal of orthopaedic and sports physical therapy. 2024 Jan.",
+     "pmid": "37561820",
+     "doi": "10.2519/jospt.2023.11890"
+    }
+   ],
+   "pmids": [
+    "37561820"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "new_079",
+   "name": "Cluster triple de Hoppe (2017) para microinestabilidad de cadera",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "cadera-microinestabilidad",
+     "role": "confirmar",
+     "note": "3/3 positivos = 95.0%, aunque no mejora significativamente la precisión global vs tests aislados."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "3/3 positivos (sin mejora global significativa vs aislados)",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Test AB-HEER",
+     "testId": "cad-ab-heer"
+    },
+    {
+     "text": "Test HEER"
+    },
+    {
+     "text": "Prone Instability Test",
+     "testId": "cad-inestabilidad-prono"
+    }
+   ],
+   "figures": [
+    {
+     "n": 109,
+     "context": "Cohorte frente a confirmación intraoperatoria (n=109). Con los 3 tests positivos (AB-HEER + HEER + Prone Instability) probabilidad del 95.0% (IC 95%: 90.1-99.9%). Los propios autores señalan que combinar múltiples tests positivos no mejoró de forma significativa la precisión global respecto a las pruebas aisladas.",
+     "source": "Hoppe et al., 2017",
+     "citation": "Hoppe DJ, Truntzer JN, Shapiro LM, et al. Diagnostic Accuracy of 3 Physical Examination Tests in the Assessment of Hip Microinstability. Orthopaedic journal of sports medicine. 2017 Nov.",
+     "pmid": "29226163",
+     "doi": "10.1177/2325967117740121"
+    }
+   ],
+   "warnings": [
+    "En Hoppe et al. (2017; PMID 29226163), combinar múltiples tests positivos no mejoró de forma significativa la precisión global frente a las pruebas aisladas."
+   ],
+   "pmids": [
+    "29226163"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "new_080",
+   "name": "Triada diagnóstica del Acuerdo de Warwick (FAI, 2016)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "cadera-fai-labrum",
+     "role": "clasificacion",
+     "note": "Triada obligatoria: síntomas + signos + imagen."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "3/3 pilares presentes (triada de Warwick)",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Síntomas apropiados de cadera/ingle"
+    },
+    {
+     "text": "Signos clínicos compatibles"
+    },
+    {
+     "text": "Hallazgos de imagen compatibles"
+    }
+   ],
+   "warnings": [
+    "Declaración internacional de consenso (triada síntomas + signos + imagen); no aporta cifras de precisión diagnóstica en el abstract."
+   ],
+   "pmids": [
+    "25636988",
+    "27629403"
+   ]
+  },
+  {
+   "id": "new_081",
+   "name": "Consenso de Zúrich (IHPRN 2018)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "cadera-clasificacion-dolor",
+     "role": "clasificacion",
+     "note": "Tres categorías de dolor relacionado con la cadera en adultos jóvenes/mediana edad."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Clasificación clínica de consenso (Zúrich 2018)",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Síndrome FAI"
+    },
+    {
+     "text": "Displasia acetabular / inestabilidad"
+    },
+    {
+     "text": "Otras lesiones sin morfología ósea distintiva"
+    }
+   ],
+   "warnings": [
+    "Consenso internacional de clasificación clínica; no aporta cifras puntuales de precisión diagnóstica en el abstract."
+   ],
+   "pmids": [
+    "31959678"
+   ]
+  },
+  {
+   "id": "new_082",
+   "name": "Hallazgos clínicos del Rational Clinical Exam para artrosis de cadera (Metcalfe, JAMA 2019)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "cadera-artrosis",
+     "role": "descartar",
+     "note": "Aducción pasiva normal: LR− 0,25 (Metcalfe, JAMA 2019)."
+    },
+    {
+     "pathology": "cadera-artrosis",
+     "role": "confirmar",
+     "note": "Sentadilla dolor posterior (LR+ 6,1), dolor inguinal ABD/ADD pasiva (LR+ 5,7), debilidad abductores (LR+ 4,5), ADD reducida (LR+ 4,2) y RI reducida (LR+ 3,2)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "ADD pasiva normal",
+     "role": "descartar",
+     "lrNeg": 0.25
+    },
+    {
+     "text": "Sentadilla dolor posterior",
+     "role": "confirmar",
+     "lrPos": 6.1
+    }
+   ],
+   "parts": [
+    {
+     "text": "Sentadilla con dolor posterior"
+    },
+    {
+     "text": "Dolor inguinal en ABD/ADD pasiva"
+    },
+    {
+     "text": "Debilidad de abductores"
+    },
+    {
+     "text": "ADD pasiva reducida"
+    },
+    {
+     "text": "RI pasiva reducida",
+     "testId": "cad-ri-limitada"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 24,
+     "spec": 96,
+     "lrPos": 6.1,
+     "ci": "LR+ 1.3-29",
+     "n": 1110,
+     "context": "Revisión sistemática (6 estudios, 1.324 caderas). Hallazgo individual: sentadilla con dolor posterior.",
+     "source": "Metcalfe et al., 2019",
+     "citation": "Metcalfe D, Perry DC, Claireaux HA, et al. Does This Patient Have Hip Osteoarthritis?: The Rational Clinical Examination Systematic Review. JAMA. 2019 Dec 17.",
+     "pmid": "31846019",
+     "doi": "10.1001/jama.2019.19413"
+    },
+    {
+     "sens": 33,
+     "spec": 94,
+     "lrPos": 5.7,
+     "ci": "LR+ 1.6-20",
+     "n": 1110,
+     "context": "Misma revisión sistemática: dolor inguinal en abducción o aducción pasiva.",
+     "source": "Metcalfe et al., 2019",
+     "citation": "Metcalfe D, Perry DC, Claireaux HA, et al. Does This Patient Have Hip Osteoarthritis?: The Rational Clinical Examination Systematic Review. JAMA. 2019 Dec 17.",
+     "pmid": "31846019",
+     "doi": "10.1001/jama.2019.19413"
+    },
+    {
+     "sens": 44,
+     "spec": 90,
+     "lrPos": 4.5,
+     "ci": "LR+ 2.4-8.4",
+     "n": 1110,
+     "context": "Misma revisión sistemática: debilidad de abductores.",
+     "source": "Metcalfe et al., 2019",
+     "citation": "Metcalfe D, Perry DC, Claireaux HA, et al. Does This Patient Have Hip Osteoarthritis?: The Rational Clinical Examination Systematic Review. JAMA. 2019 Dec 17.",
+     "pmid": "31846019",
+     "doi": "10.1001/jama.2019.19413"
+    },
+    {
+     "sens": 80,
+     "spec": 81,
+     "lrPos": 4.2,
+     "lrNeg": 0.25,
+     "ci": "LR+ 3.0-6.0, LR- 0.11-0.54",
+     "n": 1110,
+     "context": "Misma revisión sistemática: aducción pasiva disminuida (normal LR- 0.25).",
+     "source": "Metcalfe et al., 2019",
+     "citation": "Metcalfe D, Perry DC, Claireaux HA, et al. Does This Patient Have Hip Osteoarthritis?: The Rational Clinical Examination Systematic Review. JAMA. 2019 Dec 17.",
+     "pmid": "31846019",
+     "doi": "10.1001/jama.2019.19413"
+    },
+    {
+     "sens": 66,
+     "spec": 79,
+     "lrPos": 3.2,
+     "ci": "LR+ 1.7-6.0",
+     "n": 1110,
+     "context": "Misma revisión sistemática: rotación interna pasiva disminuida.",
+     "source": "Metcalfe et al., 2019",
+     "citation": "Metcalfe D, Perry DC, Claireaux HA, et al. Does This Patient Have Hip Osteoarthritis?: The Rational Clinical Examination Systematic Review. JAMA. 2019 Dec 17.",
+     "pmid": "31846019",
+     "doi": "10.1001/jama.2019.19413"
+    }
+   ],
+   "pmids": [
+    "31846019"
+   ]
+  },
+  {
+   "id": "new_083",
+   "name": "VISA-H",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "cadera-pht-ifi",
+     "role": "seguimiento",
+     "note": "Cuestionario PRO de severidad y función en PHT (MCID 22 puntos)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "MCID 22 puntos (seguimiento)",
+     "role": "seguimiento"
+    }
+   ],
+   "parts": [
+    {
+     "text": "8 preguntas PRO sobre dolor, función y actividad deportiva (0-100 puntos)"
+    }
+   ],
+   "figures": [
+    {
+     "n": 60,
+     "context": "Validación psicométrica (20 no quirúrgicos, 10 quirúrgicos, 30 controles sanos). AUC 0.90; diferencia mínima clínicamente importante (MCID) de 22 puntos.",
+     "source": "Cacchio et al., 2014",
+     "citation": "Cacchio A, De Paulis F, Maffulli N. Development and validation of a new visa questionnaire (VISA-H) for patients with proximal hamstring tendinopathy. British journal of sports medicine. 2014 Mar.",
+     "pmid": "23470447",
+     "doi": "10.1136/bjsports-2012-091552"
+    }
+   ],
+   "pmids": [
+    "23470447"
+   ]
+  },
+  {
+   "id": "extra_001",
+   "name": "HEC Test (Hip-External rotation-flexion-Ceiling)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cadera-iliopsoas",
+     "role": "descartar"
+    }
+   ],
+   "pmids": [
+    "40388705"
+   ]
+  }
+ ]
+}

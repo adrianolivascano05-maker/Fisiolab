@@ -3,7 +3,7 @@
 // LibraryPages.tsx.
 import { Activity, AlertTriangle, BookOpen, ChevronRight, ListChecks, ChevronsDownUp, ChevronsUpDown, Search, Star, Zap } from "lucide-react";
 import { useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useParams, useSearchParams } from "react-router";
 import { fmt } from "../app/format";
 import { Page } from "../app/Page";
 import { useQuickMeasure } from "../app/quickMeasure";
@@ -15,6 +15,8 @@ import { AnimatedFigure } from "./AnimatedFigure";
 import { tests } from "./data";
 import { Disclosure, useOpenState } from "./Disclosure";
 import { likelihoodRatios } from "./evidence";
+import { GENERAL, reviewOf } from "./evidencia";
+import { backFrom, PathologyView, RetiredNotice, ReviewContent, reviewForTest } from "./PathologyPages";
 import { regionBySlug, regionOf, regions } from "./regions";
 import type { SpecialTest } from "./types";
 import { useFavorites } from "./useFavorites";
@@ -96,6 +98,7 @@ function TestRow({ t, showRegion }: { t: SpecialTest; showRegion?: boolean }) {
             <Utility t={t} />
             {t.kind !== "test" && <span className="text-xs text-text-muted">· {kindLabels[t.kind]}</span>}
             {showRegion && <span className="text-xs text-text-muted">· {regionOf(t.region).label}</span>}
+            {reviewForTest(t.region, t.id)?.i.retired && <span className="text-xs font-semibold text-warning">· Retirado en la revisión</span>}
           </span>
         </span>
         <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-chevron" />
@@ -226,6 +229,9 @@ export function GalleryHome() {
               })}
             </ul>
           </section>
+          <Group title={GENERAL.label}>
+            <RowLink to={`${GALLERY}/${GENERAL.slug}`} icon={BookOpen} title="De ninguna zona en concreto" subtitle="Trombosis venosa, enfermedad arterial, neuropatía periférica e hiperlaxitud" />
+          </Group>
           <Group title="Cuestionarios">
             <RowLink
               to={QUESTIONNAIRES_URL}
@@ -255,6 +261,9 @@ export function GalleryRegion() {
   const [onlyUseful, setOnlyUseful] = useState(false);
   const groups = r ? [...new Set(tests.filter((t) => t.region === r.id).map((t) => t.group))] : [];
   const open = useOpenState(`impulso.exploracion.grupos.${region}`, Object.fromEntries(groups.map((g, i) => [g, i === 0])));
+  const review = reviewOf(r?.id);
+  // Las regiones ya revisadas tienen dos vistas; se recuerda la última.
+  const view = useOpenState("impulso.exploracion.vista", { todos: false });
   if (!r) {
     return (
       <Page title="Biblioteca" backTo={GALLERY}>
@@ -264,8 +273,36 @@ export function GalleryRegion() {
   }
   const list = tests.filter((t) => t.region === r.id && (!onlyUseful || (t.utility === "alta" && verified(t)))).sort(byEvidence);
   const allOpen = groups.every((g) => open.isOpen(g));
+  const byPathology = !!review && !view.isOpen("todos");
+  const views = review && (
+    <div role="group" aria-label="Vista" className="grid grid-cols-2 gap-1 rounded-lg bg-surface p-1">
+      {[
+        { label: "Por patología", todos: false },
+        { label: "Todos los tests", todos: true },
+      ].map((v) => (
+        <button
+          key={v.label}
+          type="button"
+          aria-pressed={byPathology !== v.todos}
+          onClick={() => view.set("todos", v.todos)}
+          className={cx("min-h-11 rounded-md px-2 text-sm font-semibold", byPathology !== v.todos ? "bg-bg text-accent shadow-card" : "text-text-muted hover:text-text")}
+        >
+          {v.label}
+        </button>
+      ))}
+    </div>
+  );
+  if (byPathology) {
+    return (
+      <Page title={r.label} backTo={GALLERY}>
+        {views}
+        <PathologyView review={review} />
+      </Page>
+    );
+  }
   return (
     <Page title={r.label} backTo={GALLERY}>
+      {views}
       <div className="flex items-center justify-between gap-2">
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" checked={onlyUseful} onChange={(e) => setOnlyUseful(e.target.checked)} className="size-5 accent-[var(--color-accent)]" />
@@ -320,7 +357,7 @@ export function GalleryRegion() {
   );
 }
 
-const SECTIONS = ["posicion", "como", "positivo", "interpretar", "precauciones", "evidencia", "relacionados"] as const;
+const SECTIONS = ["posicion", "como", "positivo", "interpretar", "precauciones", "evidencia", "revision", "relacionados"] as const;
 
 /** Ficha de un test: animación, lo esencial a la vista y el resto en desplegables. */
 export function GalleryTest() {
@@ -328,17 +365,19 @@ export function GalleryTest() {
   const t = tests.find((x) => x.id === test);
   const { favorites, toggle } = useFavorites();
   const open = useOpenState("impulso.exploracion.secciones", { como: true, positivo: true });
-  const back = `${GALLERY}/${region}`;
+  const [params] = useSearchParams();
+  const back = backFrom(region, params.get("patologia"));
   if (!t) {
     return (
-      <Page title="Biblioteca" backTo={back}>
+      <Page title="Biblioteca" backTo={back.to}>
         <EmptyState icon={BookOpen} title="Este test no existe" />
       </Page>
     );
   }
   const fav = favorites.includes(t.id);
   const related = (t.related ?? []).map((id) => tests.find((x) => x.id === id)).filter((x): x is SpecialTest => !!x);
-  const present = SECTIONS.filter((s) => (s === "precauciones" ? !!t.cautions : s === "relacionados" ? related.length > 0 : true));
+  const review = reviewForTest(t.region, t.id);
+  const present = SECTIONS.filter((s) => (s === "precauciones" ? !!t.cautions : s === "relacionados" ? related.length > 0 : s === "revision" ? !!review : true));
   const allOpen = present.every((s) => open.isOpen(s));
   const best = bestRow(t);
   const sec = (id: (typeof SECTIONS)[number]) => ({ open: open.isOpen(id), onToggle: (o: boolean) => open.set(id, o) });
@@ -346,8 +385,8 @@ export function GalleryTest() {
   return (
     <Page
       title={t.name}
-      backTo={back}
-      backLabel={regionBySlug(region)?.label}
+      backTo={back.to}
+      backLabel={back.label}
       action={
         <button
           type="button"
@@ -371,6 +410,8 @@ export function GalleryTest() {
           {t.aka?.length ? <span className="text-xs text-text-muted">También: {t.aka.join(", ")}</span> : null}
         </div>
       </div>
+
+      {review && <RetiredNotice {...review} />}
 
       {/* En el ordenador, la figura (con sus datos y «Registrar») a la izquierda y el texto a la derecha. */}
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
@@ -447,6 +488,11 @@ export function GalleryTest() {
         <Disclosure title="Evidencia y fuentes" meta={verified(t) ? `${t.accuracy.length} ${t.accuracy.length === 1 ? "fuente" : "fuentes"}` : t.accuracy.some((x) => x.reliability) ? "solo fiabilidad" : "sin contrastar"} {...sec("evidencia")}>
           <Evidence t={t} />
         </Disclosure>
+        {review && (
+          <Disclosure title="Evidencia revisada" meta={review.i.retired ? "retirado" : review.i.figures?.length ? undefined : "por contrastar"} {...sec("revision")}>
+            <ReviewContent {...review} />
+          </Disclosure>
+        )}
         {related.length > 0 && (
           <Disclosure title="Relacionados" meta={related.length} {...sec("relacionados")}>
             <ul className="-mx-4 -mb-4 divide-y divide-border border-t border-border">

@@ -1,0 +1,933 @@
+{
+ "region": "cervical",
+ "version": "1.1.1",
+ "date": "2026-12-25",
+ "pathologies": [
+  {
+   "id": "cervical-fractura-trauma",
+   "name": "Traumatismo y fractura cervical",
+   "phase": "P0"
+  },
+  {
+   "id": "cervical-riesgo-vascular",
+   "name": "Riesgo vascular cervical (disección / isquemia)",
+   "phase": "P0"
+  },
+  {
+   "id": "cervical-inestabilidad-superior",
+   "name": "Inestabilidad cervical superior (C0-C2)",
+   "phase": "P0"
+  },
+  {
+   "id": "cervical-mielopatia",
+   "name": "Mielopatía cervical degenerativa (MCD)",
+   "phase": "P0"
+  },
+  {
+   "id": "cervical-cefalea-diferencial",
+   "name": "Diferencial de cefaleas (migraña / tensional vs CGH)",
+   "phase": "P1"
+  },
+  {
+   "id": "cervical-radiculopatia",
+   "name": "Radiculopatía cervical",
+   "phase": "P2"
+  },
+  {
+   "id": "cervical-cefalea-cervicogenica",
+   "name": "Cefalea cervicogénica (CGH)",
+   "phase": "P2"
+  },
+  {
+   "id": "cervical-control-motor",
+   "name": "Control motor, resistencia y propiocepción cervical",
+   "phase": "P3"
+  }
+ ],
+ "items": [
+  {
+   "id": "orig_007",
+   "testId": "cer-spurling",
+   "name": "Test de Spurling",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-radiculopatia",
+     "role": "confirmar",
+     "note": "Solo positivo si reproduce síntomas radiculares en el brazo; dolor local cervical no cuenta."
+    }
+   ],
+   "pmids": [
+    "39938056",
+    "41680685"
+   ]
+  },
+  {
+   "id": "orig_008",
+   "testId": "cer-distraccion",
+   "name": "Test de distracción cervical",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-radiculopatia",
+     "role": "confirmar",
+     "note": "Alivio de síntomas braquiales al distraer; componente del cluster de Wainner."
+    }
+   ],
+   "pmids": [
+    "17013656",
+    "28838857"
+   ]
+  },
+  {
+   "id": "orig_009",
+   "testId": "cer-ulnt1-mediano",
+   "name": "ULNT1 (sesgo mediano)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-radiculopatia",
+     "role": "descartar"
+    }
+   ],
+   "warnings": [
+    "En la revisión sistemática de Thoomes et al. (2026; PMID 41680685), la certeza de la evidencia (GRADE) para la combinación de 4 ULNT negativos es baja o muy baja."
+   ],
+   "pmids": [
+    "37356367",
+    "40156954",
+    "41680685"
+   ]
+  },
+  {
+   "id": "orig_010",
+   "testId": "cer-ulnt2b-radial",
+   "name": "ULNT2b (sesgo radial)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-radiculopatia",
+     "role": "apoyo",
+     "note": "Sesgo radial; útil dentro de la batería de 4 ULNT."
+    }
+   ],
+   "warnings": [
+    "En la revisión sistemática de Thoomes et al. (2026; PMID 41680685), la certeza de la evidencia (GRADE) para la combinación de 4 ULNT negativos es baja o muy baja."
+   ],
+   "pmids": [
+    "40156954",
+    "41680685"
+   ]
+  },
+  {
+   "id": "orig_011",
+   "testId": "cer-ulnt3-cubital",
+   "name": "ULNT3 (sesgo cubital)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-radiculopatia",
+     "role": "confirmar"
+    }
+   ],
+   "warnings": [
+    "En la revisión sistemática de Thoomes et al. (2026; PMID 41680685), la certeza de la evidencia (GRADE) para la combinación de 4 ULNT negativos es baja o muy baja."
+   ],
+   "pmids": [
+    "30665045",
+    "40156954"
+   ]
+  },
+  {
+   "id": "orig_012",
+   "testId": "cer-rotacion-60",
+   "name": "Rotación cervical activa < 60°",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-radiculopatia",
+     "role": "apoyo",
+     "note": "Rotación cervical activa <60°; componente del cluster de Wainner."
+    }
+   ],
+   "pmids": [
+    "12544957",
+    "42070317"
+   ]
+  },
+  {
+   "id": "orig_013",
+   "testId": "cer-abduccion-hombro",
+   "name": "Signo de abducción del hombro (Bakody)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-radiculopatia",
+     "role": "confirmar",
+     "note": "Alivio del dolor radicular al apoyar la mano en la cabeza; incluido también en Grondin (variante pasiva)."
+    }
+   ],
+   "pmids": [
+    "41680685",
+    "42070317"
+   ]
+  },
+  {
+   "id": "orig_014",
+   "testId": "cer-hoffmann",
+   "name": "Signo de Hoffmann",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-mielopatia",
+     "role": "apoyo",
+     "note": "Signo de motoneurona superior; componente del cluster de Cook para mielopatía."
+    }
+   ],
+   "pmids": [
+    "22131790",
+    "29668564"
+   ]
+  },
+  {
+   "id": "orig_015",
+   "testId": "cer-babinski",
+   "name": "Signo de Babinski",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-mielopatia",
+     "role": "confirmar",
+     "note": "Signo de motoneurona superior; componente del cluster de Cook para mielopatía."
+    }
+   ],
+   "pmids": [
+    "22131790",
+    "37903098"
+   ]
+  },
+  {
+   "id": "orig_016",
+   "testId": "cer-clonus",
+   "name": "Clonus aquíleo",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-mielopatia",
+     "role": "confirmar",
+     "note": "Clonus mantenido como signo de vía larga en sospecha de mielopatía."
+    }
+   ],
+   "pmids": [
+    "37903098"
+   ]
+  },
+  {
+   "id": "orig_017",
+   "testId": "cer-lhermitte",
+   "name": "Signo de Lhermitte",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-mielopatia",
+     "role": "cribado"
+    }
+   ],
+   "pmids": [
+    "37903098"
+   ]
+  },
+  {
+   "id": "orig_018",
+   "testId": "cer-supinador-invertido",
+   "name": "Reflejo del supinador invertido",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-mielopatia",
+     "role": "apoyo",
+     "note": "Reflejo patológico; componente del cluster de Cook."
+    }
+   ],
+   "pmids": [
+    "20173681",
+    "22131790",
+    "37903098"
+   ]
+  },
+  {
+   "id": "orig_019",
+   "testId": "cer-sharp-purser",
+   "name": "Test de Sharp-Purser",
+   "kind": "test",
+   "retired": "Validez diagnóstica inconsistente (Sn 19-100%), baja fiabilidad interexaminador y riesgo potencial de provocar daño (PMID 31526113).",
+   "replacedBy": [
+    "new_011"
+   ],
+   "links": [
+    {
+     "pathology": "cervical-inestabilidad-superior",
+     "role": "cribado",
+     "note": "Retirado del flujo principal por validez inconsistente, fiabilidad pobre y riesgo potencial."
+    }
+   ],
+   "figures": [
+    {
+     "context": "Revisión sistemática de 32 artículos (6 de precisión diagnóstica) sin metaanálisis por heterogeneidad. Rangos publicados: Sn 19-100%, Sp 71-98%, LR+ 0.655-22, LR- 0.323-1.14. Los autores señalan fiabilidad pobre y riesgo potencial de daño.",
+     "source": "Mansfield et al., 2020",
+     "citation": "Mansfield CJ, Domnisch C, Iglar L, et al. Systematic review of the diagnostic accuracy, reliability, and safety of the sharp-purser test. The Journal of manual & manipulative therapy. 2020 May.",
+     "pmid": "31526113",
+     "doi": "10.1080/10669817.2019.1667045"
+    }
+   ],
+   "pmids": [
+    "31526113"
+   ]
+  },
+  {
+   "id": "orig_020",
+   "testId": "cer-ligamento-transverso",
+   "name": "Test del ligamento transverso",
+   "kind": "test",
+   "retired": "Riesgo de provocar compresión medular en inestabilidad atlantoaxial; evidencia insuficiente como cribado seguro.",
+   "replacedBy": [
+    "new_011"
+   ],
+   "links": [
+    {
+     "pathology": "cervical-inestabilidad-superior",
+     "role": "cribado",
+     "note": "Retirado del flujo principal por riesgo de provocar compresión medular."
+    }
+   ],
+   "pmids": [
+    "31526113"
+   ]
+  },
+  {
+   "id": "orig_021",
+   "testId": "cer-ligamentos-alares",
+   "name": "Test de los ligamentos alares",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-inestabilidad-superior",
+     "role": "apoyo",
+     "note": "Uso muy limitado; no debe emplearse como cribado único de seguridad."
+    }
+   ],
+   "pmids": [
+    "34127016"
+   ]
+  },
+  {
+   "id": "orig_022",
+   "testId": "cer-flexion-rotacion",
+   "name": "Test de flexión-rotación (C1-C2)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-cefalea-cervicogenica",
+     "role": "confirmar",
+     "note": "Asimetría rotacional C1-C2 con reproducción de cefalea."
+    },
+    {
+     "pathology": "cervical-cefalea-diferencial",
+     "role": "apoyo",
+     "note": "Diferencia disfunción C1-C2 frente a migraña o cefalea tensional."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "34127016",
+    "34479514",
+    "36088782"
+   ]
+  },
+  {
+   "id": "orig_023",
+   "testId": "cer-flexores-profundos",
+   "name": "Test de flexión craneocervical",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-control-motor",
+     "role": "seguimiento",
+     "note": "Activación y resistencia de flexores cervicales profundos."
+    }
+   ],
+   "pmids": [
+    "15454700",
+    "29282073",
+    "30930577"
+   ]
+  },
+  {
+   "id": "orig_024",
+   "testId": "cer-arteria-vertebral",
+   "name": "Tests premanipulativos de arteria vertebral",
+   "kind": "test",
+   "retired": "Baja sensibilidad (0-57%) y escaso valor añadido como cribado premanipulativo (PMID 23127991).",
+   "replacedBy": [
+    "new_011"
+   ],
+   "links": [
+    {
+     "pathology": "cervical-riesgo-vascular",
+     "role": "cribado",
+     "note": "Sustituido por el Marco Internacional IFOMPT Vascular Cervical."
+    }
+   ],
+   "figures": [
+    {
+     "context": "Revisión sistemática (4 estudios de calidad cuestionable). Rangos publicados: Sn 0-57%, Sp 67-100%, LR+ 0.22-83.25, LR- 0.44-1.40. Los autores concluyen que no parecen válidos para cribado premanipulativo.",
+     "source": "Hutting et al., 2013",
+     "citation": "Hutting N, Verhagen AP, Vijverman V, et al. Diagnostic accuracy of premanipulative vertebrobasilar insufficiency tests: a systematic review. Manual therapy. 2013 Jun.",
+     "pmid": "23127991",
+     "doi": "10.1016/j.math.2012.09.009"
+    }
+   ],
+   "pmids": [
+    "23127991",
+    "36099171"
+   ]
+  },
+  {
+   "id": "orig_025",
+   "testId": "cer-cluster-wainner",
+   "name": "Cluster: Wainner",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "cervical-radiculopatia",
+     "role": "confirmar",
+     "note": "4/4 variables positivas elevan notablemente la probabilidad de radiculopatía cervical."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "4/4 positivos",
+     "role": "confirmar",
+     "lrPos": 30.3
+    }
+   ],
+   "parts": [
+    {
+     "text": "Test de distracción cervical",
+     "testId": "cer-distraccion"
+    },
+    {
+     "text": "Test de Spurling",
+     "testId": "cer-spurling"
+    },
+    {
+     "text": "ULNT1 (sesgo mediano)",
+     "testId": "cer-ulnt1-mediano"
+    },
+    {
+     "text": "Rotación cervical activa < 60°",
+     "testId": "cer-rotacion-60"
+    }
+   ],
+   "figures": [
+    {
+     "lrPos": 30.3,
+     "ci": "IC 95% amplio (no especificado numéricamente en el abstract)",
+     "n": 82,
+     "context": "Estudio prospectivo cegado frente a estudio electrodiagnóstico (n=82). Con 4/4 variables positivas (distracción, Spurling, ULNT1 y rotación cervical <60°).",
+     "source": "Wainner et al., 2003",
+     "citation": "Wainner RS, Fritz JM, Irrgang JJ, et al. Reliability and diagnostic accuracy of the clinical examination and patient self-report measures for cervical radiculopathy. Spine. 2003 Jan 01.",
+     "pmid": "12544957"
+    },
+    {
+     "n": 85,
+     "context": "Estudio de validación independiente frente a RM (n=85, 27 con radiculopatía cervical). Los autores indican valores diagnósticos comparables al estudio de 2003, identificando el 17.9% de los casos con 4/4 tests positivos (cifras exactas de Sn/Sp/LR no detalladas en el abstract).",
+     "source": "Grondin et al., 2026",
+     "citation": "Grondin F, Cook C, Hall T, et al. An independent validation of a clinical prediction rule for the diagnosis of cervical radiculopathy with radicular pain. Brazilian journal of physical therapy. 2026.",
+     "pmid": "42070317",
+     "doi": "10.1016/j.bjpt.2026.101581"
+    }
+   ],
+   "pmids": [
+    "12544957",
+    "42070317"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "orig_026",
+   "testId": "cer-cluster-cook",
+   "name": "Cluster: Cook para mielopatía",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "cervical-mielopatia",
+     "role": "descartar",
+     "note": "Corte ≤1/5 hallazgos positivos reduce la probabilidad de MCD (LR− 0,18; IC 95 %: 0,12–0,42)."
+    },
+    {
+     "pathology": "cervical-mielopatia",
+     "role": "confirmar",
+     "note": "Corte ≥3/5 hallazgos positivos incrementa la probabilidad de MCD (LR+ 30,9; IC 95 % amplio: 5,5–181,8; estudio de derivación)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "≤1/5 positivos",
+     "role": "descartar",
+     "lrNeg": 0.18
+    },
+    {
+     "text": "≥3/5 positivos",
+     "role": "confirmar",
+     "lrPos": 30.9
+    }
+   ],
+   "parts": [
+    {
+     "text": "Alteración de la marcha"
+    },
+    {
+     "text": "Signo de Hoffmann positivo",
+     "testId": "cer-hoffmann"
+    },
+    {
+     "text": "Reflejo del supinador invertido",
+     "testId": "cer-supinador-invertido"
+    },
+    {
+     "text": "Signo de Babinski positivo",
+     "testId": "cer-babinski"
+    },
+    {
+     "text": "Edad > 45 años"
+    }
+   ],
+   "figures": [
+    {
+     "lrNeg": 0.18,
+     "ci": "LR- 0.12-0.42",
+     "n": 249,
+     "context": "Corte ≤1/5 hallazgos positivos (alteración de marcha, Hoffmann+, supinador invertido, Babinski+, edad >45 años) frente a diagnóstico clínico/imagen en mielopatía cervical degenerativa.",
+     "source": "Cook et al., 2010",
+     "citation": "Cook C, Brown C, Isaacs R, et al. Clustered clinical findings for diagnosis of cervical spine myelopathy. The Journal of manual & manipulative therapy. 2010 Dec.",
+     "pmid": "22131790",
+     "doi": "10.1179/106698110X12804993427045"
+    },
+    {
+     "lrPos": 30.9,
+     "ci": "LR+ 5.5-181.8",
+     "n": 249,
+     "context": "Corte ≥3/5 hallazgos positivos en el mismo estudio de derivación (n=249). Intervalo de confianza amplio.",
+     "source": "Cook et al., 2010",
+     "citation": "Cook C, Brown C, Isaacs R, et al. Clustered clinical findings for diagnosis of cervical spine myelopathy. The Journal of manual & manipulative therapy. 2010 Dec.",
+     "pmid": "22131790",
+     "doi": "10.1179/106698110X12804993427045"
+    }
+   ],
+   "warnings": [
+    "En Cook et al. (2010; PMID 22131790; n=249), el LR+ de 30,9 para ≥3/5 hallazgos tiene un intervalo de confianza muy amplio (IC 95 %: 5,5–181,8) y procede de un estudio de derivación."
+   ],
+   "pmids": [
+    "22131790"
+   ],
+   "ruleOut": true,
+   "ruleIn": true
+  },
+  {
+   "id": "orig_027",
+   "testId": "cer-regla-canadiense",
+   "name": "Regla: Regla canadiense de la columna cervical",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "cervical-fractura-trauma",
+     "role": "descartar",
+     "note": "Regla de decisión en adultos tras traumatismo cervical cerrado."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Regla negativa (sin riesgo y rotación ≥45°)",
+     "role": "descartar",
+     "lrNeg": 0.081
+    }
+   ],
+   "parts": [
+    {
+     "text": "Factores de alto riesgo (≥65 años, mecanismo peligroso, parestesias en extremidades)"
+    },
+    {
+     "text": "Factores de bajo riesgo que permiten evaluar rango activo"
+    },
+    {
+     "text": "Capacidad de rotar activamente el cuello 45° a derecha e izquierda"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 98.7,
+     "spec": 16.7,
+     "lrPos": 1.184,
+     "lrNeg": 0.081,
+     "ci": "Sn 95.7-99.6%, Sp 7.3-33.6%, LR+ 0.837-1.675, LR- 0.021-0.308",
+     "context": "Metaanálisis de 5 estudios con comparación directa CCR vs NEXUS para lesión cervical clínicamente importante (AUC 0.793; IC 95%: 0.657-0.884).",
+     "source": "Vazirizadeh-Mahabadi et al., 2023",
+     "citation": "Vazirizadeh-Mahabadi M, Yarahmadi M. Canadian C-spine Rule versus NEXUS in Screening of Clinically Important Traumatic Cervical Spine Injuries; a systematic review and meta-analysis. Archives of academic emergency medicine. 2023.",
+     "pmid": "36620739",
+     "doi": "10.22037/aaem.v11i1.1833"
+    },
+    {
+     "sens": 100,
+     "ci": "Sn 95-100% (clínicamente importante) / 98-100% (cualquier lesión)",
+     "n": 33000,
+     "context": "Metaanálisis de 35 artículos (33.000 pacientes evaluados con CCR) en traumatismo cerrado. AUC 0.94 (IC 95%: 0.91-0.96) para lesión clínicamente importante y 0.97 para cualquier lesión. Especificidad no reportada en el abstract.",
+     "source": "Baratloo et al., 2023",
+     "citation": "Baratloo A, Ahmadzadeh K, Forouzanfar MM, et al. NEXUS vs. Canadian C-Spine Rule (CCR) in Predicting Cervical Spine Injuries; a Systematic Review and Meta-analysis. Archives of academic emergency medicine. 2023.",
+     "pmid": "37840870",
+     "doi": "10.22037/aaem.v11i1.2143"
+    }
+   ],
+   "pmids": [
+    "36620739",
+    "37840870"
+   ],
+   "ruleOut": true
+  },
+  {
+   "id": "orig_028",
+   "testId": "cer-nexus",
+   "name": "Regla: Criterios NEXUS",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "cervical-fractura-trauma",
+     "role": "descartar",
+     "note": "Criterios de bajo riesgo para descartar lesión cervical traumática."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "0/5 criterios presentes",
+     "role": "descartar",
+     "lrNeg": 0.254
+    }
+   ],
+   "parts": [
+    {
+     "text": "Ausencia de dolor en línea media cervical posterior"
+    },
+    {
+     "text": "Ausencia de déficit neurológico focal"
+    },
+    {
+     "text": "Estado de alerta normal"
+    },
+    {
+     "text": "Ausencia de intoxicación"
+    },
+    {
+     "text": "Ausencia de lesión dolorosa distractora"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 89.9,
+     "spec": 39.8,
+     "lrPos": 1.494,
+     "lrNeg": 0.254,
+     "ci": "Sn 84.5-93.6%, Sp 31.5-48.8%, LR+ 1.146-1.949; LR- publicado con errata de IC (1.155-1.414)",
+     "context": "Metaanálisis de 5 estudios con comparación directa para lesión cervical clínicamente importante (AUC 0.708; IC 95%: 0.647-0.762). Nota: el IC del LR- en el abstract presenta una errata evidente.",
+     "source": "Vazirizadeh-Mahabadi et al., 2023",
+     "citation": "Vazirizadeh-Mahabadi M, Yarahmadi M. Canadian C-spine Rule versus NEXUS in Screening of Clinically Important Traumatic Cervical Spine Injuries; a systematic review and meta-analysis. Archives of academic emergency medicine. 2023.",
+     "pmid": "36620739",
+     "doi": "10.22037/aaem.v11i1.1833"
+    },
+    {
+     "sens": 95,
+     "ci": "Sn 89-98% (clínicamente importante) / 88-98% (cualquier lesión)",
+     "n": 70000,
+     "context": "Metaanálisis de 35 artículos (70.000 pacientes evaluados con NEXUS). En este estudio, Sn 94% para cualquier lesión (AUC 0.85) y 95% para clínicamente importante (AUC 0.78; IC 95%: 0.74-0.81). Especificidad no reportada en el abstract.",
+     "source": "Baratloo et al., 2023",
+     "citation": "Baratloo A, Ahmadzadeh K, Forouzanfar MM, et al. NEXUS vs. Canadian C-Spine Rule (CCR) in Predicting Cervical Spine Injuries; a Systematic Review and Meta-analysis. Archives of academic emergency medicine. 2023.",
+     "pmid": "37840870",
+     "doi": "10.22037/aaem.v11i1.2143"
+    }
+   ],
+   "warnings": [
+    "En el abstract de PMID 36620739, el intervalo de confianza del LR- de NEXUS figura como 1.155-1.414 para una estimación puntual de 0.254 (errata tipográfica en el artículo)."
+   ],
+   "pmids": [
+    "36620739",
+    "37840870"
+   ]
+  },
+  {
+   "id": "new_004",
+   "name": "Arm Squeeze Test (Gumina)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-radiculopatia",
+     "role": "descartar",
+     "note": "Dolor EVA ≥3 puntos mayor al comprimir tercio medio braquial orienta a radiculopatía C5-T1."
+    }
+   ],
+   "shared": true,
+   "pmids": [
+    "23604976",
+    "28838857"
+   ]
+  },
+  {
+   "id": "new_005",
+   "name": "ULNT2a (variante sesgo mediano con depresión escapular)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-radiculopatia",
+     "role": "apoyo",
+     "note": "Completa la batería de 4 ULNT (sesgo mediano con depresión escapular)."
+    }
+   ],
+   "warnings": [
+    "En la revisión sistemática de Thoomes et al. (2026; PMID 41680685), la certeza de la evidencia (GRADE) para la combinación de 4 ULNT negativos es baja o muy baja."
+   ],
+   "pmids": [
+    "40156954",
+    "41680685"
+   ]
+  },
+  {
+   "id": "new_006",
+   "name": "Signo de Trömner (Trömner reflex)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-mielopatia",
+     "role": "confirmar",
+     "note": "Reflejo patológico de motoneurona superior en miembro superior."
+    }
+   ],
+   "pmids": [
+    "24706240",
+    "37903098"
+   ]
+  },
+  {
+   "id": "new_007",
+   "name": "Test de agarre y suelta de 10 segundos (10-second Grip-and-Release Test, 10s-G&R)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-mielopatia",
+     "role": "seguimiento",
+     "note": "Destreza manual y estadificación funcional en mielopatía."
+    }
+   ],
+   "pmids": [
+    "38112277"
+   ]
+  },
+  {
+   "id": "new_008",
+   "name": "Test de resistencia de flexores profundos del cuello (Deep Neck Flexor Endurance Test, DNFET)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-control-motor",
+     "role": "seguimiento",
+     "note": "Resistencia en segundos de flexores profundos cervicales."
+    }
+   ],
+   "pmids": [
+    "21333948"
+   ]
+  },
+  {
+   "id": "new_009",
+   "name": "Error de reposicionamiento articular cervical (Cervical Joint Position Error, JPE)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "cervical-control-motor",
+     "role": "seguimiento",
+     "note": "Error de reposicionamiento cefálico en cervicalgia crónica."
+    }
+   ],
+   "pmids": [
+    "17143898",
+    "33464539"
+   ]
+  },
+  {
+   "id": "new_010",
+   "name": "Cluster de Grondin (2026) para radiculopatía cervical",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "cervical-radiculopatia",
+     "role": "confirmar",
+     "note": "3/3 positivos en un estudio de derivación (n=85); pendiente validación externa."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "3/3 positivos",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Abducción pasiva modificada del hombro",
+     "testId": "cer-abduccion-hombro"
+    },
+    {
+     "text": "Spurling con dolor en el brazo",
+     "testId": "cer-spurling"
+    },
+    {
+     "text": "≥2/4 ULNT positivos (batería ULNT1/2a/2b/3)",
+     "testId": "cer-ulnt1-mediano"
+    }
+   ],
+   "figures": [
+    {
+     "n": 85,
+     "context": "Estudio prospectivo de derivación (n=85, 27 con radiculopatía cervical) frente a RM correlacionada con clínica. Con 3/3 positivos (abducción pasiva modificada del hombro, Spurling con dolor en brazo y ≥2/4 ULNT positivos) reportó LR+ infinito y probabilidad post-test del 100%, identificando el 37.0% de los casos.",
+     "source": "Grondin et al., 2026",
+     "citation": "Grondin F, Cook C, Hall T, et al. An independent validation of a clinical prediction rule for the diagnosis of cervical radiculopathy with radicular pain. Brazilian journal of physical therapy. 2026.",
+     "pmid": "42070317",
+     "doi": "10.1016/j.bjpt.2026.101581"
+    }
+   ],
+   "warnings": [
+    "LR+ infinito y 100% de probabilidad post-test proceden de un solo estudio de derivación (n=85, 27 con radiculopatía cervical; PMID 42070317), el mismo en que se creó el cluster. Falta validación externa independiente."
+   ],
+   "pmids": [
+    "42070317"
+   ],
+   "ruleIn": true
+  },
+  {
+   "id": "new_011",
+   "name": "Marco Internacional IFOMPT Vascular Cervical (2020/2023)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "cervical-riesgo-vascular",
+     "role": "cribado",
+     "note": "Razonamiento clínico estructurado basado en historia y factores de riesgo vascular."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Evaluación clínica de riesgo (sin puntuación numérica)",
+     "role": "cribado"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Historia clínica y factores de riesgo cardiovascular"
+    },
+    {
+     "text": "Signos craneales/neurológicos y síntomas de disección"
+    },
+    {
+     "text": "Adaptación de la exploración física evitando rangos finales"
+    }
+   ],
+   "warnings": [
+    "Marco internacional de consenso clínico; no aporta cifras puntuales de precisión diagnóstica (Sn/Sp/LR) en el abstract."
+   ],
+   "pmids": [
+    "36099171",
+    "40325741"
+   ]
+  },
+  {
+   "id": "new_012",
+   "name": "Regla de predicción cervical PECARN (pediátrica, 2024)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "cervical-fractura-trauma",
+     "role": "descartar",
+     "note": "Regla pediátrica (0-17 años) tras traumatismo cervical cerrado."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "0 factores de riesgo",
+     "role": "descartar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Factores de alto riesgo: GCS 3-8, vía aérea/respiración/circulación alteradas, déficit neurológico focal"
+    },
+    {
+     "text": "Factores CART: dolor cervical, GCS 9-14, trauma cefálico/torácico sustancial, dolor línea media"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 94.3,
+     "spec": 60.4,
+     "ci": "Sn 90.7-97.9%, Sp 59.4-61.3%, VPN 99.8-100.0%",
+     "n": 10573,
+     "context": "Cohorte de validación prospectiva en 9 urgencias pediátricas (n=10.573 de 22.430 niños 0-17 años totales; 433 lesiones [1.9%]). En este estudio el VPN fue 99.9%.",
+     "source": "Leonard et al., 2024",
+     "citation": "Leonard JC, Harding M, Cook LJ, et al. PECARN prediction rule for cervical spine imaging of children presenting to the emergency department with blunt trauma: a multicentre prospective observational study. The Lancet. Child & adolescent health. 2024 Jul.",
+     "pmid": "38843852",
+     "doi": "10.1016/S2352-4642(24)00104-4"
+    }
+   ],
+   "pmids": [
+    "38843852"
+   ],
+   "ruleOut": true
+  },
+  {
+   "id": "new_013",
+   "name": "ID-Migraine / Headache Screening Questionnaire (HSQ-DV)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "cervical-cefalea-diferencial",
+     "role": "cribado",
+     "note": "Cribado de migraña (ID-Migraine) y cefalea tensional (HSQ-DV)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "ID-Migraine positivo (Sn 87%, Sp 75%)",
+     "role": "cribado"
+    }
+   ],
+   "parts": [
+    {
+     "text": "ID-Migraine (3 preguntas sobre cefalea)"
+    },
+    {
+     "text": "Headache Screening Questionnaire - Dutch version (HSQ-DV)"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 87,
+     "spec": 75,
+     "ci": "Sn 85-89%, Sp 72-78%",
+     "context": "Metaanálisis de 31 estudios (ID-Migraine para cribado de migraña; evidencia moderada). En la misma revisión, HSQ-DV: Sn 69% / Sp 90% para migraña y Sn 36% / Sp 86% para cefalea tensional.",
+     "source": "van der Meer et al., 2019",
+     "citation": "van der Meer HA, Visscher CM, Vredeveld T, et al. The diagnostic accuracy of headache measurement instruments: A systematic review and meta-analysis focusing on headaches associated with musculoskeletal symptoms. Cephalalgia : an international journal of headache. 2019 Sep.",
+     "pmid": "30997838",
+     "doi": "10.1177/0333102419840777"
+    }
+   ],
+   "pmids": [
+    "30997838"
+   ]
+  }
+ ]
+}

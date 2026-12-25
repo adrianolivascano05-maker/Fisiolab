@@ -1,0 +1,1071 @@
+{
+ "region": "tobillo_pie",
+ "version": "1.1.1",
+ "date": "2026-12-25",
+ "pathologies": [
+  {
+   "id": "tobillo-fractura-aguda",
+   "name": "Fractura aguda de tobillo y mediopié",
+   "phase": "P0"
+  },
+  {
+   "id": "tobillo-esguince-lateral",
+   "name": "Esguince lateral e inestabilidad crónica de tobillo",
+   "phase": "P2"
+  },
+  {
+   "id": "tobillo-sindesmosis",
+   "name": "Lesión de la sindesmosis (esguince alto)",
+   "phase": "P2"
+  },
+  {
+   "id": "tobillo-aquiles-rotura",
+   "name": "Rotura del tendón de Aquiles",
+   "phase": "P2"
+  },
+  {
+   "id": "tobillo-aquiles-tendinopatia",
+   "name": "Tendinopatía del Aquiles",
+   "phase": "P2"
+  },
+  {
+   "id": "tobillo-fascitis-plantar",
+   "name": "Fascitis plantar",
+   "phase": "P2"
+  },
+  {
+   "id": "tobillo-morton",
+   "name": "Neuroma de Morton",
+   "phase": "P2"
+  },
+  {
+   "id": "tobillo-tunel-tarso",
+   "name": "Síndrome del túnel del tarso",
+   "phase": "P2"
+  },
+  {
+   "id": "tobillo-placa-plantar",
+   "name": "Rotura de la placa plantar (MTF)",
+   "phase": "P2"
+  },
+  {
+   "id": "tobillo-pinzamiento",
+   "name": "Pinzamiento anterolateral y posterior de tobillo",
+   "phase": "P2"
+  },
+  {
+   "id": "tobillo-tendones-pie",
+   "name": "Disfunción de tibial posterior y tibial anterior",
+   "phase": "P2"
+  },
+  {
+   "id": "tobillo-movilidad-postura",
+   "name": "Movilidad dorsal, flexibilidad y postura del pie",
+   "phase": "P3"
+  }
+ ],
+ "items": [
+  {
+   "id": "orig_216",
+   "testId": "tob-cajon-anterior",
+   "name": "Cajón anterior del tobillo",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-esguince-lateral",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "34286639",
+    "36536446"
+   ]
+  },
+  {
+   "id": "orig_217",
+   "testId": "tob-cajon-anterolateral",
+   "name": "Cajón anterolateral",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-esguince-lateral",
+     "role": "confirmar",
+     "note": "Orientado al LPAA."
+    }
+   ],
+   "pmids": [
+    "36536446"
+   ]
+  },
+  {
+   "id": "orig_218",
+   "testId": "tob-inclinacion-talar",
+   "name": "Inclinación astragalina (talar tilt)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-esguince-lateral",
+     "role": "confirmar",
+     "note": "Orientado al ligamento peroneocalcáneo (LPC)."
+    }
+   ],
+   "pmids": [
+    "34286639"
+   ]
+  },
+  {
+   "id": "orig_219",
+   "testId": "tob-squeeze",
+   "name": "Test de compresión peroneotibial (squeeze)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-sindesmosis",
+     "role": "confirmar",
+     "note": "Mayor especificidad (88%) en secuencia de Sman."
+    }
+   ],
+   "figures": [
+    {
+     "spec": 88,
+     "lrPos": 2.15,
+     "ci": "LR+ 0.86-5.39",
+     "n": 87,
+     "context": "Estudio transversal frente a RM en esguinces agudos ≤2 semanas (n=87). Sensibilidad no reportada en el abstract.",
+     "source": "Sman et al., 2015",
+     "citation": "Sman AD, Hiller CE, Rae K, et al. Diagnostic accuracy of clinical tests for ankle syndesmosis injury. British journal of sports medicine. 2015 Mar.",
+     "pmid": "24255766",
+     "doi": "10.1136/bjsports-2013-092787"
+    }
+   ],
+   "pmids": [
+    "23222193",
+    "24255766"
+   ]
+  },
+  {
+   "id": "orig_220",
+   "testId": "tob-rotacion-externa",
+   "name": "Test de rotación externa (Kleiger)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-sindesmosis",
+     "role": "descartar",
+     "note": "Mayor sensibilidad (71%) en secuencia de Sman."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 71,
+     "lrNeg": 0.46,
+     "ci": "LR- 0.27-0.79",
+     "n": 87,
+     "context": "Estudio transversal frente a RM en esguinces agudos ≤2 semanas (n=87). OR 3.9 (p=0.004). Especificidad no reportada en el abstract.",
+     "source": "Sman et al., 2015",
+     "citation": "Sman AD, Hiller CE, Rae K, et al. Diagnostic accuracy of clinical tests for ankle syndesmosis injury. British journal of sports medicine. 2015 Mar.",
+     "pmid": "24255766",
+     "doi": "10.1136/bjsports-2013-092787"
+    }
+   ],
+   "pmids": [
+    "23222193",
+    "24255766"
+   ]
+  },
+  {
+   "id": "orig_221",
+   "testId": "tob-dorsiflexion-compresion",
+   "name": "Zancada en flexión dorsal con compresión",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-sindesmosis",
+     "role": "apoyo",
+     "note": "Complemento en secuencia de sindesmosis."
+    }
+   ],
+   "pmids": [
+    "24255766"
+   ]
+  },
+  {
+   "id": "orig_222",
+   "testId": "tob-palpacion-ltpa",
+   "name": "Palpación del ligamento tibioperoneo anterior",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-sindesmosis",
+     "role": "descartar",
+     "note": "Palpación LTPA: alta sensibilidad (92%) en Sman 2015."
+    },
+    {
+     "pathology": "tobillo-esguince-lateral",
+     "role": "descartar",
+     "note": "Dolor focal sobre LPAA ayuda en el cribado inicial."
+    }
+   ],
+   "shared": true,
+   "figures": [
+    {
+     "sens": 92,
+     "lrNeg": 0.28,
+     "ci": "LR- 0.09-0.89",
+     "n": 87,
+     "context": "Estudio transversal frente a RM en esguinces agudos ≤2 semanas (n=87). OR 4.04 (p=0.048). Especificidad no reportada en el abstract.",
+     "source": "Sman et al., 2015",
+     "citation": "Sman AD, Hiller CE, Rae K, et al. Diagnostic accuracy of clinical tests for ankle syndesmosis injury. British journal of sports medicine. 2015 Mar.",
+     "pmid": "24255766",
+     "doi": "10.1136/bjsports-2013-092787"
+    }
+   ],
+   "pmids": [
+    "24255766",
+    "34286639"
+   ]
+  },
+  {
+   "id": "orig_223",
+   "testId": "tob-hop",
+   "name": "Test de salto monopodal (fractura de estrés)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-sindesmosis",
+     "role": "descartar",
+     "note": "Incapacidad de salto monopodal en esguince agudo: Sn 89 %, LR− 0,37 en Sman 2015 (PMID 24255766)."
+    },
+    {
+     "pathology": "tobillo-fractura-aguda",
+     "role": "cribado",
+     "note": "Uso clásico en fractura de estrés; sin cifras DTA verificadas en PubMed para fractura por estrés (la cifra de Sman 2015 es solo de sindesmosis)."
+    }
+   ],
+   "shared": true,
+   "figures": [
+    {
+     "sens": 89,
+     "lrNeg": 0.37,
+     "ci": "LR- 0.13-1.03",
+     "n": 87,
+     "context": "Estudio transversal frente a RM en esguinces agudos ≤2 semanas (n=87). Aplica exclusivamente a incapacidad de salto monopodal en sospecha de lesión de sindesmosis tras esguince agudo, NO a fractura por estrés. Especificidad no reportada en el abstract.",
+     "source": "Sman et al., 2015",
+     "citation": "Sman AD, Hiller CE, Rae K, et al. Diagnostic accuracy of clinical tests for ankle syndesmosis injury. British journal of sports medicine. 2015 Mar.",
+     "pmid": "24255766",
+     "doi": "10.1136/bjsports-2013-092787"
+    }
+   ],
+   "warnings": [
+    "La cifra publicada (Sn 89 %, LR− 0,37; Sman et al., 2015, PMID 24255766) corresponde exclusivamente a incapacidad de salto monopodal en sospecha de lesión de sindesmosis tras esguince agudo de tobillo, NO a fractura por estrés."
+   ],
+   "pmids": [
+    "24255766"
+   ]
+  },
+  {
+   "id": "orig_224",
+   "testId": "tob-thompson",
+   "name": "Test de Thompson (Simmonds)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-aquiles-rotura",
+     "role": "descartar",
+     "note": "Sn 96%, Sp 93% en Maffulli 1998."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 96,
+     "spec": 93,
+     "n": 202,
+     "context": "Estudio en 174 pacientes con rotura completa de Aquiles y 28 sin rotura en imagen (test de compresión de pantorrilla / Thompson).",
+     "source": "Maffulli, 1998",
+     "citation": "Maffulli N. The clinical diagnosis of subcutaneous tear of the Achilles tendon. A prospective study in 174 patients. The American journal of sports medicine. 1998.",
+     "pmid": "9548122"
+    }
+   ],
+   "pmids": [
+    "9548122"
+   ]
+  },
+  {
+   "id": "orig_225",
+   "testId": "tob-matles",
+   "name": "Test de Matles",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-aquiles-rotura",
+     "role": "confirmar",
+     "note": "Sn 88%, Sp 85% en Maffulli 1998."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 88,
+     "spec": 85,
+     "n": 202,
+     "context": "Mismo estudio (174 roturas completas, 28 sin rotura en imagen).",
+     "source": "Maffulli, 1998",
+     "citation": "Maffulli N. The clinical diagnosis of subcutaneous tear of the Achilles tendon. A prospective study in 174 patients. The American journal of sports medicine. 1998.",
+     "pmid": "9548122"
+    }
+   ],
+   "pmids": [
+    "9548122"
+   ]
+  },
+  {
+   "id": "orig_226",
+   "testId": "tob-hueco-aquiles",
+   "name": "Palpación del hueco en el tendón de Aquiles",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-aquiles-rotura",
+     "role": "apoyo",
+     "note": "Baja sensibilidad despierto (73%); útil combinado."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 73,
+     "spec": 89,
+     "n": 202,
+     "context": "Mismo estudio (174 roturas completas, 28 sin rotura en imagen). Con el paciente despierto Sn 73% (bajo anestesia 81%).",
+     "source": "Maffulli, 1998",
+     "citation": "Maffulli N. The clinical diagnosis of subcutaneous tear of the Achilles tendon. A prospective study in 174 patients. The American journal of sports medicine. 1998.",
+     "pmid": "9548122"
+    }
+   ],
+   "pmids": [
+    "9548122"
+   ]
+  },
+  {
+   "id": "orig_227",
+   "testId": "tob-signo-arco",
+   "name": "Signo del arco",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-aquiles-tendinopatia",
+     "role": "confirmar",
+     "note": "Desplazamiento de zona engrosada con flexoextensión."
+    }
+   ],
+   "pmids": [
+    "12544158"
+   ]
+  },
+  {
+   "id": "orig_228",
+   "testId": "tob-royal-london",
+   "name": "Test del Royal London Hospital",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-aquiles-tendinopatia",
+     "role": "confirmar",
+     "note": "Reducción del dolor a la palpación con dorsiflexión."
+    }
+   ],
+   "pmids": [
+    "12544158",
+    "29264343"
+   ]
+  },
+  {
+   "id": "orig_229",
+   "testId": "tob-windlass",
+   "name": "Test de Windlass",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-fascitis-plantar",
+     "role": "confirmar"
+    }
+   ],
+   "pmids": [
+    "12793489",
+    "40717873"
+   ]
+  },
+  {
+   "id": "orig_230",
+   "testId": "tob-squeeze-intermetatarsal",
+   "name": "Compresión del espacio intermetatarsiano (pulgar-índice)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-morton",
+     "role": "descartar",
+     "note": "Compresión pulgar-índice del espacio intermetatarsiano."
+    }
+   ],
+   "pmids": [
+    "25432459"
+   ]
+  },
+  {
+   "id": "orig_231",
+   "testId": "tob-mulder",
+   "name": "Test de Mulder",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-morton",
+     "role": "confirmar",
+     "note": "Más útil en neuromas grandes."
+    }
+   ],
+   "pmids": [
+    "25432459"
+   ]
+  },
+  {
+   "id": "orig_232",
+   "testId": "tob-dorsiflexion-eversion",
+   "name": "Test de dorsiflexión-eversión (con Tinel)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-tunel-tarso",
+     "role": "confirmar",
+     "note": "Dorsiflexión-eversión mantenida con signo de Tinel."
+    }
+   ],
+   "pmids": [
+    "11741063"
+   ]
+  },
+  {
+   "id": "orig_233",
+   "testId": "tob-elevacion-talon",
+   "name": "Elevación de talón monopodal",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-tendones-pie",
+     "role": "seguimiento",
+     "note": "Capacidad funcional de tibial posterior y complejo tríceps sural."
+    }
+   ],
+   "pmids": [
+    "30809943"
+   ]
+  },
+  {
+   "id": "orig_234",
+   "testId": "tob-silfverskiold",
+   "name": "Test de Silfverskiöld",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-movilidad-postura",
+     "role": "apoyo",
+     "note": "Diferencia restricción de gemelo frente a sóleo."
+    }
+   ],
+   "pmids": [
+    "33771432",
+    "37043480",
+    "41732786"
+   ]
+  },
+  {
+   "id": "orig_235",
+   "testId": "tob-pinzamiento-anterolateral",
+   "name": "Test de pinzamiento anterolateral (Molloy)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-pinzamiento",
+     "role": "apoyo",
+     "note": "Orientativo de pinzamiento anterolateral."
+    }
+   ],
+   "pmids": [
+    "16971256"
+   ]
+  },
+  {
+   "id": "orig_236",
+   "testId": "tob-exploracion-diferida",
+   "name": "Cluster: exploración diferida a los 4-5 días (van Dijk)",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "tobillo-esguince-lateral",
+     "role": "confirmar",
+     "note": "Exploración diferida a 4-5 días tras traumatismo por inversión."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Examen diferido positivo (día 5)",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Cajón anterior del tobillo",
+     "testId": "tob-cajon-anterior"
+    },
+    {
+     "text": "Palpación ligamentosa lateral / equimosis",
+     "testId": "tob-palpacion-ltpa"
+    },
+    {
+     "text": "Reevaluación a los 4-5 días post-traumatismo"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 96,
+     "spec": 84,
+     "n": 160,
+     "context": "Estudio en 160 pacientes consecutivos tras traumatismo por inversión de tobillo, con exploración diferida a los 5 días frente a artrografía/hallazgos quirúrgicos.",
+     "source": "van Dijk et al., 1996",
+     "citation": "van Dijk CN, Lim LS, Bossuyt PM, et al. Physical examination is sufficient for the diagnosis of sprained ankles. The Journal of bone and joint surgery. British volume. 1996 Nov.",
+     "pmid": "8951015"
+    }
+   ],
+   "pmids": [
+    "29514819",
+    "8951015"
+   ]
+  },
+  {
+   "id": "orig_237",
+   "testId": "tob-cluster-sindesmosis",
+   "name": "Cluster: secuencia de tests de sindesmosis",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "tobillo-sindesmosis",
+     "role": "descartar",
+     "note": "Palpación LTPA (Sn 92 %), salto monopodal (Sn 89 %) y rotación externa/Kleiger (Sn 71 %) en Sman 2015."
+    },
+    {
+     "pathology": "tobillo-sindesmosis",
+     "role": "confirmar",
+     "note": "Dolor desproporcionado (Sp 79 %, LR+ 3,05) y squeeze (Sp 88 %, LR+ 2,15) en Sman 2015."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Palpación sindesmosis negativa",
+     "role": "descartar",
+     "lrNeg": 0.28
+    },
+    {
+     "text": "Dolor desproporcionado",
+     "role": "confirmar",
+     "lrPos": 3.05
+    }
+   ],
+   "parts": [
+    {
+     "text": "Incapacidad de salto monopodal",
+     "testId": "tob-hop"
+    },
+    {
+     "text": "Palpación de ligamento sindesmótico",
+     "testId": "tob-palpacion-ltpa"
+    },
+    {
+     "text": "Test de rotación externa (Kleiger)",
+     "testId": "tob-rotacion-externa"
+    },
+    {
+     "text": "Dolor desproporcionado a la lesión"
+    },
+    {
+     "text": "Test squeeze peroneotibial",
+     "testId": "tob-squeeze"
+    }
+   ],
+   "figures": [
+    {
+     "n": 87,
+     "context": "Estudio transversal frente a RM en esguinces agudos ≤2 semanas (n=87). Métricas individuales del abstract: palpación sindesmosis (Sn 92%, LR- 0.28), incapacidad de salto monopodal (Sn 89%, LR- 0.37), rotación externa/Kleiger (Sn 71%, LR- 0.46), dolor desproporcionado (Sp 79%, LR+ 3.05), squeeze (Sp 88%, LR+ 2.15).",
+     "source": "Sman et al., 2015",
+     "citation": "Sman AD, Hiller CE, Rae K, et al. Diagnostic accuracy of clinical tests for ankle syndesmosis injury. British journal of sports medicine. 2015 Mar.",
+     "pmid": "24255766",
+     "doi": "10.1136/bjsports-2013-092787"
+    }
+   ],
+   "pmids": [
+    "24255766"
+   ]
+  },
+  {
+   "id": "orig_238",
+   "testId": "tob-ottawa",
+   "name": "Regla: Ottawa para tobillo y mediopié",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "tobillo-fractura-aguda",
+     "role": "descartar",
+     "note": "Estándar más preciso para descartar fractura en adultos."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Regla negativa (adultos)",
+     "role": "descartar",
+     "lrNeg": 0.12
+    }
+   ],
+   "parts": [
+    {
+     "text": "Dolor en borde posterior o punta de maléolo lateral/medial (6 cm distales)"
+    },
+    {
+     "text": "Dolor en base del 5.º metatarsiano o escafoides tarsiano"
+    },
+    {
+     "text": "Incapacidad de cargar peso 4 pasos"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 99.4,
+     "spec": 35.3,
+     "ci": "Sn 97.9-99.8%, Sp 28.8-42.3%",
+     "context": "Metaanálisis de 66 estudios (Ottawa Ankle Rules). Los estudios con menor riesgo de sesgo y radiografía en todos los participantes mostraron estimaciones más bajas; alta heterogeneidad de especificidad.",
+     "source": "Beckenkamp et al., 2017",
+     "citation": "Beckenkamp PR, Lin CC, Macaskill P, et al. Diagnostic accuracy of the Ottawa Ankle and Midfoot Rules: a systematic review with meta-analysis. British journal of sports medicine. 2017 Mar.",
+     "pmid": "27884861",
+     "doi": "10.1136/bjsports-2016-096858"
+    },
+    {
+     "lrNeg": 0.12,
+     "context": "Metaanálisis de 18 estudios comparando reglas de decisión en tobillo. LR- agrupado 0.12 para Ottawa Ankle Rules (OAR) y 0.14 para Ottawa Ankle and Foot Rules (OAFR).",
+     "source": "Barelds et al., 2017",
+     "citation": "Barelds I, Krijnen WP, van de Leur JP, et al. Diagnostic Accuracy of Clinical Decision Rules to Exclude Fractures in Acute Ankle Injuries: Systematic Review and Meta-analysis. The Journal of emergency medicine. 2017 Sep.",
+     "pmid": "28764972",
+     "doi": "10.1016/j.jemermed.2017.04.035"
+    },
+    {
+     "sens": 91,
+     "spec": 25,
+     "lrPos": 1.47,
+     "lrNeg": 0.15,
+     "ci": "Sn 89-92%, Sp 24-26%, LR+ 1.11-1.93; LR- publicado con errata de IC (0.72-0.29)",
+     "n": 8560,
+     "context": "Metaanálisis en adultos (15 estudios, n=8.560; alta heterogeneidad I2 >94%). Nota: el abstract invierte las etiquetas de LR- y LR+ al listar 1.47 y 0.15; aquí se asignan según coherencia matemática (Sn/1-Sp ≈ 1.21-1.47 y 1-Sn/Sp ≈ 0.15-0.36).",
+     "source": "Gomes et al., 2022",
+     "citation": "Gomes YE, Chau M, Banwell HA, et al. Diagnostic accuracy of the Ottawa ankle rule to exclude fractures in acute ankle injuries in adults: a systematic review and meta-analysis. BMC musculoskeletal disorders. 2022 Sep 23.",
+     "pmid": "36151550",
+     "doi": "10.1186/s12891-022-05831-7"
+    }
+   ],
+   "warnings": [
+    "En el abstract de PMID 36151550, las etiquetas LR- y LR+ aparecen intercambiadas y el IC de 0.15 figura como 0.72-0.29 (errata tipográfica en el artículo)."
+   ],
+   "pmids": [
+    "27884861",
+    "28764972",
+    "36151550"
+   ],
+   "ruleOut": true
+  },
+  {
+   "id": "orig_239",
+   "testId": "tob-bernese",
+   "name": "Regla: Berna (Bernese ankle rules)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "tobillo-fractura-aguda",
+     "role": "descartar",
+     "note": "LR- 0.39 en Barelds 2017; inferior a Ottawa."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Regla negativa",
+     "role": "descartar",
+     "lrNeg": 0.39
+    }
+   ],
+   "parts": [
+    {
+     "text": "Estrés indirecto del peroné"
+    },
+    {
+     "text": "Estrés maleolar medial directo"
+    },
+    {
+     "text": "Compresión del mediopié/antepié"
+    }
+   ],
+   "figures": [
+    {
+     "lrNeg": 0.39,
+     "context": "Metaanálisis de 18 estudios comparando reglas de decisión en esguince agudo de tobillo (frente a LR- 0.12-0.14 de Ottawa).",
+     "source": "Barelds et al., 2017",
+     "citation": "Barelds I, Krijnen WP, van de Leur JP, et al. Diagnostic Accuracy of Clinical Decision Rules to Exclude Fractures in Acute Ankle Injuries: Systematic Review and Meta-analysis. The Journal of emergency medicine. 2017 Sep.",
+     "pmid": "28764972",
+     "doi": "10.1016/j.jemermed.2017.04.035"
+    }
+   ],
+   "pmids": [
+    "28764972"
+   ]
+  },
+  {
+   "id": "new_092",
+   "name": "Reverse Anterolateral Drawer Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-esguince-lateral",
+     "role": "confirmar",
+     "note": "Variante inversa para evaluar LPAA."
+    }
+   ],
+   "pmids": [
+    "36536446"
+   ]
+  },
+  {
+   "id": "new_093",
+   "name": "Palpación anterolateral del astrágalo (Anterolateral Talar Palpation)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-esguince-lateral",
+     "role": "apoyo",
+     "note": "Palpación anterolateral del astrágalo."
+    }
+   ],
+   "pmids": [
+    "36536446"
+   ]
+  },
+  {
+   "id": "new_094",
+   "name": "Weight-Bearing Lunge Test (WBLT)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-movilidad-postura",
+     "role": "seguimiento",
+     "note": "Rango de dorsiflexión en carga (WBLT)."
+    }
+   ],
+   "pmids": [
+    "25704110",
+    "41200427"
+   ]
+  },
+  {
+   "id": "new_095",
+   "name": "MTP Drawer Sign (cajón de la 2.ª articulación MTF)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-placa-plantar",
+     "role": "confirmar",
+     "note": "Cajón de la 2.ª articulación metatarsofalángica."
+    }
+   ],
+   "pmids": [
+    "23696184",
+    "25239377"
+   ]
+  },
+  {
+   "id": "new_096",
+   "name": "Crossed-Leg Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-sindesmosis",
+     "role": "apoyo",
+     "note": "Prueba complementaria de sindesmosis."
+    }
+   ],
+   "pmids": [
+    "15737264",
+    "22577506"
+   ]
+  },
+  {
+   "id": "new_097",
+   "name": "Test de hiperflexión plantar (Hyperplantarflexion Test)",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-pinzamiento",
+     "role": "apoyo",
+     "note": "Pinzamiento posterior de tobillo."
+    }
+   ],
+   "pmids": [
+    "16971256",
+    "26065289"
+   ]
+  },
+  {
+   "id": "new_098",
+   "name": "Too Many Toes Sign",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-tendones-pie",
+     "role": "apoyo",
+     "note": "Observación de alineación en disfunción del tibial posterior."
+    }
+   ],
+   "pmids": [
+    "35559641"
+   ]
+  },
+  {
+   "id": "new_099",
+   "name": "Test de estiramiento pasivo del tibial anterior",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-tendones-pie",
+     "role": "apoyo",
+     "note": "Estiramiento pasivo para tendinopatía del tibial anterior."
+    }
+   ],
+   "pmids": [
+    "35559641"
+   ]
+  },
+  {
+   "id": "new_100",
+   "name": "Coleman Block Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-movilidad-postura",
+     "role": "apoyo",
+     "note": "Diferencia varo de retropié flexible frente a rígido."
+    }
+   ],
+   "pmids": [
+    "16148356"
+   ]
+  },
+  {
+   "id": "new_101",
+   "name": "Foot Posture Index (FPI-6) y Navicular Drop Test",
+   "kind": "test",
+   "links": [
+    {
+     "pathology": "tobillo-movilidad-postura",
+     "role": "seguimiento",
+     "note": "Cuantificación de postura del pie (FPI-6 y Navicular Drop)."
+    }
+   ],
+   "pmids": [
+    "31255365",
+    "38517769"
+   ]
+  },
+  {
+   "id": "new_102",
+   "name": "Cluster de Hutchison (2013) para tendinopatía del Aquiles",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "tobillo-aquiles-tendinopatia",
+     "role": "confirmar",
+     "note": "Palpación tendinosa + dolor a 2-6 cm de inserción calcánea."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "2 hallazgos combinados",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Dolor a la palpación del tendón de Aquiles"
+    },
+    {
+     "text": "Dolor subjetivo a 2-6 cm sobre la inserción calcánea"
+    }
+   ],
+   "figures": [
+    {
+     "sens": 84,
+     "spec": 73,
+     "n": 21,
+     "context": "Estudio frente a ecografía en tendinopatía de cuerpo medio de Aquiles (n=21). Componente 1: dolor a la palpación del tendón.",
+     "source": "Hutchison et al., 2013",
+     "citation": "Hutchison AM, Evans R, Bodger O, et al. What is the best clinical test for Achilles tendinopathy?. Foot and ankle surgery : official journal of the European Society of Foot and Ankle Surgeons. 2013 Jun.",
+     "pmid": "23548453",
+     "doi": "10.1016/j.fas.2012.12.006"
+    },
+    {
+     "sens": 78,
+     "spec": 77,
+     "n": 21,
+     "context": "Mismo estudio (n=21). Componente 2: dolor subjetivo referido a 2-6 cm sobre la inserción calcánea.",
+     "source": "Hutchison et al., 2013",
+     "citation": "Hutchison AM, Evans R, Bodger O, et al. What is the best clinical test for Achilles tendinopathy?. Foot and ankle surgery : official journal of the European Society of Foot and Ankle Surgeons. 2013 Jun.",
+     "pmid": "23548453",
+     "doi": "10.1016/j.fas.2012.12.006"
+    }
+   ],
+   "pmids": [
+    "23548453"
+   ]
+  },
+  {
+   "id": "new_103",
+   "name": "Drawer MTP + desviación transversa 3.ª MTF >15°",
+   "kind": "cluster",
+   "links": [
+    {
+     "pathology": "tobillo-placa-plantar",
+     "role": "confirmar",
+     "note": "Cajón MTP + desviación 3.ª MTF >15° en radiografía simple."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Drawer + desviación 3.ª MTF >15°",
+     "role": "confirmar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Cajón de la 2.ª articulación MTF"
+    },
+    {
+     "text": "Desviación transversa de la 3.ª MTF >15° en radiografía simple"
+    },
+    {
+     "text": "Duración de síntomas"
+    }
+   ],
+   "figures": [
+    {
+     "n": 117,
+     "context": "Análisis retrospectivo frente a valoración intraoperatoria (98 pacientes, 117 pies). Drawer MTP aislado: Sn 91.5%, Sp 22%. Combinando drawer + desviación transversa 3.ª MTF >15° + duración de síntomas: especificidades 82.4% (73.7-91.1%) y 89.1% (82.1-96.3%).",
+     "source": "Klein et al., 2014",
+     "citation": "Klein EE, Weil L, Weil LS, et al. Positive drawer test combined with radiographic deviation of the third metatarsophalangeal joint suggests high grade tear of the second metatarsophalangeal joint plantar plate. Foot & ankle specialist. 2014 Dec.",
+     "pmid": "25239377",
+     "doi": "10.1177/1938640014539810"
+    }
+   ],
+   "pmids": [
+    "25239377"
+   ]
+  },
+  {
+   "id": "new_104",
+   "name": "Low Risk Ankle Rule (LRAR, pediátrica)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "tobillo-fractura-aguda",
+     "role": "descartar",
+     "note": "Regla pediátrica de bajo riesgo en urgencias."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Examen de bajo riesgo",
+     "role": "descartar"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Dolor/tumefacción limitados al peroné distal o ligamentos laterales por debajo de la línea articular"
+    }
+   ],
+   "figures": [
+    {
+     "n": 92,
+     "context": "Estudio de implementación en urgencias pediátricas (n=92 tras auditoría base n=969). Redujo las radiografías del 90.7% al 43.4% (−47.3%) sin perder fracturas clínicamente significativas. No reporta Sn/Sp agrupadas en el abstract.",
+     "source": "Tormey et al., 2020",
+     "citation": "Tormey P, Callender O, Fitzpatrick P, et al. Introduction of the low risk ankle rule to a paediatric emergency department. Injury. 2020 Mar.",
+     "pmid": "32037005",
+     "doi": "10.1016/j.injury.2020.01.040"
+    }
+   ],
+   "pmids": [
+    "28764972",
+    "32037005"
+   ],
+   "ruleOut": true
+  },
+  {
+   "id": "new_105",
+   "name": "Protocolo ROAST (International Ankle Consortium, 2018/2019)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "tobillo-esguince-lateral",
+     "role": "clasificacion",
+     "note": "Evaluación estructurada orientada a rehabilitación (IAC)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Batería estructurada de seguimiento",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Dolor, inflamación, ROM dorsal, artrocinemática, fuerza, equilibrio, marcha y PROs (ROAST)"
+    }
+   ],
+   "warnings": [
+    "Protocolo estructurado de evaluación orientada a rehabilitación (consenso Delphi); no aporta cifras de precisión diagnóstica en el abstract."
+   ],
+   "pmids": [
+    "29886432"
+   ]
+  },
+  {
+   "id": "new_106",
+   "name": "Criterios de inestabilidad crónica de tobillo (CAI, IAC 2013)",
+   "kind": "rule",
+   "links": [
+    {
+     "pathology": "tobillo-esguince-lateral",
+     "role": "clasificacion",
+     "note": "Criterios de selección de inestabilidad crónica de tobillo (IAC)."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Criterios de consenso IAC (2013)",
+     "role": "clasificacion"
+    }
+   ],
+   "parts": [
+    {
+     "text": "Historia de esguince significativo ≥12 meses antes"
+    },
+    {
+     "text": "Historia de fallos/inestabilidad percibida"
+    },
+    {
+     "text": "Cuestionarios validados de inestabilidad"
+    }
+   ],
+   "pmids": [
+    "23902805",
+    "34049565"
+   ]
+  }
+ ]
+}
