@@ -158,5 +158,7 @@ export default defineConfig({
   // sqlite-wasm carga su .wasm por URL relativa: no debe pre-empaquetarse.
   optimizeDeps: { exclude: ["@sqlite.org/sqlite-wasm"] },
   worker: { format: "es", plugins: () => [licenses.collect()] },
-  test: { include: ["src/**/*.test.ts", "cloudflare/**/*.test.ts"] },
+  // Sin la caché de módulos de Vitest: guarda el resultado de `import.meta.glob` y no se entera de los archivos que se
+  // añaden o se quitan después (los vídeos de src/gallery/videos salían como si no hubiera ninguno).
+  test: { include: ["src/**/*.test.ts", "cloudflare/**/*.test.ts"], fsModuleCache: false },
 });
