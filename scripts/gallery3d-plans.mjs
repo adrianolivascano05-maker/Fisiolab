@@ -34,7 +34,16 @@ figs.forEach((f, i) => {
     if (planKey(f) in PLANS && Math.abs(plan.lift - lift) < 0.05 && planScore(f, L, plan) <= 0) return;
   }
   // Repaso con la animación de verdad: si algo choca en algún instante, se prueban variantes de los brazos.
-  if (plan) out[planKey(f)] = packPlan(polishPlan(f, L, plan));
+  if (plan) {
+    let best = polishPlan(f, L, plan);
+    // Si ni así queda bien, se prueba con el examinador 3 cm más allá o más acá.
+    for (const [fwd, right] of plan.alt ? [] : [[0, -3], [0, 3], [-3, 0], [3, 0], [-3, -3], [3, -3], [-3, 3], [3, 3]]) {
+      if (planScore(f, L, best) <= 0) break;
+      const cand = polishPlan(f, L, nudgePlan(plan, fwd, right, 0));
+      if (planScore(f, L, cand) < planScore(f, L, best)) best = cand;
+    }
+    out[planKey(f)] = packPlan(best);
+  }
 });
 // Las claves de todas las figuras (para quitar de la tabla las de figuras que ya no existen o han cambiado).
 const keys = workerData.k === 0 ? tests.flatMap((t) => t.figures).filter((f) => f.hands?.length && f.examiner !== "none").map(planKey) : [];
