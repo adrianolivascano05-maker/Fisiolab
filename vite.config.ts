@@ -77,7 +77,7 @@ export default defineConfig({
   base,
   define: { __APP_VERSION__: JSON.stringify(appVersion()) },
   // Las fuentes nunca se incrustan como data: (la CSP solo admite fuentes servidas por la propia app).
-  // El motor 3D de la galería (three.js, ~600 kB) va en su propio trozo y solo se descarga al abrir un test.
+  // El motor 3D de la galería (three.js, ~600 kB) va en su propio trozo y solo se descarga al abrir un test sin vídeo.
   build: { assetsInlineLimit: (file) => (file.endsWith(".woff2") ? false : undefined), chunkSizeWarningLimit: 700 },
   plugins: [
     cspMeta(),

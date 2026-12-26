@@ -1,5 +1,11 @@
 // Biblioteca: tests de exploración, cuestionarios y mediciones (módulo src/gallery).
+import { readdirSync } from "node:fs";
+import { tests } from "../src/gallery/data";
 import { expect, expectAccessible, test } from "./fixtures";
+
+/** Un test que aún no tiene ningún vídeo (sale en 3D): se busca, porque cada vez quedan menos. */
+const videos = readdirSync(new URL("../src/gallery/videos", import.meta.url));
+const without = tests.find((t) => t.region === "rodilla" && !videos.some((f) => f.startsWith(`${t.id}-`)));
 
 // La escena 3D se dibuja por software en el navegador de las pruebas: en una máquina cargada tarda en salir
 // y frena la página; estas esperas tienen más margen que las demás.
@@ -76,9 +82,9 @@ test.describe("Galería de tests", () => {
     await expect(page.getByText(/Tu sospecha|Si es positivo|casi confirma|casi descarta/)).toHaveCount(0);
   });
 
-  test("G4 vídeo del test: se para, se va a un momento, pasa a 3D y vuelve", async ({ page }) => {
+  test("G4 vídeo del test: se para, se va a un momento, sin 3D", async ({ page }) => {
     await page.goto("./biblioteca/rodilla/rod-cajon-anterior");
-    // Algunos Chromium de pruebas no traen H.264 (los navegadores de verdad, sí): ahí sale la figura en 3D.
+    // Algunos Chromium de pruebas no traen H.264 (los navegadores de verdad, sí): ahí sale el dibujo plano.
     test.skip(!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"'))), "este navegador no reproduce H.264");
     const video = page.locator("video");
     await expect(video).toBeVisible(SCENE);
@@ -94,71 +100,79 @@ test.describe("Galería de tests", () => {
     await page.getByRole("button", { name: "1. Colocación" }).click();
     await expect(page.locator("figcaption").first()).toContainText(/supino/i);
     await expectAccessible(page);
-    await page.getByRole("button", { name: "3D", exact: true }).click();
-    await expect(page.locator("canvas")).toHaveCount(1, SCENE);
-    await expect(page.getByRole("group", { name: "Lado del test" })).toBeVisible(SCENE);
-    await page.getByRole("button", { name: "Vídeo", exact: true }).click();
-    await expect(video).toBeVisible(SCENE);
-    await expect(page.locator("canvas")).toHaveCount(0);
+    // El 3D es solo para los que aún no tienen vídeo.
+    await expect(page.getByRole("button", { name: /3D|Girar la vista/ })).toHaveCount(0);
   });
 
-  test("G4 si el vídeo no se puede bajar, sale la figura en 3D", async ({ page, consoleErrors }) => {
-    test.slow();
-    await page.route(/\.mp4/, (r) => r.abort());
+  test("G4 si el vídeo no se puede bajar, sale el dibujo plano y se puede volver a probar", async ({ page, consoleErrors }) => {
+    let broken = true;
+    await page.route("**/*.mp4", (r) => (broken ? r.abort() : r.continue()));
     await page.goto("./biblioteca/rodilla/rod-cajon-anterior");
-    await expect(page.getByRole("button", { name: "Girar la vista a la derecha" })).toBeVisible(SCENE);
-    await expect(page.locator("canvas")).toHaveCount(1);
+    const retry = page.getByRole("button", { name: "Volver a probar el vídeo" });
+    await expect(retry).toBeVisible(SCENE);
+    await expect(page.locator("figure [class*='aspect-'] > div > svg")).toHaveCount(1);
+    await expect(page.locator("canvas")).toHaveCount(0);
+    await page.getByRole("button", { name: "3. Qué buscar" }).click();
+    await expect(page.locator("figcaption").first()).toContainText("Positivo si");
+    expect((await retry.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+    await expectAccessible(page);
     // El fallo de red provocado sale en la consola: es el esperado (y en GitHub Pages, el 404 de abrir una dirección interna).
     const pageNav = (e: string) => (process.env.E2E_BASE ?? "/") !== "/" && e.includes("status of 404") && e.endsWith("/rod-cajon-anterior");
     expect(consoleErrors.filter((e) => !e.includes(".mp4") && !pageNav(e))).toEqual([]);
     consoleErrors.length = 0;
+    broken = false;
+    if (!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"')))) return;
+    await retry.click();
+    await expect(page.locator("video")).toBeVisible(SCENE);
   });
 
-  test("G4 figura en 3D: se gira un poco y vuelve a la vista inicial", async ({ page }) => {
+  test("G4 un test sin vídeo sale en 3D: se gira un poco y vuelve a la vista inicial", async ({ page }) => {
     test.slow();
-    await page.goto("./biblioteca/rodilla/rod-cajon-anterior");
-    await page.getByRole("button", { name: "3D", exact: true }).click();
-    await expect(page.locator("canvas")).toHaveCount(1, SCENE);
-    await expect(page.getByRole("img", { name: "Cajón anterior" })).toBeVisible(SCENE);
-    await page.getByRole("button", { name: "Pausar la animación" }).click(SCENE);
-    await page.getByRole("button", { name: "Girar la vista a la derecha" }).click();
-    await page.getByRole("button", { name: "Girar la vista a la izquierda" }).click();
+    test.skip(!without, "todos los tests de rodilla tienen ya su vídeo");
+    await page.goto(`./biblioteca/rodilla/${without!.id}`);
+    await expect(page.locator("canvas").first()).toBeVisible(SCENE);
+    await expect(page.locator("video")).toHaveCount(0);
+    await page.getByRole("button", { name: "Pausar la animación" }).first().click(SCENE);
+    await expect(page.getByRole("group", { name: "Lado del test" }).first()).toBeVisible();
+    await page.getByRole("button", { name: "Girar la vista a la derecha" }).first().click();
+    await page.getByRole("button", { name: "Girar la vista a la izquierda" }).first().click();
     await page.getByRole("button", { name: "Volver a la vista inicial" }).click();
     await expect(page.getByRole("button", { name: "Volver a la vista inicial" })).toBeHidden();
     await expectAccessible(page);
   });
 
-  test("G4 pasar a 3D justo cuando arranca el vídeo no deja la figura parada", async ({ page }) => {
-    test.slow();
-    // El navegador cancela el arranque del vídeo que se quita (AbortError): aquí, siempre y con retraso.
+  test("G4 si el arranque del vídeo solo se interrumpe, no se queda en pausa", async ({ page }) => {
+    // El navegador interrumpe el arranque al salir de la pantalla o al cambiar de test (AbortError): aquí, siempre.
     await page.addInitScript(() => {
-      HTMLMediaElement.prototype.play = () => new Promise((_, no) => setTimeout(() => no(new DOMException("interrumpido", "AbortError")), 1500));
+      const play = HTMLMediaElement.prototype.play;
+      HTMLMediaElement.prototype.play = function () {
+        void play.call(this).catch(() => {});
+        return new Promise((_, no) => setTimeout(() => no(new DOMException("interrumpido", "AbortError")), 300));
+      };
     });
     await page.goto("./biblioteca/rodilla/rod-cajon-anterior");
-    await expect(page.locator("figure video").or(page.locator("canvas")).first()).toBeVisible(SCENE);
-    await page.getByRole("button", { name: "3D", exact: true }).click();
-    await expect(page.getByRole("button", { name: "Girar la vista a la derecha" })).toBeVisible(SCENE);
-    await page.waitForTimeout(2000);
+    test.skip(!(await page.evaluate(() => document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"'))), "este navegador no reproduce H.264");
+    await expect(page.locator("video")).toBeVisible(SCENE);
+    await page.waitForTimeout(1500);
     await expect(page.getByRole("button", { name: "Pausar la animación" })).toBeVisible();
+    expect(await page.locator("video").evaluate((v: HTMLVideoElement) => v.paused)).toBe(false);
   });
 
-  test("G5 varios tests seguidos: todos en 3D (cerrar una figura no deja la siguiente en el dibujo plano)", async ({ page }) => {
+  test("G5 varios tests seguidos: cada uno en vídeo o, si aún no lo tiene, en 3D (nunca en el dibujo plano)", async ({ page }) => {
     test.slow();
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("./biblioteca/rodilla");
+    const h264 = await page.evaluate(() => !!document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"'));
     await page.getByRole("button", { name: "Todos los tests" }).click();
     const links = page.getByRole("main").getByRole("link").filter({ hasText: /\S/ });
     await links.first().waitFor();
     const n = Math.min(5, await links.count());
     for (let i = 0; i < n; i++) {
       await links.nth(i).click();
-      // Con vídeo, se pasa a 3D; los que aún no lo tienen ya salen en 3D.
-      const to3D = page.getByRole("button", { name: "3D", exact: true }).first();
-      const turn = page.getByRole("button", { name: "Girar la vista a la izquierda" }).first();
-      await expect(to3D.or(turn).first()).toBeVisible(SCENE);
-      if (await to3D.isVisible()) await to3D.click();
-      await expect(turn).toBeVisible(SCENE);
-      await expect(page.locator("figure [class*='aspect-'] > div > svg")).toHaveCount(0);
+      const id = await expect(page).toHaveURL(/\/rodilla\/rod-/).then(() => new URL(page.url()).pathname.split("/").pop()!);
+      if (videos.includes(`${id}-0.mp4`)) await expect(h264 ? page.locator("figure video").first() : page.getByRole("button", { name: "Volver a probar el vídeo" }).first()).toBeVisible(SCENE);
+      else await expect(page.getByRole("button", { name: "Girar la vista a la izquierda" }).first()).toBeVisible(SCENE);
+      if (h264) await expect(page.locator("figure [class*='aspect-'] > div > svg")).toHaveCount(0);
       await page.goBack();
       await links.first().waitFor();
     }

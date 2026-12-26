@@ -1,7 +1,7 @@
 // Ilustración animada de un test: la maniobra en bucle, con pausa, avance manual y el texto de cada fase (y
-// de cada paso, con sus grados, si la figura tiene guion). Primero, el vídeo dibujado, con las manos de cerca. A un
-// toque (o si el vídeo no se puede bajar), en 3D: maniquíes que se pueden girar un poco, si el navegador tiene
-// WebGL; si no, el dibujo plano. En 3D: modo clínico (flechas, etiquetas, dolor) o natural (el gesto
+// de cada paso, con sus grados, si la figura tiene guion). Con vídeo, solo el vídeo dibujado, con las manos de cerca
+// (si no se puede bajar o reproducir, el dibujo plano, y se puede volver a probar). Las figuras que aún no tienen
+// vídeo, en 3D: maniquíes que se pueden girar un poco, si el navegador tiene WebGL; si no, el dibujo plano. En 3D: modo clínico (flechas, etiquetas, dolor) o natural (el gesto
 // limpio), y el mismo test en el otro lado (espejo). Respeta «reducir movimiento».
 import { Pause, Play, RotateCcw, RotateCw, Undo2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -36,9 +36,10 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
   const glBox = useRef<HTMLDivElement>(null);
   const stage = useRef<Stage | null>(null);
   const video = useRef<HTMLVideoElement>(null);
-  // Vídeo o 3D: cada test empieza por el vídeo, si lo tiene.
+  // Con vídeo, el vídeo (o el dibujo plano si falla); el 3D, solo para las figuras que aún no lo tienen.
   const clip = videoOf(uid);
-  const [wants, setWants] = useState<"video" | "3d">(clip ? "video" : "3d");
+  const [failed, setFailed] = useState(false);
+  const wants = !clip ? "3d" : failed ? "2d" : "video";
   const [src, setSrc] = useState<string | null>(null);
   const [ratio, setRatio] = useState<number | null>(null);
   const [mode, setMode] = useState<Mode>("loading");
@@ -71,7 +72,7 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
     [spec, title, uid],
   );
 
-  // El vídeo se baja entero (así vale guardado, sin conexión, y se puede ir a cualquier momento). Si no se puede, 3D.
+  // El vídeo se baja entero (así vale guardado, sin conexión, y se puede ir a cualquier momento). Si no se puede, el dibujo plano.
   useEffect(() => {
     if (wants !== "video" || !clip) return;
     const stop = new AbortController();
@@ -87,13 +88,14 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
       })
       .catch((e) => {
         if (stop.signal.aborted) return;
-        console.warn(`Vídeo de «${title}»: no se pudo descargar, se enseña la figura en 3D.`, e);
-        setWants("3d");
+        console.warn(`Vídeo de «${title}»: no se pudo descargar, se enseña el dibujo plano.`, e);
+        setFailed(true);
+        setMode("2d");
       });
     return () => {
       stop.abort();
       if (!url) return;
-      // Sin esto, al volver de 3D el vídeo arrancaba con la dirección ya liberada y daba error.
+      // Sin esto, al volver a probar el vídeo arrancaba con la dirección ya liberada y daba error.
       setSrc(null);
       URL.revokeObjectURL(url);
     };
@@ -101,7 +103,7 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
 
   // Motor 3D: se descarga solo al abrir un test (y queda guardado para usarlo sin conexión).
   useEffect(() => {
-    if (wants === "video") return;
+    if (wants !== "3d") return;
     let alive = true;
     let st: Stage | null = null;
     // oxlint-disable-next-line react/set-state-in-effect -- el motor 3D se descarga (fuera de React): estado de carga
@@ -155,7 +157,7 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
   if (attemptsFor !== spec) {
     setAttemptsFor(spec);
     setAttempt(0);
-    setWants(clip ? "video" : "3d");
+    setFailed(false);
   }
 
   useEffect(() => {
@@ -184,8 +186,8 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
         return;
       }
       void v.play().catch((e: unknown) => {
-        // El navegador no deja que arranque solo (ahorro de batería). Si solo se ha interrumpido (al pasar a 3D o al salir
-        // de la pantalla), no es una pausa: antes la figura en 3D se quedaba parada.
+        // El navegador no deja que arranque solo (ahorro de batería). Si solo se ha interrumpido (al cambiar de test o al
+        // salir de la pantalla), no es una pausa: antes la animación se quedaba parada.
         if (e instanceof DOMException && e.name === "NotAllowedError") setPlaying(false);
       });
       let raf = 0;
@@ -244,13 +246,6 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
     stage.current?.rotateBy(deg);
     setRotated(true);
   };
-  const show = (w: "video" | "3d") => {
-    if (w === wants) return;
-    // El otro lado solo se ve en 3D: al volver al vídeo, el texto vuelve al lado de la ficha.
-    if (w === "video") setMirror(false);
-    setMode("loading");
-    setWants(w);
-  };
   const flip = (s: string) => (mirror ? mirrorText(s) : s);
   // Texto: el de cada paso durante la maniobra (con sus grados en modo clínico); si no, el de la fase.
   const steps = spec.script?.steps ?? [];
@@ -280,7 +275,7 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
   );
   return (
     <figure className="flex flex-col overflow-hidden card-edge rounded-2xl border bg-bg shadow-card">
-      <div ref={frame} className={cx("relative w-full", wants === "3d" && "aspect-[4/3]")} style={wants === "video" ? { ...figVars, aspectRatio: ratio ?? (spec.hands?.length ? 480 / 580 : 4 / 3) } : figVars}>
+      <div ref={frame} className={cx("relative w-full", wants !== "video" && "aspect-[4/3]")} style={wants === "video" ? { ...figVars, aspectRatio: ratio ?? (spec.hands?.length ? 480 / 580 : 4 / 3) } : figVars}>
         {wants === "video" ? (
           src ? (
             <video
@@ -300,8 +295,9 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
                 setMode("video");
               }}
               onError={() => {
-                console.warn(`Vídeo de «${title}»: este navegador no lo reproduce, se enseña la figura en 3D.`);
-                setWants("3d");
+                console.warn(`Vídeo de «${title}»: este navegador no lo reproduce, se enseña el dibujo plano.`);
+                setFailed(true);
+                setMode("2d");
               }}
             />
           ) : (
@@ -349,18 +345,21 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
         <div className="mx-3 mt-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
           {/* Debajo, y no encima de la imagen: ahí taparía el primer plano de una mano. */}
           {pause}
-          <div className="flex gap-0.5 rounded-lg bg-surface p-0.5" role="group" aria-label="Cómo verlo">
-            <button type="button" aria-pressed={wants === "video"} onClick={() => show("video")} className={seg(wants === "video")}>
-              Vídeo
+          {wants === "2d" && (
+            <button
+              type="button"
+              onClick={() => {
+                setMode("loading");
+                setFailed(false);
+              }}
+              className="tap inline-flex items-center rounded-md px-2 text-sm font-semibold text-accent hover:bg-surface"
+            >
+              Volver a probar el vídeo
             </button>
-            <button type="button" aria-pressed={wants === "3d"} onClick={() => show("3d")} className={seg(wants === "3d")}>
-              3D
-            </button>
-          </div>
-          {wants === "video" && <p className="min-w-0 flex-1 basis-32 text-xs text-text-muted">En 3D: girar, quitar ayudas y ver el otro lado.</p>}
+          )}
         </div>
       )}
-      {mode === "2d" && !noWebgl && (
+      {mode === "2d" && wants === "3d" && !noWebgl && (
         <div className="mx-3 mt-2">
           <button
             type="button"
