@@ -513,52 +513,6 @@ export const tobilloPieTests: SpecialTest[] = [
         supuestos: ["Solo se dibuja el paso con carga; la palpación de los puntos óseos va en el texto."],
       },
     ],
-    related: ["tob-bernese"],
-  },
-  {
-    id: "tob-bernese",
-    region: "tobillo_pie",
-    group: "Fracturas",
-    name: "Reglas de Berna (Bernese ankle rules)",
-    aka: ["Bernese ankle rules", "Reglas de Berna"],
-    kind: "rule",
-    purpose: "Regla publicada (Berna) para decidir la necesidad de radiografía tras un traumatismo en supinación de baja energía mediante tres maniobras de estrés indirecto.",
-    position: "Paciente en supino con la pierna relajada. El examinador realiza las maniobras sin palpar directamente la zona dolorosa.",
-    steps: [
-      "Estrés indirecto del peroné: comprime peroné contra tibia unos 10 cm por encima de la punta del maléolo lateral.",
-      "Estrés directo del maléolo medial: presiona sobre él con la punta de los dedos.",
-      "Compresión del retropié y mediopié: fija el tobillo y aprieta el pie en sentido longitudinal.",
-    ],
-    positive: "Según la regla, el dolor en cualquiera de las tres maniobras indica radiografía.",
-    interpretation:
-      "En su estudio original fue muy sensible y específica, pero un estudio comparativo posterior obtuvo cifras mucho peores que la regla de Ottawa. Úsala como complemento, no en lugar de Ottawa.",
-    accuracy: [
-      { sens: 100, spec: 91, context: "Estudio de derivación, 354 pacientes con traumatismo en supinación de baja energía", source: "Eggli et al., 2005", citation: "Eggli S, et al. The Bernese ankle rules: a fast, reliable test after low-energy, supination-type malleolar and midfoot trauma. J Trauma. 2005." },
-      { sens: 55.7, spec: 79, context: "Estudio prospectivo, 962 adultos, todos con radiografía", source: "Beceren et al., 2013", citation: beceren },
-    ],
-    utility: "moderada",
-    cautions: "Solo validada en traumatismos de baja energía en supinación. Resultados no replicados de forma consistente.",
-    figures: [
-      {
-        view: "front",
-        posture: "supine",
-        hands: ["r_shank@0.78"],
-        grips: [{ kind: "press", face: "lateral" }],
-        arrows: [{ at: "r_shank@0.78", dir: "medial", label: "compresión" }],
-        pain: ["r_shank@0.97"],
-        caption: "Estrés indirecto del peroné",
-        side: "r",
-        script: {
-          steps: [{ by: "examiner", dur: 1.0, hold: 1.4, path: false, pain: true, marks: [{ kind: "push", at: "r_shank@0.78", dir: "medial", label: "Comprime el peroné contra la tibia" }], text: "Estrés indirecto del peroné: comprime peroné contra tibia unos 10 cm por encima de la punta del maléolo." }],
-        },
-        text: {
-          setup: "Paciente en supino con la pierna derecha relajada. Sin palpar directamente la zona dolorosa.",
-          look: "Radiografía si duele cualquiera de las tres maniobras: estrés indirecto del peroné, presión del maléolo medial o compresión longitudinal del retropié y el mediopié.",
-        },
-        supuestos: ["Solo se dibuja la primera de las tres maniobras."],
-      },
-    ],
-    related: ["tob-ottawa"],
   },
   {
     id: "tob-hop",

@@ -1,6 +1,6 @@
 {
  "region": "lumbar",
- "version": "1.4.1",
+ "version": "1.5.0",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -39,11 +39,6 @@
    "phase": "P2"
   },
   {
-   "id": "lumbar-espondilolisis",
-   "name": "Espondilólisis",
-   "phase": "P2"
-  },
-  {
    "id": "lumbar-control-motor",
    "name": "Control del movimiento lumbar (Luomajoki)",
    "phase": "P3"
@@ -56,11 +51,6 @@
   {
    "id": "lumbar-respuesta-tratamiento",
    "name": "Predicción de respuesta a tratamiento y clasificación (CDRs)",
-   "phase": "P4"
-  },
-  {
-   "id": "lumbar-signos-no-organicos",
-   "name": "Signos históricos mal llamados 'no orgánicos' (Waddell)",
    "phase": "P4"
   }
  ],
@@ -361,24 +351,6 @@
    "pmids": [
     "14669195",
     "16181938"
-   ]
-  },
-  {
-   "id": "orig_125",
-   "testId": "lum-ciguena",
-   "name": "Extensión monopodal (test de la cigüeña)",
-   "kind": "test",
-   "retired": "Baja validez diagnóstica para identificar espondilólisis en revisiones recientes.",
-   "links": [
-    {
-     "pathology": "lumbar-espondilolisis",
-     "role": "apoyo",
-     "note": "Retirado por falta de validez para identificar espondilólisis."
-    }
-   ],
-   "pmids": [
-    "16980534",
-    "36396506"
    ]
   },
   {
@@ -820,49 +792,6 @@
    "ruleIn": true
   },
   {
-   "id": "orig_144",
-   "testId": "lum-waddell",
-   "name": "Cluster: signos de Waddell",
-   "kind": "cluster",
-   "retired": "Revisiones estructuradas concluyen que no discrimina patología orgánica de no orgánica ni se asocia a simulación o ganancia secundaria (PMID 12911018, 15502683).",
-   "links": [
-    {
-     "pathology": "lumbar-signos-no-organicos",
-     "role": "clasificacion",
-     "note": "Retirado: no discrimina patología orgánica vs no orgánica ni simulación."
-    }
-   ],
-   "cuts": [
-    {
-     "text": "≥3/5 categorías (no válido para distinguir orgánico vs no orgánico)",
-     "role": "clasificacion"
-    }
-   ],
-   "parts": [
-    {
-     "text": "5 categorías históricas (8 signos físicos) — retirado del flujo principal"
-    }
-   ],
-   "figures": [
-    {
-     "context": "Revisión estructurada (61 estudios; 57 con calidad ≥75%): evidencia consistente de que los signos de Waddell no discriminan patología orgánica de no orgánica ni se asocian a distrés psicológico o ganancia secundaria; sí se asocian a mayor dolor y peor resultado conservador.",
-     "source": "Fishbain et al., 2003",
-     "citation": "Fishbain DA, Cole B, Cutler RB, et al. A structured evidence-based review on the meaning of nonorganic physical signs: Waddell signs. Pain medicine (Malden, Mass.). 2003 Jun.",
-     "pmid": "12911018"
-    },
-    {
-     "context": "Revisión estructurada (16 estudios): el 75% de los informes no encontró asociación entre signos de Waddell y ganancia secundaria o simulación.",
-     "source": "Fishbain et al., 2004",
-     "citation": "Fishbain DA, Cutler RB, Rosomoff HL, et al. Is there a relationship between nonorganic physical findings (Waddell signs) and secondary gain/malingering?. The Clinical journal of pain. 2004.",
-     "pmid": "15502683"
-    }
-   ],
-   "pmids": [
-    "12911018",
-    "15502683"
-   ]
-  },
-  {
    "id": "orig_145",
    "testId": "lum-luomajoki-bateria",
    "name": "Cluster: batería de control del movimiento lumbar (Luomajoki)",
@@ -1144,25 +1073,6 @@
     "cautions": "Evitar en dolor lumbar agudo muy irritable, sospecha de síndrome de cola de caballo o lesión aguda de cadera/rodilla.",
     "source": "PMID 11295015"
    }
-  },
-  {
-   "id": "new_057",
-   "name": "Shopping Cart Sign (constelación claudicación neurogénica vs vascular)",
-   "kind": "test",
-   "retired": "Repetido: es el mismo signo que ya recoge otra ficha.",
-   "replacedBy": [
-    "lum-alivio-sedestacion"
-   ],
-   "links": [
-    {
-     "pathology": "lumbar-estenosis",
-     "role": "confirmar",
-     "note": "Fusionado con orig_121 (lum-alivio-sedestacion) para evitar duplicidad en la Biblioteca."
-    }
-   ],
-   "pmids": [
-    "24284143"
-   ]
   },
   {
    "id": "new_058",

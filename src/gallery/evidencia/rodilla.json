@@ -1,6 +1,6 @@
 {
  "region": "rodilla",
- "version": "1.4.1",
+ "version": "1.5.0",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -401,29 +401,6 @@
    ]
   },
   {
-   "id": "orig_198",
-   "testId": "rod-apley",
-   "name": "Test de Apley",
-   "kind": "test",
-   "retired": "Rendimiento diagnóstico inferior frente a interlínea articular, McMurray y Thessaly.",
-   "replacedBy": [
-    "rod-mcmurray",
-    "rod-thessaly",
-    "rod-interlinea"
-   ],
-   "links": [
-    {
-     "pathology": "rodilla-menisco",
-     "role": "apoyo",
-     "note": "Retirado: rendimiento inferior a McMurray, interlínea y Thessaly."
-    }
-   ],
-   "pmids": [
-    "17939613",
-    "18212035"
-   ]
-  },
-  {
    "id": "orig_199",
    "testId": "rod-interlinea",
    "name": "Dolor a la palpación de la interlínea articular",
@@ -484,25 +461,6 @@
    ],
    "pmids": [
     "15525928"
-   ]
-  },
-  {
-   "id": "orig_201",
-   "testId": "rod-clarke",
-   "name": "Signo de Clarke",
-   "kind": "test",
-   "retired": "En 106 personas operadas por artroscopia tuvo una sensibilidad del 39 %, una especificidad del 67 % y un LR+ de 1,18 para la condromalacia rotuliana; sus autores aconsejan abandonarlo (PMID 18345345).",
-   "links": [
-    {
-     "pathology": "rodilla-femoropatelar",
-     "role": "apoyo",
-     "note": "Prueba provocativa clásica descrita dentro de la valoración femoropatelar."
-    }
-   ],
-   "pmids": [
-    "22507358",
-    "23232069",
-    "34197060"
    ]
   },
   {
@@ -792,8 +750,7 @@
      "testId": "rod-inclinacion-rotuliana"
     },
     {
-     "text": "Signo de Clarke",
-     "testId": "rod-clarke"
+     "text": "Signo de Clarke (excluido del catálogo activo; citado históricamente en Cook 2012)"
     },
     {
      "text": "Dolor al arrodillarse / escaleras"
@@ -1040,50 +997,6 @@
     "positive": "Dolor local marcado con la rodilla extendida que disminuye notablemente o desaparece cuando el tendón está tenso a 90° de flexión.",
     "interpretation": "En Maffulli et al. (2017; n=30 atletas frente a ecografía), obtuvo sensibilidad del 88 % y especificidad del 98 % para tendinopatía rotuliana (VPP 98 %, VPN 89 %). Se complementa bien con la palpación manual en extensión.",
     "cautions": "Mantener la misma fuerza palpatoria en ambas posiciones para evitar falsos resultados.",
-    "source": "PMID 29264343"
-   }
-  },
-  {
-   "id": "new_086",
-   "name": "Palpación manual específica del tendón rotuliano",
-   "kind": "test",
-   "retired": "Repetido: ya hay otra ficha de la palpación del tendón rotuliano, con el mismo estudio (PMID 29264343).",
-   "replacedBy": [
-    "rod-palpacion-polo-inferior"
-   ],
-   "links": [
-    {
-     "pathology": "rodilla-tendinopatia-rotuliana",
-     "role": "descartar",
-     "note": "Palpación manual específica del tendón rotuliano."
-    }
-   ],
-   "figures": [
-    {
-     "sens": 98,
-     "spec": 94,
-     "n": 30,
-     "context": "15 atletas con tendinopatía rotuliana frente a 15 controles con tendinopatía de Aquiles; referencia ecográfica (Maffulli 2017). VPP 94 %, VPN 98 %.",
-     "source": "Maffulli et al., 2017",
-     "citation": "Maffulli N, Oliva F, Loppini M, et al. The Royal London Hospital Test for the clinical diagnosis of patellar tendinopathy. Muscles, ligaments and tendons journal. 2017.",
-     "pmid": "29264343",
-     "doi": "10.11138/mltj/2017.7.2.315"
-    }
-   ],
-   "pmids": [
-    "29264343"
-   ],
-   "technique": {
-    "purpose": "Detectar sensibilidad focal en la inserción proximal o cuerpo del tendón rotuliano en sospecha de tendinopatía rotuliana.",
-    "position": "Paciente en decúbito supino con la rodilla completamente extendida y el cuádriceps relajado. Examinador junto al lado evaluado.",
-    "steps": [
-     "Aplica una ligera presión en el polo superior de la rótula para inclinar hacia arriba su polo inferior y exponer la inserción proximal del tendón.",
-     "Palpa sistemáticamente el polo inferior rotuliano y el trayecto del tendón rotuliano con firmeza uniforme.",
-     "Compara el dolor provocado respecto a la rodilla contralateral."
-    ],
-    "positive": "Reproducción de dolor puntual en el polo inferior de la rótula o en el cuerpo del tendón rotuliano.",
-    "interpretation": "En Maffulli et al. (2017), la palpación manual presentó sensibilidad del 98 % y especificidad del 94 % frente a ecografía. En la literatura se combina con el test del Royal London Hospital y pruebas de carga (sentadilla declinada).",
-    "cautions": "Evitar presión intensa en sospecha de avulsión del polo inferior (Sinding-Larsen-Johansson) o fractura rotuliana aguda.",
     "source": "PMID 29264343"
    }
   },

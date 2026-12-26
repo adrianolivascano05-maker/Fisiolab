@@ -791,69 +791,6 @@ export const lumbarTests: SpecialTest[] = [
   },
 
   // ───────────── Espondilólisis ─────────────
-  {
-    id: "lum-ciguena",
-    region: "lumbar",
-    group: "Espondilólisis",
-    name: "Extensión monopodal (test de la cigüeña)",
-    aka: ["One-legged hyperextension test", "Stork test", "Test de la cigüeña"],
-    kind: "test",
-    purpose: "Provoca carga en la pars interarticularis para buscar una espondilólisis, sobre todo en jóvenes deportistas.",
-    position: "Paciente de pie sobre una pierna con la otra cadera y rodilla flexionadas. El examinador detrás, preparado para sujetarlo.",
-    steps: [
-      "Pide que se apoye sobre una pierna y flexione la otra.",
-      "Pide que extienda la columna lumbar hacia atrás (puede añadir rotación hacia el lado de apoyo).",
-      "Repite apoyado en la otra pierna.",
-    ],
-    positive: "Dolor lumbar del lado de la pierna de apoyo durante la extensión.",
-    interpretation:
-      "No sirve ni para confirmar ni para descartar una espondilólisis activa. Si la sospecha es alta (deportista joven con dolor en extensión), la decisión depende de la imagen.",
-    accuracy: [
-      {
-        sens: 55.2,
-        spec: 45.5,
-        context: "Lado derecho; jóvenes activos con dolor lumbar, frente a gammagrafía con SPECT",
-        source: "Masci et al., 2006",
-        citation:
-          "Masci L, et al. Use of the one-legged hyperextension test and magnetic resonance imaging in the diagnosis of active spondylolysis. Br J Sports Med. 2006;40(11):940-6.",
-      },
-      {
-        sens: 50,
-        spec: 67.6,
-        context: "Lado izquierdo; misma muestra",
-        source: "Masci et al., 2006",
-        citation:
-          "Masci L, et al. Use of the one-legged hyperextension test and magnetic resonance imaging in the diagnosis of active spondylolysis. Br J Sports Med. 2006;40(11):940-6.",
-      },
-    ],
-    utility: "baja",
-    cautions: "Sujeta al paciente durante la extensión para evitar caídas.",
-    figures: [
-      {
-        view: "side",
-        posture: "standing",
-        joints: { l_hip: 60, l_knee: 90 },
-        to: { trunk: -25, r_hip: -25, l_hip: 35 },
-        hands: ["r_hip", "l_hip"],
-        grips: [{ kind: "press", face: "lateral" }, { kind: "press", face: "lateral" }],
-        arrows: [{ at: "shoulder", dir: "posterior", kind: "move", label: "extensión" }],
-        pain: ["lumbar"],
-        caption: "Apoyo monopodal y extensión lumbar",
-        side: "r",
-        script: {
-          steps: [
-            { to: { l_hip: { flex: 60 }, l_knee: { flex: 90 }, l_ankle: { flex: 20 } }, by: "patient", dur: 1.4, label: "Levanta la pierna", text: "Pide que se apoye en la pierna derecha y levante la otra." },
-            { to: { trunk: { flex: -25 } }, by: "patient", dur: 1.6, hold: 1.2, pain: true, text: "Sobre una pierna, pide que extienda la espalda hacia atrás." },
-          ],
-        },
-        text: {
-          setup: "Paciente de pie sobre una pierna. El examinador, detrás, preparado para sujetarlo por la pelvis.",
-          look: "Positivo si aparece dolor lumbar del lado de la pierna de apoyo durante la extensión.",
-        },
-        supuestos: ["Extensión lumbar de 25°."],
-      },
-    ],
-  },
 
   // ───────────── Centralización y preferencia direccional ─────────────
   {
@@ -963,49 +900,6 @@ export const lumbarTests: SpecialTest[] = [
   },
 
   // ───────────── Signos no orgánicos ─────────────
-  {
-    id: "lum-waddell",
-    region: "lumbar",
-    group: "Signos no orgánicos",
-    name: "Signos de Waddell",
-    aka: ["Waddell's signs", "Signos no orgánicos"],
-    kind: "cluster",
-    purpose: "Detecta respuestas a la exploración que no encajan con una lesión anatómica y que sugieren influencia de factores psicosociales.",
-    position: "Se integran en la exploración habitual con el paciente de pie, sentado y en supino.",
-    steps: [
-      "Hipersensibilidad: dolor superficial o no anatómico a la palpación leve.",
-      "Simulación: dolor lumbar con carga axial ligera sobre la cabeza o con rotación conjunta de hombros y pelvis.",
-      "Distracción: SLR positivo en supino pero negativo sentado (extensión de rodilla distraída).",
-      "Alteraciones regionales: debilidad o pérdida sensitiva que no sigue un patrón neurológico.",
-      "Sobrerreacción: quejas, gestos o temblores desproporcionados.",
-    ],
-    positive: "Tres o más de las cinco categorías positivas.",
-    interpretation:
-      "No distinguen el dolor orgánico del no orgánico ni detectan simulación o búsqueda de ganancia. Se asocian a peor evolución y deben llevar a explorar factores psicosociales (miedo, catastrofismo), no a dudar del paciente.",
-    accuracy: [],
-    utility: "desconocida",
-    cautions: "No los uses para etiquetar simulación ni para negar tratamiento. Pueden coexistir con patología orgánica grave.",
-    figures: [
-      {
-        view: "front",
-        posture: "standing",
-        hands: ["head"],
-        grips: [{ kind: "press", face: "cranial" }],
-        arrows: [{ at: "head", dir: "caudal", label: "carga axial" }],
-        pain: ["lumbar"],
-        caption: "Ejemplo: una carga axial ligera no debería provocar dolor lumbar",
-        side: "both",
-        script: {
-          steps: [{ by: "examiner", dur: 0.8, hold: 1.6, path: false, pain: true, marks: [{ kind: "push", at: "head", dir: "caudal", label: "Carga axial ligera" }], text: "Ejemplo: una carga axial ligera sobre la cabeza no debería provocar dolor lumbar." }],
-        },
-        text: {
-          setup: "Los signos se integran en la exploración habitual, de pie, sentado y en supino.",
-          look: "Tres o más de las cinco categorías positivas (dolor a la palpación no anatómico, simulación, distracción, alteraciones regionales y reacción exagerada).",
-        },
-        supuestos: ["Solo se dibuja un ejemplo de simulación (carga axial)."],
-      },
-    ],
-  },
 
   // ───────────── Reglas de tratamiento ─────────────
   {

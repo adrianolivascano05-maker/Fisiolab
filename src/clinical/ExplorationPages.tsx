@@ -349,7 +349,8 @@ export function FindingFormPage() {
   const test = testId ? findTest(testId) : undefined;
   const chosenSide = side === undefined ? sideFromAnamnesis(summary?.side ?? "") : side;
 
-  if (!testId) {
+  // Un test que ya no está en la Biblioteca solo se abre desde un resultado guardado.
+  if (!testId || (!finding && !test)) {
     return (
       <Page title="Registrar un test" backTo={back} tabs={false}>
         <p className="text-text-muted">{patient?.name}: elige el test que has hecho.</p>
@@ -359,12 +360,15 @@ export function FindingFormPage() {
   }
   const name = test?.name ?? finding?.testName ?? testId;
   // Prueba funcional: se apunta una cifra (segundos, metros…) en vez de positivo o negativo.
-  const measure = test?.measure ?? (finding?.result === "measured" ? { label: "Resultado", unit: finding.unit ?? "" } : undefined);
+  // Un resultado guardado se edita como se guardó, aunque su test haya cambiado de forma de apuntarse.
+  const measure = !finding ? test?.measure : finding.result === "measured" ? { label: test?.measure?.label ?? "Resultado", unit: finding.unit || (test?.measure?.unit ?? "") } : undefined;
+  // Los grados pueden ser negativos (la cadera que no llega a la línea media); un tiempo o una distancia, no.
+  const signed = measure?.unit === "°";
 
   const submit = async (e: FormEvent) => {
     e.preventDefault();
-    const measured = measure ? Number(value.trim().replace(",", ".")) : null;
-    if (measure && (value.trim() === "" || !Number.isFinite(measured) || measured! < 0)) {
+    const measured = measure ? Number(value.trim().replace(",", ".").replace("−", "-")) : null;
+    if (measure && (value.trim() === "" || !Number.isFinite(measured) || (!signed && measured! < 0))) {
       setError(`Pon ${measure.label.toLowerCase()}${measure.unit ? ` en ${measure.unit}` : ""} (un número).`);
       return;
     }
@@ -413,7 +417,8 @@ export function FindingFormPage() {
           {patient?.name} · {test ? `${galleryRegionLabel(test)} · ${test.group}` : regionLabel(finding?.region ?? "")}
         </span>
         <span className="text-lg font-semibold">{name}</span>
-        {test && !measure && <span className="text-sm">Positivo si: {test.positive}</span>}
+        {!test && <span className="text-sm text-text-muted">Test retirado de la Biblioteca. Su resultado se conserva y se puede editar.</span>}
+        {test && !measure && !test.measure && <span className="text-sm">Positivo si: {test.positive}</span>}
         {measure && (
           <span className="text-sm">
             Se apunta: {measure.label.toLowerCase()}
@@ -435,7 +440,7 @@ export function FindingFormPage() {
       </Card>
       <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
         {measure ? (
-          <TextField label={measure.unit ? `${measure.label} (${measure.unit})` : measure.label} inputMode="decimal" value={value} onChange={(e) => setValue(e.target.value)} />
+          <TextField label={measure.unit ? `${measure.label} (${measure.unit})` : measure.label} inputMode={signed ? "text" : "decimal"} value={value} onChange={(e) => setValue(e.target.value)} />
         ) : (
           <fieldset className="flex flex-col gap-2">
             <legend className="text-sm font-semibold">Resultado</legend>

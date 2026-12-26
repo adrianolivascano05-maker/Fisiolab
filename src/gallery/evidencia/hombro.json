@@ -1,6 +1,6 @@
 {
  "region": "hombro",
- "version": "1.4.1",
+ "version": "1.5.0",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -890,61 +890,6 @@
    ],
    "pmids": [
     "37737049"
-   ]
-  },
-  {
-   "id": "orig_057",
-   "testId": "hom-roos",
-   "name": "Test de Roos (EAST)",
-   "kind": "test",
-   "retired": "Exceso de falsos positivos como prueba aislada para síndrome del desfiladero torácico.",
-   "links": [
-    {
-     "pathology": "hombro-tos",
-     "role": "cribado",
-     "note": "Retirado por alta tasa de falsos positivos aislado."
-    }
-   ],
-   "pmids": [
-    "18435210",
-    "27632823"
-   ]
-  },
-  {
-   "id": "orig_058",
-   "testId": "hom-adson",
-   "name": "Test de Adson",
-   "kind": "test",
-   "retired": "Baja especificidad y exceso de falsos positivos como prueba aislada.",
-   "links": [
-    {
-     "pathology": "hombro-tos",
-     "role": "cribado",
-     "note": "Retirado del flujo principal en la auditoría de pruebas aisladas para TOS."
-    }
-   ],
-   "pmids": [
-    "17826254",
-    "18435210",
-    "27632823"
-   ]
-  },
-  {
-   "id": "orig_059",
-   "testId": "hom-wright",
-   "name": "Test de Wright (hiperabducción)",
-   "kind": "test",
-   "retired": "Baja especificidad aislado; solo contexto histórico dentro de baterías provocativas.",
-   "links": [
-    {
-     "pathology": "hombro-tos",
-     "role": "cribado",
-     "note": "Retirado como test aislado; solo contexto histórico en clusters."
-    }
-   ],
-   "pmids": [
-    "11707008",
-    "27632823"
    ]
   },
   {
@@ -1868,57 +1813,6 @@
     "interpretation": "En Dean et al. (2023), estos dos pares representaron las combinaciones de dos pruebas más sensible y más específica respectivamente; aun así, la literatura recuerda las limitaciones de las maniobras clínicas para lesiones SLAP.",
     "cautions": "Evitar maniobras provocativas intensas en hombros con aprensión marcada o inestabilidad reciente.",
     "source": "PMID 35997579"
-   }
-  },
-  {
-   "id": "new_029",
-   "name": "Cluster provocativo de Gillard (2001) para TOS",
-   "kind": "cluster",
-   "retired": "Los tests que agrupa tuvieron de media una sensibilidad del 72 % y una especificidad del 53 % en 48 pacientes (PMID 11707008). Una revisión posterior concluye que estos tests no distinguen por sí solos el síndrome del desfiladero torácico (PMID 27632823).",
-   "links": [
-    {
-     "pathology": "hombro-tos",
-     "role": "cribado",
-     "note": "≥5 tests provocativos positivos orientan a evaluación Doppler."
-    }
-   ],
-   "cuts": [
-    {
-     "text": "≥5 tests provocativos positivos",
-     "role": "cribado"
-    }
-   ],
-   "parts": [
-    {
-     "text": "Batería de tests provocativos de TOS (incluye Adson y Wright históricos)"
-    }
-   ],
-   "figures": [
-    {
-     "sens": 72,
-     "spec": 53,
-     "n": 48,
-     "context": "Cohorte prospectiva (n=48) con sospecha de síndrome del desfiladero torácico. Sn 72% y Sp 53% son los valores medios de los tests provocativos; el abstract no detalla Sn/Sp exactas del corte ≥5 tests positivos.",
-     "source": "Gillard et al., 2001",
-     "citation": "Gillard J, Pérez-Cousin M, Hachulla E, et al. Diagnosing thoracic outlet syndrome: contribution of provocative tests, ultrasonography, electrophysiology, and helical computed tomography in 48 patients. Joint bone spine. 2001 Oct.",
-     "pmid": "11707008"
-    }
-   ],
-   "pmids": [
-    "11707008"
-   ],
-   "technique": {
-    "purpose": "Consultar la agrupación de maniobras provocativas descrita para apoyar la sospecha de síndrome del opérculo torácico.",
-    "position": "Paciente sentado o de pie realizando las maniobras clásicas de TOS (Adson, Roos/EAST, hiperabducción de Wright, etc.) sin comprimir de forma prolongada.",
-    "steps": [
-     "Aplica los tests provocativos de la batería de Gillard (incluidos Adson, Wright, Roos y variantes costoclaviculares).",
-     "Anota la reproducción exacta de síntomas neurológicos o vasculares en cada maniobra.",
-     "Cuenta el número total de tests positivos y excluye previamente radiculopatía cervical y síndrome del túnel carpiano."
-    ],
-    "positive": "Acumulación de ≥5 maniobras provocativas positivas dentro de la batería publicada (en lugar de basarse en un solo test aislado).",
-    "interpretation": "En Gillard et al. (2001), las pruebas aisladas como Adson o Roos presentaron tasas elevadas de falsos positivos; combinarlas mejoró el perfil diagnóstico publicado. Aun así, requiere contexto clínico y descarte de causas neurológicas distales o cervicales.",
-    "cautions": "Detener de inmediato ante mareo, síncope, palidez intensa, pérdida sostenida de pulso o síntomas neurológicos severos.",
-    "source": "PMID 11707008"
    }
   },
   {

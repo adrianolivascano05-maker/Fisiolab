@@ -3,6 +3,7 @@ import { regions } from "../gallery/regions";
 import { answerText, BODY_REGIONS, clinicalSummary, getField, orphanAnswers } from "../clinical/anamnesis";
 import {
   deleteFinding,
+  getFinding,
   dueReviews,
   getAnamnesis,
   latestFindings,
@@ -131,6 +132,11 @@ describe("exploración", () => {
     const sorensen = { galleryTest: "lum-sorensen", testName: "Biering-Sørensen", region: "lumbar", performedAt: "2026-10-02T10:00:00.000Z", side: null, notes: "" } as const;
     await expect(saveFinding(db, pid, { ...sorensen, result: "measured", value: null })).rejects.toThrow("Pon la cifra medida");
     await expect(saveFinding(db, pid, { ...sorensen, result: "measured", value: -3 })).rejects.toThrow("Pon la cifra medida");
+    await expect(saveFinding(db, pid, { ...sorensen, result: "measured", value: -3, unit: "s" })).rejects.toThrow("Pon la cifra medida");
+    // En grados sí: la aducción que no llega a la línea media.
+    const ober = await saveFinding(db, pid, { ...sorensen, galleryTest: "cad-ober", testName: "Aducción de cadera", result: "measured", value: -3, unit: "°" });
+    expect(await getFinding(db, ober)).toMatchObject({ value: -3, unit: "°" });
+    await deleteFinding(db, ober);
     const fid = await saveFinding(db, pid, { ...sorensen, result: "measured", value: 87.5, unit: "s" });
     expect((await listFindings(db, pid))[0]).toMatchObject({ id: fid, result: "measured", value: 87.5, unit: "s" });
     // Un test normal no guarda cifra aunque llegue una.

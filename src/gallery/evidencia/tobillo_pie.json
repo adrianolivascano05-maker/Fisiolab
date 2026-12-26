@@ -1,6 +1,6 @@
 {
  "region": "tobillo_pie",
- "version": "1.4.1",
+ "version": "1.5.0",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -735,54 +735,6 @@
     "36151550"
    ],
    "ruleOut": true
-  },
-  {
-   "id": "orig_239",
-   "testId": "tob-bernese",
-   "name": "Regla: Berna (Bernese ankle rules)",
-   "kind": "rule",
-   "retired": "En un metaanálisis, su LR− fue 0,39, frente a 0,12–0,14 de las reglas de Ottawa (PMID 28764972).",
-   "replacedBy": [
-    "tob-ottawa"
-   ],
-   "links": [
-    {
-     "pathology": "tobillo-fractura-aguda",
-     "role": "descartar",
-     "note": "LR- 0.39 en Barelds 2017; inferior a Ottawa."
-    }
-   ],
-   "cuts": [
-    {
-     "text": "Regla negativa",
-     "role": "descartar",
-     "lrNeg": 0.39
-    }
-   ],
-   "parts": [
-    {
-     "text": "Estrés indirecto del peroné"
-    },
-    {
-     "text": "Estrés maleolar medial directo"
-    },
-    {
-     "text": "Compresión del mediopié/antepié"
-    }
-   ],
-   "figures": [
-    {
-     "lrNeg": 0.39,
-     "context": "Metaanálisis de 18 estudios comparando reglas de decisión en esguince agudo de tobillo (frente a LR- 0.12-0.14 de Ottawa).",
-     "source": "Barelds et al., 2017",
-     "citation": "Barelds I, Krijnen WP, van de Leur JP, et al. Diagnostic Accuracy of Clinical Decision Rules to Exclude Fractures in Acute Ankle Injuries: Systematic Review and Meta-analysis. The Journal of emergency medicine. 2017 Sep.",
-     "pmid": "28764972",
-     "doi": "10.1016/j.jemermed.2017.04.035"
-    }
-   ],
-   "pmids": [
-    "28764972"
-   ]
   },
   {
    "id": "new_092",

@@ -859,60 +859,6 @@ export const rodillaTests: SpecialTest[] = [
     related: ["rod-mcmurray", "rod-interlinea", "rod-ege"],
   },
   {
-    id: "rod-apley",
-    region: "rodilla",
-    group: "Menisco",
-    name: "Test de Apley",
-    aka: ["Apley compression test", "Apley grind test"],
-    kind: "test",
-    purpose: "Diferencia dolor meniscal (con compresión y rotación) de dolor ligamentoso (con distracción y rotación).",
-    position: "Paciente en prono con la rodilla a 90°. El examinador fija el muslo con su rodilla o mano y coge el pie.",
-    steps: [
-      "Con la rodilla a 90°, empuja el pie hacia la camilla para comprimir la articulación.",
-      "Manteniendo la compresión, rota la tibia hacia dentro y hacia fuera.",
-      "Repite tirando del pie hacia arriba (distracción) y rotando.",
-    ],
-    positive: "Dolor en la interlínea con compresión y rotación que mejora con la distracción (sugiere menisco).",
-    interpretation:
-      "Aporta poco por sí solo, tanto para confirmar como para descartar. Si lo usas, que sea dentro de una valoración con historia, McMurray, interlínea y Thessaly.",
-    accuracy: [{ sens: 61, spec: 70, context: "Metaanálisis (18 estudios), frente a artroscopia o RM", ...HEGEDUS_2007 }],
-    utility: "baja",
-    figures: [
-      {
-        view: "side",
-        posture: "prone",
-        joints: { r_knee: 90 },
-        hands: ["r_foot", "r_thigh@0.6"],
-        grips: [{ kind: "press", face: "posterior" }, { kind: "press", face: "posterior" }],
-        arrows: [
-          { at: "r_ankle", dir: "anterior", label: "compresión" },
-          { at: "r_foot", rotate: "cw", label: "rotación" },
-        ],
-        pain: ["r_knee"],
-        caption: "Prono, rodilla a 90°: compresión con rotación (y luego distracción).",
-        side: "r",
-        script: {
-          start: { r_knee: { flex: 90, rot: 0 } },
-          steps: [
-            { by: "examiner", dur: 0.8, hold: 0.4, path: false, marks: [{ kind: "push", at: "r_foot", dir: "anterior", label: "Comprime hacia la camilla" }], text: "Con la rodilla a 90°, empuja el pie hacia la camilla para comprimir la rodilla." },
-            { to: { r_knee: { rot: 20 } }, by: "examiner", dur: 1.0, marks: [{ kind: "push", at: "r_foot", dir: "anterior", label: "Compresión" }], text: "Manteniendo la compresión, rota la tibia hacia dentro…", label: "RI 20°" },
-            { to: { r_knee: { rot: -20 } }, by: "examiner", dur: 1.3, marks: [{ kind: "push", at: "r_foot", dir: "anterior", label: "Compresión" }], text: "…y hacia fuera.", label: "RE 20°" },
-            { to: { r_knee: { rot: 0 } }, by: "examiner", dur: 0.9, hold: 0.4, path: false, marks: [{ kind: "pull", at: "r_foot", dir: "posterior", label: "Tira del pie hacia arriba" }], text: "Ahora tira del pie hacia arriba (distracción)…" },
-            { to: { r_knee: { rot: 20 } }, by: "examiner", dur: 1.0, marks: [{ kind: "pull", at: "r_foot", dir: "posterior", label: "Distracción" }], text: "…y rota igual hacia dentro…", label: "RI 20°" },
-            { to: { r_knee: { rot: -20 } }, by: "examiner", dur: 1.3, marks: [{ kind: "pull", at: "r_foot", dir: "posterior", label: "Distracción" }], text: "…y hacia fuera.", label: "RE 20°" },
-          ],
-        },
-        text: {
-          setup: "Paciente en prono con la rodilla derecha a 90°. El examinador fija el muslo y coge el pie.",
-          look: "Sugiere menisco si duele en la interlínea con compresión y rotación y mejora con la distracción.",
-        },
-        supuestos: ["Rotaciones de 20° hacia cada lado (la fuente no da grados).", "La compresión y la distracción no se dibujan como desplazamiento: solo con su flecha."],
-        camera: { from: [0.5, -0.6, -0.6], zoom: 1.2 },
-      },
-    ],
-    related: ["rod-mcmurray", "rod-thessaly"],
-  },
-  {
     id: "rod-interlinea",
     region: "rodilla",
     group: "Menisco",
@@ -1086,60 +1032,6 @@ export const rodillaTests: SpecialTest[] = [
 
   // ───────────── Dolor femoropatelar ─────────────
   {
-    id: "rod-clarke",
-    region: "rodilla",
-    group: "Dolor femoropatelar",
-    name: "Signo de Clarke",
-    aka: ["Clarke's sign", "Patellar grind test", "Test de compresión rotuliana"],
-    kind: "test",
-    purpose: "Provoca dolor retropatelar comprimiendo la rótula contra el fémur mientras se contrae el cuádriceps.",
-    position: "Paciente en supino con la rodilla extendida y relajada. El examinador apoya el borde de la mano justo por encima de la rótula.",
-    steps: [
-      "Coloca el borde de la mano sobre el polo superior de la rótula.",
-      "Empuja suavemente la rótula hacia abajo (distal).",
-      "Pide al paciente que contraiga el cuádriceps sin mover la pierna.",
-    ],
-    positive: "Dolor retropatelar que impide mantener la contracción.",
-    interpretation:
-      "Aporta poco: muchos sujetos sanos lo encuentran doloroso y su precisión para el daño del cartílago es baja. No lo uses para confirmar ni descartar; prioriza la sentadilla con dolor.",
-    accuracy: [
-      {
-        sens: 39,
-        spec: 67,
-        lrPos: 1.18,
-        context: "Frente a condromalacia rotuliana vista en artroscopia",
-        source: "Doberstein et al., 2008",
-        citation: "Doberstein ST, et al. The diagnostic value of the Clarke sign in assessing chondromalacia patella. J Athl Train. 2008.",
-      },
-    ],
-    utility: "baja",
-    cautions: "Es muy doloroso incluso en rodillas sanas: presiona poco y avisa antes al paciente; no lo repitas.",
-    figures: [
-      {
-        view: "side",
-        posture: "supine",
-        hands: ["r_thigh@0.92"],
-        grips: [{ kind: "press", face: "anterior" }],
-        arrows: [{ at: "r_thigh@0.9", dir: "caudal", label: "rótula abajo" }],
-        pain: ["r_knee"],
-        caption: "Se empuja la rótula hacia distal y el paciente contrae el cuádriceps.",
-        side: "r",
-        script: {
-          steps: [
-            { by: "examiner", dur: 0.8, hold: 0.6, path: false, marks: [{ kind: "push", at: "r_thigh@0.9", dir: "caudal", label: "Empuja la rótula hacia abajo" }], text: "Con el borde de la mano sobre el polo superior de la rótula, empújala suavemente hacia abajo." },
-            { by: "patient", dur: 0.6, hold: 1.4, path: false, pain: true, marks: [{ kind: "resist", at: "r_thigh@0.9", dir: "cranial", label: "Contrae el cuádriceps" }], text: "Pide que contraiga el cuádriceps sin mover la pierna." },
-          ],
-        },
-        text: {
-          setup: "Paciente en supino con la rodilla derecha extendida y relajada. El borde de la mano del examinador, justo por encima de la rótula.",
-          look: "Positivo si aparece dolor detrás de la rótula que impide mantener la contracción.",
-        },
-        supuestos: ["La rótula no se dibuja: las flechas marcan el empuje y la contracción."],
-      },
-    ],
-    related: ["rod-sentadilla-dolor", "rod-inclinacion-rotuliana"],
-  },
-  {
     id: "rod-aprension-rotuliana",
     region: "rodilla",
     group: "Dolor femoropatelar",
@@ -1281,7 +1173,7 @@ export const rodillaTests: SpecialTest[] = [
         supuestos: ["La rótula no se dibuja: la flecha marca hacia dónde se levanta su borde lateral."],
       },
     ],
-    related: ["rod-sentadilla-dolor", "rod-clarke"],
+    related: ["rod-sentadilla-dolor"],
   },
   {
     id: "rod-signo-j",
@@ -1364,7 +1256,7 @@ export const rodillaTests: SpecialTest[] = [
         camera: { from: [-1, 0.1, 0.15], zoom: 1.15 },
       },
     ],
-    related: ["rod-inclinacion-rotuliana", "rod-clarke", "rod-cluster-cook-femoropatelar"],
+    related: ["rod-inclinacion-rotuliana", "rod-cluster-cook-femoropatelar"],
   },
   {
     id: "rod-cluster-cook-femoropatelar",
@@ -1413,7 +1305,7 @@ export const rodillaTests: SpecialTest[] = [
         camera: { from: [-1, 0.1, 0.15], zoom: 1.15 },
       },
     ],
-    related: ["rod-sentadilla-dolor", "rod-clarke"],
+    related: ["rod-sentadilla-dolor"],
   },
 
   // ───────────── Derrame articular ─────────────

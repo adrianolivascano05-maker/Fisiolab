@@ -1,6 +1,6 @@
 {
  "region": "muneca_mano",
- "version": "1.4.1",
+ "version": "1.5.0",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -74,26 +74,6 @@
    ],
    "pmids": [
     "23062797",
-    "37366626"
-   ]
-  },
-  {
-   "id": "orig_085",
-   "testId": "mm-phalen-invertido",
-   "name": "Phalen invertido",
-   "kind": "test",
-   "retired": "En un estudio de 260 pacientes tuvo una sensibilidad del 82 % y una especificidad del 34 % para el túnel carpiano; la compresión del carpo, 92 % y 72 % (PMID 29183658). En otro fue más sensible para la tenosinovitis flexora que para el túnel carpiano (PMID 18455945).",
-   "replacedBy": [
-    "mm-compresion-carpiana"
-   ],
-   "links": [
-    {
-     "pathology": "muneca-tunel-carpiano",
-     "role": "apoyo",
-     "note": "Sin ventaja demostrada frente al Phalen clásico."
-    }
-   ],
-   "pmids": [
     "37366626"
    ]
   },
@@ -176,27 +156,6 @@
    "pmids": [
     "15792200",
     "30154628"
-   ]
-  },
-  {
-   "id": "orig_090",
-   "testId": "mm-eichhoff",
-   "name": "Test de Eichhoff",
-   "kind": "test",
-   "retired": "Mayor tasa de falsos positivos por estrés adicional sobre la CMC-1 frente a Finkelstein auténtico.",
-   "replacedBy": [
-    "mm-finkelstein"
-   ],
-   "links": [
-    {
-     "pathology": "muneca-de-quervain",
-     "role": "apoyo",
-     "note": "Retirado/sustituido por Finkelstein auténtico debido a falsos positivos."
-    }
-   ],
-   "pmids": [
-    "30154628",
-    "37252462"
    ]
   },
   {

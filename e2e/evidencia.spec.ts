@@ -20,7 +20,7 @@ test.describe("Biblioteca por patología", () => {
   test("P1 región → fase → patología → papel, y vuelta a la patología desde la ficha", async ({ page }) => {
     await page.goto("./biblioteca/cervical");
     await expect(page.getByRole("button", { name: "Por patología" })).toHaveAttribute("aria-pressed", "true");
-    await expect(page.getByRole("region", { name: "Seguridad" }).getByRole("link")).toHaveCount(4);
+    await expect(page.getByRole("region", { name: "Seguridad" }).getByRole("link")).toHaveCount(3);
     await expectAccessible(page);
     await fitsPhone(page);
     await page.getByRole("link", { name: /^Radiculopatía cervical/ }).click();
@@ -48,33 +48,23 @@ test.describe("Biblioteca por patología", () => {
     await fitsPhone(page);
   });
 
-  test("P3 retirados: aparte, con su motivo, y la ficha entera sigue ahí", async ({ page }) => {
+  test("P3 un test retirado: no sale en su región, y su enlace antiguo lo explica", async ({ page }) => {
     await page.goto("./biblioteca/cervical");
-    await page.getByText("Tests retirados").click();
-    await page.getByRole("list", { name: "Tests retirados" }).getByRole("link", { name: /Sharp-Purser/ }).click();
-    await expect(page.getByText("Retirado en la revisión bibliográfica")).toBeVisible();
-    // El sustituto que da la revisión es vascular: no se propone para la inestabilidad.
-    await expect(page.getByRole("link", { name: /IFOMPT/ })).toHaveCount(0);
-    await expect(page.getByText("Cómo se hace")).toBeVisible();
-    await expect(page.getByRole("button", { name: /Registrar/ })).toBeVisible();
-    await page.goto("./biblioteca/cervical/cer-arteria-vertebral");
-    await expect(page.getByRole("link", { name: /IFOMPT/ })).toBeVisible();
-    // Uno retirado por decisión del titular: lleva a la ficha que lo sustituye y se puede seguir registrando.
-    await page.goto("./biblioteca/tobillo-pie/tob-bernese");
-    await expect(page.getByRole("button", { name: /Registrar/ })).toBeVisible();
-    await page.getByText(/En su lugar/).getByRole("link", { name: /Ottawa/ }).click();
-    await expect(page.getByRole("heading", { name: /Ottawa/, level: 1 })).toBeVisible();
-    // Una patología que se queda sin tests activos lo dice.
-    await page.goto("./biblioteca/lumbar");
-    await expect(page.getByRole("link", { name: /^Espondil[óo]lisis/ })).toContainText("Solo retirados");
+    await expect(page.getByRole("link", { name: /^Radiculopatía cervical/ })).toBeVisible();
+    await expect(page.getByText(/retirados/i)).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Inestabilidad cervical superior/ })).toHaveCount(0);
+    await page.goto("./biblioteca/cervical/cer-sharp-purser");
+    await expect(page.getByText("Test de Sharp-Purser")).toBeVisible();
+    await expect(page.getByText(/Los resultados que ya se guardaron con él siguen/)).toBeVisible();
+    await expectAccessible(page);
+    await fitsPhone(page);
   });
 
   test("P4 «Todos los tests» es la lista de siempre y se recuerda; también en las demás regiones", async ({ page }) => {
     await page.goto("./biblioteca/cervical");
     await page.getByRole("button", { name: "Todos los tests" }).click();
     await page.getByRole("button", { name: "Abrir todo" }).click();
-    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(22);
-    await expect(page.getByText("Retirado en la revisión")).toHaveCount(4);
+    await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(18);
     await fitsPhone(page);
     await page.reload();
     await expect(page.getByRole("button", { name: "Todos los tests" })).toHaveAttribute("aria-pressed", "true");

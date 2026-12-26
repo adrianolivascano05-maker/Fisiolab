@@ -13,10 +13,11 @@ import { cx } from "../ui/cx";
 import { EmptyState } from "../ui/EmptyState";
 import { AnimatedFigure } from "./AnimatedFigure";
 import { tests } from "./data";
+import { REMOVED } from "./removed";
 import { Disclosure, useOpenState } from "./Disclosure";
 import { likelihoodRatios } from "./evidence";
 import { GENERAL, reviewOf } from "./evidencia";
-import { backFrom, PathologyView, RetiredNotice, ReviewContent, reviewForTest } from "./PathologyPages";
+import { backFrom, PathologyView, ReviewContent, reviewForTest } from "./PathologyPages";
 import { regionBySlug, regionOf, regions } from "./regions";
 import type { SpecialTest } from "./types";
 import { useFavorites } from "./useFavorites";
@@ -98,7 +99,6 @@ function TestRow({ t, showRegion }: { t: SpecialTest; showRegion?: boolean }) {
             <Utility t={t} />
             {t.kind !== "test" && <span className="text-xs text-text-muted">· {kindLabels[t.kind]}</span>}
             {showRegion && <span className="text-xs text-text-muted">· {regionOf(t.region).label}</span>}
-            {reviewForTest(t.region, t.id)?.i.retired && <span className="text-xs font-semibold text-warning">· Retirado en la revisión</span>}
           </span>
         </span>
         <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-chevron" />
@@ -370,7 +370,13 @@ export function GalleryTest() {
   if (!t) {
     return (
       <Page title="Biblioteca" backTo={back.to}>
-        <EmptyState icon={BookOpen} title="Este test no existe" />
+        {Object.hasOwn(REMOVED, test) ? (
+          <EmptyState icon={BookOpen} title={REMOVED[test]!}>
+            Este test se retiró de la Biblioteca. Los resultados que ya se guardaron con él siguen en la ficha de cada paciente.
+          </EmptyState>
+        ) : (
+          <EmptyState icon={BookOpen} title="Este test no existe" />
+        )}
       </Page>
     );
   }
@@ -411,7 +417,6 @@ export function GalleryTest() {
         </div>
       </div>
 
-      {review && <RetiredNotice {...review} />}
 
       {/* En el ordenador, la figura (con sus datos y «Registrar») a la izquierda y el texto a la derecha. */}
       <div className="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-6">
@@ -489,7 +494,7 @@ export function GalleryTest() {
           <Evidence t={t} />
         </Disclosure>
         {review && (
-          <Disclosure title="Evidencia revisada" meta={review.i.retired ? "retirado" : review.i.figures?.length ? undefined : "por contrastar"} {...sec("revision")}>
+          <Disclosure title="Evidencia revisada" meta={review.i.figures?.length ? undefined : "por contrastar"} {...sec("revision")}>
             <ReviewContent {...review} />
           </Disclosure>
         )}

@@ -17,11 +17,9 @@ const STIELL_2003 = {
 
 const RADICULO = "Radiculopatía cervical";
 const MIELO = "Mielopatía cervical";
-const INESTAB = "Inestabilidad cervical superior";
 const CEFALEA = "Cefalea cervicogénica";
 const CONTROL = "Control motor";
 const TRAUMA = "Traumatismo cervical: reglas de decisión publicadas";
-const VASCULAR = "Cribado vascular";
 
 export const cervicalTests: SpecialTest[] = [
   // ───────────── Radiculopatía cervical ─────────────
@@ -730,150 +728,6 @@ export const cervicalTests: SpecialTest[] = [
   },
 
   // ───────────── Inestabilidad cervical superior ─────────────
-  {
-    id: "cer-sharp-purser",
-    region: "cervical",
-    group: INESTAB,
-    name: "Test de Sharp-Purser",
-    aka: ["Sharp-Purser test"],
-    kind: "test",
-    purpose: "Detectar una subluxación anterior del atlas sobre el axis por insuficiencia del ligamento transverso.",
-    position: "Paciente sentado con el cuello relajado en ligera flexión. Examinador al lado, con una mano en la frente y la otra pinzando la espinosa de C2.",
-    steps: [
-      "Pide al paciente que flexione un poco la cabeza y pregunta si nota síntomas.",
-      "Fija la apófisis espinosa de C2 con pinza de pulgar e índice.",
-      "Empuja con suavidad la frente hacia atrás (traslación posterior de la cabeza).",
-      "Observa si hay desplazamiento, ruido o cambio de síntomas.",
-    ],
-    positive: "Se nota un deslizamiento posterior de la cabeza (a veces con un «clunk») o se alivian los síntomas que provocaba la flexión.",
-    interpretation:
-      "En artritis reumatoide mostró buena capacidad para confirmar, pero estudios posteriores dan cifras muy variables y poca fiabilidad (revisión de Hutting, 2013). No sirve como cribado: la bibliografía recomienda imagen ante sospecha clínica.",
-    accuracy: [
-      {
-        source: "Uitvlugt e Indenbaum, 1988",
-        citation: "Uitvlugt G, Indenbaum S. Clinical assessment of atlantoaxial instability using the Sharp-Purser test. Arthritis & Rheumatism. 1988.",
-        sens: 69,
-        spec: 96,
-        lrPos: 17.3,
-        lrNeg: 0.32,
-        context: "123 pacientes con artritis reumatoide, frente a radiografía en flexión-extensión (laxitud > 3 mm).",
-      },
-    ],
-    utility: "alta",
-    cautions:
-      "Test potencialmente peligroso. La bibliografía desaconseja hacerlo si hay síntomas neurológicos, traumatismo reciente o sospecha clara (artritis reumatoide, Down, corticoides mucho tiempo). Movimiento mínimo y suave.",
-    figures: [
-      {
-        view: "side",
-        posture: "sitting",
-        joints: { neck: 15 },
-        hands: ["forehead", "neck@0.8"],
-        grips: [{ kind: "press", face: "anterior" }, { kind: "tips", face: "posterior" }],
-        arrows: [{ at: "forehead", dir: "posterior", label: "posterior" }],
-        caption: "C2 fijada; la cabeza se desliza suavemente hacia atrás.",
-        side: "both",
-        script: {
-          start: { neck: { flex: 15 } },
-          steps: [{ by: "examiner", dur: 1.0, hold: 1.6, path: false, marks: [{ kind: "push", at: "forehead", dir: "posterior", label: "Empuja la frente hacia atrás" }], text: "Con C2 pinzada, empuja suavemente la frente hacia atrás." }],
-        },
-        text: {
-          setup: "Paciente sentado con el cuello relajado en ligera flexión. El examinador, al lado, con una mano en la frente y la otra pinzando la espinosa de C2.",
-          look: "Positivo si la cabeza se desliza hacia atrás (a veces con un «clunk») o se alivian los síntomas que daba la flexión.",
-        },
-        supuestos: ["El deslizamiento de la cabeza (unos milímetros) no se dibuja."],
-      },
-    ],
-    related: ["cer-ligamento-transverso", "cer-ligamentos-alares"],
-  },
-  {
-    id: "cer-ligamento-transverso",
-    region: "cervical",
-    group: INESTAB,
-    name: "Test del ligamento transverso",
-    aka: ["Transverse ligament stress test", "Test de cizalla anterior del atlas"],
-    kind: "test",
-    purpose: "Valorar la integridad del ligamento transverso del atlas con una traslación anterior de C1 sobre C2.",
-    position: "Paciente en decúbito supino con la cabeza apoyada en las manos del examinador, sentado a la cabecera.",
-    steps: [
-      "Coloca los dedos índices bajo el arco posterior del atlas y los pulgares sobre la cara anterior del cuerpo de C2 (suavemente).",
-      "Mantén cabeza y C1 juntas, en posición neutra.",
-      "Eleva el atlas y la cabeza en bloque hacia delante, mientras la gravedad mantiene C2.",
-      "Mantén 10-20 segundos y pregunta por síntomas.",
-    ],
-    positive:
-      "Aparecen síntomas como mareo, nistagmo, parestesias en labios o extremidades, nudo en la garganta o sensación de «se me cae la cabeza».",
-    interpretation:
-      "Sin datos de precisión comprobados; la revisión de Hutting (2013) concluye que la evidencia de estos tests es escasa. Úsalo solo con prudencia y nunca como única base para decidir.",
-    accuracy: [],
-    utility: "desconocida",
-    cautions:
-      "Si aparece cualquier síntoma neurológico o vascular, la prueba se interrumpe. No está indicada tras un traumatismo agudo sin aplicar antes la regla canadiense.",
-    figures: [
-      {
-        view: "side",
-        posture: "supine",
-        joints: { neck: 20 },
-        hands: ["neck@0.8", "head"],
-        grips: [{ kind: "grasp", face: "posterior" }, null],
-        arrows: [{ at: "neck@0.8", dir: "anterior", label: "anterior" }],
-        caption: "Cabeza y atlas elevados en bloque hacia delante.",
-        side: "both",
-        script: {
-          start: { neck: { flex: 0 } },
-          steps: [{ by: "examiner", dur: 1.0, hold: 1.8, path: false, pain: true, marks: [{ kind: "push", at: "neck@0.8", dir: "anterior", label: "Eleva cabeza y atlas en bloque" }], text: "Con la cabeza apoyada en tus manos, eleva en bloque la cabeza y el atlas hacia delante y mantén unos segundos." }],
-        },
-        text: {
-          setup: "Paciente en supino con la cabeza apoyada en las manos del examinador, sentado a la cabecera.",
-          look: "Positivo si aparecen mareo, nistagmo, parestesias en labios o extremidades, nudo en la garganta o sensación de que «se cae la cabeza».",
-        },
-        supuestos: ["El desplazamiento del atlas no se dibuja: lo marca la flecha.", "Las manos acunan el occipucio y el atlas con la cabeza en posición neutra (en la prueba, los índices van entre el occipucio y la apófisis espinosa de C2)."],
-      },
-    ],
-    related: ["cer-sharp-purser", "cer-ligamentos-alares"],
-  },
-  {
-    id: "cer-ligamentos-alares",
-    region: "cervical",
-    group: INESTAB,
-    name: "Test de los ligamentos alares",
-    aka: ["Alar ligament stress test", "Test de inclinación lateral de los alares"],
-    kind: "test",
-    purpose: "Valorar la integridad de los ligamentos alares viendo si C2 acompaña a la inclinación de la cabeza.",
-    position: "Paciente en decúbito supino o sentado. Examinador con una mano fijando la espinosa (o láminas) de C2 y la otra en la cabeza.",
-    steps: [
-      "Fija C2 con una pinza entre pulgar e índice.",
-      "Inclina la cabeza hacia un lado de forma suave alrededor del eje de la apófisis odontoides.",
-      "Nota si C2 se mueve enseguida (normal) o si la cabeza sigue inclinándose sin tope.",
-      "Repite en flexión, neutro y extensión, y hacia el otro lado (o prueba la rotación).",
-    ],
-    positive: "Con C2 fijada, la cabeza se inclina o rota de más sin tope firme; o el paciente presenta síntomas neurológicos o vasculares.",
-    interpretation:
-      "Sin datos de precisión comprobados y con fiabilidad discutida. Un resultado anómalo exige imagen; un resultado normal no garantiza la estabilidad.",
-    accuracy: [],
-    utility: "desconocida",
-    cautions: "Movimientos mínimos y lentos. Si aparece cualquier síntoma neurológico o vascular, la prueba se interrumpe. No está indicada tras un traumatismo agudo sin aplicar antes la regla canadiense.",
-    figures: [
-      {
-        view: "front",
-        posture: "sitting",
-        to: { neck: 15 },
-        hands: ["neck@0.8", "head"],
-        grips: [{ kind: "tips", face: "posterior" }, { kind: "grasp", face: "cranial" }],
-        caption: "C2 fijada; la cabeza se inclina: debería notarse tope enseguida.",
-        side: "r",
-        script: {
-          start: { neck: { lat: 0 } },
-          steps: [{ to: { neck: { lat: 10 } }, by: "examiner", dur: 1.4, hold: 1.4, text: "Con C2 fijada, inclina la cabeza: el tope debe notarse enseguida." }],
-        },
-        text: {
-          setup: "Paciente sentado. Una mano fija la espinosa (o las láminas) de C2 y la otra va sobre la cabeza.",
-          look: "Positivo si, con C2 fijada, la cabeza se inclina o rota de más sin tope firme, o aparecen síntomas neurológicos o vasculares.",
-        },
-        supuestos: ["Se enseña la respuesta normal: tope a unos 10°."],
-      },
-    ],
-    related: ["cer-sharp-purser", "cer-ligamento-transverso"],
-  },
 
   // ───────────── Cefalea cervicogénica ─────────────
   {
@@ -1079,48 +933,4 @@ export const cervicalTests: SpecialTest[] = [
   },
 
   // ───────────── Cribado vascular ─────────────
-  {
-    id: "cer-arteria-vertebral",
-    region: "cervical",
-    group: VASCULAR,
-    name: "Tests premanipulativos de arteria vertebral",
-    aka: ["Test de extensión-rotación", "Test de De Kleyn", "Vertebrobasilar insufficiency tests", "VBI tests"],
-    kind: "test",
-    purpose: "Intentar provocar síntomas de insuficiencia vertebrobasilar antes de tratar el cuello.",
-    position: "Paciente en decúbito supino (o sentado). Examinador a la cabecera sujetando la cabeza.",
-    steps: [
-      "Lleva el cuello a extensión y rotación hacia un lado (o la posición que se vaya a tratar).",
-      "Mantén unos 10-30 segundos, hablando con el paciente y mirando sus ojos.",
-      "Vuelve a neutro, espera y repite hacia el otro lado.",
-    ],
-    positive: "Mareo, visión doble, disartria, disfagia, caída brusca, náuseas, nistagmo o entumecimiento facial.",
-    interpretation:
-      "Validez muy escasa: según la revisión de Hutting (2013) la sensibilidad es baja (0-57 %), así que un test negativo no da seguridad. El cribado debe basarse en la anamnesis de riesgo vascular y los signos de alarma (las «5 D y 3 N»), no en este test.",
-    accuracy: [],
-    utility: "desconocida",
-    cautions:
-      "Puede provocar síntomas; si aparecen, la prueba se interrumpe. La bibliografía desaconseja explorar si se sospecha una disección arterial (dolor de cuello o cabeza brusco e intenso, distinto de lo habitual).",
-    figures: [
-      {
-        view: "side",
-        posture: "supine",
-        joints: { neck: -30 },
-        hands: ["head"],
-        grips: [{ kind: "grasp", face: "posterior" }],
-        arrows: [{ at: "head", rotate: "cw", label: "ext. + rot." }],
-        pain: ["head"],
-        caption: "Extensión y rotación mantenidas; se vigilan síntomas vertebrobasilares.",
-        side: "r",
-        script: {
-          steps: [{ to: { neck: { flex: -30, rot: 45 } }, by: "examiner", dur: 2.4, hold: 2.0, pain: true, text: "Lleva el cuello a extensión y rotación y mantén unos 10-30 segundos vigilando los síntomas." }],
-        },
-        text: {
-          setup: "Paciente en supino. El examinador, a la cabecera, sujeta la cabeza.",
-          look: "Positivo si aparecen mareo, visión doble, disartria, disfagia, caída brusca, náuseas, nistagmo o entumecimiento facial.",
-        },
-        supuestos: ["Extensión de 30° con rotación de 45° (la fuente no da grados)."],
-      },
-    ],
-    related: ["cer-ligamento-transverso", "cer-sharp-purser"],
-  },
 ];

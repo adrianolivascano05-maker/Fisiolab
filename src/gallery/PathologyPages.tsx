@@ -84,7 +84,7 @@ function ItemRow({ r, i, from, role }: { r: RegionReview; i: ReviewItem; from?: 
           <span className="flex flex-wrap gap-1.5 empty:hidden">
             {i.kind !== "test" && <Tag>{kindLabels[i.kind]}</Tag>}
             {!i.testId && <Tag>{i.technique ? "Nuevo" : "Nuevo · técnica pendiente"}</Tag>}
-            {!i.retired && <Tag>{checkedFigures(i) ? "Cifras contrastadas" : "Cifras por contrastar"}</Tag>}
+            <Tag>{checkedFigures(i) ? "Cifras contrastadas" : "Cifras por contrastar"}</Tag>
             {!!i.warnings?.length && <Tag warn>Con aviso</Tag>}
           </span>
         </span>
@@ -97,24 +97,6 @@ function ItemRow({ r, i, from, role }: { r: RegionReview; i: ReviewItem; from?: 
 const listBox = "divide-y divide-border overflow-hidden card-edge rounded-lg border bg-bg shadow-card";
 const title = "px-1 font-sans text-xs font-semibold tracking-wide text-text-muted uppercase";
 
-function Retired({ r, items, from }: { r: RegionReview; items: ReviewItem[]; from?: string }) {
-  return (
-    <ul aria-label="Tests retirados" className="-mx-4 -mb-4 divide-y divide-border border-t border-border">
-      {items.map((i) => (
-        <li key={i.id}>
-          <Link to={itemUrl(r, i, from)} className="flex min-h-14 items-center gap-3 px-4 py-2.5 hover:bg-surface">
-            <span className="flex min-w-0 flex-1 flex-col gap-1">
-              <span className="font-medium">{nameOf(i)}</span>
-              <span className="text-sm text-text-muted">{decimals(i.retired!)}</span>
-            </span>
-            <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-chevron" />
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
 const Note = ({ r }: { r: RegionReview }) => (
   <p className="text-xs text-text-muted">
     Información publicada, ordenada para consultarla. No se refiere a ningún paciente ni está validada clínicamente: la interpretación de cada caso
@@ -126,13 +108,12 @@ const Note = ({ r }: { r: RegionReview }) => (
 export function PathologyView({ review: r }: { review: RegionReview }) {
   const open = useOpenState(`impulso.exploracion.revision.${r.region}`, {});
   const phases = (Object.keys(PHASES) as Phase[]).filter((f) => r.pathologies.some((p) => p.phase === f));
-  const retired = r.items.filter((i) => i.retired);
   const uses = (
     [
       { id: "ruleOut", role: "descartar", label: "Para descartar" },
       { id: "ruleIn", role: "confirmar", label: "Para confirmar" },
     ] as const
-  ).filter((u) => r.items.some((i) => i[u.id] && !i.retired));
+  ).filter((u) => r.items.some((i) => i[u.id]));
   return (
     <>
       {phases.map((f) => (
@@ -140,13 +121,13 @@ export function PathologyView({ review: r }: { review: RegionReview }) {
           {r.pathologies
             .filter((p) => p.phase === f)
             .map((p) => {
-              const n = r.items.filter((i) => !i.retired && rolesIn(i, p.id).length).length;
+              const n = r.items.filter((i) => rolesIn(i, p.id).length).length;
               return (
                 <li key={p.id}>
                   <Link to={pathologyUrl(r, p.id)} className="flex min-h-14 items-center gap-3 px-4 py-2.5 hover:bg-surface">
                     <span className="min-w-0 flex-1 font-semibold">{p.name}</span>
                     <span className="nums shrink-0 text-sm text-text-muted">
-                      {n ? `${n} ${n === 1 ? "test" : "tests"}` : "Solo retirados"}
+                      {n} {n === 1 ? "test" : "tests"}
                     </span>
                     <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-chevron" />
                   </Link>
@@ -161,7 +142,7 @@ export function PathologyView({ review: r }: { review: RegionReview }) {
         </h2>
         <div className={listBox}>
           {uses.map((u) => {
-            const items = r.items.filter((i) => i[u.id] && !i.retired);
+            const items = r.items.filter((i) => i[u.id]);
             return (
               <Disclosure key={u.id} title={u.label} meta={items.length} open={open.isOpen(u.id)} onToggle={(o) => open.set(u.id, o)}>
                 <ul aria-label={u.label} className="-mx-4 -mb-4 divide-y divide-border border-t border-border">
@@ -174,13 +155,6 @@ export function PathologyView({ review: r }: { review: RegionReview }) {
           })}
         </div>
       </section>}
-      {retired.length > 0 && (
-        <div className={listBox}>
-          <Disclosure title="Tests retirados" meta={retired.length} open={open.isOpen("retirados")} onToggle={(o) => open.set("retirados", o)}>
-            <Retired r={r} items={retired} />
-          </Disclosure>
-        </div>
-      )}
       <Note r={r} />
     </>
   );
@@ -239,7 +213,6 @@ export function PathologyPage() {
   const r = reviewBySlug(region);
   const p = r?.pathologies.find((x) => x.id === patologia);
   if (!r || !p) return <Missing region={region} title="Esta patología no existe" />;
-  const retired = r.items.filter((i) => i.retired && rolesIn(i, p.id).length);
   const algorithm = ALGORITHMS ? r.algorithms?.find((a) => a.pathology === p.id) : undefined;
   return (
     <Page title={p.name} backTo={`${LIBRARY}/${region}`} backLabel={placeOf(r.region).label}>
@@ -264,16 +237,6 @@ export function PathologyPage() {
         );
       })}
       {algorithm && <AlgorithmSteps r={r} a={algorithm} />}
-      {retired.length > 0 && (
-        <section aria-labelledby="h-retirados" className="flex flex-col gap-1.5">
-          <h2 id="h-retirados" className="px-1 font-semibold">
-            Retirados
-          </h2>
-          <div className={cx(listBox, "px-4 pb-4")}>
-            <Retired r={r} items={retired} from={p.id} />
-          </div>
-        </section>
-      )}
       <Note r={r} />
     </Page>
   );
@@ -344,8 +307,8 @@ export function ReviewContent({ r, i }: { r: RegionReview; i: ReviewItem }) {
               .filter((l) => l.pathology === id)
               .map((l) => (
                 <div key={l.role} className="pb-1">
-                  <p className="text-sm text-text-muted">{i.retired ? "Retirado" : ROLES.find((x) => x.id === l.role)?.title}</p>
-                  {l.note && !i.retired && <p className="text-sm">{decimals(l.note)}</p>}
+                  <p className="text-sm text-text-muted">{ROLES.find((x) => x.id === l.role)?.title}</p>
+                  {l.note && <p className="text-sm">{decimals(l.note)}</p>}
                 </div>
               ))}
           </li>
@@ -396,25 +359,6 @@ export function reviewForTest(region: RegionReview["region"], testId: string) {
   const r = reviewOf(region);
   const i = r?.items.find((x) => x.testId === testId);
   return r && i ? { r, i } : null;
-}
-
-/** Aviso arriba de la ficha de un test retirado: el motivo y lo que propone la revisión en su lugar, si es para la misma patología. */
-export function RetiredNotice({ r, i }: { r: RegionReview; i: ReviewItem }) {
-  if (!i.retired) return null;
-  const instead = (i.replacedBy ?? []).map((id) => r.items.find((x) => x.id === id || x.testId === id)).filter((x): x is ReviewItem => !!x && x.links.some((l) => rolesIn(i, l.pathology).length > 0));
-  return (
-    <Alert tone="warning" title="Retirado en la revisión bibliográfica">
-      <p>{decimals(i.retired)}</p>
-      {instead.map((x) => (
-        <p key={x.id}>
-          En su lugar, la revisión propone:{" "}
-          <Link to={itemUrl(r, x)} className="tap inline-flex min-h-11 items-center font-semibold text-accent underline">
-            {nameOf(x)}
-          </Link>
-        </p>
-      ))}
-    </Alert>
-  );
 }
 
 const LICENCES: Record<string, string> = {

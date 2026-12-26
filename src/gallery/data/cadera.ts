@@ -317,7 +317,7 @@ export const caderaTests: SpecialTest[] = [
     ],
     positive: "Dolor, chasquido, bloqueo o aprensión en algún punto del arco que reproduce los síntomas.",
     interpretation:
-      "No hay datos de precisión diagnóstica comprobados como test aislado. En la artrosis forma parte del cluster de Sutlive (scour con aducción que provoca dolor lateral o inguinal); úsalo dentro de ese conjunto.",
+      "No hay datos de precisión diagnóstica comprobados como test aislado. En la artrosis formó parte del cluster de Sutlive (scour con aducción que provoca dolor lateral o inguinal), una regla preliminar sin validación externa.",
     accuracy: [],
     utility: "desconocida",
     cautions: "Evítalo si hay prótesis de cadera reciente o sospecha de fractura.",
@@ -350,7 +350,7 @@ export const caderaTests: SpecialTest[] = [
         supuestos: ["Arco de 15° de aducción a 25° de abducción (la fuente no da grados)."],
       },
     ],
-    related: ["cad-cluster-sutlive", "cad-fadir"],
+    related: ["cad-fadir"],
   },
   {
     id: "cad-dexrit-diri",
@@ -403,65 +403,6 @@ export const caderaTests: SpecialTest[] = [
 
   // ───────────── Artrosis de cadera ─────────────
   {
-    id: "cad-cluster-sutlive",
-    region: "cadera",
-    group: "Artrosis de cadera",
-    name: "Cluster de Sutlive",
-    aka: ["Regla de predicción clínica de artrosis de cadera", "Sutlive cluster"],
-    kind: "cluster",
-    purpose: "Combina cinco hallazgos de la historia y la exploración para estimar la probabilidad de artrosis de cadera en personas con dolor unilateral.",
-    position: "Paciente con dolor unilateral de cadera; se explora en supino, en prono (rotación interna) y en bipedestación o cuclillas.",
-    steps: [
-      "1. Ponerse en cuclillas agrava los síntomas (lo refiere el paciente).",
-      "2. La flexión activa de cadera provoca dolor lateral de cadera.",
-      "3. El scour con aducción provoca dolor lateral o inguinal.",
-      "4. La extensión activa de cadera provoca dolor.",
-      "5. Rotación interna pasiva ≤ 25° medida en prono con inclinómetro.",
-      "Cuenta cuántos de los cinco están presentes.",
-    ],
-    positive: "Tres o más de cinco hallazgos presentes; con cuatro o más la probabilidad de artrosis radiográfica es muy alta.",
-    interpretation:
-      "Útil para confirmar: con 4 de 5 la LR+ es muy alta (aunque con intervalo de confianza amplio) y con 3 de 5 es moderada-alta. Con menos de 3 no descarta. Es una regla de derivación sin validar; en el estudio, el diagnóstico se confirmó con radiografía.",
-    accuracy: [
-      {
-        lrPos: 24.3,
-        context: "4 de 5 hallazgos. Cohorte de 72 pacientes con dolor unilateral; referencia: artrosis radiográfica (Kellgren-Lawrence ≥ 2). IC 95 % de la LR+: 4,4-142,1.",
-        source: "Sutlive et al., 2008",
-        citation: "Sutlive TG, et al. Development of a clinical prediction rule for diagnosing hip osteoarthritis in individuals with unilateral hip pain. J Orthop Sports Phys Ther. 2008;38(9):542-550.",
-      },
-      {
-        lrPos: 5.2,
-        context: "3 de 5 hallazgos, misma cohorte de derivación.",
-        source: "Sutlive et al., 2008",
-        citation: "Sutlive TG, et al. Development of a clinical prediction rule for diagnosing hip osteoarthritis in individuals with unilateral hip pain. J Orthop Sports Phys Ther. 2008;38(9):542-550.",
-      },
-    ],
-    utility: "alta",
-    figures: [
-      {
-        view: "side",
-        posture: "prone",
-        joints: { r_knee: 90 },
-        hands: ["r_shank@0.9", "pelvis"],
-        grips: [{ kind: "grasp", face: "caudal" }, { kind: "press", face: "posterior" }],
-        arrows: [{ at: "r_shank@0.8", rotate: "ccw", label: "RI ≤ 25°" }],
-        pain: ["r_hip"],
-        caption: "Uno de los cinco criterios: rotación interna pasiva en prono.",
-        side: "r",
-        script: {
-          start: { r_knee: { flex: 90 }, r_hip: { rot: 0 } },
-          steps: [{ to: { r_hip: { rot: 25 } }, by: "examiner", dur: 1.6, hold: 1.2, text: "Uno de los cinco criterios: rotación interna pasiva en prono (el pie va hacia fuera); cuenta si llega a 25° o menos.", label: "RI 25°" }],
-        },
-        text: {
-          setup: "Paciente en prono con la rodilla derecha a 90°. Una mano fija la pelvis y la otra sujeta la pierna.",
-          look: "Los cinco: cuclillas que agravan, dolor lateral con la flexión activa, scour con aducción doloroso, extensión activa dolorosa y RI pasiva ≤ 25°. Tres o más: probable artrosis.",
-        },
-        supuestos: ["Se dibuja una RI de 25°, justo el límite del criterio."],
-      },
-    ],
-    related: ["cad-scour", "cad-ri-limitada", "cad-criterios-acr"],
-  },
-  {
     id: "cad-ri-limitada",
     region: "cadera",
     group: "Artrosis de cadera",
@@ -478,7 +419,7 @@ export const caderaTests: SpecialTest[] = [
     ],
     positive: "Rotación interna menor de unos 24° o claramente menor que la del otro lado, sobre todo si reproduce el dolor inguinal.",
     interpretation:
-      "Aumenta de forma moderada la probabilidad de artrosis; por sí sola no confirma ni descarta. Combínala con el cluster de Sutlive o los criterios ACR. En la misma revisión, una aducción pasiva normal ayuda algo a descartar (LR− 0,25).",
+      "Aumenta de forma moderada la probabilidad de artrosis; por sí sola no confirma ni descarta. Combínala con los criterios ACR. En la misma revisión, una aducción pasiva normal ayuda algo a descartar (LR− 0,25).",
     accuracy: [
       {
         sens: 66,
@@ -512,7 +453,7 @@ export const caderaTests: SpecialTest[] = [
         supuestos: ["Se dibuja una rotación interna limitada de 20° (positivo)."],
       },
     ],
-    related: ["cad-cluster-sutlive", "cad-criterios-acr"],
+    related: ["cad-criterios-acr"],
   },
   {
     id: "cad-criterios-acr",
@@ -564,7 +505,7 @@ export const caderaTests: SpecialTest[] = [
         supuestos: ["Solo se dibuja la medida de la flexión de la opción B, justo hasta el límite (115°)."],
       },
     ],
-    related: ["cad-ri-limitada", "cad-cluster-sutlive"],
+    related: ["cad-ri-limitada"],
   },
 
   // ───────────── Tendinopatía glútea ─────────────
@@ -837,10 +778,10 @@ export const caderaTests: SpecialTest[] = [
     id: "cad-ober",
     region: "cadera",
     group: "Acortamientos y alineación",
-    name: "Test de Ober (y Ober modificado)",
-    aka: ["Ober test", "Modified Ober test"],
+    name: "Aducción de cadera (posición de Ober)",
+    aka: ["Test de Ober", "Ober modificado", "Ober test", "Modified Ober test"],
     kind: "test",
-    purpose: "Valora la extensibilidad de la banda iliotibial y el tensor de la fascia lata.",
+    purpose: "Mide el rango de aducción de la cadera tumbado de lado. No mide la rigidez de la cintilla iliotibial.",
     position: "Paciente en decúbito lateral sobre el lado sano, con la pierna de abajo flexionada. Examinador detrás, estabilizando la pelvis.",
     steps: [
       "Estabiliza la pelvis con una mano para que no rote ni se incline.",
@@ -848,9 +789,9 @@ export const caderaTests: SpecialTest[] = [
       "Suelta la pierna y deja que caiga hacia la camilla.",
       "Mide la aducción alcanzada con un inclinómetro en el epicóndilo femoral.",
     ],
-    positive: "La pierna se queda en abducción y no baja hasta la horizontal.",
+    positive: "Grados de aducción que alcanza la cadera; en negativo si se queda en abducción, sin llegar a la horizontal.",
     interpretation:
-      "Medida de longitud con buena fiabilidad intraexaminador, no un test diagnóstico. El Ober modificado (rodilla extendida) da más aducción que el clásico, así que no se deben mezclar valores de ambos.",
+      "Medida de rango con buena fiabilidad, no un test diagnóstico. En cadáver, cortar la cintilla iliotibial no cambió el ángulo; cortar los glúteos medio y menor o la cápsula de la cadera, sí (Willett et al., 2016, PMID 26755689). El Ober modificado (rodilla extendida) da más aducción que el clásico, así que no se deben mezclar valores de ambos.",
     accuracy: [
       {
         reliability: "CCI intraexaminador 0,90 (Ober) y 0,91 (Ober modificado)",
@@ -859,8 +800,16 @@ export const caderaTests: SpecialTest[] = [
         citation:
           "Reese NB, Bandy WD. Use of an inclinometer to measure flexibility of the iliotibial band using the Ober test and the modified Ober test: differences in magnitude and reliability of measurements. J Orthop Sports Phys Ther. 2003;33(6):326-330.",
       },
+      {
+        reliability: "CCI entre examinadores: cinta 0,90; inclinómetro digital 0,86–0,90; goniómetro 0,80–0,83. Mismo examinador: 0,76–0,83; 0,73–0,81; 0,65–0,77",
+        context: "Aducción de cadera con el test de Ober en 31 adultos sanos (62 caderas).",
+        source: "D'Amico et al., 2025",
+        citation:
+          "D'Amico A, Silva K, Bouranis C, Nicolay K, Gallo J. Reliability of A Measuring Tape for Assessing Hip Adduction via Ober's Test. Int J Sports Phys Ther. 2025;20(7):1029-1038.",
+        doi: "10.26603/001c.140659",
+      },
     ],
-    utility: "desconocida",
+    utility: "moderada",
     figures: [
       {
         view: "front",
@@ -885,19 +834,20 @@ export const caderaTests: SpecialTest[] = [
               to: { l_hip: { abd: -10 } },
               release: [0],
               dur: 1.6,
-              text: "Suelta la pierna y deja que caiga hacia la camilla: si la banda iliotibial no está acortada, baja por debajo de la horizontal.",
+              text: "Suelta la pierna y deja que caiga hacia la camilla: el ángulo en que se para es la aducción que se apunta.",
               label: "Cae: aducción hasta 10°",
             },
           ],
         },
         text: {
           setup: "Paciente tumbado sobre el lado sano (aquí, el derecho), con la pierna de abajo flexionada. Examinador detrás, estabilizando la pelvis.",
-          look: "Positivo si la pierna se queda en abducción y no baja hasta la horizontal.",
+          look: "Se apuntan los grados de aducción; en negativo si la pierna se queda por encima de la horizontal.",
         },
         supuestos: ["Ober modificado (rodilla extendida).", "Abducción de 25° con 10° de extensión; la caída normal llega a unos 10° de aducción.", "Lado explorado: izquierdo (tumbado sobre el derecho)."],
       },
     ],
     related: ["cad-thomas"],
+    measure: { label: "Aducción de cadera", unit: "°" },
   },
   {
     id: "cad-ely",

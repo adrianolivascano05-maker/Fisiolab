@@ -586,7 +586,7 @@ export const codoTests: SpecialTest[] = [
         },
       },
     ],
-    related: ["cod-flexion-codo", "cod-rascado"],
+    related: ["cod-flexion-codo"],
   },
   {
     id: "cod-flexion-codo",
@@ -634,65 +634,7 @@ export const codoTests: SpecialTest[] = [
         supuestos: ["Extensión de muñeca de 40° (la fuente no da grados)."],
       },
     ],
-    related: ["cod-tinel", "cod-rascado"],
-  },
-  {
-    id: "cod-rascado",
-    region: "codo",
-    group: "Nervio cubital",
-    name: "Test de rascado y colapso",
-    aka: ["Scratch collapse test"],
-    kind: "test",
-    purpose: "Busca una inhibición motora transitoria tras rascar la piel sobre un nervio comprimido.",
-    position: "Paciente sentado frente al examinador, codos a 90° pegados al cuerpo y antebrazos hacia delante. El examinador coloca las manos en el dorso de ambos antebrazos.",
-    steps: [
-      "Pide una rotación externa resistida bilateral para comprobar que la fuerza es simétrica.",
-      "Rasca suavemente la piel sobre el túnel cubital del lado sospechoso durante 1-2 segundos.",
-      "Repite enseguida la rotación externa resistida.",
-    ],
-    positive: "Pérdida breve de la resistencia (el antebrazo «se cae» hacia dentro) en el lado rascado.",
-    interpretation:
-      "El estudio original dio una sensibilidad moderada, pero estudios posteriores enmascarados la encontraron mucho menor y con poca fiabilidad entre examinadores. Úsalo, si acaso, como apoyo y nunca solo.",
-    accuracy: [
-      {
-        sens: 69,
-        context: "estudio original del autor del test; no replicado en estudios posteriores",
-        source: "Cheng et al., 2008",
-        citation: "Cheng CJ, et al. Scratch collapse test for evaluation of carpal and cubital tunnel syndrome. Journal of Hand Surgery (Am), 2008.",
-      },
-    ],
-    utility: "desconocida",
-    figures: [
-      {
-        view: "front",
-        posture: "sitting",
-        joints: { r_elbow: 70, l_elbow: 70 },
-        pose3d: { r_shoulder: { abd: 4 }, l_shoulder: { abd: 4 }, r_elbow: { flex: 90 }, l_elbow: { flex: 90 } },
-        hands: ["r_wrist", "l_wrist"],
-        grips: [{ kind: "press", face: "lateral" }, { kind: "press", face: "lateral" }],
-        arrows: [
-          { at: "r_wrist", dir: "medial", label: "resistir RE" },
-          { at: "l_wrist", dir: "medial" },
-        ],
-        pain: ["r_elbow"],
-        caption: "Rotación externa resistida antes y después de rascar sobre el túnel cubital.",
-        side: "r",
-        script: {
-          start: { r_shoulder: { flex: 0, abd: 4, rot: 0 }, l_shoulder: { flex: 0, abd: 4, rot: 0 }, r_elbow: { flex: 90, pron: 0 }, l_elbow: { flex: 90, pron: 0 } },
-          steps: [
-            { by: "patient", dur: 0.8, hold: 0.8, marks: [{ kind: "resist", joint: "r_shoulder", dof: "rot", sign: -1, label: "Rotación externa contra la mano" }], text: "Pide una rotación externa resistida de los dos brazos: la fuerza es simétrica." },
-            { by: "examiner", dur: 1.0, hold: 0.3, path: false, marks: [{ kind: "slide", at: "r_elbow", face: "medial", dir: "caudal", label: "Rasca sobre el túnel cubital" }], text: "Rasca suavemente la piel sobre el túnel cubital del lado sospechoso durante 1-2 segundos." },
-            { to: { r_shoulder: { rot: 25 } }, dur: 0.5, hold: 1.4, label: "Se cae hacia dentro", text: "Repite enseguida la rotación externa resistida: el antebrazo del lado rascado se cae hacia dentro." },
-          ],
-        },
-        text: {
-          setup: "Paciente sentado frente al examinador con los codos a 90° pegados al cuerpo y los antebrazos hacia delante. Las manos del examinador, en el dorso de los dos antebrazos.",
-          look: "Positivo si se pierde un momento la resistencia (el antebrazo «se cae» hacia dentro) en el lado rascado.",
-        },
-        supuestos: ["Se enseña un positivo.", "La mano que rasca no se dibuja: la marca el barrido."],
-      },
-    ],
-    related: ["cod-tinel", "cod-flexion-codo"],
+    related: ["cod-tinel"],
   },
   // ── Bíceps distal ───────────────────────────────────────────────────
   {

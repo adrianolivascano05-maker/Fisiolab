@@ -1,6 +1,6 @@
 {
  "region": "cervical",
- "version": "1.4.1",
+ "version": "1.5.0",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -11,11 +11,6 @@
   {
    "id": "cervical-riesgo-vascular",
    "name": "Riesgo vascular cervical (disección / isquemia)",
-   "phase": "P0"
-  },
-  {
-   "id": "cervical-inestabilidad-superior",
-   "name": "Inestabilidad cervical superior (C0-C2)",
    "phase": "P0"
   },
   {
@@ -392,67 +387,6 @@
    ]
   },
   {
-   "id": "orig_019",
-   "testId": "cer-sharp-purser",
-   "name": "Test de Sharp-Purser",
-   "kind": "test",
-   "retired": "Validez diagnóstica inconsistente (Sn 19-100%), baja fiabilidad interexaminador y riesgo potencial de provocar daño (PMID 31526113). Es un test de inestabilidad craneocervical, no de riesgo vascular; sin sustituto único de cabecera en esta versión.",
-   "links": [
-    {
-     "pathology": "cervical-inestabilidad-superior",
-     "role": "cribado",
-     "note": "Retirado del flujo principal por validez inconsistente, fiabilidad pobre y riesgo potencial."
-    }
-   ],
-   "figures": [
-    {
-     "context": "Revisión sistemática de 32 artículos (6 de precisión diagnóstica) sin metaanálisis por heterogeneidad. Rangos publicados: Sn 19-100%, Sp 71-98%, LR+ 0.655-22, LR- 0.323-1.14. Los autores señalan fiabilidad pobre y riesgo potencial de daño.",
-     "source": "Mansfield et al., 2020",
-     "citation": "Mansfield CJ, Domnisch C, Iglar L, et al. Systematic review of the diagnostic accuracy, reliability, and safety of the sharp-purser test. The Journal of manual & manipulative therapy. 2020 May.",
-     "pmid": "31526113",
-     "doi": "10.1080/10669817.2019.1667045"
-    }
-   ],
-   "pmids": [
-    "31526113"
-   ]
-  },
-  {
-   "id": "orig_020",
-   "testId": "cer-ligamento-transverso",
-   "name": "Test del ligamento transverso",
-   "kind": "test",
-   "retired": "Riesgo de provocar compresión medular en inestabilidad atlantoaxial; evidencia insuficiente como cribado seguro (ver reporte de caso PMID 18678962). Es un test de inestabilidad craneocervical, no de riesgo vascular; sin sustituto único de cabecera en esta versión.",
-   "links": [
-    {
-     "pathology": "cervical-inestabilidad-superior",
-     "role": "cribado",
-     "note": "Retirado del flujo principal por riesgo de provocar compresión medular."
-    }
-   ],
-   "pmids": [
-    "18678962",
-    "31526113"
-   ]
-  },
-  {
-   "id": "orig_021",
-   "testId": "cer-ligamentos-alares",
-   "name": "Test de los ligamentos alares",
-   "kind": "test",
-   "retired": "Un estudio encontró buen acuerdo entre examinadores al valorar la asimetría, pero no se han encontrado estudios de su validez frente a imagen para la lesión de los ligamentos alares (PMID 34127016).",
-   "links": [
-    {
-     "pathology": "cervical-inestabilidad-superior",
-     "role": "apoyo",
-     "note": "Uso muy limitado; no debe emplearse como cribado único de seguridad."
-    }
-   ],
-   "pmids": [
-    "34127016"
-   ]
-  },
-  {
    "id": "orig_022",
    "testId": "cer-flexion-rotacion",
    "name": "Test de flexión-rotación (C1-C2)",
@@ -516,36 +450,6 @@
     "15454700",
     "29282073",
     "30930577"
-   ]
-  },
-  {
-   "id": "orig_024",
-   "testId": "cer-arteria-vertebral",
-   "name": "Tests premanipulativos de arteria vertebral",
-   "kind": "test",
-   "retired": "Baja sensibilidad (0-57%) y escaso valor añadido como cribado premanipulativo (PMID 23127991).",
-   "replacedBy": [
-    "new_011"
-   ],
-   "links": [
-    {
-     "pathology": "cervical-riesgo-vascular",
-     "role": "cribado",
-     "note": "Sustituido por el Marco Internacional IFOMPT Vascular Cervical."
-    }
-   ],
-   "figures": [
-    {
-     "context": "Revisión sistemática (4 estudios de calidad cuestionable). Rangos publicados: Sn 0-57%, Sp 67-100%, LR+ 0.22-83.25, LR- 0.44-1.40. Los autores concluyen que no parecen válidos para cribado premanipulativo.",
-     "source": "Hutting et al., 2013",
-     "citation": "Hutting N, Verhagen AP, Vijverman V, et al. Diagnostic accuracy of premanipulative vertebrobasilar insufficiency tests: a systematic review. Manual therapy. 2013 Jun.",
-     "pmid": "23127991",
-     "doi": "10.1016/j.math.2012.09.009"
-    }
-   ],
-   "pmids": [
-    "23127991",
-    "36099171"
    ]
   },
   {

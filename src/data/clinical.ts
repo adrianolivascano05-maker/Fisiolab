@@ -239,7 +239,7 @@ export type FindingInput = {
   side: FindingSide | null;
   result: FindingResult;
   notes: string;
-  /** Cifra de una prueba funcional (solo con result «measured»). */
+  /** Cifra de una prueba funcional (solo con result «measured»). Negativa solo en grados. */
   value?: number | null;
   unit?: string;
 };
@@ -282,7 +282,7 @@ const findingBind = (f: FindingInput) => {
 export async function saveFinding(db: Db, patientId: string, input: FindingInput, id?: string): Promise<string> {
   if (!input.galleryTest || !input.testName.trim()) throw new RangeError("Elige el test.");
   if (Number.isNaN(Date.parse(input.performedAt))) throw new RangeError("Pon la fecha.");
-  if (input.result === "measured" && (typeof input.value !== "number" || !Number.isFinite(input.value) || input.value < 0)) throw new RangeError("Pon la cifra medida.");
+  if (input.result === "measured" && (typeof input.value !== "number" || !Number.isFinite(input.value) || (input.value < 0 && input.unit !== "°"))) throw new RangeError("Pon la cifra medida.");
   const t = now();
   if (id) {
     await db.transaction([

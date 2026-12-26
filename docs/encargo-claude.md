@@ -26,7 +26,7 @@ El repositorio público es `adrianolivascano05-maker/Fisiolab`.
   Worker, 158 archivos de pruebas unitarias, 60 specs e2e, 43 migraciones, 115 rutas (65 cargas diferidas en
   `App.tsx` más las de los módulos), cero TODO/FIXME, cero `console.log` en `src/` y un solo `any` (un comentario
   JSDoc en `cloudflare/src/provider.js`).
-- **Galería de tests (comprobado):** 239 tests ortopédicos animados en 3D (`src/gallery`), 218 `supuestos` sin
+- **Galería de tests (comprobado; desde el 26-12-2026 son 223, tras retirar 16):** 239 tests ortopédicos animados en 3D (`src/gallery`), 218 `supuestos` sin
   revisar por un fisioterapeuta y 82 precisiones «sin contrastar» (`RESUMEN.md` §7). **Nada está validado
   clínicamente.**
 - **Skills ya instaladas** en `.claude/skills`: las 11 `replica-*` y `grill-me`/`grilling` (con `skills-lock.json`).

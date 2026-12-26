@@ -49,10 +49,6 @@ export type ReviewItem = {
   testId?: string;
   name: string;
   kind: "test" | "cluster" | "rule";
-  /** Motivo por el que la revisión lo retira. */
-  retired?: string;
-  /** Ficha de la app o, si no la tiene, id de la revisión. */
-  replacedBy?: string[];
   links: { pathology: string; role: Role; note?: string }[];
   /** Sirve para más de una patología: sus cifras y cortes no dicen de cuál son. */
   shared?: boolean;
@@ -113,6 +109,6 @@ export function rolesIn(item: ReviewItem, pathology: string): Role[] {
 }
 
 const kindOrder = { cluster: 0, rule: 0, test: 1 } as const;
-/** Los tests activos de una patología con ese papel; las agrupaciones y reglas, primero. */
+/** Los tests de una patología con ese papel; las agrupaciones y reglas, primero. */
 export const itemsFor = (r: RegionReview, pathology: string, role: Role) =>
-  r.items.filter((i) => !i.retired && rolesIn(i, pathology).includes(role)).sort((a, b) => kindOrder[a.kind] - kindOrder[b.kind]);
+  r.items.filter((i) => rolesIn(i, pathology).includes(role)).sort((a, b) => kindOrder[a.kind] - kindOrder[b.kind]);

@@ -1,6 +1,6 @@
 {
  "region": "codo",
- "version": "1.4.1",
+ "version": "1.5.0",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -36,11 +36,6 @@
   {
    "id": "codo-tunel-cubital",
    "name": "Síndrome del túnel cubital",
-   "phase": "P2"
-  },
-  {
-   "id": "codo-neuropatia-mediano",
-   "name": "Neuropatía del nervio interóseo anterior / mediano",
    "phase": "P2"
   }
  ],
@@ -266,29 +261,6 @@
     "23062797",
     "25769906",
     "3402126"
-   ]
-  },
-  {
-   "id": "orig_080",
-   "testId": "cod-rascado",
-   "name": "Test de rascado y colapso",
-   "kind": "test",
-   "retired": "Baja fiabilidad y escasa validez diagnóstica aislada para neuropatía cubital.",
-   "replacedBy": [
-    "cod-tinel",
-    "cod-flexion-codo"
-   ],
-   "links": [
-    {
-     "pathology": "codo-tunel-cubital",
-     "role": "apoyo",
-     "note": "Retirado por baja fiabilidad y escasa validez aislada."
-    }
-   ],
-   "pmids": [
-    "32299690",
-    "33054988",
-    "37222286"
    ]
   },
   {
@@ -591,35 +563,6 @@
    }
   },
   {
-   "id": "new_037",
-   "name": "Pinch Grip Test (signo OK / Kiloh-Nevin)",
-   "kind": "test",
-   "retired": "Solo se ha encontrado un caso clínico publicado (PMID 33664927), sin estudios de precisión.",
-   "links": [
-    {
-     "pathology": "codo-neuropatia-mediano",
-     "role": "apoyo",
-     "note": "Incapacidad para hacer pinza redonda (signo OK)."
-    }
-   ],
-   "pmids": [
-    "33664927"
-   ],
-   "technique": {
-    "purpose": "Explorar la función motora del nervio interóseo anterior (flexor largo del pulgar y flexor profundo del índice).",
-    "position": "Paciente sentado frente al examinador con ambas manos libres y visibles.",
-    "steps": [
-     "Pide al paciente juntar la punta del pulgar con la punta del dedo índice formando una «O» redondeada (gesto OK).",
-     "Observa la flexión de ambas articulaciones interfalángicas distales.",
-     "Compara con la mano contralateral e intenta separar suavemente la pinza si se desea valorar fuerza."
-    ],
-    "positive": "Aplanamiento de la pinza (contacto pulpejo contra pulpejo en forma de triángulo) por incapacidad de flexionar las interfalángicas distales del pulgar e índice.",
-    "interpretation": "Signo motor clásico asociado a neuropatía del nervio interóseo anterior (Kiloh-Nevin; revisiones 2021). Se interpreta junto con el resto de la exploración neurológica del miembro superior.",
-    "cautions": "Diferenciar siempre de rotura tendinosa aislada del flexor largo del pulgar o rigidez articular interfalángica.",
-    "source": "PMID 33664927"
-   }
-  },
-  {
    "id": "new_038",
    "name": "Secuencia diagnóstica del bíceps distal (Devereaux / Zwerus)",
    "kind": "cluster",
@@ -737,47 +680,6 @@
     "interpretation": "Síntesis publicada por Rossi et al. (2026) como apoyo de cribado. Aviso importante: la ausencia de banderas rojas no descarta patología grave ni fractura.",
     "cautions": "Listado bibliográfico de signos de alarma (Rossi 2026); la ausencia de factores recogidos en la lista no excluye patología grave ni fractura.",
     "source": "PMID 41966928"
-   }
-  },
-  {
-   "id": "extra_002",
-   "name": "SIREF Test (Shoulder Internal Rotation Elbow Flexion)",
-   "kind": "test",
-   "links": [
-    {
-     "pathology": "codo-tunel-cubital",
-     "role": "apoyo",
-     "note": "Variante con rotación interna de hombro; evidencia biomecánica intraoperatoria (n=20)."
-    }
-   ],
-   "figures": [
-    {
-     "n": 20,
-     "context": "Estudio biomecánico intraoperatorio (n=20 con síndrome del túnel cubital): deformación media del nervio cubital 24.7% ± 14.0% en SIREF frente a 18.9% ± 12.1% en flexión de codo clásica (diferencia 5.8% ± 0.9%, IC 95%: 3.90-7.73%, p<0.001). No reporta Sn/Sp en este abstract.",
-     "source": "Ochi et al., 2015",
-     "citation": "Ochi K, Horiuchi Y, Horiuchi K, et al. Shoulder position increases ulnar nerve strain at the elbow of patients with cubital tunnel syndrome. Journal of shoulder and elbow surgery. 2015 Sep.",
-     "pmid": "25769906",
-     "doi": "10.1016/j.jse.2015.01.014"
-    }
-   ],
-   "warnings": [
-    "Estudio biomecánico intraoperatorio de tamaño pequeño (n=20); no reporta sensibilidad ni especificidad en el abstract."
-   ],
-   "pmids": [
-    "25769906"
-   ],
-   "technique": {
-    "purpose": "Incrementar la tensión biomecánica sobre el nervio cubital en el codo combinando rotación interna de hombro con flexión de codo.",
-    "position": "Paciente sentado o de pie con el hombro en abducción y rotación interna. Examinador junto al lado evaluado.",
-    "steps": [
-     "Coloca el codo flexionado, el antebrazo en pronación/neutro y añade rotación interna del hombro según protocolo SIREF.",
-     "Mantén la posición durante el tiempo de provocación habitual (hasta 60 s).",
-     "Pregunta por parestesias u hormigueo en los dedos 4.º y 5.º."
-    ],
-    "positive": "Reproducción de parestesias en el territorio del nervio cubital (borde cubital de la mano, 5.º dedo y mitad cubital del 4.º).",
-    "interpretation": "En el estudio biomecánico intraoperatorio de Ochi et al. (2015; n=20), la adición de rotación interna de hombro aumentó de forma significativa la deformación del nervio cubital respecto a la flexión clásica (24,7 % frente a 18,9 %, p<0,001).",
-    "cautions": "Interrumpir al aparecer síntomas neurológicos marcados; evitar en dolor agudo de hombro o inestabilidad glenohumeral.",
-    "source": "PMID 25769906"
    }
   }
  ]

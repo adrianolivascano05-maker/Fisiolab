@@ -6,6 +6,7 @@ import { tests } from "./data";
 import { ALGORITHMS, itemsFor, PHASES, reviewOf, ROLES, rolesIn, type RegionReview, type ReviewItem } from "./evidencia";
 import { AlgorithmSteps, decimals, keyFigure, TechniqueCard } from "./PathologyPages";
 import { regions } from "./regions";
+import { REMOVED } from "./removed";
 
 const reviews: RegionReview[] = [...regions.map((r) => reviewOf(r.id)!), reviewOf("transversal")!];
 const html = (el: ReactElement) => renderToStaticMarkup(createElement(MemoryRouter, null, el));
@@ -25,13 +26,12 @@ describe("evidencia revisada (Por patología)", () => {
           expect(r.pathologies.some((p) => p.id === l.pathology), `${i.id} → ${l.pathology}`).toBe(true);
           expect(ROLES.some((x) => x.id === l.role), l.role).toBe(true);
         }
-        for (const x of i.replacedBy ?? []) expect(r.items.some((y) => y.id === x || y.testId === x), `${i.id} → ${x}`).toBe(true);
         for (const f of i.figures ?? []) expect(f.pmid, `${i.id}: cifra sin fuente`).toMatch(/^\d+$/);
       }
     }
   });
 
-  it("no se pierde ninguna ficha: todas las de la región están en alguna patología o en retirados", () => {
+  it("no se pierde ninguna ficha: todas las de la región están en alguna patología", () => {
     for (const r of reviews)
       for (const t of tests.filter((x) => x.region === r.region)) {
         const i = r.items.find((x) => x.testId === t.id);
@@ -40,21 +40,22 @@ describe("evidencia revisada (Por patología)", () => {
       }
   });
 
-  it("los retirados no salen entre los tests de una patología", () => {
-    for (const r of reviews) expect(r.pathologies.flatMap((p) => ROLES.flatMap((x) => itemsFor(r, p.id, x.id))).some((i) => i.retired)).toBe(false);
+  it("lo eliminado del catálogo no queda en ningún sitio, ni patologías vacías", () => {
+    const gone = Object.keys(REMOVED);
+    expect(gone).toHaveLength(16);
+    expect(tests.filter((x) => gone.includes(x.id)).map((x) => x.id)).toEqual([]);
+    const items = reviews.flatMap((r) => r.items);
+    expect(items.filter((i) => (i.testId && gone.includes(i.testId)) || ["new_029", "new_037", "new_057", "new_079", "new_086", "extra_002"].includes(i.id))).toEqual([]);
+    for (const r of reviews) for (const p of r.pathologies) expect(r.items.some((i) => rolesIn(i, p.id).length), p.id).toBe(true);
+    const pathologies = reviews.flatMap((r) => r.pathologies.map((p) => p.id));
+    for (const id of ["cervical-inestabilidad-superior", "codo-neuropatia-mediano", "lumbar-espondilolisis", "lumbar-signos-no-organicos"]) expect(pathologies).not.toContain(id);
   });
 
-  it("los retirados: los 21 que decidió el titular y el Ober, que ya lo estaba; con motivo y sin proponer otro retirado", () => {
-    const retired = reviews.flatMap((r) => r.items.filter((i) => i.retired));
-    expect(retired.map((i) => i.testId ?? i.id).sort()).toEqual(
-      [
-        "cad-cluster-sutlive", "cad-ober", "cer-arteria-vertebral", "cer-ligamento-transverso", "cer-ligamentos-alares", "cer-sharp-purser", "cod-rascado",
-        "hom-adson", "hom-roos", "hom-wright", "lum-ciguena", "lum-waddell", "mm-eichhoff", "mm-phalen-invertido",
-        "new_029", "new_037", "new_057", "new_079", "new_086", "rod-apley", "rod-clarke", "tob-bernese",
-      ].sort(),
-    );
-    for (const r of reviews)
-      for (const x of r.items.flatMap((i) => i.replacedBy ?? [])) expect(r.items.find((i) => i.id === x || i.testId === x)?.retired, x).toBeUndefined();
+  it("el Ober es una medida de aducción de cadera, no un test de la cintilla", () => {
+    const ober = tests.find((x) => x.id === "cad-ober")!;
+    expect(ober.measure).toEqual({ label: "Aducción de cadera", unit: "°" });
+    expect(ober.purpose).toMatch(/No mide la rigidez de la cintilla/);
+    expect(reviewOf("cadera")!.items.find((i) => i.testId === "cad-ober")!.links.map((l) => l.role)).toEqual(["seguimiento"]);
   });
 
   it("Cook sale para descartar y para confirmar, cada uno con su corte y su intervalo", () => {
@@ -101,7 +102,7 @@ describe("evidencia revisada (Por patología)", () => {
   });
 
   it("los tests nuevos llevan su técnica con la fuente, y sin notas internas de la revisión", () => {
-    const fresh = reviews.flatMap((r) => r.items.filter((i) => !i.testId && !i.retired));
+    const fresh = reviews.flatMap((r) => r.items.filter((i) => !i.testId));
     // new_059 clasifica la urgencia (la app no hace triaje): se queda sin técnica.
     expect([...new Set(fresh.filter((i) => !i.technique).map((i) => i.id))]).toEqual(["new_059"]);
     for (const i of fresh) if (i.technique) expect(i.technique.source, i.id).toMatch(/\S/);

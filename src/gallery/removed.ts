@@ -1,0 +1,20 @@
+/** Tests retirados del catálogo el 26-12-2026 (revisión bibliográfica v1.5.0). Su ficha ya no está: aquí queda el nombre,
+ *  para que un enlace antiguo lo explique. Los resultados guardados llevan su propio nombre y no dependen de esto. */
+export const REMOVED: Record<string, string> = {
+  "cer-sharp-purser": "Test de Sharp-Purser",
+  "cer-ligamento-transverso": "Test del ligamento transverso",
+  "cer-ligamentos-alares": "Test de los ligamentos alares",
+  "cer-arteria-vertebral": "Tests premanipulativos de arteria vertebral",
+  "hom-roos": "Test de Roos (EAST)",
+  "hom-adson": "Test de Adson",
+  "hom-wright": "Test de Wright (hiperabducción)",
+  "cod-rascado": "Test de rascado y colapso",
+  "mm-phalen-invertido": "Phalen invertido",
+  "mm-eichhoff": "Test de Eichhoff",
+  "lum-ciguena": "Extensión monopodal (test de la cigüeña)",
+  "lum-waddell": "Signos de Waddell",
+  "cad-cluster-sutlive": "Cluster de Sutlive",
+  "rod-apley": "Test de Apley",
+  "rod-clarke": "Signo de Clarke",
+  "tob-bernese": "Reglas de Berna (Bernese ankle rules)",
+};

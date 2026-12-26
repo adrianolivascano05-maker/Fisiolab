@@ -1,6 +1,6 @@
 {
  "region": "cadera",
- "version": "1.4.1",
+ "version": "1.5.0",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -380,13 +380,25 @@
    "testId": "cad-ober",
    "name": "Test de Ober (y Ober modificado)",
    "kind": "test",
-   "retired": "Estudios cadavéricos refutan que mida específicamente la rigidez de la cintilla iliotibial.",
    "links": [
     {
      "pathology": "cadera-acortamientos-alineacion",
-     "role": "apoyo",
-     "note": "Retirado: estudios cadavéricos refutan que mida rigidez de la cintilla iliotibial."
+     "role": "seguimiento",
+     "note": "Medida fiable del rango de aducción de cadera / rigidez de glúteo medio-menor y cápsula (ICC 0,86–0,90; PMID 40620398). Refutado para la cintilla iliotibial (PMID 26755689)."
     }
+   ],
+   "figures": [
+    {
+     "n": 62,
+     "context": "Fiabilidad de la medición de aducción de cadera mediante el test de Ober en 31 adultos sanos (62 caderas); no evalúa precisión diagnóstica para la cintilla iliotibial.",
+     "source": "D'Amico et al., 2025",
+     "citation": "D'Amico A, Silva K, Bouranis C, et al. Reliability of A Measuring Tape for Assessing Hip Adduction via Ober's Test. International journal of sports physical therapy. 2025.",
+     "pmid": "40620398",
+     "doi": "10.26603/001c.140659"
+    }
+   ],
+   "warnings": [
+    "Willett et al. (2016; PMID 26755689) refutan en cadáver que mida la rigidez de la cintilla iliotibial: la sección de la BIT no cambió el ángulo, mientras que la sección de glúteo medio/menor y cápsula articular sí (p<0,0001). Se conserva únicamente como medida fiable del rango de aducción de cadera (D'Amico et al., 2025; PMID 40620398; ICC interexaminador 0,86–0,90)."
    ],
    "pmids": [
     "26755689",
@@ -567,52 +579,6 @@
    "pmids": [
     "29226163",
     "40692936"
-   ]
-  },
-  {
-   "id": "orig_183",
-   "testId": "cad-cluster-sutlive",
-   "name": "Cluster: Sutlive",
-   "kind": "cluster",
-   "retired": "Regla preliminar de derivación (n=72) sin validación externa confirmada (PMID 18758047).",
-   "replacedBy": [
-    "cad-criterios-acr",
-    "new_082"
-   ],
-   "links": [
-    {
-     "pathology": "cadera-artrosis",
-     "role": "cribado",
-     "note": "Retirado: regla preliminar sin validación externa confirmada."
-    }
-   ],
-   "cuts": [
-    {
-     "text": "≥4/5 variables (derivación n=72)",
-     "role": "cribado",
-     "lrPos": 24.3
-    }
-   ],
-   "parts": [
-    {
-     "text": "5 variables clínicas preliminares (Sutlive 2008) — retirado por falta de validación externa"
-    }
-   ],
-   "figures": [
-    {
-     "lrPos": 24.3,
-     "ci": "LR+ 4.4-142.1",
-     "n": 72,
-     "context": "Estudio preliminar de derivación (n=72, 21 con artrosis radiográfica K-L ≥2). Con ≥4/5 variables, probabilidad post-test del 91%. Los propios autores señalan que requiere validación externa.",
-     "source": "Sutlive et al., 2008",
-     "citation": "Sutlive TG, Lopez HP, Schnitker DE, et al. Development of a clinical prediction rule for diagnosing hip osteoarthritis in individuals with unilateral hip pain. The Journal of orthopaedic and sports physical therapy. 2008 Sep.",
-     "pmid": "18758047",
-     "doi": "10.2519/jospt.2008.2753"
-    }
-   ],
-   "pmids": [
-    "18758047",
-    "31846019"
    ]
   },
   {
@@ -1024,71 +990,6 @@
     "interpretation": "Derivado del metaanálisis de Kinsella et al. (2024). Las estimaciones dependen de la probabilidad pretest asumida (59 % en la revisión) y sirven como consulta bibliográfica.",
     "cautions": "Descartar previamente patología intraarticular de cadera, dolor lumbar referido o fractura de estrés en población de riesgo.",
     "source": "PMID 37561820"
-   },
-   "ruleIn": true
-  },
-  {
-   "id": "new_079",
-   "name": "Cluster triple de Hoppe (2017) para microinestabilidad de cadera",
-   "kind": "cluster",
-   "retired": "En su estudio (109 pacientes), juntar varios tests positivos no mejoró de forma significativa la precisión (PMID 29226163).",
-   "replacedBy": [
-    "cad-ab-heer"
-   ],
-   "links": [
-    {
-     "pathology": "cadera-microinestabilidad",
-     "role": "confirmar",
-     "note": "3/3 positivos = 95.0%, aunque no mejora significativamente la precisión global vs tests aislados."
-    }
-   ],
-   "cuts": [
-    {
-     "text": "3/3 positivos (sin mejora global significativa vs aislados)",
-     "role": "confirmar"
-    }
-   ],
-   "parts": [
-    {
-     "text": "Test AB-HEER",
-     "testId": "cad-ab-heer"
-    },
-    {
-     "text": "Test HEER"
-    },
-    {
-     "text": "Prone Instability Test",
-     "testId": "cad-inestabilidad-prono"
-    }
-   ],
-   "figures": [
-    {
-     "n": 109,
-     "context": "Cohorte frente a confirmación intraoperatoria (n=109). Con los 3 tests positivos (AB-HEER + HEER + Prone Instability) probabilidad del 95.0% (IC 95%: 90.1-99.9%). Los propios autores señalan que combinar múltiples tests positivos no mejoró de forma significativa la precisión global respecto a las pruebas aisladas.",
-     "source": "Hoppe et al., 2017",
-     "citation": "Hoppe DJ, Truntzer JN, Shapiro LM, et al. Diagnostic Accuracy of 3 Physical Examination Tests in the Assessment of Hip Microinstability. Orthopaedic journal of sports medicine. 2017 Nov.",
-     "pmid": "29226163",
-     "doi": "10.1177/2325967117740121"
-    }
-   ],
-   "warnings": [
-    "En Hoppe et al. (2017; PMID 29226163), combinar múltiples tests positivos no mejoró de forma significativa la precisión global frente a las pruebas aisladas."
-   ],
-   "pmids": [
-    "29226163"
-   ],
-   "technique": {
-    "purpose": "Consultar el rendimiento publicado al combinar AB-HEER, HEER y Prone Instability en sospecha de microinestabilidad de cadera.",
-    "position": "Ejecución sucesiva de AB-HEER (decúbito lateral), HEER (supino al borde de la camilla) y Prone Instability (decúbito prono).",
-    "steps": [
-     "Realiza el test AB-HEER en decúbito lateral.",
-     "Realiza el test HEER en supino al borde de la camilla.",
-     "Realiza el test de inestabilidad en prono y recuenta cuántos resultan positivos."
-    ],
-    "positive": "Según la cohorte publicada (Hoppe 2017), 3/3 tests positivos mostraron un 95,0 % de probabilidad de hallazgo intraoperatorio.",
-    "interpretation": "Aviso importante publicado: en el estudio original (Hoppe 2017; n=109), combinar múltiples pruebas no mejoró de forma estadísticamente significativa la precisión diagnóstica global respecto a pruebas individuales.",
-    "cautions": "Avanzar progresivamente y detener ante aprensión marcada o dolor lumbar agudo.",
-    "source": "PMID 29226163"
    },
    "ruleIn": true
   },
