@@ -42,7 +42,19 @@ describe("evidencia revisada (Por patología)", () => {
 
   it("los retirados no salen entre los tests de una patología", () => {
     for (const r of reviews) expect(r.pathologies.flatMap((p) => ROLES.flatMap((x) => itemsFor(r, p.id, x.id))).some((i) => i.retired)).toBe(false);
-    expect(cervical.items.filter((i) => i.retired).map((i) => i.testId).sort()).toEqual(["cer-arteria-vertebral", "cer-ligamento-transverso", "cer-sharp-purser"]);
+  });
+
+  it("los retirados: los 21 que decidió el titular y el Ober, que ya lo estaba; con motivo y sin proponer otro retirado", () => {
+    const retired = reviews.flatMap((r) => r.items.filter((i) => i.retired));
+    expect(retired.map((i) => i.testId ?? i.id).sort()).toEqual(
+      [
+        "cad-cluster-sutlive", "cad-ober", "cer-arteria-vertebral", "cer-ligamento-transverso", "cer-ligamentos-alares", "cer-sharp-purser", "cod-rascado",
+        "hom-adson", "hom-roos", "hom-wright", "lum-ciguena", "lum-waddell", "mm-eichhoff", "mm-phalen-invertido",
+        "new_029", "new_037", "new_057", "new_079", "new_086", "rod-apley", "rod-clarke", "tob-bernese",
+      ].sort(),
+    );
+    for (const r of reviews)
+      for (const x of r.items.flatMap((i) => i.replacedBy ?? [])) expect(r.items.find((i) => i.id === x || i.testId === x)?.retired, x).toBeUndefined();
   });
 
   it("Cook sale para descartar y para confirmar, cada uno con su corte y su intervalo", () => {

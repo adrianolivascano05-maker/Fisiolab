@@ -103,7 +103,7 @@ function Retired({ r, items, from }: { r: RegionReview; items: ReviewItem[]; fro
           <Link to={itemUrl(r, i, from)} className="flex min-h-14 items-center gap-3 px-4 py-2.5 hover:bg-surface">
             <span className="flex min-w-0 flex-1 flex-col gap-1">
               <span className="font-medium">{nameOf(i)}</span>
-              <span className="text-sm text-text-muted">{i.retired}</span>
+              <span className="text-sm text-text-muted">{decimals(i.retired!)}</span>
             </span>
             <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-chevron" />
           </Link>
@@ -144,7 +144,7 @@ export function PathologyView({ review: r }: { review: RegionReview }) {
                   <Link to={pathologyUrl(r, p.id)} className="flex min-h-14 items-center gap-3 px-4 py-2.5 hover:bg-surface">
                     <span className="min-w-0 flex-1 font-semibold">{p.name}</span>
                     <span className="nums shrink-0 text-sm text-text-muted">
-                      {n} {n === 1 ? "test" : "tests"}
+                      {n ? `${n} ${n === 1 ? "test" : "tests"}` : "Solo retirados"}
                     </span>
                     <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-chevron" />
                   </Link>

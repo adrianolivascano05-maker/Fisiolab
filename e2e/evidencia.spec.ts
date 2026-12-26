@@ -57,6 +57,14 @@ test.describe("Biblioteca por patología", () => {
     await expect(page.getByRole("button", { name: /Registrar/ })).toBeVisible();
     await page.goto("./biblioteca/cervical/cer-arteria-vertebral");
     await expect(page.getByRole("link", { name: /IFOMPT/ })).toBeVisible();
+    // Uno retirado por decisión del titular: lleva a la ficha que lo sustituye y se puede seguir registrando.
+    await page.goto("./biblioteca/tobillo-pie/tob-bernese");
+    await expect(page.getByRole("button", { name: /Registrar/ })).toBeVisible();
+    await page.getByText(/En su lugar/).getByRole("link", { name: /Ottawa/ }).click();
+    await expect(page.getByRole("heading", { name: /Ottawa/, level: 1 })).toBeVisible();
+    // Una patología que se queda sin tests activos lo dice.
+    await page.goto("./biblioteca/lumbar");
+    await expect(page.getByRole("link", { name: /^Espondil[óo]lisis/ })).toContainText("Solo retirados");
   });
 
   test("P4 «Todos los tests» es la lista de siempre y se recuerda; también en las demás regiones", async ({ page }) => {
@@ -64,7 +72,7 @@ test.describe("Biblioteca por patología", () => {
     await page.getByRole("button", { name: "Todos los tests" }).click();
     await page.getByRole("button", { name: "Abrir todo" }).click();
     await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(22);
-    await expect(page.getByText("Retirado en la revisión")).toHaveCount(3);
+    await expect(page.getByText("Retirado en la revisión")).toHaveCount(4);
     await fitsPhone(page);
     await page.reload();
     await expect(page.getByRole("button", { name: "Todos los tests" })).toHaveAttribute("aria-pressed", "true");

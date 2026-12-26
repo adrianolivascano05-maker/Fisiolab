@@ -680,6 +680,10 @@
    "testId": "tob-bernese",
    "name": "Regla: Berna (Bernese ankle rules)",
    "kind": "rule",
+   "retired": "En un metaanálisis, su LR− fue 0,39, frente a 0,12–0,14 de las reglas de Ottawa (PMID 28764972).",
+   "replacedBy": [
+    "tob-ottawa"
+   ],
    "links": [
     {
      "pathology": "tobillo-fractura-aguda",

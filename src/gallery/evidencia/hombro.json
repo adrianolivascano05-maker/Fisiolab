@@ -581,9 +581,6 @@
    "name": "Test de Roos (EAST)",
    "kind": "test",
    "retired": "Exceso de falsos positivos como prueba aislada para síndrome del desfiladero torácico.",
-   "replacedBy": [
-    "new_029"
-   ],
    "links": [
     {
      "pathology": "hombro-tos",
@@ -602,9 +599,6 @@
    "name": "Test de Adson",
    "kind": "test",
    "retired": "Baja especificidad y exceso de falsos positivos como prueba aislada.",
-   "replacedBy": [
-    "new_029"
-   ],
    "links": [
     {
      "pathology": "hombro-tos",
@@ -623,9 +617,6 @@
    "name": "Test de Wright (hiperabducción)",
    "kind": "test",
    "retired": "Baja especificidad aislado; solo contexto histórico dentro de baterías provocativas.",
-   "replacedBy": [
-    "new_029"
-   ],
    "links": [
     {
      "pathology": "hombro-tos",
@@ -1274,6 +1265,7 @@
    "id": "new_029",
    "name": "Cluster provocativo de Gillard (2001) para TOS",
    "kind": "cluster",
+   "retired": "Los tests que agrupa tuvieron de media una sensibilidad del 72 % y una especificidad del 53 % en 48 pacientes (PMID 11707008). Una revisión posterior concluye que estos tests no distinguen por sí solos el síndrome del desfiladero torácico (PMID 27632823).",
    "links": [
     {
      "pathology": "hombro-tos",

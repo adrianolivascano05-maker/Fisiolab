@@ -776,6 +776,10 @@
    "id": "new_079",
    "name": "Cluster triple de Hoppe (2017) para microinestabilidad de cadera",
    "kind": "cluster",
+   "retired": "En su estudio (109 pacientes), juntar varios tests positivos no mejoró de forma significativa la precisión (PMID 29226163).",
+   "replacedBy": [
+    "cad-ab-heer"
+   ],
    "links": [
     {
      "pathology": "cadera-microinestabilidad",

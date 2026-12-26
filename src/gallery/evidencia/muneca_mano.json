@@ -82,6 +82,10 @@
    "testId": "mm-phalen-invertido",
    "name": "Phalen invertido",
    "kind": "test",
+   "retired": "En un estudio de 260 pacientes tuvo una sensibilidad del 82 % y una especificidad del 34 % para el túnel carpiano; la compresión del carpo, 92 % y 72 % (PMID 29183658). En otro fue más sensible para la tenosinovitis flexora que para el túnel carpiano (PMID 18455945).",
+   "replacedBy": [
+    "mm-compresion-carpiana"
+   ],
    "links": [
     {
      "pathology": "muneca-tunel-carpiano",

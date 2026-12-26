@@ -351,6 +351,7 @@
    "testId": "rod-clarke",
    "name": "Signo de Clarke",
    "kind": "test",
+   "retired": "En 106 personas operadas por artroscopia tuvo una sensibilidad del 39 %, una especificidad del 67 % y un LR+ de 1,18 para la condromalacia rotuliana; sus autores aconsejan abandonarlo (PMID 18345345).",
    "links": [
     {
      "pathology": "rodilla-femoropatelar",
@@ -817,6 +818,10 @@
    "id": "new_086",
    "name": "Palpación manual específica del tendón rotuliano",
    "kind": "test",
+   "retired": "Repetido: ya hay otra ficha de la palpación del tendón rotuliano, con el mismo estudio (PMID 29264343).",
+   "replacedBy": [
+    "rod-palpacion-polo-inferior"
+   ],
    "links": [
     {
      "pathology": "rodilla-tendinopatia-rotuliana",

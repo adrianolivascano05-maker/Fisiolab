@@ -309,6 +309,7 @@
    "testId": "cer-ligamentos-alares",
    "name": "Test de los ligamentos alares",
    "kind": "test",
+   "retired": "Un estudio encontró buen acuerdo entre examinadores al valorar la asimetría, pero no se han encontrado estudios de su validez frente a imagen para la lesión de los ligamentos alares (PMID 34127016).",
    "links": [
     {
      "pathology": "cervical-inestabilidad-superior",

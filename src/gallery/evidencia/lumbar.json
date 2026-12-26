@@ -951,6 +951,25 @@
    ]
   },
   {
+   "id": "new_057",
+   "name": "Shopping Cart Sign (constelación claudicación neurogénica vs vascular)",
+   "kind": "test",
+   "retired": "Repetido: es el mismo signo que ya recoge otra ficha.",
+   "replacedBy": [
+    "lum-alivio-sedestacion"
+   ],
+   "links": [
+    {
+     "pathology": "lumbar-estenosis",
+     "role": "confirmar",
+     "note": "Fusionado con orig_121 (lum-alivio-sedestacion) para evitar duplicidad en la Biblioteca."
+    }
+   ],
+   "pmids": [
+    "24284143"
+   ]
+  },
+  {
    "id": "new_058",
    "name": "McGill Side Bridge (puente lateral isométrico)",
    "kind": "test",

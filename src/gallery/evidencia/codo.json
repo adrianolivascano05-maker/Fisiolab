@@ -427,6 +427,7 @@
    "id": "new_037",
    "name": "Pinch Grip Test (signo OK / Kiloh-Nevin)",
    "kind": "test",
+   "retired": "Solo se ha encontrado un caso clínico publicado (PMID 33664927), sin estudios de precisión.",
    "links": [
     {
      "pathology": "codo-neuropatia-mediano",
