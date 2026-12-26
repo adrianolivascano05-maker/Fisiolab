@@ -144,7 +144,7 @@ export type StageOptions = {
   natural?: boolean;
   /** Quien mira ha girado la figura. */
   onRotate?: () => void;
-  /** El navegador ha retirado el contexto WebGL (poca memoria): hay que volver al dibujo plano. */
+  /** El navegador ha retirado el contexto WebGL (poca memoria): hay que volver a montarla. */
   onLost?: () => void;
   /** Calcular la cámara aunque esté en la tabla (para rehacerla). */
   fresh?: boolean;
