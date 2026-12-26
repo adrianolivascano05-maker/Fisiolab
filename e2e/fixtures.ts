@@ -70,7 +70,10 @@ export const test = base.extend<{ consoleErrors: string[] }>({
       });
       await use(errors);
       // «INFO: …» es un aviso informativo del motor de pose (wasm) que sale por el canal de errores.
-      const real = errors.filter((e) => !(e.includes("status of 404") && pageNav404-- > 0) && !e.startsWith("INFO: "));
+      // Sin conexión y sin service worker, el propio Chromium vuelve a pedir el icono de la pestaña en cada cambio de
+      // pantalla (no lo pide la app) y avisa de que no llega. Solo se tolera ese archivo y ese fallo.
+      const offlineIcon = (e: string) => /net::ERR_INTERNET_DISCONNECTED ← \S+\/favicon\.png$/.test(e);
+      const real = errors.filter((e) => !(e.includes("status of 404") && pageNav404-- > 0) && !e.startsWith("INFO: ") && !offlineIcon(e));
       expect(real, "errores en consola").toEqual([]);
     },
     { auto: true },
