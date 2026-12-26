@@ -35,7 +35,8 @@ for (const [id, { why, instead = [] }] of Object.entries(RETIRED)) {
 }
 
 const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== null && v !== undefined && v !== "" && !(Array.isArray(v) && !v.length)));
-const tidy = (s) => s?.replace(/\s*\((?:LR\+ infinito )?guardado como null\)/g, "").trim();
+/** Sin las notas internas de la revisión («…; cifras puntuales pendientes de incorporar en accuracy[]»). */
+const tidy = (s) => s?.replace(/(?:;| y no cuenta aún con) cifras [^;.]*accuracy\[\]/g, "").replace(/\s*\((?:LR\+ infinito )?guardado como null\)/g, "").trim();
 const pathologiesOf = (i) => new Set(i.patologias.map((p) => p.patologia_id));
 
 // ───── Textos que no pasan ─────
@@ -81,6 +82,9 @@ function algorithmFaults() {
   return out;
 }
 
+/** Un paso que clasifica la urgencia o pide derivar: la técnica entera se queda fuera (quitar solo el paso la cambiaría). */
+const TRIAGE = /urgente|\bderivar\b|\bremitir\b/i;
+
 const uses = (id) => ({
   ruleOut: m.clusters_potentes.descartar_rule_out.some((c) => c.item_id === id) || undefined,
   ruleIn: m.clusters_potentes.confirmar_rule_in.some((c) => c.item_id === id) || undefined,
@@ -89,7 +93,12 @@ const uses = (id) => ({
 /** La técnica de un test nuevo, solo si está entera y con su fuente. */
 function technique(i) {
   if (i.app_id || !i.purpose || !i.position || !i.steps?.length || !i.positive || !i.interpretation || !i.tecnica_fuente) return undefined;
-  return clean({ purpose: i.purpose, position: i.position, steps: i.steps, positive: i.positive, interpretation: checked(i, i.interpretation, "interpretación"), cautions: i.cautions, measure: i.measure, source: String(i.tecnica_fuente) });
+  const bad = [i.purpose, i.position, ...i.steps, i.positive, i.cautions].find((x) => TRIAGE.test(x ?? ""));
+  if (bad) {
+    held.push({ id: i.id, where: "técnica entera", why: "habla de urgencia", text: bad });
+    return undefined;
+  }
+  return clean({ purpose: i.purpose, position: i.position, steps: i.steps, positive: tidy(i.positive), interpretation: checked(i, i.interpretation, "interpretación"), cautions: tidy(i.cautions), measure: i.measure, source: String(i.tecnica_fuente) });
 }
 
 function regionFile(region) {

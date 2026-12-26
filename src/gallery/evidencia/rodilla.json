@@ -1,7 +1,7 @@
 {
  "region": "rodilla",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "rodilla-fractura-aguda",
@@ -73,7 +73,29 @@
    "links": [
     {
      "pathology": "rodilla-lca",
-     "role": "descartar"
+     "role": "descartar",
+     "note": "Alta sensibilidad y especificidad para lesión del LCA."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 85,
+     "spec": 94,
+     "ci": "Sn 83–87 %, Sp 92–95 %",
+     "context": "Metaanálisis para rotura de LCA (Benjaminse 2006).",
+     "source": "Benjaminse et al., 2006",
+     "citation": "Benjaminse A, Gokeler A, van der Schans CP. Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis. The Journal of orthopaedic and sports physical therapy. 2006 May.",
+     "pmid": "16715828"
+    },
+    {
+     "sens": 81,
+     "spec": 85,
+     "ci": "Sn 73–87 %, Sp 73–92 %",
+     "context": "Metaanálisis bivariado para rotura de LCA (Sokal 2022).",
+     "source": "Sokal et al., 2022",
+     "citation": "Sokal PA, Norris R, Maddox TW, et al. The diagnostic accuracy of clinical tests for anterior cruciate ligament tears are comparable but the Lachman test has been previously overestimated: a systematic review and meta-analysis. Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA. 2022 Oct.",
+     "pmid": "35150292",
+     "doi": "10.1007/s00167-022-06898-4"
     }
    ],
    "pmids": [
@@ -94,6 +116,27 @@
      "note": "Más útil en lesiones crónicas que en agudas."
     }
    ],
+   "figures": [
+    {
+     "sens": 92,
+     "spec": 91,
+     "ci": "Sn 88–95 %, Sp 87–94 %",
+     "context": "En lesiones crónicas de LCA (no en agudas; Benjaminse 2006).",
+     "source": "Benjaminse et al., 2006",
+     "citation": "Benjaminse A, Gokeler A, van der Schans CP. Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis. The Journal of orthopaedic and sports physical therapy. 2006 May.",
+     "pmid": "16715828"
+    },
+    {
+     "sens": 83,
+     "spec": 85,
+     "ci": "Sn 77–88 %, Sp 64–95 %",
+     "context": "Metaanálisis bivariado global para LCA (Sokal 2022).",
+     "source": "Sokal et al., 2022",
+     "citation": "Sokal PA, Norris R, Maddox TW, et al. The diagnostic accuracy of clinical tests for anterior cruciate ligament tears are comparable but the Lachman test has been previously overestimated: a systematic review and meta-analysis. Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA. 2022 Oct.",
+     "pmid": "35150292",
+     "doi": "10.1007/s00167-022-06898-4"
+    }
+   ],
    "pmids": [
     "16715828",
     "35150292"
@@ -107,7 +150,29 @@
    "links": [
     {
      "pathology": "rodilla-lca",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Mayor especificidad para inestabilidad rotatoria por déficit de LCA."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 24,
+     "spec": 98,
+     "ci": "Sn 21–27 %, Sp 96–99 %",
+     "context": "Metaanálisis para rotura de LCA (Benjaminse 2006).",
+     "source": "Benjaminse et al., 2006",
+     "citation": "Benjaminse A, Gokeler A, van der Schans CP. Clinical diagnosis of an anterior cruciate ligament rupture: a meta-analysis. The Journal of orthopaedic and sports physical therapy. 2006 May.",
+     "pmid": "16715828"
+    },
+    {
+     "sens": 55,
+     "spec": 94,
+     "ci": "Sn 47–62 %, Sp 88–97 %",
+     "context": "Metaanálisis bivariado para LCA (Sokal 2022).",
+     "source": "Sokal et al., 2022",
+     "citation": "Sokal PA, Norris R, Maddox TW, et al. The diagnostic accuracy of clinical tests for anterior cruciate ligament tears are comparable but the Lachman test has been previously overestimated: a systematic review and meta-analysis. Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA. 2022 Oct.",
+     "pmid": "35150292",
+     "doi": "10.1007/s00167-022-06898-4"
     }
    ],
    "pmids": [
@@ -125,6 +190,18 @@
      "pathology": "rodilla-lca",
      "role": "descartar",
      "note": "Buen rendimiento global publicado frente a Lachman."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 83,
+     "spec": 91,
+     "ci": "Sn 68–92 %, Sp 83–95 %",
+     "context": "Metaanálisis bivariado para rotura de LCA (Sokal 2022).",
+     "source": "Sokal et al., 2022",
+     "citation": "Sokal PA, Norris R, Maddox TW, et al. The diagnostic accuracy of clinical tests for anterior cruciate ligament tears are comparable but the Lachman test has been previously overestimated: a systematic review and meta-analysis. Knee surgery, sports traumatology, arthroscopy : official journal of the ESSKA. 2022 Oct.",
+     "pmid": "35150292",
+     "doi": "10.1007/s00167-022-06898-4"
     }
    ],
    "pmids": [
@@ -269,6 +346,26 @@
      "note": "Componente del cluster compuesto de Lowery."
     }
    ],
+   "figures": [
+    {
+     "sens": 70,
+     "spec": 71,
+     "context": "Metaanálisis para rotura meniscal (Hegedus 2007).",
+     "source": "Hegedus et al., 2007",
+     "citation": "Hegedus EJ, Cook C, Hasselblad V, et al. Physical examination tests for assessing a torn meniscus in the knee: a systematic review with meta-analysis. The Journal of orthopaedic and sports physical therapy. 2007 Sep.",
+     "pmid": "17939613"
+    },
+    {
+     "sens": 61,
+     "spec": 84,
+     "ci": "Sn 45–74 %, Sp 69–92 %",
+     "context": "Metaanálisis para rotura meniscal (Smith 2015).",
+     "source": "Smith et al., 2015",
+     "citation": "Smith BE, Thacker D, Crewesmith A, et al. Special tests for assessing meniscal tears within the knee: a systematic review and meta-analysis. Evidence-based medicine. 2015 Jun.",
+     "pmid": "25724195",
+     "doi": "10.1136/ebmed-2014-110160"
+    }
+   ],
    "pmids": [
     "17939613",
     "25724195"
@@ -284,6 +381,18 @@
      "pathology": "rodilla-menisco",
      "role": "apoyo",
      "note": "Más útil en combinación que de forma aislada."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 75,
+     "spec": 87,
+     "ci": "Sn 53–89 %, Sp 65–96 %",
+     "context": "Thessaly a 20° para rotura meniscal (Smith 2015).",
+     "source": "Smith et al., 2015",
+     "citation": "Smith BE, Thacker D, Crewesmith A, et al. Special tests for assessing meniscal tears within the knee: a systematic review and meta-analysis. Evidence-based medicine. 2015 Jun.",
+     "pmid": "25724195",
+     "doi": "10.1136/ebmed-2014-110160"
     }
    ],
    "pmids": [
@@ -322,7 +431,28 @@
    "links": [
     {
      "pathology": "rodilla-menisco",
-     "role": "cribado"
+     "role": "cribado",
+     "note": "Buena sensibilidad de cribado y componente de Lowery."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 63,
+     "spec": 77,
+     "context": "Metaanálisis para rotura meniscal (Hegedus 2007).",
+     "source": "Hegedus et al., 2007",
+     "citation": "Hegedus EJ, Cook C, Hasselblad V, et al. Physical examination tests for assessing a torn meniscus in the knee: a systematic review with meta-analysis. The Journal of orthopaedic and sports physical therapy. 2007 Sep.",
+     "pmid": "17939613"
+    },
+    {
+     "sens": 83,
+     "spec": 83,
+     "ci": "Sn 73–90 %, Sp 61–94 %",
+     "context": "Metaanálisis para rotura meniscal (Smith 2015).",
+     "source": "Smith et al., 2015",
+     "citation": "Smith BE, Thacker D, Crewesmith A, et al. Special tests for assessing meniscal tears within the knee: a systematic review and meta-analysis. Evidence-based medicine. 2015 Jun.",
+     "pmid": "25724195",
+     "doi": "10.1136/ebmed-2014-110160"
     }
    ],
    "pmids": [
@@ -342,6 +472,16 @@
      "note": "Prueba meniscal en carga."
     }
    ],
+   "figures": [
+    {
+     "sens": 67,
+     "spec": 81,
+     "context": "Lesión de menisco medial (precisión 71 %, VPP 86 %; en menisco lateral: Sn 64 %, Sp 90 %, precisión 84 %; Akseki 2004).",
+     "source": "Akseki et al., 2004",
+     "citation": "Akseki D, Ozcan O, Boya H, et al. A new weight-bearing meniscal test and a comparison with McMurray's test and joint line tenderness. Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association. 2004 Nov.",
+     "pmid": "15525928"
+    }
+   ],
    "pmids": [
     "15525928"
    ]
@@ -355,7 +495,8 @@
    "links": [
     {
      "pathology": "rodilla-femoropatelar",
-     "role": "apoyo"
+     "role": "apoyo",
+     "note": "Prueba provocativa clásica descrita dentro de la valoración femoropatelar."
     }
    ],
    "pmids": [
@@ -392,6 +533,17 @@
      "note": "Tendencia favorable en estudios con limitaciones metodológicas."
     }
    ],
+   "figures": [
+    {
+     "lrPos": 5.4,
+     "lrNeg": 0.6,
+     "context": "Metaanálisis para síndrome de dolor femoropatelar (Nunes 2013).",
+     "source": "Nunes et al., 2013",
+     "citation": "Nunes GS, Stapait EL, Kirsten MH, et al. Clinical test for diagnosis of patellofemoral pain syndrome: Systematic review with meta-analysis. Physical therapy in sport : official journal of the Association of Chartered Physiotherapists in Sports Medicine. 2013 Feb.",
+     "pmid": "23232069",
+     "doi": "10.1016/j.ptsp.2012.11.003"
+    }
+   ],
    "pmids": [
     "23232069"
    ]
@@ -422,6 +574,17 @@
      "pathology": "rodilla-femoropatelar",
      "role": "descartar",
      "note": "Orientativo de carga femoropatelar."
+    }
+   ],
+   "figures": [
+    {
+     "lrPos": 1.8,
+     "lrNeg": 0.2,
+     "context": "Metaanálisis para síndrome de dolor femoropatelar (Nunes 2013).",
+     "source": "Nunes et al., 2013",
+     "citation": "Nunes GS, Stapait EL, Kirsten MH, et al. Clinical test for diagnosis of patellofemoral pain syndrome: Systematic review with meta-analysis. Physical therapy in sport : official journal of the Association of Chartered Physiotherapists in Sports Medicine. 2013 Feb.",
+     "pmid": "23232069",
+     "doi": "10.1016/j.ptsp.2012.11.003"
     }
    ],
    "pmids": [
@@ -484,8 +647,25 @@
    "links": [
     {
      "pathology": "rodilla-tendinopatia-rotuliana",
+     "role": "descartar",
+     "note": "Sn 98 % en Maffulli 2017 (n=30 atletas; PMID 29264343): ausencia de dolor a la palpación reduce probabilidad."
+    },
+    {
+     "pathology": "rodilla-tendinopatia-rotuliana",
      "role": "confirmar",
-     "note": "Complementar con palpación tendinosa específica y Royal London Hospital."
+     "note": "Sp 94 % en Maffulli 2017 (n=30 atletas; PMID 29264343); complementar con Royal London Hospital."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 98,
+     "spec": 94,
+     "n": 30,
+     "context": "15 atletas con tendinopatía rotuliana frente a 15 controles con tendinopatía de Aquiles; referencia ecográfica (Maffulli 2017). VPP 94 %, VPN 98 %.",
+     "source": "Maffulli et al., 2017",
+     "citation": "Maffulli N, Oliva F, Loppini M, et al. The Royal London Hospital Test for the clinical diagnosis of patellar tendinopathy. Muscles, ligaments and tendons journal. 2017.",
+     "pmid": "29264343",
+     "doi": "10.11138/mltj/2017.7.2.315"
     }
    ],
    "pmids": [
@@ -795,9 +975,33 @@
      "note": "Versión dinámica del Fairbank."
     }
    ],
+   "figures": [
+    {
+     "sens": 100,
+     "spec": 88.4,
+     "context": "Inestabilidad rotuliana lateral bajo anestesia (VPP 89.2 %, VPN 100 %, precisión 94.1 %; Ahmad 2009).",
+     "source": "Ahmad et al., 2009",
+     "citation": "Ahmad CS, McCarthy M, Gomez JA, et al. The moving patellar apprehension test for lateral patellar instability. The American journal of sports medicine. 2009 Apr.",
+     "pmid": "19193601",
+     "doi": "10.1177/0363546508328113"
+    }
+   ],
    "pmids": [
     "19193601"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar la inestabilidad lateral de la rótula comprobando si la aprensión desaparece al estabilizar medialmente la rótula durante la flexión.",
+    "position": "Paciente en decúbito supino con el muslo apoyado y relajado. Examinador de pie junto al lado evaluado.",
+    "steps": [
+     "Parte 1: con la rodilla extendida, traslada la rótula lateralmente con el pulgar y flexiona la rodilla pasivamente hasta 90°, observando si aparece aprensión o contracción defensiva del cuádriceps.",
+     "Parte 2: vuelve a extensión, traslada la rótula suavemente hacia medial y repite la flexión pasiva hasta 90°.",
+     "Compara la respuesta subjetiva y defensiva entre ambas partes."
+    ],
+    "positive": "Aprensión o defensa muscular al flexionar con traslación lateral que desaparece o mejora claramente al estabilizar la rótula hacia medial.",
+    "interpretation": "En Ahmad et al. (2009; frente a exploración bajo anestesia), mostró sensibilidad del 100 %, especificidad del 88,4 % y VPN del 100 % para inestabilidad rotuliana lateral.",
+    "cautions": "No forzar tras luxación rotuliana aguda con hemartros importante ni en sospecha de fractura osteocondral.",
+    "source": "PMID 19193601"
+   }
   },
   {
    "id": "new_085",
@@ -810,9 +1014,34 @@
      "note": "Aplicación al tendón rotuliano del test del Royal London Hospital."
     }
    ],
+   "figures": [
+    {
+     "sens": 88,
+     "spec": 98,
+     "n": 30,
+     "context": "Tendinopatía rotuliana frente a controles con tendinopatía de Aquiles; referencia ecográfica (VPP 98 %, VPN 89 %; Maffulli 2017).",
+     "source": "Maffulli et al., 2017",
+     "citation": "Maffulli N, Oliva F, Loppini M, et al. The Royal London Hospital Test for the clinical diagnosis of patellar tendinopathy. Muscles, ligaments and tendons journal. 2017.",
+     "pmid": "29264343",
+     "doi": "10.11138/mltj/2017.7.2.315"
+    }
+   ],
    "pmids": [
     "29264343"
-   ]
+   ],
+   "technique": {
+    "purpose": "Evaluar si el dolor focal a la palpación del tendón rotuliano disminuye al poner el tendón en tensión mediante flexión de rodilla.",
+    "position": "Paciente en decúbito supino con la rodilla inicialmente extendida. Examinador junto a la rodilla evaluada.",
+    "steps": [
+     "Con la rodilla extendida y el cuádriceps relajado, palpa suavemente el tendón rotuliano desde el polo inferior de la rótula hacia distal para localizar el punto más doloroso.",
+     "Flexiona activamente o pasivamente la rodilla a 90° para tensar el tendón.",
+     "Vuelve a palpar exactamente el mismo punto con una presión similar y compara la intensidad del dolor."
+    ],
+    "positive": "Dolor local marcado con la rodilla extendida que disminuye notablemente o desaparece cuando el tendón está tenso a 90° de flexión.",
+    "interpretation": "En Maffulli et al. (2017; n=30 atletas frente a ecografía), obtuvo sensibilidad del 88 % y especificidad del 98 % para tendinopatía rotuliana (VPP 98 %, VPN 89 %). Se complementa bien con la palpación manual en extensión.",
+    "cautions": "Mantener la misma fuerza palpatoria en ambas posiciones para evitar falsos resultados.",
+    "source": "PMID 29264343"
+   }
   },
   {
    "id": "new_086",
@@ -829,9 +1058,34 @@
      "note": "Palpación manual específica del tendón rotuliano."
     }
    ],
+   "figures": [
+    {
+     "sens": 98,
+     "spec": 94,
+     "n": 30,
+     "context": "15 atletas con tendinopatía rotuliana frente a 15 controles con tendinopatía de Aquiles; referencia ecográfica (Maffulli 2017). VPP 94 %, VPN 98 %.",
+     "source": "Maffulli et al., 2017",
+     "citation": "Maffulli N, Oliva F, Loppini M, et al. The Royal London Hospital Test for the clinical diagnosis of patellar tendinopathy. Muscles, ligaments and tendons journal. 2017.",
+     "pmid": "29264343",
+     "doi": "10.11138/mltj/2017.7.2.315"
+    }
+   ],
    "pmids": [
     "29264343"
-   ]
+   ],
+   "technique": {
+    "purpose": "Detectar sensibilidad focal en la inserción proximal o cuerpo del tendón rotuliano en sospecha de tendinopatía rotuliana.",
+    "position": "Paciente en decúbito supino con la rodilla completamente extendida y el cuádriceps relajado. Examinador junto al lado evaluado.",
+    "steps": [
+     "Aplica una ligera presión en el polo superior de la rótula para inclinar hacia arriba su polo inferior y exponer la inserción proximal del tendón.",
+     "Palpa sistemáticamente el polo inferior rotuliano y el trayecto del tendón rotuliano con firmeza uniforme.",
+     "Compara el dolor provocado respecto a la rodilla contralateral."
+    ],
+    "positive": "Reproducción de dolor puntual en el polo inferior de la rótula o en el cuerpo del tendón rotuliano.",
+    "interpretation": "En Maffulli et al. (2017), la palpación manual presentó sensibilidad del 98 % y especificidad del 94 % frente a ecografía. En la literatura se combina con el test del Royal London Hospital y pruebas de carga (sentadilla declinada).",
+    "cautions": "Evitar presión intensa en sospecha de avulsión del polo inferior (Sinding-Larsen-Johansson) o fractura rotuliana aguda.",
+    "source": "PMID 29264343"
+   }
   },
   {
    "id": "new_087",
@@ -847,7 +1101,20 @@
    "pmids": [
     "18182654",
     "29198355"
-   ]
+   ],
+   "technique": {
+    "purpose": "Explorar asimetría en hiperextensión y rotación externa tibial asociada a lesión de la esquina posterolateral o déficit de extensión tras lesión de rodilla.",
+    "position": "Paciente en decúbito supino con ambas piernas relajadas. Examinador al pie de la camilla.",
+    "steps": [
+     "Sujeta ambos primeros dedos del pie (dedo gordo) y eleva simultáneamente las dos piernas unos centímetros sobre la camilla.",
+     "Observa si la rodilla sintomática cae en mayor hiperextensión, varo y rotación externa tibial respecto a la sana.",
+     "Para el Heel Height Test, coloca un soporte bajo ambos muslos distales dejando los talones libres y mide la diferencia vertical entre ambos talones."
+    ],
+    "positive": "Recurvatum y rotación externa tibial asimétricos en la pierna afectada (o diferencia clara en altura de talón indicativa de pérdida de extensión).",
+    "interpretation": "Descrito en la literatura de lesión posterolateral (LPL) y valoración de pérdida de extensión tras LCA. Se interpreta junto con el Dial test y las pruebas de estrés en varo.",
+    "cautions": "No forzar extensión pasiva si hay bloqueo mecánico agudo o sospecha de asa de cubo meniscal.",
+    "source": "PMID 29198355"
+   }
   },
   {
    "id": "new_088",
@@ -863,7 +1130,24 @@
    "pmids": [
     "28355978",
     "30115591"
-   ]
+   ],
+   "technique": {
+    "purpose": "Cuantificar la potencia y la simetría funcional entre ambas extremidades inferiores en fases avanzadas de recuperación de rodilla.",
+    "position": "Paciente con calzado deportivo en superficie firme y antideslizante. Examinador lateral con metro o plataforma/sistema de medición.",
+    "steps": [
+     "Realiza primero el lado no lesionado y luego el lesionado tras calentamiento y ensayos de práctica.",
+     "En el Single-Leg Vertical Jump, pide saltar verticalmente lo más alto posible despegando y aterrizando sobre un solo pie con control.",
+     "Completa si procede los 4 saltos horizontales clásicos (single hop, triple hop, crossover hop y timed 6-m hop) y calcula el índice de simetría de extremidades (LSI = lesionado/sano × 100)."
+    ],
+    "positive": "No es un test dicotómico; asimetrías marcadas (p. ej., LSI <90 %) indican persistencia de déficit funcional respecto a la extremidad contralateral.",
+    "interpretation": "La literatura revisada (p. ej., estudios de batería EPIC y retorno al deporte) señala que los hop tests valoran simetría cuantitativa pero no captan por sí solos la calidad biomecánica ni la preparación psicológica (ACL-RSI).",
+    "cautions": "Solo realizar en ausencia de derrame articular, dolor agudo o inestabilidad mecánica y tras fases previas de fuerza y control de aterrizaje.",
+    "measure": {
+     "label": "Índice de simetría (LSI) / altura o distancia",
+     "unit": "%"
+    },
+    "source": "PMID 30115591"
+   }
   },
   {
    "id": "new_089",
@@ -902,6 +1186,19 @@
    "pmids": [
     "19762361"
    ],
+   "technique": {
+    "purpose": "Consultar la combinación de síntomas y signos clínicos publicada por EULAR para estimar la probabilidad de artrosis de rodilla sin radiografía.",
+    "position": "Síntesis de anamnesis y exploración física general de la rodilla.",
+    "steps": [
+     "Revisa los 3 síntomas: dolor persistente de rodilla, rigidez matutina breve (<30 min) y limitación funcional.",
+     "Explora los 3 signos: crepitación al movimiento, restricción de movilidad y engrosamiento óseo.",
+     "Suma cuántos de los 6 criterios están presentes."
+    ],
+    "positive": "En el documento de recomendaciones EULAR (Zhang 2010), cumplir los 6/6 criterios se asocia a una probabilidad estimada del 99 % de artrosis de rodilla (partiendo de una prevalencia base del 12,5 %).",
+    "interpretation": "Ofrece una referencia bibliográfica clínica complementaria a los criterios ACR de clasificación para artrosis de rodilla.",
+    "cautions": "Vigilar signos de alarma incompatibles con artrosis simple (fiebre, bloqueo mecánico súbito, dolor nocturno progresivo o traumatismo reciente).",
+    "source": "PMID 19762361"
+   },
    "ruleIn": true
   },
   {
@@ -929,7 +1226,20 @@
    "pmids": [
     "27343241",
     "29925502"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar la definición clínica consensuada del dolor femoropatelar (PFP) y su diferenciación frente a otras causas de dolor anterior de rodilla.",
+    "position": "Anamnesis y observación funcional de tareas de carga en flexión de rodilla.",
+    "steps": [
+     "Verifica la presencia de dolor alrededor o detrás de la rótula agravado al menos por una actividad que carga la articulación femoropatelar en flexión (sentadilla, escaleras, carrera o salto).",
+     "Revisa si existen signos adicionales (crepitación, dolor a la palpación de bordes rotulianos, ligero derrame o dolor al permanecer sentado con rodillas flexionadas).",
+     "Excluye previamente patología meniscal, ligamentosa, tendinopatía rotuliana aislada o dolor referido de cadera/lumbar."
+    ],
+    "positive": "Presentación compatible con la definición consensuada de PFP una vez excluidas otras entidades estructurales claras.",
+    "interpretation": "Publicada en los consensos internacionales (Crossley 2016; Collins 2018) como marco de clasificación bibliográfica para el dolor femoropatelar.",
+    "cautions": "No sustituye el cribado de fractura aguda (Ottawa/Pittsburgh) ni de banderas rojas en rodilla.",
+    "source": "PMID 27343241"
+   }
   },
   {
    "id": "new_091",
@@ -966,7 +1276,25 @@
    "pmids": [
     "32062685",
     "33856914"
-   ]
+   ],
+   "technique": {
+    "purpose": "Cuantificar los factores psicológicos (emoción, confianza y valoración del riesgo) relacionados con la vuelta al deporte tras reconstrucción de LCA.",
+    "position": "Cuestionario autoadministrado completado por el paciente (no requiere maniobras físicas).",
+    "steps": [
+     "Facilita la escala oficial ACL-RSI (12 ítems o versión abreviada) respetando sus derechos de uso; no se copian aquí las preguntas literales.",
+     "Calcula la puntuación porcentual (0–100) según las instrucciones de la escala oficial.",
+     "Registra el valor junto con las pruebas funcionales objetivas (fuerza y batería de saltos) para seguimiento."
+    ],
+    "positive": "No es un test positivo/negativo; valores más altos reflejan mayor preparación psicológica para retornar a la actividad deportiva.",
+    "interpretation": "En las revisiones publicadas (p. ej., 2020), las puntuaciones ACL-RSI se asocian con el retorno al deporte y la confianza percibida; no predicen por sí solas una nueva lesión.",
+    "cautions": "No usar de forma aislada para autorizar el retorno deportivo sin valorar curación biológica, fuerza y control neuromuscular.",
+    "measure": {
+     "label": "Puntuación ACL-RSI",
+     "unit": "puntos (0–100)"
+    },
+    "source": "PMID 32062685"
+   },
+   "licence": "desconocida"
   }
  ]
 }

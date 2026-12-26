@@ -1,7 +1,7 @@
 {
  "region": "sacroiliaca",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "sacroiliaca-ingle-aductores",
@@ -28,10 +28,22 @@
    "links": [
     {
      "pathology": "sacroiliaca-dolor-sij",
-     "role": "apoyo"
+     "role": "apoyo",
+     "note": "La ausencia de centralización aumenta especificidad del cluster SIJ."
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 40,
+     "spec": 94,
+     "lrPos": 6.9,
+     "context": "Centralización como predictor de discografía provocativa en dolor lumbar crónico (Laslett 2005). Con malestar/discapacidad mínima o nula: Sp 100 %.",
+     "source": "Laslett et al., 2005",
+     "citation": "Laslett M, Oberg B, Aprill CN, et al. Centralization as a predictor of provocation discography results in chronic low back pain, and the influence of disability and distress on diagnostic power. The spine journal : official journal of the North American Spine Society. 2005.",
+     "pmid": "15996606"
+    }
+   ],
    "pmids": [
     "15996606",
     "19119403"
@@ -81,6 +93,26 @@
      "pathology": "sacroiliaca-dolor-sij",
      "role": "apoyo",
      "note": "Mejor prueba individual de provocación dentro del cluster SIJ."
+    }
+   ],
+   "figures": [
+    {
+     "ci": "DOR 18.46 (IC 95 %: 5.82–58.53)",
+     "context": "Revisión sistemática frente a doble bloqueo sacroilíaco (Szadek 2009).",
+     "source": "Szadek et al., 2009",
+     "citation": "Szadek KM, van der Wurff P, van Tulder MW, et al. Diagnostic validity of criteria for sacroiliac joint pain: a systematic review. The journal of pain. 2009 Apr.",
+     "pmid": "19101212",
+     "doi": "10.1016/j.jpain.2008.09.014"
+    },
+    {
+     "sens": 31,
+     "spec": 85,
+     "ci": "Sn 18–47 %, Sp 82–87 %",
+     "context": "Frente a sacroileítis en RM; AUC 0.58 (IC 95 %: 0.51–0.65; Arnbak 2017).",
+     "source": "Arnbak et al., 2017",
+     "citation": "Arnbak B, Jurik AG, Jensen RK, et al. The diagnostic value of three sacroiliac joint pain provocation tests for sacroiliitis identified by magnetic resonance imaging. Scandinavian journal of rheumatology. 2017 Mar.",
+     "pmid": "27498748",
+     "doi": "10.1080/03009742.2016.1184308"
     }
    ],
    "pmids": [
@@ -134,6 +166,19 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 71,
+     "spec": 75,
+     "lrPos": 2.9,
+     "lrNeg": 0.4,
+     "context": "Inflamación sacroilíaca en espondiloartritis axial no radiográfica (Castro 2019).",
+     "source": "Castro et al., 2019",
+     "citation": "Castro MP, Stebbings SM, Milosavljevic S, et al. Assessing the construct validity of clinical tests to identify sacroiliac joint inflammation in patients with non-radiographic axial spondyloarthritis. International journal of rheumatic diseases. 2019 Aug.",
+     "pmid": "31131990",
+     "doi": "10.1111/1756-185X.13606"
+    }
+   ],
    "pmids": [
     "16401431",
     "31131990"
@@ -149,6 +194,17 @@
      "pathology": "sacroiliaca-pgp",
      "role": "confirmar",
      "note": "Test de provocación de dolor pélvico posterior en embarazo/posparto."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 88,
+     "spec": 89,
+     "context": "Dolor pélvico posterior frente a hernia discal lumbar (VPP 89 %, VPN 87 %; Gutke 2009).",
+     "source": "Gutke et al., 2009",
+     "citation": "Gutke A, Hansson ER, Zetherström G, et al. Posterior pelvic pain provocation test is negative in patients with lumbar herniated discs. European spine journal : official publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2009 Jul.",
+     "pmid": "19390876",
+     "doi": "10.1007/s00586-009-1003-z"
     }
    ],
    "pmids": [
@@ -167,6 +223,17 @@
      "note": "Control de transferencia de carga pélvica."
     }
    ],
+   "figures": [
+    {
+     "sens": 54,
+     "spec": 88,
+     "context": "Dolor lumbopélvico en embarazo, corte entre 0 y 1 (Sn 68 % combinado con PPPP; Mens 2012).",
+     "source": "Mens et al., 2012",
+     "citation": "Mens JM, Huis In 't Veld YH, Pool-Goudzwaard A. The Active Straight Leg Raise test in lumbopelvic pain during pregnancy. Manual therapy. 2012 Aug.",
+     "pmid": "22365484",
+     "doi": "10.1016/j.math.2012.01.007"
+    }
+   ],
    "pmids": [
     "10664304",
     "22365484"
@@ -180,7 +247,8 @@
    "links": [
     {
      "pathology": "sacroiliaca-pgp",
-     "role": "apoyo"
+     "role": "apoyo",
+     "note": "Prueba palpatoria complementaria en la valoración local de la región sacroilíaca."
     }
    ],
    "pmids": [
@@ -325,6 +393,16 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "spec": 100,
+     "context": "Revisión sistemática (Dhillon 2025): mayor Sp (100 %) frente a artroscopia para rotura labral.",
+     "source": "Dhillon et al., 2025",
+     "citation": "Dhillon J, Hernandez EJ, Keeter C, et al. Sensitivity and Specificity for Physical Examination Tests in Diagnosing Prearthritic Intra-Articular Hip Pathology Are Highly Variable: A Systematic Review. Arthroscopy, sports medicine, and rehabilitation. 2025 Jun.",
+     "pmid": "40692936",
+     "doi": "10.1016/j.asmr.2025.101117"
+    }
+   ],
    "pmids": [
     "33685306",
     "40692936"
@@ -344,7 +422,24 @@
    "pmids": [
     "30815497",
     "35176620"
-   ]
+   ],
+   "technique": {
+    "purpose": "Cuantificar rápidamente la tolerancia de carga de los aductores en dolor inguinal deportivo mediante compresión isométrica de 5 segundos.",
+    "position": "Paciente en decúbito supino con caderas y rodillas extendidas (pies juntos). Examinador al pie o lateral con antebrazo entre los tobillos.",
+    "steps": [
+     "Coloca el antebrazo entre ambos maléolos mediales (rodillas extendidas).",
+     "Pide al paciente que apriete con máxima fuerza progresiva contra el antebrazo durante 5 segundos.",
+     "Registra inmediatamente el nivel de dolor inguinal en escala numérica EVA (0–10)."
+    ],
+    "positive": "Según el sistema de semáforo publicado (Thorborg 2018): 0–2 (verde/baja irritabilidad), 3–5 (amarillo/precaución) y 6–10 (rojo/alta irritabilidad).",
+    "interpretation": "Herramienta válida de cribado y monitorización de carga en deportistas con riesgo o dolor inguinal relacionado con aductores. No confirma una rotura estructural específica.",
+    "cautions": "Permitir que el deportista regule la intensidad si existe sospecha de lesión aguda grave.",
+    "measure": {
+     "label": "Dolor en compresión de 5 s (EVA)",
+     "unit": "puntos (0–10)"
+    },
+    "source": "PMID 30815497"
+   }
   },
   {
    "id": "new_065",
@@ -360,7 +455,20 @@
    "pmids": [
     "32900669",
     "9247654"
-   ]
+   ],
+   "technique": {
+    "purpose": "Localizar de forma precisa si el paciente señala repetidamente la espina iliaca posterosuperior (EIPS) como origen principal de su dolor.",
+    "position": "Paciente de pie o sentado. Examinador detrás observando.",
+    "steps": [
+     "Pide al paciente que señale con un solo dedo el punto exacto donde más le duele.",
+     "Un rato después (tras otra parte de la entrevista o exploración), vuelve a pedirle que señale con un dedo el mismo punto.",
+     "Comprueba si ambas indicaciones caen consistentemente a ≤1 cm de la EIPS."
+    ],
+    "positive": "Señalización consistente en dos ocasiones a menos de 1 cm de la espina iliaca posterosuperior, con dolor que no se irradia por encima de la cresta iliaca.",
+    "interpretation": "Prueba clásica de apoyo para orientar sospecha de dolor sacroilíaco (Fortin 1997; revisiones 2020). Nunca se usa de forma aislada; se combina con clusters multitest (Laslett/van der Wurff).",
+    "cautions": "No implica maniobra provocativa ni riesgos físicos.",
+    "source": "PMID 9247654"
+   }
   },
   {
    "id": "new_066",
@@ -375,7 +483,20 @@
    ],
    "pmids": [
     "27531521"
-   ]
+   ],
+   "technique": {
+    "purpose": "Descartar o apoyar lesión aguda de aductores mediante la combinación ordenada de palpación, resistencia externa, squeeze y estiramiento pasivo.",
+    "position": "Paciente en decúbito supino con la región inguinal accesible.",
+    "steps": [
+     "Palpa la inserción proximal y unión miotendinosa de los aductores en busca de dolor focal.",
+     "Evalúa la contracción isométrica resistida en aducción (outer-range/squeeze).",
+     "Realiza estiramiento pasivo suave en abducción comparando dolor con el lado sano."
+    ],
+    "positive": "Presencia de dolor focal a la palpación o provocación en resistencia/estiramiento; la ausencia de dolor a la palpación reduce marcadamente la probabilidad publicada.",
+    "interpretation": "Batería clínica descrita en Serner et al. (2016) para valorar lesión aguda de aductores frente a RM.",
+    "cautions": "No forzar el estiramiento ni la resistencia máxima en rotura aguda recién ocurrida con hematoma visible.",
+    "source": "PMID 27531521"
+   }
   },
   {
    "id": "new_067",
@@ -445,6 +566,19 @@
     "11898017",
     "16401431"
    ],
+   "technique": {
+    "purpose": "Consultar la batería de 5 pruebas de provocación sacroilíaca validada frente a doble bloqueo fluoroscópico.",
+    "position": "Ejecución secuencial en supino, lateral y prono según las fichas de cada prueba individual.",
+    "steps": [
+     "Aplica las 5 pruebas de provocación: distracción, compresión, empuje del muslo (thigh thrust), Gaenslen y empuje sacro (sacral thrust).",
+     "Registra únicamente las pruebas que reproduzcan el dolor habitual del paciente.",
+     "Suma cuántas de las 5 resultan positivas (corte ≥3/5)."
+    ],
+    "positive": "≥3/5 pruebas positivas aumentan la probabilidad publicada; <3/5 la reducen (LR− 0,19 en van der Wurff 2006).",
+    "interpretation": "En van der Wurff et al. (2006), el corte ≥3/5 obtuvo Sn 85 %, Sp 79 %, LR+ 4,02 y LR− 0,19. Metaanálisis posteriores (2021) advierten certeza GRADE muy baja para el conjunto.",
+    "cautions": "Evitar maniobras de compresión/empuje intensas tras traumatismo pélvico agudo o embarazo sin adaptación.",
+    "source": "PMID 16401431"
+   },
    "ruleOut": true
   },
   {
@@ -488,7 +622,20 @@
    "pmids": [
     "26031643",
     "36259124"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar el sistema consensuado de entidades clínicas para clasificar el dolor inguinal en deportistas.",
+    "position": "Síntesis de anamnesis, palpación, resistencia y estiramiento (no es una maniobra única).",
+    "steps": [
+     "Clasifica el cuadro en las 4 entidades principales definidas: relacionado con aductores, iliopsoas, inguinal o púbico.",
+     "Añade, si corresponde, dolor relacionado con la cadera u otras causas (hernia, lumbar, ginecológica/urológica o fractura de estrés).",
+     "Documenta si coexisten más de una entidad en el mismo deportista."
+    ],
+    "positive": "No arroja un resultado positivo/negativo; asigna una o varias categorías clínicas descriptivas consensuadas.",
+    "interpretation": "Estándar internacional de terminología (Weir 2015) que mejora la comunicación interprofesional sobre dolor inguinal en el deporte.",
+    "cautions": "Revisar siempre posibles causas no musculoesqueléticas o fracturas de estrés antes de clasificar.",
+    "source": "PMID 26031643"
+   }
   }
  ]
 }

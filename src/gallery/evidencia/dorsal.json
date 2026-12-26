@@ -1,7 +1,7 @@
 {
  "region": "dorsal",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "dorsal-coronario-urgente",
@@ -211,6 +211,17 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 84,
+     "spec": 83,
+     "context": "Estudio diagnóstico en hernia discal lumbar (Majlesi 2008).",
+     "source": "Majlesi et al., 2008",
+     "citation": "Majlesi J, Togay H, Unalan H, et al. The sensitivity and specificity of the Slump and the Straight Leg Raising tests in patients with lumbar disc herniation. Journal of clinical rheumatology : practical reports on rheumatic & musculoskeletal diseases. 2008 Apr.",
+     "pmid": "18391677",
+     "doi": "10.1097/RHU.0b013e31816b2f99"
+    }
+   ],
    "pmids": [
     "18391677",
     "20166095"
@@ -230,7 +241,20 @@
    "pmids": [
     "29023277",
     "33655998"
-   ]
+   ],
+   "technique": {
+    "purpose": "Reproducir dolor focal y chasquido en los cartílagos costales inferiores (8.º–10.º) ante sospecha de síndrome de costilla deslizante.",
+    "position": "Paciente en decúbito supino relajado con la pared abdominal blanda. Examinador lateral al lado sintomático.",
+    "steps": [
+     "Coloca los dedos curvados bajo el margen costal inferior en la zona dolorosa.",
+     "Aplica una tracción suave en dirección anterior y craneal (hacia arriba y fuera).",
+     "Pregunta si reproduce el dolor agudo típico o se percibe un resalte/clic cartilaginoso."
+    ],
+    "positive": "Reproducción del dolor característico del paciente acompañada o no de chasquido palpable en el reborde costal inferior.",
+    "interpretation": "Maniobra clínica clásica revisada en estudios de síndrome de costilla deslizante (2017–2021). Suele complementarse con ecografía dinámica cuando se busca confirmar el deslizamiento.",
+    "cautions": "Evitar en dolor abdominal agudo no filiado, sospecha de fractura costal reciente o embarazo avanzado.",
+    "source": "PMID 33655998"
+   }
   },
   {
    "id": "new_051",
@@ -246,7 +270,24 @@
    "pmids": [
     "24506121",
     "9563110"
-   ]
+   ],
+   "technique": {
+    "purpose": "Detectar y cuantificar la asimetría rotacional del tronco (giba costal o lumbar) en el cribado de escoliosis.",
+    "position": "Paciente de pie descalzo con los pies juntos y la espalda visible. Examinador detrás del paciente con escoliómetro (si disponible).",
+    "steps": [
+     "Pide al paciente juntar las palmas y flexionarse lentamente hacia delante dejando caer brazos y cabeza con rodillas extendidas.",
+     "Observa desde atrás (y luego desde delante) cualquier elevación unilateral costal o lumbar.",
+     "Coloca el escoliómetro perpendicular al eje vertebral en el punto de mayor asimetría y lee los grados de rotación del tronco."
+    ],
+    "positive": "Asimetría rotacional evidente del tronco (en la literatura de cribado suele referenciarse ≥5°–7° en escoliómetro para valorar estudio adicional).",
+    "interpretation": "Prueba clásica de cribado de asimetría rotacional del tronco descrita junto con el escoliómetro (Côté 1998) para curvas torácicas ≥20° Cobb.",
+    "cautions": "Realizar con suavidad en dolor lumbar agudo o pacientes con mareo postural.",
+    "measure": {
+     "label": "Ángulo de rotación del tronco (escoliómetro)",
+     "unit": "°"
+    },
+    "source": "PMID 9563110"
+   }
   },
   {
    "id": "new_052",
@@ -261,7 +302,24 @@
    ],
    "pmids": [
     "30820733"
-   ]
+   ],
+   "technique": {
+    "purpose": "Medir la proyección anterior de la cabeza y la cifosis torácica/cervical estructural en el seguimiento de espondiloartritis axial o hipercifosis.",
+    "position": "Paciente de pie con talones, glúteos y espalda apoyados contra una pared lisa mirando al frente. Examinador al lado con regla.",
+    "steps": [
+     "Pide al paciente llevar la parte posterior de la cabeza hacia la pared sin elevar la barbilla ni despegar los talones.",
+     "Mide con regla la distancia horizontal mínima entre la protuberancia occipital externa y la pared en centímetros.",
+     "Registra el valor (0 cm si apoya cómodamente el occipucio)."
+    ],
+    "positive": "Distancia mayor de 0 cm (aumento progresivo de la distancia refleja mayor pérdida de extensión torácica/cervical).",
+    "interpretation": "Medida antropométrica rápida y reproducible utilizada en seguimiento de espondilitis anquilosante/espondiloartritis axial (y también relacionada con hipercifosis torácica). Sirve como indicador de seguimiento.",
+    "cautions": "Asegurar que el paciente mantenga la mirada horizontal y no fuerce hiperextensión dolorosa cervical.",
+    "measure": {
+     "label": "Distancia occipucio-pared",
+     "unit": "cm"
+    },
+    "source": "PMID 30820733"
+   }
   },
   {
    "id": "new_053",
@@ -325,6 +383,19 @@
     "24335669",
     "37615643"
    ],
+   "technique": {
+    "purpose": "Consultar la agrupación de factores de riesgo publicada para valorar la probabilidad de fractura vertebral osteoporótica aguda.",
+    "position": "Anamnesis e inspección básica de la columna toracolumbar.",
+    "steps": [
+     "Revisa edad avanzada (>50–70 años según estudio), sexo femenino y antecedentes de osteoporosis o fractura previa.",
+     "Pregunta por uso prolongado de corticoides y mecanismo traumático relevante.",
+     "Valora dolor de espalda súbito, focal y presencia de deformidad o contusión cutánea."
+    ],
+    "positive": "Presencia combinada de múltiples banderas rojas (p. ej., ≥4 de los criterios evaluados en las revisiones publicadas).",
+    "interpretation": "En las revisiones sistemáticas publicadas (Williams 2013; Downie 2013), los factores aislados tienen valor limitado, mientras que la combinación de 4 o más hallazgos incrementa notablemente la probabilidad de fractura vertebral (LR+ hasta 9,62). Puede complementarse con percusión o signo de decúbito supino.",
+    "cautions": "Agrupación de factores de riesgo descrita en revisiones sistemáticas de fractura vertebral (Williams 2013; Downie 2013); los factores aislados presentan rendimiento limitado.",
+    "source": "PMID 24335669"
+   },
    "ruleIn": true
   },
   {
@@ -334,8 +405,7 @@
    "links": [
     {
      "pathology": "dorsal-coronario-urgente",
-     "role": "descartar",
-     "note": "Estratificación de riesgo coronario en atención primaria antes de atribuir dolor a pared torácica."
+     "role": "descartar"
     }
    ],
    "cuts": [
@@ -358,7 +428,19 @@
    "pmids": [
     "33320506",
     "33331950"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar las reglas breves de atención primaria publicadas para estimar la probabilidad de enfermedad coronaria en el dolor torácico.",
+    "position": "Anamnesis y exploración básica en consulta (no requiere maniobras de esfuerzo).",
+    "steps": [
+     "Para Marburg Heart Score (0–5 puntos), suma 1 punto por cada factor presente: edad/sexo (hombre ≥55 o mujer ≥65), enfermedad vascular conocida, dolor empeorado con el ejercicio, dolor no reproducible a la palpación y sospecha del paciente de causa cardiaca.",
+     "Contrasta la puntuación total (≤2 baja probabilidad frente a ≥3 mayor riesgo en atención primaria).",
+     "Revisa siempre síntomas autonómicos, disnea o inestabilidad hemodinámica."
+    ],
+    "positive": "Puntuación ≥3 en el Marburg Heart Score (o criterios equivalentes en INTERCHEST).",
+    "cautions": "Reglas de estratificación en atención primaria descritas en la bibliografía (Harskamp 2021); no constituyen una prueba definitiva de exclusión coronaria.",
+    "source": "PMID 33320506"
+   }
   },
   {
    "id": "new_055",
@@ -384,7 +466,25 @@
    ],
    "pmids": [
     "36369692"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar el índice metrológico compuesto de 5 medidas de movilidad espinal y de cadera empleado en el seguimiento de espondiloartritis axial.",
+    "position": "Batería estandarizada realizada en bipedestación y decúbito supino con cinta métrica y goniómetro/inclinómetro.",
+    "steps": [
+     "Registra las 5 medidas del protocolo oficial: distancia trago-pared, flexión lumbar (Schober modificado), flexión lateral lumbar, rotación cervical y distancia intermaleolar.",
+     "Convierte cada medición a su puntuación de 0 a 10 según las tablas oficiales BASMI (sin reproducirlas literalmente aquí).",
+     "Promedia las 5 subpuntuaciones para obtener el índice total (0–10)."
+    ],
+    "positive": "No es un test dicotómico; puntuaciones más altas indican mayor limitación de movilidad global y permiten seguimiento longitudinal.",
+    "interpretation": "Índice de referencia publicado en espondiloartritis axial (revisiones recientes 2023) para cuantificar movilidad y evolución a lo largo del tiempo.",
+    "cautions": "No forzar ningún movimiento espinal en fase inflamatoria muy aguda o sospecha de fractura vertebral.",
+    "measure": {
+     "label": "Puntuación BASMI",
+     "unit": "puntos (0–10)"
+    },
+    "source": "PMID 36369692"
+   },
+   "licence": "desconocida"
   }
  ]
 }

@@ -58,7 +58,9 @@ export function keyFigure(i: ReviewItem, role: Role): string | null {
     const row = i.figures?.find((f) => (out ? f.lrNeg : f.lrPos) === lr);
     return `${cut.text}: ${out ? "LR−" : "LR+"} ${fmt(lr, out ? 2 : 1)}${interval(row?.ci)}`;
   }
-  const rows: { sens?: number; spec?: number; source: string }[] = [...(i.figures ?? []), ...(cardOf(i)?.accuracy ?? [])];
+  // Una cifra de dos tests juntos no es la de uno suelto: se ve en la ficha, con su contexto, pero no resume el test en la lista.
+  const own = i.kind === "test" ? i.figures?.filter((f) => !/^combinación/i.test(f.context ?? "")) : i.figures;
+  const rows: { sens?: number; spec?: number; source: string }[] = [...(own ?? []), ...(cardOf(i)?.accuracy ?? [])];
   const row = rows.find((f) => (out ? f.sens : f.spec) !== undefined);
   if (row) return `${out ? "Sens." : "Espec."} ${fmt(out ? row.sens : row.spec, 0)} % · ${row.source}`;
   return cut?.text ?? null;

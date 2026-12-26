@@ -37,9 +37,11 @@ test.describe("Biblioteca por patología", () => {
     await expect(page.getByRole("heading", { name: "Radiculopatía cervical", level: 1 })).toBeVisible();
   });
 
-  test("P2 test nuevo: ficha breve, sin registrar en un paciente", async ({ page }) => {
+  test("P2 test nuevo: ficha con su técnica y su fuente, sin registrar en un paciente", async ({ page }) => {
     await page.goto("./biblioteca/cervical/nuevo/new_010");
-    await expect(page.getByText("Técnica pendiente de completar")).toBeVisible();
+    await expect(page.getByText(/pendiente de que lo revise un fisioterapeuta/)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Cómo se hace" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Fuente de la técnica" })).toBeVisible();
     await expect(page.getByText(/Falta validación externa/)).toBeVisible();
     await expect(page.getByRole("button", { name: /Registrar/ })).toHaveCount(0);
     await expectAccessible(page);
@@ -103,7 +105,8 @@ test.describe("Biblioteca por patología", () => {
     await expectAccessible(page);
     await page.getByRole("link", { name: /^Trombosis venosa profunda/ }).click();
     await page.getByRole("link", { name: /Wells/ }).first().click();
-    await expect(page.getByText("Técnica pendiente de completar")).toBeVisible();
+    await expect(page.getByText(/pendiente de que lo revise un fisioterapeuta/)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Cómo se hace" })).toBeVisible();
     await expectAccessible(page);
     await fitsPhone(page);
     await page.getByRole("link", { name: "Volver" }).click();

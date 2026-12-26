@@ -1,7 +1,7 @@
 {
  "region": "cadera",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "cadera-fractura-oculta",
@@ -68,6 +68,19 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 71,
+     "spec": 75,
+     "lrPos": 2.9,
+     "lrNeg": 0.4,
+     "context": "Inflamación sacroilíaca en espondiloartritis axial no radiográfica (Castro 2019).",
+     "source": "Castro et al., 2019",
+     "citation": "Castro MP, Stebbings SM, Milosavljevic S, et al. Assessing the construct validity of clinical tests to identify sacroiliac joint inflammation in patients with non-radiographic axial spondyloarthritis. International journal of rheumatic diseases. 2019 Aug.",
+     "pmid": "31131990",
+     "doi": "10.1111/1756-185X.13606"
+    }
+   ],
    "pmids": [
     "16401431",
     "31131990"
@@ -81,7 +94,27 @@
    "links": [
     {
      "pathology": "cadera-fai-labrum",
-     "role": "descartar"
+     "role": "descartar",
+     "note": "Alta sensibilidad pero baja especificidad; útil para descartar dolor relacionado con cadera."
+    }
+   ],
+   "figures": [
+    {
+     "ci": "Sn agrupada 94–99 % (IC 95 %: 90–100 %)",
+     "context": "Metaanálisis para FAI/labrum (DOR 5.71–7.82; solo precisión de cribado; Reiman 2015).",
+     "source": "Reiman et al., 2015",
+     "citation": "Reiman MP, Goode AP, Cook CE, et al. Diagnostic accuracy of clinical tests for the diagnosis of hip femoroacetabular impingement/labral tear: a systematic review with meta-analysis. British journal of sports medicine. 2015 Jun.",
+     "pmid": "25515771",
+     "doi": "10.1136/bjsports-2014-094302"
+    },
+    {
+     "sens": 100,
+     "spec": 47,
+     "context": "Revisión sistemática (Dhillon 2025): Sn 100 % para labrum (vs RM) y Sp 47 % para FAI (vs artroscopia).",
+     "source": "Dhillon et al., 2025",
+     "citation": "Dhillon J, Hernandez EJ, Keeter C, et al. Sensitivity and Specificity for Physical Examination Tests in Diagnosing Prearthritic Intra-Articular Hip Pathology Are Highly Variable: A Systematic Review. Arthroscopy, sports medicine, and rehabilitation. 2025 Jun.",
+     "pmid": "40692936",
+     "doi": "10.1016/j.asmr.2025.101117"
     }
    ],
    "pmids": [
@@ -98,10 +131,21 @@
    "links": [
     {
      "pathology": "cadera-fai-labrum",
-     "role": "apoyo"
+     "role": "apoyo",
+     "note": "Dolor inguinal anterior; baja especificidad aislado."
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "spec": 100,
+     "context": "Revisión sistemática (Dhillon 2025): mayor Sp (100 %) frente a artroscopia para rotura labral.",
+     "source": "Dhillon et al., 2025",
+     "citation": "Dhillon J, Hernandez EJ, Keeter C, et al. Sensitivity and Specificity for Physical Examination Tests in Diagnosing Prearthritic Intra-Articular Hip Pathology Are Highly Variable: A Systematic Review. Arthroscopy, sports medicine, and rehabilitation. 2025 Jun.",
+     "pmid": "40692936",
+     "doi": "10.1016/j.asmr.2025.101117"
+    }
+   ],
    "pmids": [
     "33685306",
     "40692936"
@@ -205,6 +249,19 @@
      "note": "Rotación interna limitada asociada a artrosis radiográfica (Metcalfe 2019)."
     }
    ],
+   "figures": [
+    {
+     "sens": 66,
+     "spec": 79,
+     "lrPos": 3.2,
+     "ci": "LR+ 1.7–6.0",
+     "context": "Revisión sistemática Rational Clinical Examination de artrosis de cadera frente a radiografía (Metcalfe 2019).",
+     "source": "Metcalfe et al., 2019",
+     "citation": "Metcalfe D, Perry DC, Claireaux HA, et al. Does This Patient Have Hip Osteoarthritis?: The Rational Clinical Examination Systematic Review. JAMA. 2019 Dec 17.",
+     "pmid": "31846019",
+     "doi": "10.1001/jama.2019.19413"
+    }
+   ],
    "pmids": [
     "31846019",
     "41118186"
@@ -251,7 +308,19 @@
    "links": [
     {
      "pathology": "cadera-gtps",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Alta precisión publicada para rotura de glúteo medio."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 92,
+     "spec": 85,
+     "context": "Detección de roturas del glúteo medio (precisión global 88 %; Ortiz-Declet 2019).",
+     "source": "Ortiz-Declet et al., 2019",
+     "citation": "Ortiz-Declet V, Chen AW, Maldonado DR, et al. Diagnostic accuracy of a new clinical test (resisted internal rotation) for detection of gluteus medius tears. Journal of hip preservation surgery. 2019 Dec.",
+     "pmid": "32015892",
+     "doi": "10.1093/jhps/hnz046"
     }
    ],
    "pmids": [
@@ -266,7 +335,8 @@
    "links": [
     {
      "pathology": "cadera-gtps",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Signo observacional de apoyo para valorar déficit abductor de cadera."
     }
    ],
    "pmids": [
@@ -291,6 +361,15 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "context": "Fiabilidad del test de Thomas modificado para extensión de cadera (Wakefield 2015).",
+     "source": "Wakefield et al., 2015",
+     "citation": "Wakefield CB, Halls A, Difilippo N, et al. Reliability of goniometric and trigonometric techniques for measuring hip-extension range of motion using the modified Thomas test. Journal of athletic training. 2015 May.",
+     "pmid": "25562458",
+     "doi": "10.4085/1062-6050-50.2.05"
+    }
+   ],
    "pmids": [
     "25562458",
     "40388705"
@@ -324,6 +403,15 @@
      "pathology": "cadera-acortamientos-alineacion",
      "role": "seguimiento",
      "note": "Estimación de acortamiento del recto femoral."
+    }
+   ],
+   "figures": [
+    {
+     "context": "Fiabilidad del test de Ely (Olivencia 2020).",
+     "source": "Olivencia et al., 2020",
+     "citation": "Olivencia O, Godinez GM, Dages J, et al. THE RELIABILITY AND MINIMAL DETECTABLE CHANGE OF THE ELY AND ACTIVE KNEE EXTENSION TESTS. International journal of sports physical therapy. 2020 Oct.",
+     "pmid": "33110697",
+     "doi": "10.26603/ijspt20200776"
     }
    ],
    "pmids": [
@@ -583,9 +671,32 @@
      "note": "Sobresión en rotación interna para FAI."
     }
    ],
+   "figures": [
+    {
+     "sens": 91,
+     "context": "Revisión sistemática (Dhillon 2025): mayor Sn para FAI frente a RM.",
+     "source": "Dhillon et al., 2025",
+     "citation": "Dhillon J, Hernandez EJ, Keeter C, et al. Sensitivity and Specificity for Physical Examination Tests in Diagnosing Prearthritic Intra-Articular Hip Pathology Are Highly Variable: A Systematic Review. Arthroscopy, sports medicine, and rehabilitation. 2025 Jun.",
+     "pmid": "40692936",
+     "doi": "10.1016/j.asmr.2025.101117"
+    }
+   ],
    "pmids": [
     "40692936"
-   ]
+   ],
+   "technique": {
+    "purpose": "Reproducir dolor anterior profundo de cadera en flexión y rotación interna con sobrepresión axial en sospecha de choque femoroacetabular o lesión labral.",
+    "position": "Paciente en decúbito supino relajado. Examinador de pie junto al lado evaluado.",
+    "steps": [
+     "Flexiona pasivamente la cadera y la rodilla a 90°.",
+     "Aplica una rotación interna suave hasta el tope natural.",
+     "Manteniendo la rotación interna, añade una sobrepresión axial controlada desde la rodilla hacia el acetábulo."
+    ],
+    "positive": "Reproducción del dolor inguinal o anterior profundo habitual del paciente (a menudo descrito en forma de C).",
+    "interpretation": "En la revisión sistemática de Dhillon et al. (2025), IROP presentó sensibilidad del 91 % para FAI frente a RM. Como ocurre con FADIR, sirve principalmente para cribado inicial y se integra en la triada de Warwick (síntomas + signos + imagen).",
+    "cautions": "Evitar sobrepresión en sospecha de fractura oculta, prótesis reciente o dolor agudo muy irritable.",
+    "source": "PMID 40692936"
+   }
   },
   {
    "id": "new_070",
@@ -612,7 +723,20 @@
    ],
    "pmids": [
     "29226163"
-   ]
+   ],
+   "technique": {
+    "purpose": "Provocar dolor anterior o aprensión en hiperextensión y rotación externa de cadera en sospecha de microinestabilidad anterior.",
+    "position": "Paciente en decúbito supino con los glúteos al borde inferior de la camilla y ambas piernas colgando. Examinador al pie o lateral al lado evaluado.",
+    "steps": [
+     "Pide al paciente que abrace la rodilla contralateral hacia el pecho para fijar la pelvis y aplanar la columna lumbar.",
+     "Deja descender el muslo evaluado hacia extensión por debajo de la horizontal.",
+     "Aplica suavemente rotación externa pasiva en el extremo de extensión y pregunta por dolor anterior o sensación de inestabilidad."
+    ],
+    "positive": "Reproducción de dolor inguinal/anterior profundo o sensación de aprensión o deslizamiento anterior en la cadera.",
+    "interpretation": "En la cohorte intraoperatoria publicada (Hoppe 2017; n=109), mostró sensibilidad del 71,0 % y especificidad del 85,1 % para microinestabilidad de cadera. En la literatura suele valorarse junto con AB-HEER y Prone Instability.",
+    "cautions": "No forzar en dolor lumbar por extensión ni ante sospecha de artrosis severa o patología inguinal aguda.",
+    "source": "PMID 29226163"
+   }
   },
   {
    "id": "new_071",
@@ -625,9 +749,31 @@
      "note": "Provocación en estiramiento para tendinopatía proximal de isquiotibiales."
     }
    ],
+   "figures": [
+    {
+     "context": "Rango reportado para los 3 tests de tendinopatía proximal de isquiotibiales (Cacchio 2012).",
+     "source": "Cacchio et al., 2012",
+     "citation": "Cacchio A, Borra F, Severini G, et al. Reliability and validity of three pain provocation tests used for the diagnosis of chronic proximal hamstring tendinopathy. British journal of sports medicine. 2012 Sep.",
+     "pmid": "22219215",
+     "doi": "10.1136/bjsports-2011-090325"
+    }
+   ],
    "pmids": [
     "22219215"
-   ]
+   ],
+   "technique": {
+    "purpose": "Provocar dolor en la inserción proximal isquiotibial mediante extensión rápida controlada de la rodilla desde flexión máxima de cadera.",
+    "position": "Paciente en decúbito supino con la pierna contralateral extendida. Examinador de pie junto al lado evaluado.",
+    "steps": [
+     "Flexiona al máximo la cadera y la rodilla del lado sintomático.",
+     "Estabiliza el muslo proximal con una mano y sujeta el talón/tobillo con la otra.",
+     "Extiende la rodilla de forma rápida y controlada hasta reproducir tensión en la inserción proximal isquiotibial."
+    ],
+    "positive": "Reproducción del dolor focal habitual en la tuberosidad isquiática (no simple estiramiento posterior difuso del muslo).",
+    "interpretation": "En Cacchio et al. (2012), los tres tests de tendinopatía proximal isquiotibial mostraron alta fiabilidad interexaminador (ICC 0,82–0,88) e intraexaminador (0,87–0,93). Suele acompañarse del seguimiento mediante VISA-H.",
+    "cautions": "Evitar movimientos bruscos ante sospecha de avulsión isquiática aguda o radiculopatía ciática irritable.",
+    "source": "PMID 22219215"
+   }
   },
   {
    "id": "new_072",
@@ -640,9 +786,31 @@
      "note": "Prueba de estiramiento en supino para PHT."
     }
    ],
+   "figures": [
+    {
+     "context": "Rango reportado para los 3 tests de tendinopatía proximal de isquiotibiales (Cacchio 2012).",
+     "source": "Cacchio et al., 2012",
+     "citation": "Cacchio A, Borra F, Severini G, et al. Reliability and validity of three pain provocation tests used for the diagnosis of chronic proximal hamstring tendinopathy. British journal of sports medicine. 2012 Sep.",
+     "pmid": "22219215",
+     "doi": "10.1136/bjsports-2011-090325"
+    }
+   ],
    "pmids": [
     "22219215"
-   ]
+   ],
+   "technique": {
+    "purpose": "Evaluar la provocación dolorosa en la tuberosidad isquiática durante la extensión pasiva progresiva de la rodilla con la cadera flexionada a 90°.",
+    "position": "Paciente en decúbito supino. Examinador de pie junto al lado evaluado.",
+    "steps": [
+     "Coloca la cadera y la rodilla del lado sintomático flexionadas a 90°.",
+     "Sujeta el muslo con una mano para fijar los 90° de flexión de cadera y el tobillo con la otra.",
+     "Extiende lentamente la rodilla hasta el punto de tensión o aparición de síntomas y pregunta la localización exacta."
+    ],
+    "positive": "Aparición o aumento del dolor en la zona de la tuberosidad isquiática en el recorrido de extensión.",
+    "interpretation": "Junto con el Modified Bent-Knee Stretch y Puranen-Orava, forma parte del trío evaluado por Cacchio et al. (2012) con elevada fiabilidad (ICC inter 0,82–0,88) para tendinopatía proximal de isquiotibiales.",
+    "cautions": "Diferenciar siempre de síntomas neurodinámicos distales o de dolor referido desde columna lumbar.",
+    "source": "PMID 22219215"
+   }
   },
   {
    "id": "new_073",
@@ -655,9 +823,31 @@
      "note": "Prueba de estiramiento activo para PHT."
     }
    ],
+   "figures": [
+    {
+     "context": "Rango reportado para los 3 tests de tendinopatía proximal de isquiotibiales (Cacchio 2012).",
+     "source": "Cacchio et al., 2012",
+     "citation": "Cacchio A, Borra F, Severini G, et al. Reliability and validity of three pain provocation tests used for the diagnosis of chronic proximal hamstring tendinopathy. British journal of sports medicine. 2012 Sep.",
+     "pmid": "22219215",
+     "doi": "10.1136/bjsports-2011-090325"
+    }
+   ],
    "pmids": [
     "22219215"
-   ]
+   ],
+   "technique": {
+    "purpose": "Estirar activamente la inserción proximal de los isquiotibiales en bipedestación para valorar provocación dolorosa local.",
+    "position": "Paciente de pie frente a una camilla o soporte elevado a la altura de la cadera. Examinador al lado.",
+    "steps": [
+     "Pide al paciente apoyar el talón de la pierna sintomática sobre el soporte manteniendo la rodilla extendida y el pie en posición neutra.",
+     "Solicita mantener la columna recta e inclinar el tronco ligeramente hacia delante desde la cadera.",
+     "Pregunta por dolor focal en la inserción isquiática y compara con la pierna contraria."
+    ],
+    "positive": "Reproducción de dolor bien localizado en la región glútea inferior / tuberosidad isquiática durante el estiramiento activo.",
+    "interpretation": "En Cacchio et al. (2012), presentó alta reproducibilidad inter e intraexaminador junto con las otras dos pruebas de tendinopatía proximal de isquiotibiales.",
+    "cautions": "Ajustar la altura del apoyo para evitar pérdida de equilibrio o redondeo excesivo de la zona lumbar.",
+    "source": "PMID 22219215"
+   }
   },
   {
    "id": "new_074",
@@ -673,7 +863,20 @@
    "pmids": [
     "31864570",
     "34993087"
-   ]
+   ],
+   "technique": {
+    "purpose": "Aproximar el trocánter menor a la tuberosidad isquiática para valorar la reproducción de dolor glúteo profundo en sospecha de choque isquiofemoral.",
+    "position": "Paciente en decúbito lateral sobre el lado no evaluado, con cadera y rodilla inferiores ligeramente flexionadas para estabilizar. Examinador detrás del paciente.",
+    "steps": [
+     "Sujeta la pierna evaluada y llévala pasivamente a extensión de cadera.",
+     "En esa extensión, añade aducción manteniendo rotación neutra o ligera rotación externa.",
+     "Repite la maniobra con la cadera en ligera abducción para comprobar si el dolor desaparece o disminuye."
+    ],
+    "positive": "Reproducción del dolor glúteo profundo/medial al combinar extensión y aducción que se alivia claramente al realizar la extensión en abducción.",
+    "interpretation": "La literatura publicada (p. ej., revisiones de 2021) lo sitúa como prueba clínica de apoyo para sospecha de choque isquiofemoral, correlacionándose con el estrechamiento en RM dinámica.",
+    "cautions": "Detener si desencadena dolor radicular ciático intenso o malestar en la articulación sacroilíaca.",
+    "source": "PMID 34993087"
+   }
   },
   {
    "id": "new_075",
@@ -689,7 +892,20 @@
    "pmids": [
     "33025053",
     "34993087"
-   ]
+   ],
+   "technique": {
+    "purpose": "Provocar dolor glúteo profundo mediante extensión terminal de cadera durante zancadas amplias en sospecha de choque isquiofemoral.",
+    "position": "Paciente de pie en un pasillo despejado. Examinador observando desde un lateral.",
+    "steps": [
+     "Pide al paciente caminar unos metros dando zancadas deliberadamente largas.",
+     "Observa la fase final de apoyo (máxima extensión de la cadera sintomática) y pregunta si aparece dolor glúteo profundo.",
+     "Pide repetir el recorrido dando pasos más cortos para comprobar si el dolor se atenúa."
+    ],
+    "positive": "Aparición o incremento del dolor glúteo profundo en extensión terminal con zancada larga que mejora claramente al acortar el paso.",
+    "interpretation": "Descrito en revisiones clínicas (2021) como maniobra funcional de apoyo para el choque isquiofemoral; se interpreta junto con el IFI Test y la correlación por imagen cuando procede.",
+    "cautions": "Realizar a ritmo cómodo en un pasillo seguro para evitar tropiezos o dolor lumbar compensatorio.",
+    "source": "PMID 34993087"
+   }
   },
   {
    "id": "new_076",
@@ -704,7 +920,20 @@
    ],
    "pmids": [
     "32246173"
-   ]
+   ],
+   "technique": {
+    "purpose": "Provocar contracción del músculo piriforme mediante abducción y rotación externa resistida en sedestación en sospecha de síndrome glúteo profundo.",
+    "position": "Paciente sentado al borde de la camilla con rodillas a 90°. Examinador frente al paciente.",
+    "steps": [
+     "Coloca ambas manos sobre la cara lateral de las rodillas del paciente.",
+     "Pide al paciente que separe las rodillas (abducción y rotación externa de caderas) contra tu resistencia durante unos segundos.",
+     "Pregunta por dolor glúteo profundo o irradiación hacia el trayecto del nervio ciático."
+    ],
+    "positive": "Reproducción de dolor glúteo profundo, debilidad relativa o irradiación posterior en el lado sintomático durante la resistencia.",
+    "interpretation": "Prueba clásica de apoyo recogida en revisiones narrativas del síndrome glúteo profundo; aislada tiene capacidad diagnóstica limitada y se combina con FAIR, piriforme sentado y descarte lumbar.",
+    "cautions": "Aplicar resistencia graduada y no forzar en radiculopatía lumbar aguda muy irritable.",
+    "source": "PMID 32246173"
+   }
   },
   {
    "id": "new_077",
@@ -720,7 +949,20 @@
    "pmids": [
     "28194709",
     "41118186"
-   ]
+   ],
+   "technique": {
+    "purpose": "Detectar la rotación externa obligada de la cadera al flexionarla, asociada a epifisiólisis femoral proximal (SCFE) en niños y adolescentes.",
+    "position": "Paciente en decúbito supino con ambos miembros inferiores relajados. Examinador de pie junto al lado evaluado.",
+    "steps": [
+     "Sujeta la rodilla y el tobillo del lado sintomático.",
+     "Flexiona pasivamente y con suavidad la cadera y la rodilla hacia el pecho.",
+     "Observa si el muslo gira de forma espontánea e inevitable hacia rotación externa y abducción a medida que aumenta la flexión."
+    ],
+    "positive": "Rotación externa (y abducción) progresiva e involuntaria de la cadera durante la flexión pasiva, con imposibilidad de flexionarla en rotación neutra sin dolor o bloqueo.",
+    "interpretation": "En la literatura pediátrica revisada (incluyendo revisiones recientes de 2025), el signo de Drehmann positivo es un hallazgo clásico de alarma para epifisiólisis femoral proximal (SCFE). No requiere forzar la maniobra.",
+    "cautions": "Signo observacional descrito en población pediátrica y adolescente (epifisiólisis femoral proximal); maniobra pasiva suave sin forzar el rango articular.",
+    "source": "PMID 41118186"
+   }
   },
   {
    "id": "new_078",
@@ -770,6 +1012,19 @@
    "pmids": [
     "37561820"
    ],
+   "technique": {
+    "purpose": "Consultar la combinación secuencial de palpación del trocánter mayor y abducción resistida para estimar la probabilidad de síndrome de dolor del trocánter mayor (GTPS).",
+    "position": "Paciente en decúbito lateral o supino para palpación focal del trocánter mayor y abducción isométrica.",
+    "steps": [
+     "Palpa la cara lateral del trocánter mayor buscando reproducción del dolor habitual.",
+     "Evalúa la abducción resistida de cadera registrando si aparece dolor lateral.",
+     "Interpreta ambos hallazgos en conjunto según las probabilidades post-test publicadas."
+    ],
+    "positive": "Ambas pruebas positivas elevan la probabilidad publicada del 59 % al 96 %; ambas negativas la reducen del 59 % al 14 %.",
+    "interpretation": "Derivado del metaanálisis de Kinsella et al. (2024). Las estimaciones dependen de la probabilidad pretest asumida (59 % en la revisión) y sirven como consulta bibliográfica.",
+    "cautions": "Descartar previamente patología intraarticular de cadera, dolor lumbar referido o fractura de estrés en población de riesgo.",
+    "source": "PMID 37561820"
+   },
    "ruleIn": true
   },
   {
@@ -822,6 +1077,19 @@
    "pmids": [
     "29226163"
    ],
+   "technique": {
+    "purpose": "Consultar el rendimiento publicado al combinar AB-HEER, HEER y Prone Instability en sospecha de microinestabilidad de cadera.",
+    "position": "Ejecución sucesiva de AB-HEER (decúbito lateral), HEER (supino al borde de la camilla) y Prone Instability (decúbito prono).",
+    "steps": [
+     "Realiza el test AB-HEER en decúbito lateral.",
+     "Realiza el test HEER en supino al borde de la camilla.",
+     "Realiza el test de inestabilidad en prono y recuenta cuántos resultan positivos."
+    ],
+    "positive": "Según la cohorte publicada (Hoppe 2017), 3/3 tests positivos mostraron un 95,0 % de probabilidad de hallazgo intraoperatorio.",
+    "interpretation": "Aviso importante publicado: en el estudio original (Hoppe 2017; n=109), combinar múltiples pruebas no mejoró de forma estadísticamente significativa la precisión diagnóstica global respecto a pruebas individuales.",
+    "cautions": "Avanzar progresivamente y detener ante aprensión marcada o dolor lumbar agudo.",
+    "source": "PMID 29226163"
+   },
    "ruleIn": true
   },
   {
@@ -858,7 +1126,20 @@
    "pmids": [
     "25636988",
     "27629403"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar el consenso internacional de clasificación del síndrome de choque femoroacetabular (FAI) basado en síntomas, signos clínicos e imagen.",
+    "position": "Síntesis de entrevista clínica, pruebas de choque y radiografía/RM (no es una maniobra única).",
+    "steps": [
+     "Confirma síntomas compatibles (dolor relacionado con el movimiento o la sedestación en ingle, cadera, glúteo o muslo).",
+     "Revisa signos clínicos concordantes en la exploración física (p. ej., FADIR o IROP positivos y limitación de rotación interna).",
+     "Contrasta con hallazgos de imagen (morfología cam o pincer en radiografía o RM)."
+    ],
+    "positive": "Presencia simultánea de los tres componentes: síntomas + signos clínicos + imagen morfológica compatible.",
+    "interpretation": "Según el Acuerdo de Warwick (Griffin 2016), la imagen aislada no define un síndrome FAI porque las morfologías cam (37 %) y pincer (67 %) son frecuentes en personas asintomáticas.",
+    "cautions": "Evitar etiquetar una morfología radiográfica aislada sin correlación sintomática.",
+    "source": "PMID 27629403"
+   }
   },
   {
    "id": "new_081",
@@ -893,7 +1174,20 @@
    ],
    "pmids": [
     "31959678"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar el consenso internacional de recomendaciones para clasificar y estudiar el dolor de cadera en adultos jóvenes y activos.",
+    "position": "Marco de síntesis clínica e imagenológica.",
+    "steps": [
+     "Distingue entre entidades intraarticulares (FAI, displasia, labrum/cartílago) y extraarticulares o referidas.",
+     "Valora la necesidad de combinar historia, pruebas físicas de baja especificidad aislada y cuestionarios de función.",
+     "Incorpora pruebas funcionales y de seguimiento validadas a lo largo del proceso."
+    ],
+    "positive": "No produce un resultado positivo/negativo; proporciona criterios de clasificación y priorización bibliográfica.",
+    "interpretation": "Consenso publicado por la red IHPRN (Reiman 2020) para estandarizar la terminología y la evaluación en adultos jóvenes con dolor de cadera.",
+    "cautions": "Revisar primero banderas rojas de fractura de estrés, infección o neoplasia.",
+    "source": "PMID 31959678"
+   }
   },
   {
    "id": "new_082",
@@ -1006,7 +1300,20 @@
    ],
    "pmids": [
     "31846019"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar qué hallazgos individuales de historia y exploración física mostraron mayor LR+ y menor LR− para artrosis de cadera en radiografía.",
+    "position": "Síntesis de preguntas de historia y mediciones goniométricas/comparativas de cadera.",
+    "steps": [
+     "Explora dolor posterior al realizar una sentadilla (LR+ 6,1) y dolor inguinal en abducción/aducción pasiva (LR+ 5,7).",
+     "Valora debilidad de abductores (LR+ 4,5).",
+     "Mide con goniómetro o compara con la pierna contralateral la aducción pasiva limitada (LR+ 4,2) y la rotación interna limitada (LR+ 3,2)."
+    ],
+    "positive": "Presencia de uno o más de los hallazgos con LR+ elevado; la aducción pasiva normal reduce la probabilidad (LR− 0,25).",
+    "interpretation": "Revisión sistemática Rational Clinical Examination (Metcalfe 2019) frente a radiografía simple de cadera. Complementa los criterios clásicos ACR.",
+    "cautions": "No forzar movilidad pasiva en sospecha de fractura oculta o dolor agudo severo.",
+    "source": "PMID 31846019"
+   }
   },
   {
    "id": "new_083",
@@ -1042,7 +1349,25 @@
    ],
    "pmids": [
     "23470447"
-   ]
+   ],
+   "technique": {
+    "purpose": "Cuantificar la gravedad de los síntomas, la función y la capacidad deportiva en tendinopatía proximal de isquiotibiales para seguimiento longitudinal.",
+    "position": "Cuestionario autoadministrado completado por el paciente (no requiere maniobras físicas).",
+    "steps": [
+     "Entrega el cuestionario oficial VISA-H (8 ítems puntuados de 0 a 100 sobre dolor, función diaria y actividad deportiva) respetando su licencia; no se copian aquí las preguntas literales.",
+     "Calcula la puntuación total según las instrucciones del estudio original.",
+     "Registra el valor basal para compararlo en revisiones posteriores."
+    ],
+    "positive": "No es un test dicotómico; puntuaciones más cercanas a 100 indican menor síntoma y mayor capacidad funcional, mientras que puntuaciones más bajas reflejan mayor afectación.",
+    "interpretation": "En Cacchio et al. (2014), VISA-H demostró validez y fiabilidad como medida de resultado específica de tendinopatía proximal de isquiotibiales. Su función es de seguimiento, no confirmatoria.",
+    "cautions": "No sustituye el cribado de patología lumbar, isquiática o avulsión aguda.",
+    "measure": {
+     "label": "Puntuación VISA-H",
+     "unit": "puntos (0–100)"
+    },
+    "source": "PMID 23470447"
+   },
+   "licence": "desconocida"
   },
   {
    "id": "extra_001",
@@ -1051,12 +1376,37 @@
    "links": [
     {
      "pathology": "cadera-iliopsoas",
-     "role": "descartar"
+     "role": "descartar",
+     "note": "Vandeputte 2025 (n=44): Sn 94%, Sp 88%, AUC 0.99 frente a infiltración fluoroscópica."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 94,
+     "spec": 88,
+     "context": "Tendinopatía del iliopsoas frente a infiltración anestésica (AUC 0.99; reducción EVA óptima 5 puntos; Vandeputte 2025).",
+     "source": "Vandeputte et al., 2025",
+     "citation": "Vandeputte FJ, Driesen R, Timmermans A, et al. Evaluation of Clinical Tests to Diagnose Iliopsoas Tendinopathy. Clinical orthopaedics and related research. 2025 Nov 01.",
+     "pmid": "40388705",
+     "doi": "10.1097/CORR.0000000000003520"
     }
    ],
    "pmids": [
     "40388705"
-   ]
+   ],
+   "technique": {
+    "purpose": "Evaluar la provocación anterior inguinal compatible con tendinopatía del iliopsoas.",
+    "position": "Paciente en decúbito supino. Examinador junto al lado evaluado.",
+    "steps": [
+     "Coloca la cadera en la posición descrita de flexión y rotación externa llevando la extremidad hacia el techo (según protocolo de Vandeputte 2025).",
+     "Aplica el componente activo/resistido estandarizado manteniendo la alineación.",
+     "Registra si reproduce el dolor inguinal anterior habitual y su intensidad en escala EVA."
+    ],
+    "positive": "Reproducción del dolor inguinal anterior típico de la tendinopatía del iliopsoas.",
+    "interpretation": "En Vandeputte et al. (2025; frente a infiltración anestésica guiada), el HEC Test mostró sensibilidad del 94 %, especificidad del 88 % y AUC de 0,99, superando a pruebas convencionales como Thomas y Stinchfield. Requiere validación externa en cohortes más amplias.",
+    "cautions": "Ejecutar con precaución en sospecha de fractura de estrés femoral, hernia inguinal o pinzamiento anterior muy irritable.",
+    "source": "PMID 40388705"
+   }
   }
  ]
 }

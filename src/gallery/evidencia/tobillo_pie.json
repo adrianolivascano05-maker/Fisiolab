@@ -1,7 +1,7 @@
 {
  "region": "tobillo_pie",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "tobillo-fractura-aguda",
@@ -73,7 +73,21 @@
    "links": [
     {
      "pathology": "tobillo-esguince-lateral",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Más preciso al diferir 4-5 días tras el esguince (van Dijk)."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 54,
+     "spec": 87,
+     "ci": "Sn 35–71 %, Sp 63–96 %",
+     "n": 885,
+     "context": "Metaanálisis de 6 estudios (885 observaciones) para lesión ligamentosa talocrural/subastragalina (Netterström-Wedin 2022).",
+     "source": "Netterström-Wedin et al., 2022",
+     "citation": "Netterström-Wedin F, Matthews M, Bleakley C. Diagnostic Accuracy of Clinical Tests Assessing Ligamentous Injury of the Talocrural and Subtalar Joints: A Systematic Review With Meta-Analysis. Sports health. 2022.",
+     "pmid": "34286639",
+     "doi": "10.1177/19417381211029953"
     }
    ],
    "pmids": [
@@ -185,8 +199,21 @@
      "note": "Complemento en secuencia de sindesmosis."
     }
    ],
+   "figures": [
+    {
+     "sens": 75,
+     "ci": "Sn 64–84 % (n=2 estudios)",
+     "n": 512,
+     "context": "Metaanálisis de precisión de pruebas clínicas para lesión sindesmótica de tobillo (6 estudios globales, 512 participantes; Netterström-Wedin 2021).",
+     "source": "Netterström-Wedin et al., 2021",
+     "citation": "Netterström-Wedin F, Bleakley C. Diagnostic accuracy of clinical tests assessing ligamentous injury of the ankle syndesmosis: A systematic review with meta-analysis. Physical therapy in sport : official journal of the Association of Chartered Physiotherapists in Sports Medicine. 2021 May.",
+     "pmid": "33774464",
+     "doi": "10.1016/j.ptsp.2021.03.005"
+    }
+   ],
    "pmids": [
-    "24255766"
+    "24255766",
+    "33774464"
    ]
   },
   {
@@ -272,7 +299,12 @@
     {
      "pathology": "tobillo-aquiles-rotura",
      "role": "descartar",
-     "note": "Sn 96%, Sp 93% en Maffulli 1998."
+     "note": "Sn 96 % en Maffulli 1998 (PMID 9548122): ausencia de signo positivo reduce probabilidad de rotura completa."
+    },
+    {
+     "pathology": "tobillo-aquiles-rotura",
+     "role": "confirmar",
+     "note": "Sp 93 % en Maffulli 1998 (PMID 9548122): ausencia de flexión plantar apoya rotura completa del Aquiles."
     }
    ],
    "figures": [
@@ -385,7 +417,8 @@
    "links": [
     {
      "pathology": "tobillo-fascitis-plantar",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Prueba mecánica clásica para valorar la fascia plantar en carga o descarga (De Garceau 2003)."
     }
    ],
    "pmids": [
@@ -405,6 +438,15 @@
      "note": "Compresión pulgar-índice del espacio intermetatarsiano."
     }
    ],
+   "figures": [
+    {
+     "sens": 96,
+     "context": "Neuroma de Morton frente a ecografía (precisión global 96 %; Mahadevan 2015).",
+     "source": "Mahadevan et al., 2015",
+     "citation": "Mahadevan D, Venkatesan M, Bhatt R, et al. Diagnostic Accuracy of Clinical Tests for Morton's Neuroma Compared With Ultrasonography. The Journal of foot and ankle surgery : official publication of the American College of Foot and Ankle Surgeons. 2015.",
+     "pmid": "25432459"
+    }
+   ],
    "pmids": [
     "25432459"
    ]
@@ -419,6 +461,15 @@
      "pathology": "tobillo-morton",
      "role": "confirmar",
      "note": "Más útil en neuromas grandes."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 61,
+     "context": "Neuroma de Morton frente a ecografía (precisión global 62 %; Mahadevan 2015).",
+     "source": "Mahadevan et al., 2015",
+     "citation": "Mahadevan D, Venkatesan M, Bhatt R, et al. Diagnostic Accuracy of Clinical Tests for Morton's Neuroma Compared With Ultrasonography. The Journal of foot and ankle surgery : official publication of the American College of Foot and Ankle Surgeons. 2015.",
+     "pmid": "25432459"
     }
    ],
    "pmids": [
@@ -467,6 +518,16 @@
      "pathology": "tobillo-movilidad-postura",
      "role": "apoyo",
      "note": "Diferencia restricción de gemelo frente a sóleo."
+    }
+   ],
+   "figures": [
+    {
+     "n": 29,
+     "context": "Equinómetro computerizado basado en Silfverskiöld en sujetos sanos (n=29; Martinez 2023).",
+     "source": "Martinez et al., 2023",
+     "citation": "Martinez L, Lalevée M, Beldame J, et al. Reliability of a new computerized equinometer based on Silfverskiöld test to measure gastrocnemius tightness. PloS one. 2023.",
+     "pmid": "37043480",
+     "doi": "10.1371/journal.pone.0284279"
     }
    ],
    "pmids": [
@@ -736,7 +797,20 @@
    ],
    "pmids": [
     "36536446"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar la laxitud anterolateral del astrágalo respecto a la tibia en sospecha de lesión del ligamento peroneoastragalino anterior (LPAA).",
+    "position": "Paciente sentado o en decúbito supino con la rodilla flexionada y el pie en ligera flexión plantar (10–15°). Examinador frente al pie evaluado.",
+    "steps": [
+     "Estabiliza el talón y el pie en posición relajada con ligera flexión plantar sobre la camilla o con la mano proximal.",
+     "Con la otra mano sobre la cara anterior de la tibia distal, aplica un desplazamiento posterior suave y firme de la tibia respecto al astrágalo fijo.",
+     "Compara la traslación anterolateral y la sensación final frente al tobillo contralateral."
+    ],
+    "positive": "Desplazamiento excesivo, sensación final blanda o aparición de un hoyuelo anterolateral claro en comparación con el lado sano.",
+    "interpretation": "Incluido en revisiones de fiabilidad y validez de pruebas de inestabilidad de tobillo (Beynon 2022). Suele complementar el cajón anterior clásico y la exploración diferida a 4–5 días.",
+    "cautions": "Evitar maniobras de traslación forzada en sospecha de fractura aguda sin descartar antes con las reglas de Ottawa.",
+    "source": "PMID 36536446"
+   }
   },
   {
    "id": "new_093",
@@ -751,7 +825,20 @@
    ],
    "pmids": [
     "36536446"
-   ]
+   ],
+   "technique": {
+    "purpose": "Detectar sensibilidad focal sobre el borde anterolateral de la cúpula/cuello astragalino en sospecha de pinzamiento o inestabilidad lateral.",
+    "position": "Paciente sentado o en supino con el pie relajado. Examinador frente al tobillo.",
+    "steps": [
+     "Localiza la zona medial al maléolo lateral y anterior a la interlínea talocrural (seno del tarso / borde anterolateral del astrágalo).",
+     "Palpa con presión suave y uniforme primero en ligera flexión plantar y luego en dorsiflexión.",
+     "Compara el dolor focal con el tobillo contralateral."
+    ],
+    "positive": "Reproducción de dolor puntual en el borde anterolateral del astrágalo.",
+    "interpretation": "Revisado en Beynon et al. (2022) dentro de las pruebas de exploración física del tobillo inestable junto con cajón anterior y reexamen diferido.",
+    "cautions": "Comprobar previamente criterios de Ottawa tras traumatismo agudo.",
+    "source": "PMID 36536446"
+   }
   },
   {
    "id": "new_094",
@@ -764,10 +851,36 @@
      "note": "Rango de dorsiflexión en carga (WBLT)."
     }
    ],
+   "figures": [
+    {
+     "context": "Revisión sistemática de fiabilidad y MDC del Weight-Bearing Lunge Test (Powden 2015).",
+     "source": "Powden et al., 2015",
+     "citation": "Powden CJ, Hoch JM, Hoch MC. Reliability and minimal detectable change of the weight-bearing lunge test: A systematic review. Manual therapy. 2015 Aug.",
+     "pmid": "25704110",
+     "doi": "10.1016/j.math.2015.01.004"
+    }
+   ],
    "pmids": [
     "25704110",
     "41200427"
-   ]
+   ],
+   "technique": {
+    "purpose": "Cuantificar el rango de dorsiflexión de tobillo en cadena cerrada y detectar asimetrías o rigidez tras esguince o lesión de pie.",
+    "position": "Paciente de pie en zancada frente a una pared, con el pie evaluado alineado perpendicularmente a ella y el segundo dedo apuntando recto. Examinador lateral con cinta métrica o inclinómetro.",
+    "steps": [
+     "Pide adelantar la rodilla evaluada hacia la pared manteniendo el talón completamente apoyado en el suelo y evitando la rotación del pie.",
+     "Desplaza el pie hacia atrás o hacia delante hasta hallar la distancia máxima en que la rodilla toca ligeramente la pared sin levantar el talón.",
+     "Registra la distancia desde la punta del dedo gordo a la pared (cm) o el ángulo tibial con inclinómetro (°) y compara ambos lados."
+    ],
+    "positive": "No es un test dicotómico; se valora la cifra obtenida y una diferencia clara entre ambos tobillos (>1,6 cm o >4,6° interexaminador supera el cambio mínimo detectable publicado).",
+    "interpretation": "En la revisión sistemática de Powden et al. (2015), mostró excelente fiabilidad interexaminador (ICC 0,80–0,99) e intraexaminador (0,65–0,99). Es útil para valoración funcional y seguimiento.",
+    "cautions": "Detener si aparece dolor agudo en pinzamiento anterior o en el tendón de Aquiles.",
+    "measure": {
+     "label": "Dorsiflexión en carga (distancia o ángulo)",
+     "unit": "cm / °"
+    },
+    "source": "PMID 25704110"
+   }
   },
   {
    "id": "new_095",
@@ -780,10 +893,43 @@
      "note": "Cajón de la 2.ª articulación metatarsofalángica."
     }
    ],
+   "figures": [
+    {
+     "sens": 80.6,
+     "spec": 99.8,
+     "context": "Anomalía de la placa plantar de la 2.ª MTF (OR 1.389; Klein 2013).",
+     "source": "Klein et al., 2013",
+     "citation": "Klein EE, Weil L, Weil LS, et al. Clinical examination of plantar plate abnormality: a diagnostic perspective. Foot & ankle international. 2013 Jun.",
+     "pmid": "23696184",
+     "doi": "10.1177/1071100712471825"
+    },
+    {
+     "sens": 91.5,
+     "spec": 22,
+     "context": "Diferenciación entre rotura de alto y bajo grado de la placa plantar (OR 2.9, IC 95 %: 0.92–9.5; Klein 2014).",
+     "source": "Klein et al., 2014",
+     "citation": "Klein EE, Weil L, Weil LS, et al. Positive drawer test combined with radiographic deviation of the third metatarsophalangeal joint suggests high grade tear of the second metatarsophalangeal joint plantar plate. Foot & ankle specialist. 2014 Dec.",
+     "pmid": "25239377",
+     "doi": "10.1177/1938640014539810"
+    }
+   ],
    "pmids": [
     "23696184",
     "25239377"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar la traslación dorsal anormal y la integridad de la placa plantar en la segunda articulación metatarsofalángica.",
+    "position": "Paciente sentado o en supino con el pie relajado. Examinador frente al antepié.",
+    "steps": [
+     "Estabiliza firmemente la cabeza del segundo metatarsiano con el pulgar e índice de una mano.",
+     "Sujeta la base de la falange proximal del segundo dedo con la otra mano.",
+     "Aplica una traslación dorsal vertical suave intentando subluxar la base falángica y compara con el lado contralateral."
+    ],
+    "positive": "Reproducción del dolor plantar habitual y/o traslación dorsal excesiva (subluxación) respecto al lado sano.",
+    "interpretation": "En Klein et al. (2013), el cajón MTF positivo obtuvo sensibilidad del 80,6 % y especificidad del 99,8 % para anomalía de la placa plantar. Su combinación con la desviación transversa de la 3.ª MTF >15° ayuda a orientar el grado de rotura.",
+    "cautions": "Evitar fuerza excesiva en dolor agudo, sospecha de fractura por estrés metatarsiana o inflamación articular severa.",
+    "source": "PMID 23696184"
+   }
   },
   {
    "id": "new_096",
@@ -799,7 +945,20 @@
    "pmids": [
     "15737264",
     "22577506"
-   ]
+   ],
+   "technique": {
+    "purpose": "Comprimir la sindesmosis tibioperonea distal mediante la carga cruzada de la pierna sobre la rodilla contralateral.",
+    "position": "Paciente sentado con la pierna afectada cruzada sobre la rodilla sana apoyando el tercio medio-distal del peroné. Examinador junto al paciente.",
+    "steps": [
+     "Indica al paciente cruzar el tobillo lesionado sobre la rodilla sana de modo que el punto de apoyo quede justo proximal al maléolo lateral.",
+     "Aplica (o pide aplicar) una suave presión descendente sobre la cara medial de la rodilla de la pierna superior.",
+     "Pregunta por dolor en la zona de la sindesmosis tibioperonea distal (sobre la articulación del tobillo)."
+    ],
+    "positive": "Reproducción de dolor focal en la sindesmosis tibioperonea distal al aplicar la presión sobre la rodilla.",
+    "interpretation": "Propuesto como alternativa sencilla al squeeze test (Kiter 2005; Beumer 2012) en la valoración de apoyo de esguinces altos de tobillo (sindesmosis). Se interpreta dentro de una secuencia de pruebas (Sman).",
+    "cautions": "Descartar previamente fractura de peroné proximal o distal (reglas de Ottawa) antes de aplicar presión.",
+    "source": "PMID 22577506"
+   }
   },
   {
    "id": "new_097",
@@ -815,7 +974,20 @@
    "pmids": [
     "16971256",
     "26065289"
-   ]
+   ],
+   "technique": {
+    "purpose": "Reproducir dolor posterolateral/posteromedial profundo en el tobillo compatible con pinzamiento posterior (p. ej., os trigonum o cola posterior astragalina).",
+    "position": "Paciente sentado en el borde de la camilla o en decúbito prono con la rodilla flexionada a 90°.",
+    "steps": [
+     "Sujeta el retropié y el antepié del lado sintomático.",
+     "Lleva pasivamente el tobillo a flexión plantar máxima de forma rápida pero controlada.",
+     "Mantén un instante y pregunta si reproduce el dolor posterior profundo."
+    ],
+    "positive": "Reproducción de dolor posterior profundo en la cara trasera del tobillo al llegar al límite de flexión plantar.",
+    "interpretation": "Prueba clásica de provocación para sospecha de síndrome de pinzamiento posterior del tobillo en bailarines y deportistas. En la literatura se combina con la historia clínica y la correlación por imagen cuando procede.",
+    "cautions": "Evitar movimientos bruscos en dolor agudo severo, sospecha de fractura posterior o tendinopatía de Aquiles muy irritable.",
+    "source": "PMID 26065289"
+   }
   },
   {
    "id": "new_098",
@@ -830,7 +1002,20 @@
    ],
    "pmids": [
     "35559641"
-   ]
+   ],
+   "technique": {
+    "purpose": "Observar la abducción del antepié y el valgo del retropié en bipedestación como signo clásico de disfunción del tendón tibial posterior / pie plano valgo progresivo.",
+    "position": "Paciente de pie descalzo con los pies paralelos y el peso repartido por igual. Examinador agachado detrás del paciente.",
+    "steps": [
+     "Observa ambos pies estrictamente desde atrás en línea recta.",
+     "Cuenta cuántos dedos laterales sobresalen por fuera del borde lateral del talón en cada pie.",
+     "Compara la simetría entre ambos lados."
+    ],
+    "positive": "Visualización de más dedos en el lado sintomático (habitualmente más del 5.º y parte del 4.º) en comparación con el lado contralateral.",
+    "interpretation": "Signo observacional de apoyo recogido en revisiones de disfunción del tibial posterior y colapso del arco medial (2022). Se complementa con la elevación de talón monopodal y la palpación tendinosa.",
+    "cautions": "No conlleva carga ni maniobra forzada; valorar siempre en contexto con la alineación basal constitucional.",
+    "source": "PMID 35559641"
+   }
   },
   {
    "id": "new_099",
@@ -845,7 +1030,20 @@
    ],
    "pmids": [
     "35559641"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar dolor o limitación al elongar pasivamente el tendón tibial anterior en sospecha de tendinopatía anterior del tobillo.",
+    "position": "Paciente sentado o en decúbito supino con el tobillo libre sobre el borde. Examinador frente al pie.",
+    "steps": [
+     "Sujeta el retropié y el dorso del pie.",
+     "Lleva pasivamente el tobillo a flexión plantar, eversión del pie y ligera pronación del mediopié para elongar el trayecto del tibial anterior.",
+     "Pregunta por dolor localizado sobre la cara anterior del tobillo o dorso medial del pie."
+    ],
+    "positive": "Reproducción del dolor habitual a lo largo del tendón tibial anterior durante el estiramiento pasivo.",
+    "interpretation": "Incluido como prueba clínica de apoyo en revisiones recientes sobre exploración de tendinopatías de tobillo/pie (2022).",
+    "cautions": "Realizar suavemente en sospecha de rotura tendinosa aguda o pinzamiento posterior coexistente.",
+    "source": "PMID 35559641"
+   }
   },
   {
    "id": "new_100",
@@ -860,7 +1058,20 @@
    ],
    "pmids": [
     "16148356"
-   ]
+   ],
+   "technique": {
+    "purpose": "Diferenciar si la deformidad en varo del retropié en el pie cavo es flexible (impulsada por el antepié) o rígida.",
+    "position": "Paciente de pie descalzo con el talón y el borde lateral del pie sobre un bloque de madera de unos 2–3 cm, dejando caer el primer metatarsiano fuera del borde medial. Examinador detrás.",
+    "steps": [
+     "Observa primero la alineación del calcáneo en bipedestación normal sobre suelo plano.",
+     "Coloca el borde lateral del pie y el talón sobre el bloque de forma que el 1.er radio descienda libremente hacia el suelo.",
+     "Observa desde atrás si el talón en varo se corrige hacia posición neutra o valgo fisiológico."
+    ],
+    "positive": "Corrección del varo del retropié hacia neutro indica deformidad flexible dependiente del antepié; persistencia del varo indica deformidad rígida del retropié.",
+    "interpretation": "Prueba clásica de exploración estructural del pie cavo (Coleman 1977; revisiones de 2005). Ayuda en la descripción mecánica y planificación conservadora o quirúrgica en la literatura.",
+    "cautions": "Vigilar el equilibrio del paciente mientras está apoyado en el bloque.",
+    "source": "PMID 16148356"
+   }
   },
   {
    "id": "new_101",
@@ -876,7 +1087,25 @@
    "pmids": [
     "31255365",
     "38517769"
-   ]
+   ],
+   "technique": {
+    "purpose": "Describir de forma estandarizada la postura del pie en carga mediante el índice FPI-6 o el descenso vertical del escafoides.",
+    "position": "Paciente de pie descalzo en bipedestación relajada sobre ambos pies. Examinador sentado o agachado a nivel del pie.",
+    "steps": [
+     "Para Navicular Drop: marca la tuberosidad del escafoides en descarga con articulación subastragalina neutra y mide su altura al suelo; repite en carga relajada y resta ambas medidas.",
+     "Para FPI-6: puntúa cada uno de los 6 criterios observacionales publicados de −2 a +2 según el manual oficial (sin reproducir aquí la tabla literal) y suma la puntuación total (−12 a +12).",
+     "Registra el valor de ambos pies por separado."
+    ],
+    "positive": "No es un test dicotómico; en FPI-6 puntuaciones elevadas positivas reflejan postura más pronada y negativas más supinada. En Navicular Drop, descensos mayores indican mayor caída del arco medial.",
+    "interpretation": "Herramientas descriptivas y de seguimiento de la postura del pie con amplia presencia en investigación (revisiones 2019–2024). No confirman por sí solas una patología concreta.",
+    "cautions": "Asegurar que el paciente distribuya el peso por igual y no tense voluntariamente los arcos plantares.",
+    "measure": {
+     "label": "Puntuación FPI-6 / descenso del escafoides",
+     "unit": "puntos / mm"
+    },
+    "source": "PMID 31255365"
+   },
+   "licence": "libre"
   },
   {
    "id": "new_102",
@@ -927,7 +1156,20 @@
    ],
    "pmids": [
     "23548453"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar la combinación de palpación local y localización del dolor a 2–6 cm de la inserción publicada para la tendinopatía de la porción media del Aquiles.",
+    "position": "Paciente en decúbito prono con los pies colgando del borde de la camilla.",
+    "steps": [
+     "Palpa suavemente el cuerpo del tendón de Aquiles con pinza entre pulgar e índice buscando dolor focal o engrosamiento.",
+     "Localiza si la zona dolorosa se sitúa aproximadamente entre 2 y 6 cm por encima de la inserción calcánea.",
+     "Registra ambos hallazgos junto con la historia de dolor relacionado con la carga."
+    ],
+    "positive": "Presencia de dolor focal a la palpación localizado en el segmento medio (2–6 cm proximal a la inserción).",
+    "interpretation": "En Hutchison et al. (2013), la palpación mostró Sn 84 % / Sp 73 % y el dolor autolocalizado a 2–6 cm Sn 78 % / Sp 77 %. Suele complementarse con el signo del arco y el Royal London Hospital.",
+    "cautions": "Ante traumatismo súbito o chasquido agudo, valorar primero rotura completa (Thompson y Matles).",
+    "source": "PMID 23548453"
+   }
   },
   {
    "id": "new_103",
@@ -969,7 +1211,20 @@
    ],
    "pmids": [
     "25239377"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar la combinación clínica-radiográfica publicada para orientar sospecha de rotura de alto grado de la placa plantar de la 2.ª MTF.",
+    "position": "Combina la exploración del cajón MTF (sedestación) con la medición radiográfica del ángulo de desviación transversa de la 3.ª MTF.",
+    "steps": [
+     "Realiza el MTP Drawer Sign en la segunda articulación metatarsofalángica.",
+     "Comprueba la duración de los síntomas en el antepié.",
+     "Cuando exista radiografía en carga, consulta el ángulo de desviación transversa de la 3.ª MTF ipsilateral (corte >15°)."
+    ],
+    "positive": "Cajón MTF positivo combinado con desviación de la 3.ª MTF >15° (y duración de síntomas según el modelo publicado).",
+    "interpretation": "En Klein et al. (2014), añadir la desviación >15° de la 3.ª MTF mejoró la especificidad para distinguir roturas de alto frente a bajo grado (82,4–89,1 %).",
+    "cautions": "La evaluación radiográfica corresponde al entorno médico; no forzar la manipulación en dolor agudo severo.",
+    "source": "PMID 25239377"
+   }
   },
   {
    "id": "new_104",
@@ -1007,6 +1262,19 @@
     "28764972",
     "32037005"
    ],
+   "technique": {
+    "purpose": "Consultar la regla pediátrica publicada para identificar lesiones agudas de tobillo de bajo riesgo con muy baja probabilidad de fractura de alto riesgo.",
+    "position": "Exploración en entorno agudo en población pediátrica con traumatismo de tobillo.",
+    "steps": [
+     "Confirma que el dolor a la palpación y el edema se limitan exclusivamente al maléolo lateral o a los ligamentos laterales distales por debajo de la línea articular.",
+     "Verifica la ausencia de dolor sobre el maléolo medial, tibia o peroné proximales a la línea articular.",
+     "Comprueba si el cuadro encaja con lesión de bajo riesgo según los criterios publicados."
+    ],
+    "positive": "Presencia de dolor o edema fuera de la zona lateral distal de bajo riesgo (no cumple criterios para descartar fractura significativa).",
+    "interpretation": "En los estudios publicados (p. ej., Le May 2020), la aplicación de la regla LRAR redujo las radiografías pediátricas en un 47,3 % sin perder fracturas clínicamente significativas. Es información de consulta y no sustituye la valoración médica aguda.",
+    "cautions": "No aplicar en lesiones abiertas, deformidad evidente, afectación neurovascular o edad fuera del rango validado.",
+    "source": "PMID 32037005"
+   },
    "ruleOut": true
   },
   {
@@ -1036,7 +1304,20 @@
    ],
    "pmids": [
     "29886432"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar el consenso internacional de dominios de exploración estructurada tras esguince lateral agudo de tobillo.",
+    "position": "Protocolo global que integra historia, inspección, movilidad, fuerza, equilibrio y cuestionarios.",
+    "steps": [
+     "Revisa primero fractura y sindesmosis (reglas de Ottawa y pruebas sindesmóticas) y reevalúa a los 4–5 días si procede.",
+     "Valora rango de dorsiflexión en carga (WBLT), edema, fuerza muscular e integridad ligamentosa.",
+     "Incorpora pruebas de equilibrio/propiocepción y medidas percibidas por el paciente antes del alta deportiva."
+    ],
+    "positive": "No es un test dicotómico; organiza los dominios mínimos recomendados por el consenso tras un esguince lateral.",
+    "interpretation": "Publicado por el International Ankle Consortium (Delahunt 2018; PMID 29886432) para estandarizar la valoración clínica de los esguinces laterales de tobillo.",
+    "cautions": "Descartar siempre lesiones asociadas (fractura osteocondral, 5.º metatarsiano, sindesmosis o rotura peronea).",
+    "source": "PMID 29886432"
+   }
   },
   {
    "id": "new_106",
@@ -1069,7 +1350,20 @@
    "pmids": [
     "23902805",
     "34049565"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar los criterios de inclusión consensuados para clasificar la inestabilidad crónica de tobillo (CAI) en clínica e investigación.",
+    "position": "Revisión de antecedentes clínicos y cuestionarios validados (no requiere maniobra única).",
+    "steps": [
+     "Comprueba antecedente de al menos un esguince lateral significativo ocurrido hace ≥12 meses con inflamación e interrupción de actividad.",
+     "Verifica episodios recurrentes de fallo (giving way), esguinces repetidos o sensación percibida de inestabilidad.",
+     "Contrasta con la puntuación de un cuestionario validado de inestabilidad (p. ej., CAIT o IdFAI, sin copiar sus ítems aquí)."
+    ],
+    "positive": "Cumplimiento del conjunto de criterios consensuados de antecedente de esguince e inestabilidad funcional/percibida.",
+    "interpretation": "Definición de referencia del International Ankle Consortium (Gribble 2013) para homogeneizar el estudio de la inestabilidad crónica de tobillo.",
+    "cautions": "Descartar causas estructurales dolorosas persistentes antes de atribuir todo el cuadro a CAI.",
+    "source": "PMID 23902805"
+   }
   }
  ]
 }

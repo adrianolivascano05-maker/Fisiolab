@@ -78,6 +78,14 @@ describe("evidencia revisada (Por patología)", () => {
     expect(rolesIn(two, "a")).toEqual(["apoyo"]);
   });
 
+  it("la cifra de dos tests juntos no sale en la lista como si fuera de uno solo", () => {
+    const codo = reviewOf("codo")!;
+    const bci = codo.items.find((i) => i.id === "new_031")!;
+    expect(bci.figures!.some((f) => f.spec === 100 && f.context?.startsWith("Combinación"))).toBe(true);
+    expect(keyFigure(bci, "confirmar") ?? "").not.toMatch(/100/);
+    expect(keyFigure(codo.items.find((i) => i.testId === "cod-hook")!, "confirmar") ?? "").not.toMatch(/Zwerus/);
+  });
+
   it("la coma decimal no toca los miles", () => {
     expect(decimals("n=10.002; LR- 0.050; IC 5.5-181.8; 0.655-22; LR+ 1.146-1.949; 1.643 rodillas")).toBe(
       "n=10.002; LR- 0,050; IC 5,5-181,8; 0,655-22; LR+ 1,146-1,949; 1.643 rodillas",
@@ -88,6 +96,16 @@ describe("evidencia revisada (Por patología)", () => {
     for (const r of reviews)
       for (const i of r.items)
         for (const t of [...i.links.map((l) => l.note), ...(i.cuts ?? []).map((c) => c.text)]) expect(t ?? "", i.id).not.toMatch(/urgente|imagen si|derivar|remitir/i);
+    for (const { id, technique: t } of reviews.flatMap((r) => r.items))
+      for (const x of t ? [t.purpose, t.position, ...t.steps, t.positive, t.interpretation, t.cautions] : []) expect(x ?? "", id).not.toMatch(/urgente|imagen si|\bderivar|remitir/i);
+  });
+
+  it("los tests nuevos llevan su técnica con la fuente, y sin notas internas de la revisión", () => {
+    const fresh = reviews.flatMap((r) => r.items.filter((i) => !i.testId && !i.retired));
+    // new_059 clasifica la urgencia (la app no hace triaje): se queda sin técnica.
+    expect([...new Set(fresh.filter((i) => !i.technique).map((i) => i.id))]).toEqual(["new_059"]);
+    for (const i of fresh) if (i.technique) expect(i.technique.source, i.id).toMatch(/\S/);
+    expect(JSON.stringify(reviews)).not.toMatch(/accuracy\[\]|item_id|guardado como null/);
   });
 
   it("los algoritmos están apagados y sus datos no van en la app", () => {

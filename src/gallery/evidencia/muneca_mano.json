@@ -1,7 +1,7 @@
 {
  "region": "muneca_mano",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "muneca-fractura-radio",
@@ -126,7 +126,20 @@
      "note": "Compresión directa sobre el nervio mediano en el carpo."
     }
    ],
+   "figures": [
+    {
+     "sens": 36,
+     "spec": 57,
+     "ci": "Sn 17–54 %, Sp 39–74 %",
+     "n": 52,
+     "context": "Test de compresión carpiana realizado con galga de Durkan calibrada (n=52; Wainner 2000).",
+     "source": "Wainner et al., 2000",
+     "citation": "Wainner RS, Boninger ML, Balu G, et al. Durkan gauge and carpal compression test: accuracy and diagnostic test properties. The Journal of orthopaedic and sports physical therapy. 2000 Nov.",
+     "pmid": "11104378"
+    }
+   ],
    "pmids": [
+    "11104378",
     "20690027",
     "23062797",
     "28075090"
@@ -360,7 +373,23 @@
     {
      "pathology": "muneca-dolor-cubital-tfcc",
      "role": "descartar",
-     "note": "Dolor focal en la fóvea cubital para lesión TFCC/UT."
+     "note": "Sn 95,2 % en Tay 2007 (n=272; PMID 17398352): ausencia de dolor en fóvea cubital reduce probabilidad de lesión TFCC/UT."
+    },
+    {
+     "pathology": "muneca-dolor-cubital-tfcc",
+     "role": "confirmar",
+     "note": "Sp 86,5 % en Tay 2007 (n=272; PMID 17398352): dolor focal en la fóvea cubital apoya lesión TFCC/UT."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 95.2,
+     "spec": 86.5,
+     "n": 272,
+     "context": "272 artroscopias consecutivas de muñeca (90 roturas foveales, 68 lesiones UT; Tay 2007).",
+     "source": "Tay et al., 2007",
+     "citation": "Tay SC, Tomita K, Berger RA. The \"ulnar fovea sign\" for defining ulnar wrist pain: an analysis of sensitivity and specificity. The Journal of hand surgery. 2007 Apr.",
+     "pmid": "17398352"
     }
    ],
    "pmids": [
@@ -380,6 +409,15 @@
      "note": "Carga axial en apoyo al levantarse de una silla."
     }
    ],
+   "figures": [
+    {
+     "sens": 100,
+     "context": "Rotura del fibrocartílago triangular verificada por artroscopia (frente a 79 % RM; Lester 1995).",
+     "source": "Lester et al., 1995",
+     "citation": "Lester B, Halbrecht J, Levy IM, et al. \"Press test\" for office diagnosis of triangular fibrocartilage complex tears of the wrist. Annals of plastic surgery. 1995 Jul.",
+     "pmid": "7574285"
+    }
+   ],
    "pmids": [
     "40232194",
     "7574285"
@@ -393,7 +431,20 @@
    "links": [
     {
      "pathology": "muneca-rizartrosis",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Alta especificidad pero baja sensibilidad; preferir añadir Pressure-Shear."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 64,
+     "spec": 100,
+     "n": 127,
+     "context": "127 pulgares de 104 pacientes (Sela 2019): precisión diagnóstica global 70 % para rizartrosis CMC-1.",
+     "source": "Sela et al., 2019",
+     "citation": "Sela Y, Seftchick J, Wang WL, et al. The diagnostic clinical value of thumb metacarpal grind, pressure-shear, flexion, and extension tests for carpometacarpal osteoarthritis. Journal of hand therapy : official journal of the American Society of Hand Therapists. 2019.",
+     "pmid": "29150383",
+     "doi": "10.1016/j.jht.2017.09.005"
     }
    ],
    "pmids": [
@@ -479,11 +530,31 @@
      "note": "Permeabilidad arterial palmar (arco cubital/radial)."
     }
    ],
+   "figures": [
+    {
+     "sens": 77,
+     "spec": 93,
+     "context": "Metaanálisis de 3 estudios comparables frente a Doppler para déficit de circulación colateral palmar (Romeu-Bordas 2017); no predijo isquemia tras punción arterial.",
+     "source": "Romeu-Bordas et al., 2017",
+     "citation": "Romeu-Bordas Ó, Ballesteros-Peña S. [Reliability and validity of the modified Allen test: a systematic review and metanalysis]. Emergencias : revista de la Sociedad Espanola de Medicina de Emergencias. 2017 Abr.",
+     "pmid": "28825257"
+    },
+    {
+     "spec": 82.8,
+     "n": 438,
+     "context": "Ensayo clínico aleatorizado (n=438; Di Santo 2018): precisión global 81.7 % del test de Allen modificado frente a Doppler.",
+     "source": "Di Santo et al., 2018",
+     "citation": "Di Santo P, Harnett DT, Simard T, et al. Photoplethysmography using a smartphone application for assessment of ulnar artery patency: a randomized clinical trial. CMAJ : Canadian Medical Association journal = journal de l'Association medicale canadienne. 2018 Apr 03.",
+     "pmid": "29615421",
+     "doi": "10.1503/cmaj.170432"
+    }
+   ],
    "warnings": [
-    "El PMID 25684809 citado en v1.0.0 evalúa un monitor de presión arterial (CNAP) y solo menciona el test de Allen como ejemplo; no es un estudio de precisión del test de Allen."
+    "En Romeu-Bordas 2017 (PMID 28825257), el test de Allen modificado muestra Sn 77 %, Sp 93 % y acuerdo interobservador limitado (71,5 %), sin predecir eventos isquémicos tras punción arterial. Sustituye al PMID erróneo 25684809 (monitor CNAP)."
    ],
    "pmids": [
-    "25684809"
+    "28825257",
+    "29615421"
    ]
   },
   {
@@ -494,7 +565,27 @@
    "links": [
     {
      "pathology": "muneca-tunel-carpiano",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Alta especificidad publicada junto con buena sensibilidad."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 75.5,
+     "spec": 98.5,
+     "context": "Comparativa en síndrome del túnel carpiano frente a Phalen (67.5/91.0 %) y Tinel (67.5/90.0 %; Ahn 2001).",
+     "source": "Ahn, 2001",
+     "citation": "Ahn DS. Hand elevation: a new test for carpal tunnel syndrome. Annals of plastic surgery. 2001 Feb.",
+     "pmid": "11216604"
+    },
+    {
+     "sens": 88,
+     "spec": 98,
+     "n": 48,
+     "context": "48 pacientes con diagnóstico clínico de síndrome del túnel carpiano (Amirfeyz 2005).",
+     "source": "Amirfeyz et al., 2005",
+     "citation": "Amirfeyz R, Gozzard C, Leslie IJ. Hand elevation test for assessment of carpal tunnel syndrome. Journal of hand surgery (Edinburgh, Scotland). 2005 Aug.",
+     "pmid": "15951075"
     }
    ],
    "pmids": [
@@ -569,26 +660,49 @@
    "links": [
     {
      "pathology": "muneca-tunel-carpiano",
-     "role": "cribado",
-     "note": "Pendiente contrastar cita primaria específica de STC (Wainner 2005)."
+     "role": "confirmar",
+     "note": "Regla de predicción clínica de Wainner (2005; PMID 15827908): 5/5 positivos LR+ 18,3 (n=82, sin validación externa)."
     }
    ],
    "cuts": [
     {
-     "text": "≥4/5 (pendiente fuente primaria)",
-     "role": "cribado"
+     "text": "5/5 positivos",
+     "role": "confirmar",
+     "lrPos": 18.3
     }
    ],
    "parts": [
     {
-     "text": "Criterios clínicos de Wainner (2005) para síndrome del túnel carpiano — pendiente verificar en fuente primaria"
+     "text": "Agitar las manos para aliviar síntomas (Flick sign)"
+    },
+    {
+     "text": "Índice de muñeca > 0,67"
+    },
+    {
+     "text": "Symptom Severity Scale > 1,9"
+    },
+    {
+     "text": "Disminución de sensibilidad en territorio mediano del 1.er dedo"
+    },
+    {
+     "text": "Edad > 45 años"
+    }
+   ],
+   "figures": [
+    {
+     "lrPos": 18.3,
+     "n": 82,
+     "context": "Estudio de derivación de la regla de predicción clínica para síndrome del túnel carpiano (5/5 positivos; n=82; cambio de probabilidad post-test hasta 56 %; Wainner 2005). Pendiente validación externa.",
+     "source": "Wainner et al., 2005",
+     "citation": "Wainner RS, Fritz JM, Irrgang JJ, et al. Development of a clinical prediction rule for the diagnosis of carpal tunnel syndrome. Archives of physical medicine and rehabilitation. 2005 Apr.",
+     "pmid": "15827908"
     }
    ],
    "warnings": [
-    "El PMID 12544957 corresponde a Wainner 2003 (radiculopatía cervical). Falta recuperar la referencia primaria específica de Wainner para síndrome del túnel carpiano."
+    "Fuente primaria recuperada en v1.1.3: Wainner et al. (2005; PMID 15827908; estudio de derivación n=82, pendiente validación externa). Sustituye al PMID erróneo 12544957 (Wainner 2003, cervical)."
    ],
    "pmids": [
-    "12544957"
+    "15827908"
    ]
   },
   {
@@ -598,13 +712,44 @@
    "links": [
     {
      "pathology": "muneca-rizartrosis",
-     "role": "confirmar"
+     "role": "descartar",
+     "note": "Sn 99 % en Sela 2019 (127 pulgares; PMID 29150383): negativo reduce probabilidad de rizartrosis CMC-1."
+    },
+    {
+     "pathology": "muneca-rizartrosis",
+     "role": "confirmar",
+     "note": "Sp 95 % y precisión global 98 % en Sela 2019 (127 pulgares; PMID 29150383): positivo apoya rizartrosis CMC-1."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 99,
+     "spec": 95,
+     "n": 127,
+     "context": "127 pulgares de 104 pacientes (Sela 2019): precisión diagnóstica global 98 % para rizartrosis CMC-1.",
+     "source": "Sela et al., 2019",
+     "citation": "Sela Y, Seftchick J, Wang WL, et al. The diagnostic clinical value of thumb metacarpal grind, pressure-shear, flexion, and extension tests for carpometacarpal osteoarthritis. Journal of hand therapy : official journal of the American Society of Hand Therapists. 2019.",
+     "pmid": "29150383",
+     "doi": "10.1016/j.jht.2017.09.005"
     }
    ],
    "pmids": [
     "29150383",
     "37591727"
-   ]
+   ],
+   "technique": {
+    "purpose": "Aplicar compresión y cizalla sobre el borde volar/radial de la articulación trapeciometacarpiana (CMC-1) en sospecha de rizartrosis.",
+    "position": "Paciente sentado con el codo apoyado en la camilla y el antebrazo en posición neutra. Examinador frente a la mano.",
+    "steps": [
+     "Localiza la interlínea trapeciometacarpiana en la base del primer metacarpiano.",
+     "Aplica con tu pulgar una presión firme directamente hacia dorsal sobre el borde volar del primer metacarpiano provocando cizalla contra el trapecio.",
+     "Pregunta por dolor agudo local o sensación de crepitación y compara con la mano sana."
+    ],
+    "positive": "Reproducción del dolor focal característico en la base del pulgar (con o sin crepitación).",
+    "interpretation": "En Sela et al. (2019; 127 pulgares), el Pressure-Shear Test mostró sensibilidad del 99 % y especificidad del 95 % para rizartrosis CMC-1.",
+    "cautions": "Aplicar presión graduada en artrosis muy dolorosa o inflamación aguda.",
+    "source": "PMID 29150383"
+   }
   },
   {
    "id": "new_041",
@@ -617,10 +762,35 @@
      "note": "Diferencia tendinopatía extraarticular de ECU frente a lesión intraarticular TFCC."
     }
    ],
+   "figures": [
+    {
+     "sens": 73.7,
+     "spec": 85.7,
+     "n": 40,
+     "context": "40 muñecas sintomáticas frente a ecografía de anormalidades del ECU (VPP 82.4 %, VPN 78.3 %; Sato 2016).",
+     "source": "Sato et al., 2016",
+     "citation": "Sato J, Ishii Y, Noguchi H. Diagnostic Performance of the Extensor Carpi Ulnaris (ECU) Synergy Test to Detect Sonographic ECU Abnormalities in Chronic Dorsal Ulnar-Sided Wrist Pain. Journal of ultrasound in medicine : official journal of the American Institute of Ultrasound in Medicine. 2016 Jan.",
+     "pmid": "26589644",
+     "doi": "10.7863/ultra.15.01055"
+    }
+   ],
    "pmids": [
     "19084177",
     "26589644"
-   ]
+   ],
+   "technique": {
+    "purpose": "Diferenciar la tendinopatía extraarticular del extensor cubital del carpo (ECU) frente a lesiones intraarticulares del fibrocartílago triangular.",
+    "position": "Paciente sentado con el codo apoyado a 90° sobre la mesa, antebrazo en supinación completa y muñeca neutra. Examinador frente a la mano.",
+    "steps": [
+     "Mantén los dedos del paciente extendidos y el pulgar en abducción radial.",
+     "Coloca dos dedos en la cara radial del pulgar y otros dos sobre el borde medial del antebrazo/tendón ECU para palpar su contracción.",
+     "Pide al paciente que realice abducción radial del pulgar contra tu resistencia (activación sinérgica isométrica del ECU sin mover la muñeca)."
+    ],
+    "positive": "Reproducción del dolor típico sobre el trayecto dorsocubital del tendón ECU en la muñeca.",
+    "interpretation": "En Sato et al. (2016; 40 muñecas frente a ecografía), mostró sensibilidad del 73,7 %, especificidad del 85,7 %, VPP del 82,4 % y VPN del 78,3 % para anomalías ecográficas del ECU.",
+    "cautions": "Evitar movimientos compensatorios de desviación radial o cubital de la muñeca.",
+    "source": "PMID 26589644"
+   }
   },
   {
    "id": "new_042",
@@ -635,7 +805,20 @@
    ],
    "pmids": [
     "28075090"
-   ]
+   ],
+   "technique": {
+    "purpose": "Recoger en la anamnesis si el paciente agita las manos como si sacudiera un termómetro para aliviar el hormigueo nocturno.",
+    "position": "Pregunta directa durante la entrevista clínica (no requiere maniobra física).",
+    "steps": [
+     "Pregunta qué hace el paciente habitualmente cuando se despierta por la noche con hormigueo o dolor en la mano.",
+     "Pide que muestre con un gesto natural si agita la muñeca y los dedos.",
+     "Documenta si describe ese movimiento típico de alivio."
+    ],
+    "positive": "Descripción o demostración espontánea de agitar la mano y muñeca para aliviar las parestesias nocturnas.",
+    "interpretation": "Incluido en las revisiones sobre síndrome del túnel carpiano (p. ej., 2017) y también como uno de los 5 criterios de la regla de predicción clínica de Wainner (2005). Aislado tiene valor limitado y se combina con otras pruebas.",
+    "cautions": "No sustituye la exploración neurológica ni el descarte de radiculopatía cervical.",
+    "source": "PMID 28075090"
+   }
   },
   {
    "id": "new_043",
@@ -651,7 +834,20 @@
    "pmids": [
     "30376460",
     "9457572"
-   ]
+   ],
+   "technique": {
+    "purpose": "Cargar el compartimento cubital del carpo durante la pronosupinación pasiva para valorar provocación dolorosa compatible con lesión ulnocarpiana o TFCC.",
+    "position": "Paciente sentado con el codo apoyado sobre la mesa. Examinador frente a la muñeca.",
+    "steps": [
+     "Coloca la muñeca del paciente en desviación cubital máxima.",
+     "Aplica una carga axial moderada a través de los metacarpianos hacia el cúbito.",
+     "Manteniendo la desviación cubital y la carga axial, realiza pronación y supinación pasiva del antebrazo."
+    ],
+    "positive": "Reproducción del dolor focal cubital en la muñeca, a menudo acompañado de chasquido o resalte.",
+    "interpretation": "Descrito por Nakamura et al. (1997) y recogido en revisiones de dolor cubital de muñeca como prueba de apoyo junto con el signo de la fóvea cubital y el Press test.",
+    "cautions": "No realizar con carga intensa tras fractura reciente de estiloides cubital o radio distal.",
+    "source": "PMID 9457572"
+   }
   },
   {
    "id": "new_044",
@@ -664,10 +860,35 @@
      "note": "Tests complementarios de CMC-1."
     }
    ],
+   "figures": [
+    {
+     "sens": 46,
+     "spec": 100,
+     "n": 127,
+     "context": "Test de extensión metacarpiana del pulgar en 127 pulgares (precisión global 55 %; Sela 2019).",
+     "source": "Sela et al., 2019",
+     "citation": "Sela Y, Seftchick J, Wang WL, et al. The diagnostic clinical value of thumb metacarpal grind, pressure-shear, flexion, and extension tests for carpometacarpal osteoarthritis. Journal of hand therapy : official journal of the American Society of Hand Therapists. 2019.",
+     "pmid": "29150383",
+     "doi": "10.1016/j.jht.2017.09.005"
+    }
+   ],
    "pmids": [
     "29150383",
     "37591727"
-   ]
+   ],
+   "technique": {
+    "purpose": "Provocar la articulación trapeciometacarpiana llevando el primer metacarpiano hacia extensión o aducción pasiva en sospecha de rizartrosis.",
+    "position": "Paciente sentado con el antebrazo apoyado en posición neutra. Examinador frente a la mano.",
+    "steps": [
+     "Estabiliza el carpo y trapecio con una mano.",
+     "Con la otra, toma el primer metacarpiano (no solo la falange) y llévalo suavemente a extensión (o aducción hacia el segundo metacarpiano) al final del rango.",
+     "Pregunta por dolor local en la base del pulgar y compara con el lado contralateral."
+    ],
+    "positive": "Reproducción de dolor focal en la articulación trapeciometacarpiana.",
+    "interpretation": "En Sela et al. (2019; 127 pulgares), el test de extensión mostró alta especificidad (100 %) pero baja sensibilidad (46 %). En la literatura suelen usarse como apoyo junto al Pressure-Shear Test.",
+    "cautions": "Evitar cargar las articulaciones metacarpofalángica o interfalángica distal si están inflamadas.",
+    "source": "PMID 29150383"
+   }
   },
   {
    "id": "new_045",
@@ -682,7 +903,20 @@
    ],
    "pmids": [
     "33543376"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar la traslación dorsal excesiva y la inestabilidad de la cabeza del cúbito respecto al radio distal.",
+    "position": "Paciente sentado con el antebrazo en pronación sobre la camilla. Examinador frente a la muñeca.",
+    "steps": [
+     "Estabiliza el radio distal con una mano.",
+     "Coloca la yema del pulgar o índice sobre la cara dorsal de la cabeza del cúbito.",
+     "Presiona hacia palmar como si pulsaras una tecla de piano y observa tanto el desplazamiento como el rebote al soltar, comparando con el lado sano."
+    ],
+    "positive": "Desplazamiento palmar aumentado y rebote elástico evidente de la cabeza del cúbito acompañado de dolor respecto al lado contralateral.",
+    "interpretation": "Prueba clásica de apoyo para inestabilidad de la articulación radiocubital distal (ARCD), revisada en la literatura reciente (2021). Se complementa con el signo de la fóvea cubital y valoración del TFCC.",
+    "cautions": "No forzar tras traumatismo agudo con sospecha de fractura de radio distal o estiloides cubital.",
+    "source": "PMID 33543376"
+   }
   },
   {
    "id": "new_046",
@@ -697,7 +931,20 @@
    ],
    "pmids": [
     "10955216"
-   ]
+   ],
+   "technique": {
+    "purpose": "Explorar la estabilidad y dolor entre los huesos semilunar y piramidal (articulación lunopiramidal).",
+    "position": "Paciente sentado con el antebrazo en pronación apoyado sobre la mesa. Examinador frente a la muñeca.",
+    "steps": [
+     "Estabiliza el hueso semilunar y el radio distal con el pulgar e índice de una mano desde dorsal y palmar.",
+     "Con la otra mano, sujeta el pisiforme/piramidal.",
+     "Aplica una fuerza de cizalla dorsal sobre el piramidal manteniendo fijo el semilunar y valora dolor o chasquido."
+    ],
+    "positive": "Reproducción de dolor focal sobre la interlínea lunopiramidal, crepitación o desplazamiento excesivo en comparación con la otra mano.",
+    "interpretation": "Prueba clásica de apoyo para inestabilidad lunopiramidal (descrita junto con el ballottement lunopiramidal; Kleinman 2000). Aislada presenta evidencia limitada.",
+    "cautions": "Evitar presión excesiva sobre el hueso pisiforme si existe dolor agudo local.",
+    "source": "PMID 10955216"
+   }
   },
   {
    "id": "new_047",
@@ -712,7 +959,20 @@
    ],
    "pmids": [
     "10509276"
-   ]
+   ],
+   "technique": {
+    "purpose": "Provocar un chasquido o resalte doloroso mediocarpiano en sospecha de inestabilidad mediocarpiana.",
+    "position": "Paciente sentado con el codo sobre la mesa y el antebrazo pronado. Examinador frente a la mano.",
+    "steps": [
+     "Estabiliza el antebrazo distal con una mano.",
+     "Con la otra, coloca la muñeca en ligera flexión palmar y aplica una suave presión palmar sobre el dorso del hueso grande (o a nivel mediocarpiano).",
+     "Lleva pasivamente la muñeca desde desviación radial hacia desviación cubital manteniendo una ligera carga axial."
+    ],
+    "positive": "Aparición de un resalte/clic doloroso evidente (clunk) similar al síntoma que refiere el paciente en la vida diaria.",
+    "interpretation": "Descrito por Lichtman para valorar inestabilidad mediocarpiana (especialmente en población joven laxa). Comparar siempre con el lado sano, ya que algunos chasquidos asintomáticos pueden ser benignos.",
+    "cautions": "No realizar tras traumatismo agudo con sospecha de fractura del carpo.",
+    "source": "PMID 10509276"
+   }
   },
   {
    "id": "new_048",
@@ -761,6 +1021,19 @@
     "32185523",
     "33651504"
    ],
+   "technique": {
+    "purpose": "Consultar la regla de decisión publicada para identificar traumatismos agudos de muñeca con muy baja probabilidad de fractura de radio distal.",
+    "position": "Valoración en entorno agudo tras traumatismo de muñeca (adultos o pediatría según cohorte).",
+    "steps": [
+     "Recoge edad y mecanismo/tiempo desde el traumatismo.",
+     "Valora la presencia de tumefacción evidente en el radio distal y deformidad visible.",
+     "Explora dolor a la palpación del radio distal y durante el movimiento o supinación dolorosa (según la versión validada)."
+    ],
+    "positive": "Presencia de criterios de riesgo en la regla publicada (en adultos y niños se asocia a necesidad de radiografía según protocolo de urgencias).",
+    "interpretation": "En los estudios de implementación publicados (Mulders 2020; Walenkamp 2019), la regla mostró sensibilidad del 100 % en adultos y 99 % en niños, asociada a un menor uso de radiografías.",
+    "cautions": "Aplicable solo a traumatismo agudo cerrado de muñeca; vigilar además fracturas ocultas del escafoides.",
+    "source": "PMID 31541258"
+   },
    "ruleOut": true
   },
   {
@@ -819,6 +1092,20 @@
     "21586765",
     "22733954"
    ],
+   "technique": {
+    "purpose": "Consultar la combinación de 4 factores clínicos publicada para estimar la probabilidad de fractura oculta de escafoides tras traumatismo de muñeca.",
+    "position": "Paciente sentado con el antebrazo apoyado en la camilla. Exploración bilateral comparativa.",
+    "steps": [
+     "Comprueba sexo masculino y mecanismo de lesión deportiva.",
+     "Explora dolor a la palpación de la tabaquera anatómica con la muñeca en desviación cubital.",
+     "Valora dolor a la palpación del tubérculo del escafoides.",
+     "Cuenta cuántos de los 4 criterios están presentes."
+    ],
+    "positive": "La acumulación de los 4/4 criterios positivos eleva marcadamente la probabilidad publicada de fractura; la ausencia de dolor en tabaquera a desviación cubital ≤72 h la reduce.",
+    "interpretation": "En la cohorte publicada (Duckworth 2012), 4/4 criterios positivos se asociaron a un 91 % de probabilidad de fractura (en las guías se plantea RM ante sospecha persistente) y 0/4 a muy baja probabilidad.",
+    "cautions": "La literatura sobre fracturas de escafoides advierte que la radiografía inicial puede resultar normal en fases tempranas.",
+    "source": "PMID 22733954"
+   },
    "ruleIn": true
   }
  ]

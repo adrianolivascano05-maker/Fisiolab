@@ -1,7 +1,7 @@
 {
  "region": "lumbar",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "lumbar-banderas-rojas",
@@ -73,7 +73,39 @@
    "links": [
     {
      "pathology": "lumbar-radiculopatia",
-     "role": "apoyo"
+     "role": "apoyo",
+     "note": "Precisión limitada aislado; preferir junto a exploración neurológica y Slump."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 92,
+     "spec": 28,
+     "ci": "Sn 87–95 %, Sp 18–40 %",
+     "context": "Metaanálisis en poblaciones quirúrgicas de hernia discal (prevalencia 58–98 %; van der Windt 2010).",
+     "source": "van der Windt et al., 2010",
+     "citation": "van der Windt DA, Simons E, Riphagen II, et al. Physical examination for lumbar radiculopathy due to disc herniation in patients with low-back pain. The Cochrane database of systematic reviews. 2010 Feb 17.",
+     "pmid": "20166095",
+     "doi": "10.1002/14651858.CD007431.pub2"
+    },
+    {
+     "sens": 52,
+     "spec": 89,
+     "context": "Estudio diagnóstico en hernia discal lumbar (Majlesi 2008).",
+     "source": "Majlesi et al., 2008",
+     "citation": "Majlesi J, Togay H, Unalan H, et al. The sensitivity and specificity of the Slump and the Straight Leg Raising tests in patients with lumbar disc herniation. Journal of clinical rheumatology : practical reports on rheumatic & musculoskeletal diseases. 2008 Apr.",
+     "pmid": "18391677",
+     "doi": "10.1097/RHU.0b013e31816b2f99"
+    },
+    {
+     "sens": 84,
+     "spec": 78,
+     "ci": "Sn 72–92 %, Sp 67–87 %",
+     "context": "Revisión sistemática frente a RM (Tawa 2017).",
+     "source": "Tawa et al., 2017",
+     "citation": "Tawa N, Rhoda A, Diener I. Accuracy of clinical neurological examination in diagnosing lumbo-sacral radiculopathy: a systematic literature review. BMC musculoskeletal disorders. 2017 Feb 23.",
+     "pmid": "28231784",
+     "doi": "10.1186/s12891-016-1383-2"
     }
    ],
    "pmids": [
@@ -89,7 +121,20 @@
    "links": [
     {
      "pathology": "lumbar-radiculopatia",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Mayor especificidad pero baja sensibilidad para radiculopatía lumbar."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 28,
+     "spec": 90,
+     "ci": "Sn 22–35 %, Sp 85–94 %",
+     "context": "Metaanálisis para hernia discal lumbar (van der Windt 2010).",
+     "source": "van der Windt et al., 2010",
+     "citation": "van der Windt DA, Simons E, Riphagen II, et al. Physical examination for lumbar radiculopathy due to disc herniation in patients with low-back pain. The Cochrane database of systematic reviews. 2010 Feb 17.",
+     "pmid": "20166095",
+     "doi": "10.1002/14651858.CD007431.pub2"
     }
    ],
    "pmids": [
@@ -110,6 +155,17 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 84,
+     "spec": 83,
+     "context": "Estudio diagnóstico en hernia discal lumbar (Majlesi 2008).",
+     "source": "Majlesi et al., 2008",
+     "citation": "Majlesi J, Togay H, Unalan H, et al. The sensitivity and specificity of the Slump and the Straight Leg Raising tests in patients with lumbar disc herniation. Journal of clinical rheumatology : practical reports on rheumatic & musculoskeletal diseases. 2008 Apr.",
+     "pmid": "18391677",
+     "doi": "10.1097/RHU.0b013e31816b2f99"
+    }
+   ],
    "pmids": [
     "18391677",
     "20166095"
@@ -143,6 +199,18 @@
      "note": "Orientado a raíces lumbares altas (L2-L4)."
     }
    ],
+   "figures": [
+    {
+     "sens": 100,
+     "spec": 83,
+     "ci": "Sn 40–100 %, Sp 52–98 %",
+     "context": "Revisión sistemática de exploración neurológica lumbar con RM como referencia (12 estudios; Tawa 2017).",
+     "source": "Tawa et al., 2017",
+     "citation": "Tawa N, Rhoda A, Diener I. Accuracy of clinical neurological examination in diagnosing lumbo-sacral radiculopathy: a systematic literature review. BMC musculoskeletal disorders. 2017 Feb 23.",
+     "pmid": "28231784",
+     "doi": "10.1186/s12891-016-1383-2"
+    }
+   ],
    "pmids": [
     "11295015",
     "28231784"
@@ -158,6 +226,18 @@
      "pathology": "lumbar-radiculopatia",
      "role": "confirmar",
      "note": "Miotomas, reflejos osteotendinosos y sensibilidad dermatómica."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 61,
+     "spec": 63,
+     "ci": "Sn 47–73 %, Sp 38–84 %",
+     "context": "Exploración sensitiva frente a RM (Tawa 2017). En la misma revisión: motor Sn 13–61 %; reflejos Sn 14–67 %, Sp 60–93 %.",
+     "source": "Tawa et al., 2017",
+     "citation": "Tawa N, Rhoda A, Diener I. Accuracy of clinical neurological examination in diagnosing lumbo-sacral radiculopathy: a systematic literature review. BMC musculoskeletal disorders. 2017 Feb 23.",
+     "pmid": "28231784",
+     "doi": "10.1186/s12891-016-1383-2"
     }
    ],
    "pmids": [
@@ -188,6 +268,11 @@
    "name": "Alivio en sedestación o flexión",
    "kind": "test",
    "links": [
+    {
+     "pathology": "lumbar-estenosis",
+     "role": "descartar",
+     "note": "Ausencia de dolor desencadenado solo en bipedestación: Sn 97 %, LR− 0,05 (PMID 24284143)."
+    },
     {
      "pathology": "lumbar-estenosis",
      "role": "confirmar",
@@ -222,6 +307,21 @@
      "pathology": "lumbar-inestabilidad",
      "role": "apoyo",
      "note": "Incluido en la regla preliminar de Hicks para estabilización."
+    }
+   ],
+   "figures": [
+    {
+     "context": "Fiabilidad interexaminador del test de inestabilidad en prono (Hicks 2003).",
+     "source": "Hicks et al., 2003",
+     "citation": "Hicks GE, Fritz JM, Delitto A, et al. Interrater reliability of clinical examination measures for identification of lumbar segmental instability. Archives of physical medicine and rehabilitation. 2003 Dec.",
+     "pmid": "14669195"
+    },
+    {
+     "context": "Fiabilidad interexaminador del test de inestabilidad en prono (Schneider 2008).",
+     "source": "Schneider et al., 2008",
+     "citation": "Schneider M, Erhard R, Brach J, et al. Spinal palpation for lumbar segmental mobility and pain provocation: an interexaminer reliability study. Journal of manipulative and physiological therapeutics. 2008.",
+     "pmid": "18722203",
+     "doi": "10.1016/j.jmpt.2008.06.004"
     }
    ],
    "pmids": [
@@ -277,7 +377,7 @@
     }
    ],
    "pmids": [
-    "23136176",
+    "16980534",
     "36396506"
    ]
   },
@@ -289,10 +389,22 @@
    "links": [
     {
      "pathology": "lumbar-discogenico",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Alta especificidad publicada para origen discogénico."
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 40,
+     "spec": 94,
+     "lrPos": 6.9,
+     "context": "Centralización como predictor de discografía provocativa en dolor lumbar crónico (Laslett 2005). Con malestar/discapacidad mínima o nula: Sp 100 %.",
+     "source": "Laslett et al., 2005",
+     "citation": "Laslett M, Oberg B, Aprill CN, et al. Centralization as a predictor of provocation discography results in chronic low back pain, and the influence of disability and distress on diagnostic power. The spine journal : official journal of the North American Spine Society. 2005.",
+     "pmid": "15996606"
+    }
+   ],
    "pmids": [
     "15996606",
     "19119403"
@@ -457,6 +569,22 @@
      "note": "Resistencia isométrica de extensores lumbares."
     }
    ],
+   "figures": [
+    {
+     "n": 63,
+     "context": "n=63 (23 dolor lumbar actual, 20 previo, 20 asintomáticos; Latimer 1999).",
+     "source": "Latimer et al., 1999",
+     "citation": "Latimer J, Maher CG, Refshauge K, et al. The reliability and validity of the Biering-Sorensen test in asymptomatic subjects and subjects reporting current or previous nonspecific low back pain. Spine. 1999 Oct 15.",
+     "pmid": "10543003"
+    },
+    {
+     "context": "Metaanálisis de fiabilidad de pruebas de resistencia de extensores del tronco (Martínez-Romero 2020).",
+     "source": "Martínez-Romero et al., 2020",
+     "citation": "Martínez-Romero MT, Ayala F, De Ste Croix M, et al. A Meta-Analysis of the Reliability of Four Field-Based Trunk Extension Endurance Tests. International journal of environmental research and public health. 2020 Apr 29.",
+     "pmid": "32365490",
+     "doi": "10.3390/ijerph17093088"
+    }
+   ],
    "pmids": [
     "10543003",
     "28882521",
@@ -473,6 +601,15 @@
      "pathology": "lumbar-capacidad-funcional",
      "role": "seguimiento",
      "note": "Resistencia isométrica de flexores del tronco."
+    }
+   ],
+   "figures": [
+    {
+     "context": "Revisión sistemática de fiabilidad en dolor lumbar (Denteneer 2018).",
+     "source": "Denteneer et al., 2018",
+     "citation": "Denteneer L, Van Daele U, Truijen S, et al. Reliability of physical functioning tests in patients with low back pain: a systematic review. The spine journal : official journal of the North American Spine Society. 2018 Jan.",
+     "pmid": "28882521",
+     "doi": "10.1016/j.spinee.2017.08.257"
     }
    ],
    "pmids": [
@@ -492,6 +629,15 @@
      "note": "Capacidad de marcha en 5 minutos."
     }
    ],
+   "figures": [
+    {
+     "context": "Revisión sistemática de fiabilidad en dolor lumbar (Denteneer 2018).",
+     "source": "Denteneer et al., 2018",
+     "citation": "Denteneer L, Van Daele U, Truijen S, et al. Reliability of physical functioning tests in patients with low back pain: a systematic review. The spine journal : official journal of the North American Spine Society. 2018 Jan.",
+     "pmid": "28882521",
+     "doi": "10.1016/j.spinee.2017.08.257"
+    }
+   ],
    "pmids": [
     "28882521"
    ]
@@ -506,6 +652,15 @@
      "pathology": "lumbar-capacidad-funcional",
      "role": "seguimiento",
      "note": "Velocidad máxima en 50 pies (15,24 m)."
+    }
+   ],
+   "figures": [
+    {
+     "context": "Revisión sistemática de fiabilidad en dolor lumbar (Denteneer 2018).",
+     "source": "Denteneer et al., 2018",
+     "citation": "Denteneer L, Van Daele U, Truijen S, et al. Reliability of physical functioning tests in patients with low back pain: a systematic review. The spine journal : official journal of the North American Spine Society. 2018 Jan.",
+     "pmid": "28882521",
+     "doi": "10.1016/j.spinee.2017.08.257"
     }
    ],
    "pmids": [
@@ -524,6 +679,15 @@
      "note": "Capacidad aeróbica y resistencia de marcha."
     }
    ],
+   "figures": [
+    {
+     "context": "Revisión sistemática de fiabilidad en dolor lumbar (Denteneer 2018).",
+     "source": "Denteneer et al., 2018",
+     "citation": "Denteneer L, Van Daele U, Truijen S, et al. Reliability of physical functioning tests in patients with low back pain: a systematic review. The spine journal : official journal of the North American Spine Society. 2018 Jan.",
+     "pmid": "28882521",
+     "doi": "10.1016/j.spinee.2017.08.257"
+    }
+   ],
    "pmids": [
     "28882521"
    ]
@@ -540,6 +704,15 @@
      "note": "Potencia y función de miembros inferiores (5 repeticiones)."
     }
    ],
+   "figures": [
+    {
+     "context": "Revisión sistemática de fiabilidad en dolor lumbar (Denteneer 2018).",
+     "source": "Denteneer et al., 2018",
+     "citation": "Denteneer L, Van Daele U, Truijen S, et al. Reliability of physical functioning tests in patients with low back pain: a systematic review. The spine journal : official journal of the North American Spine Society. 2018 Jan.",
+     "pmid": "28882521",
+     "doi": "10.1016/j.spinee.2017.08.257"
+    }
+   ],
    "pmids": [
     "28882521"
    ]
@@ -554,6 +727,15 @@
      "pathology": "lumbar-capacidad-funcional",
      "role": "seguimiento",
      "note": "Prueba funcional de alcance con carga."
+    }
+   ],
+   "figures": [
+    {
+     "context": "Revisión sistemática de fiabilidad en dolor lumbar (Denteneer 2018).",
+     "source": "Denteneer et al., 2018",
+     "citation": "Denteneer L, Van Daele U, Truijen S, et al. Reliability of physical functioning tests in patients with low back pain: a systematic review. The spine journal : official journal of the North American Spine Society. 2018 Jan.",
+     "pmid": "28882521",
+     "doi": "10.1016/j.spinee.2017.08.257"
     }
    ],
    "pmids": [
@@ -948,7 +1130,20 @@
    "pmids": [
     "11295015",
     "8817788"
-   ]
+   ],
+   "technique": {
+    "purpose": "Aumentar la especificidad en la exploración neurodinámica femoral ante sospecha de radiculopatía lumbar alta (L2–L4).",
+    "position": "Paciente en decúbito prono con la pelvis estabilizada en la camilla. Examinador de pie junto al lado contralateral al sintomático.",
+    "steps": [
+     "Flexiona pasivamente la rodilla del lado no sintomático (asintomático) hacia el glúteo.",
+     "Si es bien tolerado, añade una suave extensión pasiva de la cadera ipsilateral.",
+     "Pregunta por la aparición de síntomas en la cara anterior del muslo o región lumbar del lado contrario (afecto)."
+    ],
+    "positive": "Reproducción del dolor radicular en la cara anterior del muslo o trayecto femoral del lado sintomático al tensar la pierna contralateral.",
+    "interpretation": "En la literatura publicada (Nadler 2001), esta variante cruzada se describe como alternativa al test femoral ipsilateral cuando existen dudas por rigidez del cuádriceps o patología de cadera. La evidencia disponible consiste en series de casos.",
+    "cautions": "Evitar en dolor lumbar agudo muy irritable, sospecha de síndrome de cola de caballo o lesión aguda de cadera/rodilla.",
+    "source": "PMID 11295015"
+   }
   },
   {
    "id": "new_057",
@@ -984,7 +1179,25 @@
     "10453772",
     "22503935",
     "24112076"
-   ]
+   ],
+   "technique": {
+    "purpose": "Medir la resistencia isométrica de la musculatura lateral del tronco en pruebas funcionales y de seguimiento lumbar.",
+    "position": "Paciente en decúbito lateral sobre colchoneta firme, apoyando el antebrazo inferior con el codo bajo el hombro y el pie superior delante del inferior. Examinador al lado con cronómetro.",
+    "steps": [
+     "Pide al paciente elevar la pelvis de la colchoneta hasta alinear tronco, pelvis y miembros inferiores en línea recta.",
+     "El brazo libre cruza el pecho apoyando la mano en el hombro contrario.",
+     "Inicia el cronómetro en cuanto se alcanza la alineación correcta.",
+     "Detén la medición cuando la cadera desciende, el tronco rota o el paciente no mantiene la postura."
+    ],
+    "positive": "Se registra el tiempo máximo en segundos y la asimetría entre ambos lados (en la literatura de McGill suele compararse el cociente derecha/izquierda y la relación frente a flexores y extensores).",
+    "interpretation": "Prueba funcional con fiabilidad publicada para cuantificar resistencia lateral del tronco y evolución a lo largo del programa de ejercicio. No evalúa una estructura patológica específica.",
+    "cautions": "No forzar en dolor agudo de hombro de apoyo, radiculopatía irritable o fractura costal/pélvica.",
+    "measure": {
+     "label": "Tiempo de mantenimiento lateral",
+     "unit": "s"
+    },
+    "source": "PMID 10453772"
+   }
   },
   {
    "id": "new_059",
@@ -1036,6 +1249,13 @@
    "links": [
     {
      "pathology": "lumbar-ces",
+     "role": "cribado",
+     "note": "Revisión de Dionne et al. (2019; PMID 31132655): los signos clínicos individuales presentan sensibilidad agrupada de 19–43 % y especificidad de 62–88 %; su ausencia no excluye el síndrome."
+    }
+   ],
+   "cuts": [
+    {
+     "text": "Signos de alarma de CES descritos en Dionne 2019 (Sn agrupada 19–43 %, Sp 62–88 %; ausencia no descarta)",
      "role": "cribado"
     }
    ],
@@ -1067,7 +1287,21 @@
    "pmids": [
     "31132655",
     "40000448"
-   ]
+   ],
+   "technique": {
+    "purpose": "Revisar los signos y síntomas de alarma asociados al síndrome de cola de caballo (CES) descritos en la literatura.",
+    "position": "Anamnesis dirigida y exploración neurológica de miembros inferiores y región lumbosacra según contexto clínico.",
+    "steps": [
+     "Interroga sobre alteración esfinteriana reciente (retención urinaria, incontinencia urinaria o intestinal, pérdida de sensación vesical).",
+     "Pregunta por parestesias o anestesia en silla de montar (periné, genitales, cara interna de glúteos).",
+     "Revisa progresión rápida de déficit motor o sensitivo bilateral en piernas o ciática bilateral aguda.",
+     "Documenta con precisión el inicio y evolución de cualquier hallazgo neurológico."
+    ],
+    "positive": "Aparición reciente de disfunción vesical/intestinal, anestesia en silla de montar o déficit neurológico bilateral/progresivo compatible con compresión de cola de caballo.",
+    "interpretation": "En la revisión sistemática de Dionne et al. (2019), la sensibilidad agrupada de los signos clínicos individuales fue de 19–43 % y la especificidad de 62–88 %, por lo que la ausencia de hallazgos no excluye el síndrome ni su presencia lo confirma de forma aislada.",
+    "cautions": "Revisión sistemática de signos de alarma en cola de caballo (Dionne 2019); la baja sensibilidad agrupada implica que la ausencia de signos no excluye el síndrome.",
+    "source": "PMID 31132655"
+   }
   },
   {
    "id": "new_061",
@@ -1113,7 +1347,20 @@
    ],
    "pmids": [
     "16018809"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar la regla de predicción abreviada publicada para identificar pacientes con mayor probabilidad de responder a manipulación lumbopélvica.",
+    "position": "Basada exclusivamente en la anamnesis y el mapa de síntomas (no requiere maniobra física).",
+    "steps": [
+     "Comprueba la duración del episodio actual de dolor lumbar (<16 días desde el inicio).",
+     "Verifica la localización distal máxima de los síntomas (ausencia de síntomas distales a la rodilla).",
+     "Contrasta si se cumplen ambos criterios de forma simultánea."
+    ],
+    "positive": "Cumplimiento simultáneo de los 2 criterios: duración <16 días y ausencia de síntomas distales a la rodilla.",
+    "interpretation": "En el estudio publicado (Fritz 2005), cumplir ambos criterios mostró un LR+ de 7,2 para mejoría tras manipulación lumbar en comparación con la regla de 5 factores. Predice respuesta a una intervención y no confirma una patología estructural.",
+    "cautions": "Aplicable solo cuando no existen banderas rojas ni contraindicaciones médicas para técnicas manuales espinales.",
+    "source": "PMID 16018809"
+   }
   },
   {
    "id": "new_062",
@@ -1139,7 +1386,21 @@
    ],
    "pmids": [
     "42320684"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar el cuestionario autoadministrado utilizado en estudios sobre inestabilidad clínica lumbar.",
+    "position": "Cuestionario de papel o digital completado por el paciente antes o durante la entrevista inicial (sin maniobras físicas).",
+    "steps": [
+     "Administra el cuestionario oficial (15 ítems sí/no sobre comportamientos de alivio, provocación y sensación de fallo) respetando sus derechos de uso; no se copian aquí las preguntas literales.",
+     "Suma los ítems afirmativos según el manual de la escala original.",
+     "Contrasta la puntuación con pruebas clínicas como inestabilidad en prono y aberraciones del movimiento."
+    ],
+    "positive": "Puntuación elevada conforme a los cortes de los estudios primarios (en la literatura de estabilización lumbar suele citarse ≥9/15 como referencia de mayor probabilidad de respuesta).",
+    "interpretation": "En las revisiones publicadas sobre inestabilidad lumbar (Gonugunta 2026), los cuestionarios se integran junto con signos físicos e imagen; aislado no confirma lesión estructural.",
+    "cautions": "Un resultado alto no sustituye el cribado de banderas rojas ni la valoración de déficit neurológico.",
+    "source": "PMID 42320684"
+   },
+   "licence": "desconocida"
   },
   {
    "id": "new_063",
@@ -1165,7 +1426,20 @@
    ],
    "pmids": [
     "28499364"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar el sistema de clasificación bibliográfica basado en revisiones sistemáticas para subgrupos frecuentes de dolor lumbar.",
+    "position": "Marco de síntesis que combina datos de historia y pruebas de exploración habituales.",
+    "steps": [
+     "Descarta primero banderas rojas y síndromes específicos de alerta médica.",
+     "Aplica las agrupaciones descritas para dolor discogénico (centralización), estenosis de canal, raíz nerviosa, sacroilíaca y faceta.",
+     "Registra qué reglas alcanzan en la literatura LR+ ≥2 o LR− ≤0,5 como evidencia de apoyo."
+    ],
+    "positive": "Cumplimiento de una o más combinaciones clínicas publicadas para un subgrupo concreto de dolor lumbar.",
+    "interpretation": "En Petersen et al. (2017), las reglas ofrecen una guía bibliográfica de clasificación clínica basada en la mejor evidencia disponible hasta esa fecha.",
+    "cautions": "Las clasificaciones de subgrupo no reemplazan el cribado de patología grave ni obligan a una intervención única.",
+    "source": "PMID 28499364"
+   }
   }
  ]
 }

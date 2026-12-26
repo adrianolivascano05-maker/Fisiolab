@@ -1,7 +1,7 @@
 {
  "region": "codo",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "codo-fractura-banderas-rojas",
@@ -53,8 +53,18 @@
    "links": [
     {
      "pathology": "codo-epicondilalgia-lateral",
-     "role": "cribado",
-     "note": "Extensión resistida de muñeca."
+     "role": "descartar",
+     "note": "Extensión resistida de muñeca (Sn 91 % en Karanasios 2022, PMID 33814224; solo 2 estudios de examen físico, riesgo de sesgo alto/incierto)."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 91,
+     "context": "Revisión sistemática PRISMA-DTA de tendinopatía lateral del codo (solo 2 estudios de examen físico; 97 % de los 24 estudios globales con riesgo de sesgo incierto o alto).",
+     "source": "Karanasios et al., 2022",
+     "citation": "Karanasios S, Korakakis V, Moutzouri M, et al. Diagnostic accuracy of examination tests for lateral elbow tendinopathy (LET) - A systematic review. Journal of hand therapy : official journal of the American Society of Hand Therapists. 2022.",
+     "pmid": "33814224",
+     "doi": "10.1016/j.jht.2021.02.002"
     }
    ],
    "pmids": [
@@ -151,7 +161,23 @@
     {
      "pathology": "codo-ucl",
      "role": "descartar",
-     "note": "Dolor entre 120° y 70° de flexión al aplicar valgo dinámico."
+     "note": "Sn 100 % en O'Driscoll 2005 (n=21; PMID 15701609): ausencia de dolor entre 120° y 70° reduce probabilidad de lesión UCL."
+    },
+    {
+     "pathology": "codo-ucl",
+     "role": "confirmar",
+     "note": "Sp 75 % en O'Driscoll 2005 (n=21; PMID 15701609): dolor máximo en torno a 90° de flexión bajo valgo dinámico apoya lesión UCL."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 100,
+     "spec": 75,
+     "n": 21,
+     "context": "Serie quirúrgica (n=21; 17/17 y 3/4) frente a exploración quirúrgica/artroscópica del ligamento colateral medial (O'Driscoll 2005). Arco de dolor medio 120°–70° (máximo 90°).",
+     "source": "O'Driscoll et al., 2005",
+     "citation": "O'Driscoll SW, Lawton RL, Smith AM. The \"moving valgus stress test\" for medial collateral ligament tears of the elbow. The American journal of sports medicine. 2005 Feb.",
+     "pmid": "15701609"
     }
    ],
    "pmids": [
@@ -277,6 +303,18 @@
      "note": "Base de la secuencia clínica Devereaux/Zwerus."
     }
    ],
+   "figures": [
+    {
+     "sens": 94,
+     "spec": 100,
+     "n": 86,
+     "context": "Combinación Hook test + BCI en rotura aguda completa del bíceps distal (Zwerus 2022; en cronicidad Sp 100 %).",
+     "source": "Zwerus et al., 2022",
+     "citation": "Zwerus EL, van Deurzen DFP, van den Bekerom MPJ, et al. Distal Biceps Tendon Ruptures: Diagnostic Strategy Through Physical Examination. The American journal of sports medicine. 2022 Dec.",
+     "pmid": "36349931",
+     "doi": "10.1177/03635465221129874"
+    }
+   ],
    "pmids": [
     "23804587",
     "34260471",
@@ -327,6 +365,7 @@
     }
    ],
    "pmids": [
+    "16056039",
     "28249855",
     "34260471"
    ]
@@ -342,9 +381,47 @@
      "note": "Componente de la secuencia Devereaux/Zwerus."
     }
    ],
+   "figures": [
+    {
+     "sens": 96,
+     "context": "Biceps Crease Interval >6.0 cm o BCR >1.2 para rotura completa del bíceps distal (precisión global 93 %; ElMaraghy 2008).",
+     "source": "ElMaraghy et al., 2008",
+     "citation": "ElMaraghy A, Devereaux M, Tsoi K. The biceps crease interval for diagnosing complete distal biceps tendon ruptures. Clinical orthopaedics and related research. 2008 Sep.",
+     "pmid": "18551349",
+     "doi": "10.1007/s11999-008-0334-0"
+    },
+    {
+     "sens": 94,
+     "spec": 100,
+     "n": 86,
+     "context": "Combinación Hook test + BCI en rotura aguda completa del bíceps distal (Zwerus 2022; en cronicidad Sp 100 %).",
+     "source": "Zwerus et al., 2022",
+     "citation": "Zwerus EL, van Deurzen DFP, van den Bekerom MPJ, et al. Distal Biceps Tendon Ruptures: Diagnostic Strategy Through Physical Examination. The American journal of sports medicine. 2022 Dec.",
+     "pmid": "36349931",
+     "doi": "10.1177/03635465221129874"
+    }
+   ],
    "pmids": [
     "18551349"
-   ]
+   ],
+   "technique": {
+    "purpose": "Medir el ascenso proximal del vientre muscular del bíceps tras sospecha de rotura completa del tendón distal del bíceps.",
+    "position": "Paciente sentado o de pie con el hombro en posición neutra, el codo completamente extendido y el antebrazo en supinación. Examinador frente al brazo.",
+    "steps": [
+     "Marca el pliegue cutáneo de flexión del codo (o punto de referencia distal).",
+     "Localiza mediante palpación e inspección el inicio de la curva distal (cúspide) del vientre muscular del bíceps.",
+     "Mide la distancia entre el pliegue del codo y dicha cúspide en centímetros (BCI) y repite en el brazo sano.",
+     "Calcula el cociente entre el lado lesionado y el sano (BCR = BCI lesionado / BCI sano)."
+    ],
+    "positive": "BCI mayor de 6,0 cm o BCR mayor de 1,2 respecto al brazo contralateral.",
+    "interpretation": "En ElMaraghy et al. (2008), mostró sensibilidad del 96 % para rotura completa del bíceps distal. En Zwerus et al. (2022), combinado con el Hook test alcanzó Sn 94 % y Sp 100 % en roturas agudas.",
+    "cautions": "La inflamación o hematoma muy marcado puede dificultar la localización exacta del vientre muscular.",
+    "measure": {
+     "label": "Biceps Crease Interval / Ratio",
+     "unit": "cm / ratio"
+    },
+    "source": "PMID 18551349"
+   }
   },
   {
    "id": "new_032",
@@ -360,7 +437,20 @@
    "pmids": [
     "34260471",
     "35512167"
-   ]
+   ],
+   "technique": {
+    "purpose": "Evaluar si el vientre muscular del bíceps se desplaza distalmente durante la pronación pasiva del antebrazo en sospecha de rotura distal del bíceps.",
+    "position": "Paciente sentado con el hombro relajado y el codo flexionado a unos 70–90°. Examinador junto al lado evaluado.",
+    "steps": [
+     "Coloca una mano observando o palpando el contorno del vientre muscular del bíceps.",
+     "Con la otra mano sujeta la muñeca y realiza ciclos lentos de supinación y pronación pasiva completa.",
+     "Comprueba si el vientre del bíceps asciende en supinación y desciende en pronación, y compara con el lado contralateral."
+    ],
+    "positive": "Ausencia de desplazamiento distal/proximal visible o palpable del vientre bicipital durante la pronosupinación pasiva.",
+    "interpretation": "Forma parte de la secuencia combinada de 3 pruebas (Hook + PFP + BCI) descrita por Devereaux (2013) y revisada en Zwerus et al. (2022) para rotura completa del tendón distal del bíceps.",
+    "cautions": "Mover suavemente el antebrazo para evitar dolor agudo en pronación o supinación forzada.",
+    "source": "PMID 34260471"
+   }
   },
   {
    "id": "new_033",
@@ -373,9 +463,36 @@
      "note": "Comparación de fuerza de prensión codo flexionado vs extendido (diferencia 5-10%)."
     }
    ],
+   "figures": [
+    {
+     "ci": "Sn rango 78–83 %, Sp rango 80–90 %",
+     "context": "Diferencia de fuerza de prensión 5–10 % entre flexión y extensión de codo en tendinopatía lateral (Karanasios 2022; solo 2 estudios de examen físico).",
+     "source": "Karanasios et al., 2022",
+     "citation": "Karanasios S, Korakakis V, Moutzouri M, et al. Diagnostic accuracy of examination tests for lateral elbow tendinopathy (LET) - A systematic review. Journal of hand therapy : official journal of the American Society of Hand Therapists. 2022.",
+     "pmid": "33814224",
+     "doi": "10.1016/j.jht.2021.02.002"
+    }
+   ],
    "pmids": [
     "33814224"
-   ]
+   ],
+   "technique": {
+    "purpose": "Cuantificar la caída de la fuerza de prensión al extender el codo en comparación con el codo flexionado en sospecha de tendinopatía lateral del codo.",
+    "position": "Paciente sentado con el hombro neutro y un dinamómetro de mano calibrado. Examinador al lado.",
+    "steps": [
+     "Mide la fuerza máxima de prensión sin dolor (o tolerada) con el codo flexionado a 90° y antebrazo neutro.",
+     "Mide a continuación la misma fuerza de prensión con el codo completamente extendido.",
+     "Calcula la diferencia porcentual entre ambas posiciones y compara con el lado sano."
+    ],
+    "positive": "En la revisión publicada (Karanasios 2022), una disminución de fuerza de prensión del 5–10 % (o mayor) en extensión respecto a flexión apoya tendinopatía lateral del codo.",
+    "interpretation": "En Karanasios et al. (2022), esta diferencia mostró sensibilidad del 78–83 % y especificidad del 80–90 %, aunque la evidencia procede de pocos estudios con riesgo de sesgo incierto o alto.",
+    "cautions": "Detener el esfuerzo si aparece dolor agudo intenso o síntomas neurológicos irradiados.",
+    "measure": {
+     "label": "Diferencia de fuerza flexión vs extensión",
+     "unit": "%"
+    },
+    "source": "PMID 33814224"
+   }
   },
   {
    "id": "new_034",
@@ -391,7 +508,20 @@
    "pmids": [
     "17126242",
     "22332515"
-   ]
+   ],
+   "technique": {
+    "purpose": "Provocar aprensión o dolor posterolateral en el codo al soportar peso axial en supinación en sospecha de inestabilidad rotatoria posterolateral (PLRI).",
+    "position": "Paciente de pie frente a una camilla o mesa firme, apoyando ambas manos en el borde con antebrazos en supinación. Examinador lateral.",
+    "steps": [
+     "Fase 1: pide realizar una flexión de brazos (push-up) hacia la mesa con los codos pegados al cuerpo; observa si aparece dolor o aprensión en torno a 40° de flexión.",
+     "Fase 2: repite el movimiento mientras aplicas con tu pulgar presión anterior sobre la cabeza del radio.",
+     "Fase 3: retira repentinamente el pulgar a mitad de recorrido y observa si reaparece la sensación de fallo o dolor."
+    ],
+    "positive": "Dolor/aprensión posterolateral en ~40° de flexión que disminuye al estabilizar la cabeza del radio y reaparece al retirar el apoyo.",
+    "interpretation": "Descrito en Arvind y Hargreaves (2006) y revisado en 2012 como maniobra clínica de apoyo para PLRI junto con el pivot shift lateral y el chair push-up.",
+    "cautions": "Asegurar estabilidad de la mesa y suspender inmediatamente si hay sensación clara de subluxación.",
+    "source": "PMID 17126242"
+   }
   },
   {
    "id": "new_035",
@@ -400,13 +530,37 @@
    "links": [
     {
      "pathology": "codo-biceps-distal",
-     "role": "cribado",
-     "note": "Útil en sospecha de rotura crónica o parcial."
+     "role": "descartar",
+     "note": "Sn 100 % en Zwerus 2022 (PMID 36349931): palpación de la huella (parciales) y debilidad en supinación activa (crónicas completas)."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 100,
+     "n": 86,
+     "context": "Cohorte de 86 pacientes (Zwerus 2022): debilidad en supinación activa para rotura crónica completa y palpación de la huella bicipital para rotura parcial.",
+     "source": "Zwerus et al., 2022",
+     "citation": "Zwerus EL, van Deurzen DFP, van den Bekerom MPJ, et al. Distal Biceps Tendon Ruptures: Diagnostic Strategy Through Physical Examination. The American journal of sports medicine. 2022 Dec.",
+     "pmid": "36349931",
+     "doi": "10.1177/03635465221129874"
     }
    ],
    "pmids": [
     "36349931"
-   ]
+   ],
+   "technique": {
+    "purpose": "Detectar dolor focal en la inserción radial o debilidad en supinación activa ante sospecha de rotura parcial o crónica del tendón distal del bíceps.",
+    "position": "Paciente sentado con el codo flexionado a 90° y antebrazo relajado para palpación y luego en pronación para supinación resistida.",
+    "steps": [
+     "Palpa la fosa antecubital profunda buscando la huella de inserción bicipital en la tuberosidad del radio y valora dolor focal.",
+     "Con el codo pegado al tronco y a 90°, pide supinar activamente el antebrazo contra tu resistencia suave.",
+     "Compara dolor y fuerza frente al lado contralateral."
+    ],
+    "positive": "Dolor puntual en la huella tendinosa (sospecha de rotura parcial) o debilidad clara en supinación activa (sospecha de rotura crónica completa).",
+    "interpretation": "En la cohorte de Zwerus et al. (2022; n=86), ambas pruebas alcanzaron sensibilidad del 100 % para sus respectivos escenarios (parcial y crónica completa). En sospecha de rotura aguda completa se combinan con Hook test y BCI.",
+    "cautions": "Aplicar resistencia gradual en pronación/supinación para evitar agravar lesiones parciales agudas.",
+    "source": "PMID 36349931"
+   }
   },
   {
    "id": "new_036",
@@ -421,7 +575,20 @@
    ],
    "pmids": [
     "31086726"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar la competencia del complejo ligamentoso colateral lateral del codo aplicando tensión en varo en extensión completa y a 30° de flexión.",
+    "position": "Paciente sentado o en decúbito supino con el antebrazo en pronación. Examinador junto al lado evaluado.",
+    "steps": [
+     "Sujeta el húmero distal con una mano estabilizándolo contra rotación y la muñeca/antebrazo con la otra.",
+     "Con el codo a 0° de extensión y luego a 30° de flexión (antebrazo pronado), aplica una fuerza suave y progresiva hacia varo.",
+     "Valora la apertura articular lateral, la sensación final y la reproducción de dolor respecto al codo sano."
+    ],
+    "positive": "Bostezo articular lateral excesivo, sensación final blanda o dolor lateral reproducible en comparación con el lado contralateral.",
+    "interpretation": "Prueba mecánica de apoyo citada en revisiones de inestabilidad lateral del codo (p. ej., 2019). Se valora junto con Tabletop Relocation, pivot shift lateral y chair push-up.",
+    "cautions": "Evitar fuerza brusca tras luxación aguda de codo o sospecha de fractura de cabeza radial.",
+    "source": "PMID 31086726"
+   }
   },
   {
    "id": "new_037",
@@ -437,7 +604,20 @@
    ],
    "pmids": [
     "33664927"
-   ]
+   ],
+   "technique": {
+    "purpose": "Explorar la función motora del nervio interóseo anterior (flexor largo del pulgar y flexor profundo del índice).",
+    "position": "Paciente sentado frente al examinador con ambas manos libres y visibles.",
+    "steps": [
+     "Pide al paciente juntar la punta del pulgar con la punta del dedo índice formando una «O» redondeada (gesto OK).",
+     "Observa la flexión de ambas articulaciones interfalángicas distales.",
+     "Compara con la mano contralateral e intenta separar suavemente la pinza si se desea valorar fuerza."
+    ],
+    "positive": "Aplanamiento de la pinza (contacto pulpejo contra pulpejo en forma de triángulo) por incapacidad de flexionar las interfalángicas distales del pulgar e índice.",
+    "interpretation": "Signo motor clásico asociado a neuropatía del nervio interóseo anterior (Kiloh-Nevin; revisiones 2021). Se interpreta junto con el resto de la exploración neurológica del miembro superior.",
+    "cautions": "Diferenciar siempre de rotura tendinosa aislada del flexor largo del pulgar o rigidez articular interfalángica.",
+    "source": "PMID 33664927"
+   }
   },
   {
    "id": "new_038",
@@ -498,6 +678,20 @@
     "23804587",
     "36349931"
    ],
+   "technique": {
+    "purpose": "Consultar la secuencia combinada de Hook test, Passive Forearm Pronation (PFP) y Biceps Crease Interval (BCI) publicada para rotura completa aguda del bíceps distal.",
+    "position": "Ejecución ordenada en sedestación siguiendo las fichas individuales de Hook, PFP y BCI.",
+    "steps": [
+     "Realiza el Hook test buscando palpar el borde lateral íntegro del tendón distal.",
+     "Realiza el PFP test comprobando el movimiento distal/proximal del vientre bicipital.",
+     "Mide el BCI/BCR comparando ambos brazos.",
+     "Revisa la concordancia entre las pruebas según la fase (aguda frente a crónica)."
+    ],
+    "positive": "Concordancia de 3/3 resultados anormales (Devereaux 2013) o Hook + BCI positivos en fase aguda (Zwerus 2022).",
+    "interpretation": "En Devereaux et al. (2013), 3/3 pruebas concordantes lograron sensibilidad y especificidad del 100 %. En Zwerus et al. (2022), Hook + BCI combinados alcanzaron Sn 94 % y Sp 100 % en fase aguda completa.",
+    "cautions": "En roturas parciales o crónicas, la precisión cambia; valorar además palpación de la huella y supinación activa.",
+    "source": "PMID 36349931"
+   },
    "ruleIn": true
   },
   {
@@ -530,7 +724,20 @@
    ],
    "pmids": [
     "41966928"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar la lista de signos de alarma publicada para patología grave en pacientes con dolor de codo.",
+    "position": "Revisión estructurada de anamnesis, inspección general y signos neurológicos o vasculares distales.",
+    "steps": [
+     "Revisa signos sistémicos (fiebre, pérdida de peso inexplicada, antecedentes oncológicos o dolor nocturno no mecánico).",
+     "Explora signos inflamatorios o infecciosos agudos (enrojecimiento, calor, derrame marcado o imposibilidad súbita de mover).",
+     "Comprueba antecedentes de traumatismo con incapacidad de extensión completa y estado neurovascular distal."
+    ],
+    "positive": "Presencia de uno o más factores de riesgo o hallazgos de alarma sugestivos de infección, neoplasia, fractura o afectación neurovascular.",
+    "interpretation": "Síntesis publicada por Rossi et al. (2026) como apoyo de cribado. Aviso importante: la ausencia de banderas rojas no descarta patología grave ni fractura.",
+    "cautions": "Listado bibliográfico de signos de alarma (Rossi 2026); la ausencia de factores recogidos en la lista no excluye patología grave ni fractura.",
+    "source": "PMID 41966928"
+   }
   },
   {
    "id": "extra_002",
@@ -558,7 +765,20 @@
    ],
    "pmids": [
     "25769906"
-   ]
+   ],
+   "technique": {
+    "purpose": "Incrementar la tensión biomecánica sobre el nervio cubital en el codo combinando rotación interna de hombro con flexión de codo.",
+    "position": "Paciente sentado o de pie con el hombro en abducción y rotación interna. Examinador junto al lado evaluado.",
+    "steps": [
+     "Coloca el codo flexionado, el antebrazo en pronación/neutro y añade rotación interna del hombro según protocolo SIREF.",
+     "Mantén la posición durante el tiempo de provocación habitual (hasta 60 s).",
+     "Pregunta por parestesias u hormigueo en los dedos 4.º y 5.º."
+    ],
+    "positive": "Reproducción de parestesias en el territorio del nervio cubital (borde cubital de la mano, 5.º dedo y mitad cubital del 4.º).",
+    "interpretation": "En el estudio biomecánico intraoperatorio de Ochi et al. (2015; n=20), la adición de rotación interna de hombro aumentó de forma significativa la deformación del nervio cubital respecto a la flexión clásica (24,7 % frente a 18,9 %, p<0,001).",
+    "cautions": "Interrumpir al aparecer síntomas neurológicos marcados; evitar en dolor agudo de hombro o inestabilidad glenohumeral.",
+    "source": "PMID 25769906"
+   }
   }
  ]
 }

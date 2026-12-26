@@ -1,7 +1,7 @@
 {
  "region": "atm",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "atm-fractura-mandibular",
@@ -43,6 +43,14 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "context": "Variabilidad interobservador en signos clínicos de TMD (John 2001).",
+     "source": "John et al., 2001",
+     "citation": "John MT, Zwijnenburg AJ. Interobserver variability in assessment of signs of TMD. The International journal of prosthodontics. 2001.",
+     "pmid": "11484576"
+    }
+   ],
    "pmids": [
     "11484576",
     "24482784"
@@ -58,6 +66,17 @@
      "pathology": "atm-tmd-doloroso",
      "role": "confirmar",
      "note": "Reproducción de dolor familiar a la palpación estandarizada (DC/TMD)."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 86,
+     "spec": 98,
+     "context": "Protocolo completo DC/TMD Eje I para TMD dolorosos (el abstract reporta Sn ≥86 % y Sp ≥98 %; Schiffman 2014).",
+     "source": "Schiffman et al., 2014",
+     "citation": "Schiffman E, Ohrbach R, Truelove E, et al. Diagnostic Criteria for Temporomandibular Disorders (DC/TMD) for Clinical and Research Applications: recommendations of the International RDC/TMD Consortium Network* and Orofacial Pain Special Interest Group†. Journal of oral & facial pain and headache. 2014.",
+     "pmid": "24482784",
+     "doi": "10.11607/jop.1151"
     }
    ],
    "pmids": [
@@ -91,6 +110,17 @@
      "pathology": "atm-tmd-intraarticular",
      "role": "cribado",
      "note": "Clics/crepitación útiles para cribado intraarticular; confirmación con imagen."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 80,
+     "spec": 97,
+     "context": "Criterios DC/TMD Eje I para trastorno intraarticular (Schiffman 2014).",
+     "source": "Schiffman et al., 2014",
+     "citation": "Schiffman E, Ohrbach R, Truelove E, et al. Diagnostic Criteria for Temporomandibular Disorders (DC/TMD) for Clinical and Research Applications: recommendations of the International RDC/TMD Consortium Network* and Orofacial Pain Special Interest Group†. Journal of oral & facial pain and headache. 2014.",
+     "pmid": "24482784",
+     "doi": "10.11607/jop.1151"
     }
    ],
    "pmids": [
@@ -154,8 +184,14 @@
      "pathology": "atm-cribado-tmd",
      "role": "descartar",
      "note": "Cribado rápido de dolor TMD frente a dolor dental (corte ≥3 en 6 ítems)."
+    },
+    {
+     "pathology": "atm-tmd-doloroso",
+     "role": "descartar",
+     "note": "Cribado de dolor TMD: puntuación <3 reduce probabilidad (Sn 85–94 %; PMID 38379174, PMID 39131527)."
     }
    ],
+   "shared": true,
    "cuts": [
     {
      "text": "≥3 puntos (6 ítems)",
@@ -192,7 +228,26 @@
    "pmids": [
     "38379174",
     "39131527"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar el cuestionario breve de cribado publicado para diferenciar dolor relacionado con trastornos temporomandibulares (TMD) frente a otras causas orofaciales.",
+    "position": "Cuestionario autoadministrado completado por el paciente antes de la exploración física (no requiere maniobras).",
+    "steps": [
+     "Administra la versión oficial de 6 ítems (dolor mandibular en los últimos 30 días y su modificación con función masticatoria o reposo) respetando su licencia; no se copian aquí las preguntas literales.",
+     "Suma la puntuación conforme a la guía oficial DC/TMD.",
+     "Contrasta el resultado frente al punto de corte publicado (<3 frente a ≥3)."
+    ],
+    "positive": "Puntuación ≥3 puntos en la versión de 6 ítems (sugiere dolor relacionado con TMD y motiva valorar el protocolo completo DC/TMD).",
+    "interpretation": "En los estudios de validación publicados (p. ej., 2024), el corte ≥3 mostró alta sensibilidad (85–94 %) para cribado inicial de dolor TMD. Un resultado <3 reduce la probabilidad publicada de TMD doloroso.",
+    "cautions": "No sustituye el cribado odontológico ni la detección de banderas rojas orofaciales graves (tumor, arteritis temporal o infección aguda).",
+    "measure": {
+     "label": "Puntuación TMD Pain Screener",
+     "unit": "puntos (0–7)"
+    },
+    "source": "PMID 38379174"
+   },
+   "licence": "libre",
+   "officialUrl": "https://inform-iadr.com"
   },
   {
    "id": "new_002",
@@ -203,8 +258,14 @@
      "pathology": "atm-cribado-tmd",
      "role": "cribado",
      "note": "Tres preguntas poblacionales de dolor facial, dolor en función y bloqueo."
+    },
+    {
+     "pathology": "atm-tmd-doloroso",
+     "role": "cribado",
+     "note": "Cribado breve de 3 preguntas (3Q/TMD) para sospecha de dolor TMD."
     }
    ],
+   "shared": true,
    "cuts": [
     {
      "text": "≥1 pregunta afirmativa",
@@ -234,7 +295,21 @@
    ],
    "pmids": [
     "28452123"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar el cribado poblacional ultrabreve de 3 preguntas publicado para detectar sospecha de dolor o bloqueo temporomandibular.",
+    "position": "Entrevista breve o cuestionario autoadministrado (sin maniobras físicas).",
+    "steps": [
+     "Aplica la versión oficial de 3 preguntas (dolor facial semanal, dolor en función y chasquido o bloqueo mandibular) sin reproducir aquí la redacción literal.",
+     "Registra qué ítems reciben respuesta afirmativa.",
+     "Cuando exista ≥1 respuesta positiva, contrasta con la exploración estructurada DC/TMD."
+    ],
+    "positive": "Al menos 1 pregunta afirmativa de las 3 incluidas en el cribado oficial.",
+    "interpretation": "En el estudio publicado (Lövgren 2016), 3Q/TMD sirve como filtro inicial rápido y sencillo en entornos clínicos y poblacionales; no clasifica el subtipo de TMD por sí solo.",
+    "cautions": "Descartar previamente dolor dental agudo, neuropatía trigeminal o signos de alarma craneofaciales.",
+    "source": "PMID 28452123"
+   },
+   "licence": "desconocida"
   },
   {
    "id": "new_003",
@@ -248,7 +323,8 @@
     },
     {
      "pathology": "atm-tmd-intraarticular",
-     "role": "cribado"
+     "role": "cribado",
+     "note": "Cribado intraarticular en el protocolo Eje I de DC/TMD (Schiffman 2014)."
     }
    ],
    "shared": true,
@@ -287,7 +363,22 @@
    "pmids": [
     "24482784",
     "26922248"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar el protocolo estandarizado internacional para clasificar trastornos temporomandibulares dolorosos e intraarticulares (Eje I) y factores psicosociales (Eje II).",
+    "position": "Combina cuestionarios autoadministrados (Eje II) y exploración física estandarizada en sedestación (Eje I).",
+    "steps": [
+     "Recoge la historia estandarizada y los cuestionarios oficiales del Eje II (sin reproducir aquí ítems con derechos).",
+     "Realiza las mediciones físicas del Eje I: apertura bucal, patrón de apertura, lateralidades/protrusión, ruidos articulares y palpación estandarizada de ATM, masetero y temporal.",
+     "Consulta los árboles de decisión publicados del consorcio DC/TMD para clasificar dolor muscular/articular o trastorno intraarticular."
+    ],
+    "positive": "Cumplimiento de los criterios combinados de historia y signos físicos definidos en el protocolo oficial DC/TMD.",
+    "interpretation": "En Schiffman et al. (2014), el Eje I validado mostró sensibilidad ≥86 % y especificidad ≥98 % para TMD dolorosos (y Sn 80 % / Sp 97 % para trastorno intraarticular; κ ≥0,85). Para bloqueo articular o sospecha degenerativa, el protocolo contempla imagen (RM/TC).",
+    "cautions": "Seguir los protocolos oficiales vigentes y descartar cefalea secundaria grave o patología vascular craneofacial.",
+    "source": "PMID 24482784"
+   },
+   "licence": "libre",
+   "officialUrl": "https://inform-iadr.com"
   }
  ]
 }

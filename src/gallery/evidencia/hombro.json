@@ -1,7 +1,7 @@
 {
  "region": "hombro",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "hombro-fractura-estructural",
@@ -82,6 +82,26 @@
      "note": "No usar aislado; componente de clusters de síndrome subacromial."
     }
    ],
+   "figures": [
+    {
+     "sens": 72,
+     "spec": 60,
+     "context": "Metaanálisis para síndrome subacromial (Hegedus 2012).",
+     "source": "Hegedus et al., 2012",
+     "citation": "Hegedus EJ, Goode AP, Cook CE, et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Update of a systematic review with meta-analysis of individual tests. British journal of sports medicine. 2012 Nov.",
+     "pmid": "22773322",
+     "doi": "10.1136/bjsports-2012-091066"
+    },
+    {
+     "lrNeg": 0.35,
+     "ci": "LR− 0.12–0.97",
+     "context": "Estudio de fiabilidad y precisión para síndrome subacromial (Michener 2009).",
+     "source": "Michener et al., 2009",
+     "citation": "Michener LA, Walsworth MK, Doukas WC, et al. Reliability and diagnostic accuracy of 5 physical examination tests and combination of tests for subacromial impingement. Archives of physical medicine and rehabilitation. 2009 Nov.",
+     "pmid": "19887215",
+     "doi": "10.1016/j.apmr.2009.05.015"
+    }
+   ],
    "pmids": [
     "19887215",
     "22773322"
@@ -97,6 +117,32 @@
      "pathology": "hombro-sais",
      "role": "apoyo",
      "note": "Componente de clusters de Park y Michener."
+    },
+    {
+     "pathology": "hombro-acromioclavicular",
+     "role": "apoyo",
+     "note": "Evaluado en paralelo con el signo de Paxinos para articulación acromioclavicular (Krill 2018; PMID 29210329)."
+    }
+   ],
+   "shared": true,
+   "figures": [
+    {
+     "sens": 79,
+     "spec": 59,
+     "context": "Metaanálisis para síndrome subacromial (Hegedus 2012).",
+     "source": "Hegedus et al., 2012",
+     "citation": "Hegedus EJ, Goode AP, Cook CE, et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Update of a systematic review with meta-analysis of individual tests. British journal of sports medicine. 2012 Nov.",
+     "pmid": "22773322",
+     "doi": "10.1136/bjsports-2012-091066"
+    },
+    {
+     "sens": 58,
+     "spec": 67,
+     "context": "Metaanálisis para síndrome subacromial; DOR 2.86 (Gismervik 2017).",
+     "source": "Gismervik et al., 2017",
+     "citation": "Gismervik SØ, Drogset JO, Granviken F, et al. Physical examination tests of the shoulder: a systematic review and meta-analysis of diagnostic test performance. BMC musculoskeletal disorders. 2017 Jan 25.",
+     "pmid": "28122541",
+     "doi": "10.1186/s12891-017-1400-0"
     }
    ],
    "pmids": [
@@ -122,6 +168,27 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 53,
+     "spec": 76,
+     "context": "Metaanálisis para síndrome subacromial (Hegedus 2012).",
+     "source": "Hegedus et al., 2012",
+     "citation": "Hegedus EJ, Goode AP, Cook CE, et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Update of a systematic review with meta-analysis of individual tests. British journal of sports medicine. 2012 Nov.",
+     "pmid": "22773322",
+     "doi": "10.1136/bjsports-2012-091066"
+    },
+    {
+     "lrPos": 3.7,
+     "lrNeg": 0.36,
+     "ci": "LR+ 1.9–7.0, LR− 0.23–0.54",
+     "context": "Revisión sistemática Rational Clinical Examination (5 estudios nivel 1–2; Hermans 2013).",
+     "source": "Hermans et al., 2013",
+     "citation": "Hermans J, Luime JJ, Meuffels DE, et al. Does this patient with shoulder pain have rotator cuff disease?: The Rational Clinical Examination systematic review. JAMA. 2013 Aug 28.",
+     "pmid": "23982370",
+     "doi": "10.1001/jama.2013.276187"
+    }
+   ],
    "pmids": [
     "15995110",
     "23982370"
@@ -145,6 +212,18 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "lrPos": 4.39,
+     "lrNeg": 0.5,
+     "ci": "LR+ 1.74–11.07, LR− 0.28–0.89",
+     "context": "Estudio de precisión para síndrome subacromial (Michener 2009).",
+     "source": "Michener et al., 2009",
+     "citation": "Michener LA, Walsworth MK, Doukas WC, et al. Reliability and diagnostic accuracy of 5 physical examination tests and combination of tests for subacromial impingement. Archives of physical medicine and rehabilitation. 2009 Nov.",
+     "pmid": "19887215",
+     "doi": "10.1016/j.apmr.2009.05.015"
+    }
+   ],
    "pmids": [
     "19887215",
     "23982370"
@@ -168,6 +247,26 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "lrPos": 3.9,
+     "ci": "LR+ 1.5–10.12",
+     "context": "Empty can para síndrome subacromial (Michener 2009).",
+     "source": "Michener et al., 2009",
+     "citation": "Michener LA, Walsworth MK, Doukas WC, et al. Reliability and diagnostic accuracy of 5 physical examination tests and combination of tests for subacromial impingement. Archives of physical medicine and rehabilitation. 2009 Nov.",
+     "pmid": "19887215",
+     "doi": "10.1016/j.apmr.2009.05.015"
+    },
+    {
+     "sens": 74,
+     "spec": 77,
+     "context": "Test del supraespinoso para rotura completa del manguito; DOR 9.24 (Gismervik 2017).",
+     "source": "Gismervik et al., 2017",
+     "citation": "Gismervik SØ, Drogset JO, Granviken F, et al. Physical examination tests of the shoulder: a systematic review and meta-analysis of diagnostic test performance. BMC musculoskeletal disorders. 2017 Jan 25.",
+     "pmid": "28122541",
+     "doi": "10.1186/s12891-017-1400-0"
+    }
+   ],
    "pmids": [
     "19887215",
     "28122541"
@@ -185,6 +284,17 @@
      "note": "Componente del cluster de Park para rotura completa."
     }
    ],
+   "figures": [
+    {
+     "lrPos": 3.3,
+     "ci": "LR+ 1.0–11",
+     "context": "Drop arm test para enfermedad del manguito rotador (Hermans 2013).",
+     "source": "Hermans et al., 2013",
+     "citation": "Hermans J, Luime JJ, Meuffels DE, et al. Does this patient with shoulder pain have rotator cuff disease?: The Rational Clinical Examination systematic review. JAMA. 2013 Aug 28.",
+     "pmid": "23982370",
+     "doi": "10.1001/jama.2013.276187"
+    }
+   ],
    "pmids": [
     "15995110",
     "23982370"
@@ -198,7 +308,19 @@
    "links": [
     {
      "pathology": "hombro-rotura-manguito",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Alta especificidad para rotura completa de infraespinoso/supraespinoso."
+    }
+   ],
+   "figures": [
+    {
+     "lrPos": 7.2,
+     "ci": "LR+ 1.7–31",
+     "context": "External rotation lag sign para rotura completa del manguito (Hermans 2013).",
+     "source": "Hermans et al., 2013",
+     "citation": "Hermans J, Luime JJ, Meuffels DE, et al. Does this patient with shoulder pain have rotator cuff disease?: The Rational Clinical Examination systematic review. JAMA. 2013 Aug 28.",
+     "pmid": "23982370",
+     "doi": "10.1001/jama.2013.276187"
     }
    ],
    "pmids": [
@@ -214,7 +336,8 @@
    "links": [
     {
      "pathology": "hombro-rotura-manguito",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Signo clínico de afectación de redondo menor/infraespinoso dentro de la exploración del manguito."
     }
    ],
    "pmids": [
@@ -233,6 +356,16 @@
      "note": "Mayor utilidad en roturas extensas del subescapular."
     }
    ],
+   "figures": [
+    {
+     "sens": 17.6,
+     "spec": 100,
+     "context": "Comparación diagnóstica para rotura del subescapular (Barth 2006).",
+     "source": "Barth et al., 2006",
+     "citation": "Barth JR, Burkhart SS, De Beer JF. The bear-hug test: a new and sensitive test for diagnosing a subscapularis tear. Arthroscopy : the journal of arthroscopic & related surgery : official publication of the Arthroscopy Association of North America and the International Arthroscopy Association. 2006 Oct.",
+     "pmid": "17027405"
+    }
+   ],
    "pmids": [
     "17027405",
     "21300808"
@@ -246,8 +379,32 @@
    "links": [
     {
      "pathology": "hombro-subescapular",
+     "role": "descartar",
+     "note": "En paralelo con Bear hug: ambos negativos reducen probabilidad (Sn 84 %, LR− 0,21; Dakkak 2021, PMID 32822265)."
+    },
+    {
+     "pathology": "hombro-subescapular",
      "role": "confirmar",
-     "note": "Mayor utilidad en combinación con Bear hug."
+     "note": "En serie con Bear hug: ambos positivos aumentan probabilidad (LR+ 18,29; Dakkak 2021, PMID 32822265)."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 84,
+     "lrNeg": 0.21,
+     "context": "Combinación Bear hug + Belly press en paralelo para rotura de subescapular (revisión sistemática de 5 estudios, Nivel 2; Dakkak 2021).",
+     "source": "Dakkak et al., 2021",
+     "citation": "Dakkak A, Krill MK, Krill ML, et al. Evidence-Based Physical Examination for the Diagnosis of Subscapularis Tears: A Systematic Review. Sports health. 2021.",
+     "pmid": "32822265",
+     "doi": "10.1177/1941738120936232"
+    },
+    {
+     "lrPos": 18.29,
+     "context": "Combinación Bear hug + Belly press en serie para rotura de subescapular (probabilidad post-test 96 % con pre-test probable; Dakkak 2021).",
+     "source": "Dakkak et al., 2021",
+     "citation": "Dakkak A, Krill MK, Krill ML, et al. Evidence-Based Physical Examination for the Diagnosis of Subscapularis Tears: A Systematic Review. Sports health. 2021.",
+     "pmid": "32822265",
+     "doi": "10.1177/1941738120936232"
     }
    ],
    "pmids": [
@@ -263,7 +420,32 @@
    "links": [
     {
      "pathology": "hombro-subescapular",
-     "role": "cribado"
+     "role": "descartar",
+     "note": "En paralelo con Belly press: ambos negativos reducen probabilidad (Sn 84 %, LR− 0,21; Dakkak 2021, PMID 32822265)."
+    },
+    {
+     "pathology": "hombro-subescapular",
+     "role": "confirmar",
+     "note": "En serie con Belly press: ambos positivos aumentan probabilidad (LR+ 18,29; Dakkak 2021, PMID 32822265)."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 84,
+     "lrNeg": 0.21,
+     "context": "Combinación Bear hug + Belly press en paralelo para rotura de subescapular (revisión sistemática de 5 estudios, Nivel 2; Dakkak 2021).",
+     "source": "Dakkak et al., 2021",
+     "citation": "Dakkak A, Krill MK, Krill ML, et al. Evidence-Based Physical Examination for the Diagnosis of Subscapularis Tears: A Systematic Review. Sports health. 2021.",
+     "pmid": "32822265",
+     "doi": "10.1177/1941738120936232"
+    },
+    {
+     "lrPos": 18.29,
+     "context": "Combinación Bear hug + Belly press en serie para rotura de subescapular (probabilidad post-test 96 % con pre-test probable; Dakkak 2021).",
+     "source": "Dakkak et al., 2021",
+     "citation": "Dakkak A, Krill MK, Krill ML, et al. Evidence-Based Physical Examination for the Diagnosis of Subscapularis Tears: A Systematic Review. Sports health. 2021.",
+     "pmid": "32822265",
+     "doi": "10.1177/1941738120936232"
     }
    ],
    "pmids": [
@@ -302,10 +484,21 @@
     },
     {
      "pathology": "hombro-slap",
-     "role": "apoyo"
+     "role": "apoyo",
+     "note": "Menor especificidad si se interpreta solo dolor."
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 52,
+     "context": "Metaanálisis para lesión SLAP (Hegedus 2012).",
+     "source": "Hegedus et al., 2012",
+     "citation": "Hegedus EJ, Goode AP, Cook CE, et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Update of a systematic review with meta-analysis of individual tests. British journal of sports medicine. 2012 Nov.",
+     "pmid": "22773322",
+     "doi": "10.1136/bjsports-2012-091066"
+    }
+   ],
    "pmids": [
     "17720798",
     "22773322"
@@ -351,10 +544,23 @@
    "links": [
     {
      "pathology": "hombro-inestabilidad-posterior",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Alta especificidad para inestabilidad posterior."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 73,
+     "spec": 98,
+     "n": 172,
+     "context": "172 hombros verificados por artroscopia (Kim 2005): VPP 0.88, VPN 0.95 para lesión labral posteroinferior.",
+     "source": "Kim et al., 2005",
+     "citation": "Kim SH, Park JS, Jeong WK, et al. The Kim test: a novel test for posteroinferior labral lesion of the shoulder--a comparison to the jerk test. The American journal of sports medicine. 2005 Aug.",
+     "pmid": "16000664"
     }
    ],
    "pmids": [
+    "16000664",
     "40308857",
     "40920861"
    ]
@@ -371,7 +577,19 @@
      "note": "Complementa al Jerk test para labrum/inestabilidad posterior."
     }
    ],
+   "figures": [
+    {
+     "sens": 80,
+     "spec": 94,
+     "n": 172,
+     "context": "Estudio original verificado por artroscopia en 172 hombros (Kim 2005): VPP 0.73, VPN 0.96 para lesión labral posteroinferior.",
+     "source": "Kim et al., 2005",
+     "citation": "Kim SH, Park JS, Jeong WK, et al. The Kim test: a novel test for posteroinferior labral lesion of the shoulder--a comparison to the jerk test. The American journal of sports medicine. 2005 Aug.",
+     "pmid": "16000664"
+    }
+   ],
    "pmids": [
+    "16000664",
     "35997579",
     "40308857",
     "40920861"
@@ -395,6 +613,16 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 41,
+     "spec": 95,
+     "context": "Lesiones crónicas aisladas de articulación acromioclavicular (precisión global 92 %, VPN >94 %, VPP <30 %; Chronopoulos 2004).",
+     "source": "Chronopoulos et al., 2004",
+     "citation": "Chronopoulos E, Kim TK, Park HB, et al. Diagnostic value of physical tests for isolated chronic acromioclavicular lesions. The American journal of sports medicine. 2004.",
+     "pmid": "15090381"
+    }
+   ],
    "pmids": [
     "15090381",
     "22773322",
@@ -446,6 +674,25 @@
      "note": "Apoyo en combinación para sospecha de SLAP."
     }
    ],
+   "figures": [
+    {
+     "sens": 43,
+     "spec": 89,
+     "context": "Metaanálisis para lesión SLAP; DOR 6.36 (Gismervik 2017).",
+     "source": "Gismervik et al., 2017",
+     "citation": "Gismervik SØ, Drogset JO, Granviken F, et al. Physical examination tests of the shoulder: a systematic review and meta-analysis of diagnostic test performance. BMC musculoskeletal disorders. 2017 Jan 25.",
+     "pmid": "28122541",
+     "doi": "10.1186/s12891-017-1400-0"
+    },
+    {
+     "lrPos": 2.81,
+     "context": "Metaanálisis para lesión SLAP (Hegedus 2012).",
+     "source": "Hegedus et al., 2012",
+     "citation": "Hegedus EJ, Goode AP, Cook CE, et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Update of a systematic review with meta-analysis of individual tests. British journal of sports medicine. 2012 Nov.",
+     "pmid": "22773322",
+     "doi": "10.1136/bjsports-2012-091066"
+    }
+   ],
    "pmids": [
     "22773322",
     "28122541"
@@ -463,6 +710,16 @@
      "note": "Mayor orientación hacia tendinopatía PLB que a lesión SLAP."
     }
    ],
+   "figures": [
+    {
+     "sens": 32,
+     "spec": 61,
+     "context": "Metaanálisis para lesión SLAP (Hegedus 2008).",
+     "source": "Hegedus et al., 2008",
+     "citation": "Hegedus EJ, Goode A, Campbell S, et al. Physical examination tests of the shoulder: a systematic review with meta-analysis of individual tests. British journal of sports medicine. 2008 Feb.",
+     "pmid": "17720798"
+    }
+   ],
    "pmids": [
     "17720798",
     "31500987"
@@ -476,14 +733,35 @@
    "links": [
     {
      "pathology": "hombro-plb",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Alta especificidad para patología PLB."
     },
     {
      "pathology": "hombro-slap",
-     "role": "apoyo"
+     "role": "apoyo",
+     "note": "En serie con Anterior Slide mejora especificidad para SLAP."
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "spec": 95,
+     "context": "Metaanálisis para lesión SLAP (Hegedus 2012).",
+     "source": "Hegedus et al., 2012",
+     "citation": "Hegedus EJ, Goode AP, Cook CE, et al. Which physical examination tests provide clinicians with the most value when examining the shoulder? Update of a systematic review with meta-analysis of individual tests. British journal of sports medicine. 2012 Nov.",
+     "pmid": "22773322",
+     "doi": "10.1136/bjsports-2012-091066"
+    },
+    {
+     "spec": 83,
+     "lrPos": 2.2,
+     "context": "Población quirúrgica para patología de la porción larga del bíceps (Cardoso 2019).",
+     "source": "Cardoso et al., 2019",
+     "citation": "Cardoso A, Amaro P, Barbosa L, et al. Diagnostic accuracy of clinical tests directed to the long head of biceps tendon in a surgical population: a combination of old and new tests. Journal of shoulder and elbow surgery. 2019 Dec.",
+     "pmid": "31500987",
+     "doi": "10.1016/j.jse.2019.07.007"
+    }
+   ],
    "pmids": [
     "22773322",
     "31500987"
@@ -497,7 +775,19 @@
    "links": [
     {
      "pathology": "hombro-plb",
-     "role": "descartar"
+     "role": "descartar",
+     "note": "Mayor sensibilidad para tendinopatía de la PLB."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 90,
+     "lrNeg": 0.26,
+     "context": "Población quirúrgica para patología de la porción larga del bíceps (Cardoso 2019).",
+     "source": "Cardoso et al., 2019",
+     "citation": "Cardoso A, Amaro P, Barbosa L, et al. Diagnostic accuracy of clinical tests directed to the long head of biceps tendon in a surgical population: a combination of old and new tests. Journal of shoulder and elbow surgery. 2019 Dec.",
+     "pmid": "31500987",
+     "doi": "10.1016/j.jse.2019.07.007"
     }
    ],
    "pmids": [
@@ -516,6 +806,15 @@
      "note": "Componente del cluster de Chronopoulos para AC."
     }
    ],
+   "figures": [
+    {
+     "sens": 77,
+     "context": "Lesiones crónicas aisladas de articulación acromioclavicular (precisión global 79 %, VPN >94 %; Chronopoulos 2004).",
+     "source": "Chronopoulos et al., 2004",
+     "citation": "Chronopoulos E, Kim TK, Park HB, et al. Diagnostic value of physical tests for isolated chronic acromioclavicular lesions. The American journal of sports medicine. 2004.",
+     "pmid": "15090381"
+    }
+   ],
    "pmids": [
     "15090381"
    ]
@@ -528,7 +827,8 @@
    "links": [
     {
      "pathology": "hombro-acromioclavicular",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "En serie con O'Brien mejora especificidad; en paralelo con Hawkins sensibilidad."
     },
     {
      "pathology": "hombro-sais",
@@ -537,6 +837,23 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 79,
+     "context": "Dolor articular acromioclavicular (Walton 2004).",
+     "source": "Walton et al., 2004",
+     "citation": "Walton J, Mahajan S, Paxinos A, et al. Diagnostic values of tests for acromioclavicular joint pain. The Journal of bone and joint surgery. American volume. 2004 Apr.",
+     "pmid": "15069148"
+    },
+    {
+     "sens": 91,
+     "context": "Luxación aguda AC tipo V de Rockwood (Bezruchenko 2022).",
+     "source": "Bezruchenko et al., 2022",
+     "citation": "Bezruchenko S, Dolhopolov O, Yarova M, et al. Clinical Evaluation and Instrumental Diagnostics in Acute Acromioclavicular Joint Dislocation. Ortopedia, traumatologia, rehabilitacja. 2022 Feb 28.",
+     "pmid": "35297375",
+     "doi": "10.5604/01.3001.0015.7800"
+    }
+   ],
    "pmids": [
     "15069148",
     "29210329",
@@ -602,7 +919,8 @@
    "links": [
     {
      "pathology": "hombro-tos",
-     "role": "cribado"
+     "role": "cribado",
+     "note": "Retirado del flujo principal en la auditoría de pruebas aisladas para TOS."
     }
    ],
    "pmids": [
@@ -656,6 +974,17 @@
      "pathology": "hombro-subescapular",
      "role": "descartar",
      "note": "Baja razón de verosimilitud negativa publicada para rotura de subescapular."
+    }
+   ],
+   "figures": [
+    {
+     "lrPos": 5.6,
+     "ci": "LR+ 2.6–12",
+     "context": "Internal rotation lag sign para rotura completa del manguito (Hermans 2013).",
+     "source": "Hermans et al., 2013",
+     "citation": "Hermans J, Luime JJ, Meuffels DE, et al. Does this patient with shoulder pain have rotator cuff disease?: The Rational Clinical Examination systematic review. JAMA. 2013 Aug 28.",
+     "pmid": "23982370",
+     "doi": "10.1001/jama.2013.276187"
     }
    ],
    "pmids": [
@@ -941,10 +1270,39 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 96,
+     "n": 305,
+     "context": "Compresión cervical C5–T1 frente a patología de hombro (295/305 = 96.7 %; rango Sp 91–100 %; corte EVA ≥3 puntos; Gumina 2013).",
+     "source": "Gumina et al., 2013",
+     "citation": "Gumina S, Carbone S, Albino P, et al. Arm Squeeze Test: a new clinical test to distinguish neck from shoulder pain. European spine journal : official publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2013 Jul.",
+     "pmid": "23604976",
+     "doi": "10.1007/s00586-013-2788-3"
+    }
+   ],
    "pmids": [
     "23604976",
     "28838857"
-   ]
+   ],
+   "technique": {
+    "purpose": "Diferenciar si el dolor de hombro y brazo presenta rasgos más compatibles con compresión radicular cervical que con patología intrínseca de hombro.",
+    "position": "Paciente sentado con el brazo relajado a un lado del cuerpo. Examinador de pie junto al lado sintomático.",
+    "steps": [
+     "Sujeta el tercio medio del brazo (entre el bíceps y el tríceps) con el pulgar y los dedos.",
+     "Comprime de forma firme y constante durante unos segundos y registra el dolor en escala EVA (0–10).",
+     "Repite la presión sobre el área subacromial anterolateral y sobre la articulación acromioclavicular.",
+     "Compara la diferencia de puntuación entre el tercio medio del brazo y las dos zonas del hombro."
+    ],
+    "positive": "Dolor en el tercio medio del brazo al menos 3 puntos mayor en la escala EVA que al comprimir el área acromioclavicular o subacromial.",
+    "interpretation": "En la cohorte original publicada (Gumina 2013), un resultado positivo mostró alta sensibilidad y especificidad para distinguir compresión cervical C5–T1 frente a afecciones del hombro. Suele interpretarse junto con Spurling, ULNT y exploración neurológica.",
+    "cautions": "Evitar presión excesiva en personas con alteración cutánea, hematoma, trombosis venosa o fragilidad vascular en el brazo.",
+    "measure": {
+     "label": "Diferencia de dolor brazo frente a hombro (EVA)",
+     "unit": "puntos"
+    },
+    "source": "PMID 23604976"
+   }
   },
   {
    "id": "new_014",
@@ -957,9 +1315,32 @@
      "note": "Palpación transdeltoidea de defecto tendinoso."
     }
    ],
+   "figures": [
+    {
+     "sens": 95.7,
+     "spec": 96.8,
+     "context": "Palpación transdeltoidea (Rent Test) para rotura completa del manguito (VPP 95.7 %, VPN 96.8 %, precisión 96.3 %; Wolf 2001).",
+     "source": "Wolf et al., 2001",
+     "citation": "Wolf EM, Agrawal V. Transdeltoid palpation (the rent test) in the diagnosis of rotator cuff tears. Journal of shoulder and elbow surgery. 2001.",
+     "pmid": "11641706"
+    }
+   ],
    "pmids": [
     "11641706"
-   ]
+   ],
+   "technique": {
+    "purpose": "Palpar el defecto tendinoso en la inserción del manguito rotador bajo el acromion anterolateral.",
+    "position": "Paciente sentado con el brazo relajado al costado. Examinador de pie detrás o lateral al hombro explorado.",
+    "steps": [
+     "Coloca los dedos sobre la región anterolateral, justo delante y lateral al borde del acromion.",
+     "Lleva suavemente el hombro hacia extensión y rotación interna/externa pasiva mientras palpas el troquíter.",
+     "Busca una depresión o surco palpable acompañado de dolor focal, y compara con el hombro contralateral."
+    ],
+    "positive": "Detección de un escalón o surco palpable en el tendón supraespinoso junto con sensibilidad dolorosa local reproducible.",
+    "interpretation": "En el estudio original publicado (Wolf 2001), la palpación transdeltoidea presentó sensibilidad del 95,7 % y especificidad del 96,8 % para rotura de espesor completo del manguito. Requiere experiencia palpatoria y suele combinarse con pruebas de fuerza y clusters (Murrell y Walton, Park).",
+    "cautions": "En hombros muy musculosos o con dolor agudo severo la palpación profunda puede ser difícil o poco tolerada.",
+    "source": "PMID 11641706"
+   }
   },
   {
    "id": "new_015",
@@ -974,7 +1355,20 @@
    ],
    "pmids": [
     "22773322"
-   ]
+   ],
+   "technique": {
+    "purpose": "Evaluar la integridad del tendón subescapular mediante el mantenimiento activo de la rotación interna con codo adelantado.",
+    "position": "Paciente sentado o de pie. Examinador frente al paciente junto al lado evaluado.",
+    "steps": [
+     "Coloca pasivamente el hombro en flexión y rotación interna con la palma apoyada sobre el abdomen y el codo adelantado.",
+     "Pide al paciente que mantenga la muñeca recta y la palma pegada al abdomen mientras sueltas su mano.",
+     "Observa si el codo cae hacia atrás o la mano se separa del abdomen."
+    ],
+    "positive": "Incapacidad para mantener la palma contra el abdomen sin que la mano se despegue o el codo retroceda hacia la línea media del cuerpo.",
+    "interpretation": "Revisado en el metaanálisis de Hegedus et al. (2012) como maniobra específica para patología del subescapular. En la literatura suele combinarse con Bear hug, Belly press clásico y signo de retraso en rotación interna.",
+    "cautions": "Asegurar que el paciente no compense con flexión excesiva de muñeca ni elevación del hombro.",
+    "source": "PMID 22773322"
+   }
   },
   {
    "id": "new_016",
@@ -989,7 +1383,20 @@
    ],
    "pmids": [
     "22773322"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar la fuerza y el dolor del supraespinoso/infraespinoso con el hombro en abducción en el plano coronal.",
+    "position": "Paciente de pie o sentado con el hombro abducido a 90° en el plano coronal, codos flexionados a 90° y manos en pronación (pulgares hacia dentro). Examinador frente al paciente.",
+    "steps": [
+     "Pide mantener ambos brazos abducidos a 90° con los codos a 90° y los pulgares apuntando hacia abajo/atrás.",
+     "Aplica una fuerza progresiva hacia abajo sobre ambos brazos a la altura distal del brazo.",
+     "Registra si aparece dolor intenso o debilidad clara respecto al lado sano."
+    ],
+    "positive": "Reproducción del dolor habitual o incapacidad para resistir la presión descendente en el lado sintomático.",
+    "interpretation": "Incluido en la revisión sistemática de Hegedus et al. (2012) como variante posicional del test de Jobe para rotura del manguito rotador. Su valor aislado es limitado y se interpreta junto con otros signos de rotura.",
+    "cautions": "Detener ante dolor agudo agobiante o antecedente de luxación reciente en abducción.",
+    "source": "PMID 22773322"
+   }
   },
   {
    "id": "new_017",
@@ -1005,7 +1412,20 @@
    "pmids": [
     "22773322",
     "35997579"
-   ]
+   ],
+   "technique": {
+    "purpose": "Provocar dolor o chasquido profundo en la parte superior o posterior del hombro en sospecha de lesión SLAP.",
+    "position": "Paciente sentado o de pie con la espalda recta. Examinador de pie detrás o lateral al lado evaluado.",
+    "steps": [
+     "Eleva el brazo a unos 120° en el plano escapular con el codo flexionado a 90° y máxima rotación externa.",
+     "Aplica una fuerza de cizalla anterior sobre la cabeza humeral con la mano proximal.",
+     "Manteniendo esa presión, desciende pasivamente el brazo hacia unos 60° de abducción."
+    ],
+    "positive": "Reproducción de dolor profundo intraarticular o chasquido audible/palpable en el arco de descenso entre 120° y 60°.",
+    "interpretation": "Descrito en revisiones sistemáticas (Hegedus 2012; Dean 2023) como maniobra provocativa de apoyo para lesiones SLAP.",
+    "cautions": "No realizar con fuerza excesiva ante sospecha de inestabilidad anterior grave o aprensión marcada.",
+    "source": "PMID 35997579"
+   }
   },
   {
    "id": "new_018",
@@ -1020,7 +1440,20 @@
    ],
    "pmids": [
     "22773322"
-   ]
+   ],
+   "technique": {
+    "purpose": "Detectar compensación escapular precoz durante la abducción activa asociada a rigidez glenohumeral o patología del manguito.",
+    "position": "Paciente de pie o sentado con los hombros descubiertos y ambos brazos relajados. Examinador detrás del paciente.",
+    "steps": [
+     "Observa la altura y simetría de ambos hombros en reposo.",
+     "Pide al paciente que eleve activamente ambos brazos en abducción hasta 90°.",
+     "Comprueba si el hombro sintomático se eleva (encogimiento del trapecio superior) antes de alcanzar los 90° de abducción."
+    ],
+    "positive": "Elevación evidente y temprana de la escápula/hombro hacia la oreja durante el intento de abducción a 90°.",
+    "interpretation": "Recogido en el metaanálisis de Hegedus et al. (2012) en relación con trastornos de rigidez (capsulitis adhesiva, artrosis glenohumeral) y tendinopatía del manguito.",
+    "cautions": "No conlleva maniobras pasivas forzadas; evitar pedir abducción rápida si produce dolor agudo.",
+    "source": "PMID 22773322"
+   }
   },
   {
    "id": "new_019",
@@ -1031,12 +1464,32 @@
      "pathology": "hombro-escapula",
      "role": "apoyo",
      "note": "Modificación de síntomas mediante asistencia o retracción escapular."
+    },
+    {
+     "pathology": "hombro-sais",
+     "role": "apoyo",
+     "note": "Valora contribución escapular en el contexto de dolor subacromial."
     }
    ],
+   "shared": true,
    "pmids": [
     "22661566",
     "23580420"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar si la asistencia o estabilización manual de la escápula modifica el dolor o la fuerza durante la elevación del brazo.",
+    "position": "Paciente de pie o sentado con escápulas visibles. Examinador detrás del lado sintomático.",
+    "steps": [
+     "Registra el dolor basal y la fuerza percibida durante una elevación activa del brazo (o test resistido).",
+     "Para el SAT: coloca una mano en el borde superior y la otra en el ángulo inferior de la escápula para asistir su rotación ascendente e inclinación posterior mientras el paciente eleva el brazo.",
+     "Para el SRT: estabiliza el borde medial de la escápula contra el tórax en ligera retracción y vuelve a repetir la elevación o prueba resistida.",
+     "Compara dolor (≥2 puntos EVA) y fuerza respecto al movimiento sin asistencia."
+    ],
+    "positive": "Disminución clara del dolor (≥2 puntos en EVA) o mejoría inmediata de la fuerza durante la asistencia o retracción escapular.",
+    "interpretation": "Según los consensos publicados (Kibler 2013), son pruebas de modificación de síntomas y apoyo funcional, no pruebas para confirmar una lesión anatómica concreta.",
+    "cautions": "Aplicar presión suave y cómoda sobre el tórax; evitar en fractura costal o escapular.",
+    "source": "PMID 23580420"
+   }
   },
   {
    "id": "new_020",
@@ -1052,7 +1505,21 @@
    "pmids": [
     "23580420",
     "38432789"
-   ]
+   ],
+   "technique": {
+    "purpose": "Observar la presencia de alteraciones en la cinemática escapular durante elevaciones repetidas del brazo con carga ligera.",
+    "position": "Paciente de pie con la parte superior de la espalda descubierta, sosteniendo mancuernas ligeras (habitualmente 1,4–2,3 kg según peso corporal). Examinador detrás.",
+    "steps": [
+     "Pide realizar 5 repeticiones lentas de flexión anterior bilateral hasta máxima elevación.",
+     "Pide a continuación 5 repeticiones de abducción bilateral en el plano frontal.",
+     "Observa el borde medial y ángulo inferior de ambas escápulas en la subida y sobre todo en la bajada excéntrica.",
+     "Clasifica el movimiento como normal, sutil o evidente según asimetría o despegue escapular."
+    ],
+    "positive": "Despegue evidente del borde medial o ángulo inferior (aleteo) o pérdida clara del ritmo escapulohumeral en comparación con el patrón normal.",
+    "interpretation": "El consenso publicado (Kibler 2013) señala que la discinesis escapular también aparece en sujetos asintomáticos, por lo que no identifica por sí sola una patología y se interpreta junto con pruebas de modificación de síntomas (SAT/SRT).",
+    "cautions": "Ajustar o retirar el peso si provoca dolor agudo o compensación lumbar.",
+    "source": "PMID 23580420"
+   }
   },
   {
    "id": "new_021",
@@ -1061,12 +1528,26 @@
    "links": [
     {
      "pathology": "hombro-slap",
-     "role": "apoyo"
+     "role": "apoyo",
+     "note": "Evaluado en combinación con Yergason en el metaanálisis de Dean (2023) para lesiones SLAP."
     }
    ],
    "pmids": [
     "35997579"
-   ]
+   ],
+   "technique": {
+    "purpose": "Aplicar una carga axial anterosuperior en el húmero para valorar la provocación compatible con lesión SLAP.",
+    "position": "Paciente de pie o sentado con las manos apoyadas en la cintura (pulgares hacia atrás). Examinador detrás del hombro evaluado.",
+    "steps": [
+     "Coloca una mano estabilizando el borde superior del hombro (acromion y clavícula) con el índice sobre la cara anterior.",
+     "Sitúa la otra mano debajo del codo flexionado.",
+     "Aplica una fuerza suave hacia delante y ligeramente hacia arriba a través del húmero mientras el paciente resiste suavemente."
+    ],
+    "positive": "Dolor profundo en la cara anterior del hombro bajo el acromion o sensación de chasquido/clic reproducible.",
+    "interpretation": "En el metaanálisis de Dean et al. (2023), el Anterior Slide Test se evaluó combinado con Yergason para lesiones SLAP.",
+    "cautions": "Evitar en dolor anterior muy agudo o tras luxación glenohumeral reciente.",
+    "source": "PMID 35997579"
+   }
   },
   {
    "id": "new_022",
@@ -1081,7 +1562,20 @@
    ],
    "pmids": [
     "22773322"
-   ]
+   ],
+   "technique": {
+    "purpose": "Explorar la aparición de aprensión anterior en rangos bajos de abducción y rotación externa ante sospecha de defecto óseo glenoideo o humeral.",
+    "position": "Paciente en decúbito supino o sentado. Examinador lateral al brazo sintomático.",
+    "steps": [
+     "Coloca el hombro en aproximadamente 45° de abducción (muy por debajo de los 90° del test clásico).",
+     "Lleva progresivamente el brazo a 45° de rotación externa.",
+     "Pregunta por sensación de temor a luxación o inestabilidad (no solo dolor)."
+    ],
+    "positive": "Sensación de aprensión o temor inminente a la subluxación en torno a 45° de abducción y 45° de rotación externa.",
+    "interpretation": "Descrito en la revisión de Hegedus et al. (2012) como complemento en inestabilidad anterior recurrente para sospechar pérdida ósea significativa que justificaría valoración por imagen (TC/RM).",
+    "cautions": "Ejecutar lentamente y detener de inmediato ante la primera señal de aprensión para evitar luxación.",
+    "source": "PMID 22773322"
+   }
   },
   {
    "id": "new_023",
@@ -1094,9 +1588,33 @@
      "note": "Hiperlaxitud inferior / lesión del LGHI."
     }
    ],
+   "figures": [
+    {
+     "sens": 46,
+     "spec": 38,
+     "context": "Cohorte quirúrgica de reparación labral para lesión IGHL (VPP 88 %, VPN 7 %, precisión 46 %; van Spanning 2023).",
+     "source": "van Spanning et al., 2023",
+     "citation": "van Spanning SH, Lafosse T, Verweij LPE, et al. Predictive value of Gagey's hyperabduction test in identifying inferior glenohumeral ligament lesions. Orthopaedics & traumatology, surgery & research : OTSR. 2023 Jun.",
+     "pmid": "36470371",
+     "doi": "10.1016/j.otsr.2022.103500"
+    }
+   ],
    "pmids": [
     "36470371"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar el rango de abducción glenohumeral pasiva asociado a laxitud del ligamento glenohumeral inferior (LGHI).",
+    "position": "Paciente sentado o de pie con el tronco recto. Examinador de pie detrás estabilizando firmemente la cintura escapular.",
+    "steps": [
+     "Coloca una mano presionando hacia abajo sobre la escápula y clavícula para impedir el ascenso escapular.",
+     "Con la otra mano, lleva pasivamente el brazo relajado a máxima abducción glenohumeral.",
+     "Mide el ángulo alcanzado y compáralo con el lado contralateral."
+    ],
+    "positive": "Abducción glenohumeral pasiva mayor de 105° o asimetría clara (>20°) respecto al hombro contralateral, especialmente si se acompaña de aprensión.",
+    "interpretation": "En la cohorte quirúrgica publicada (van Spanning 2023), mostró sensibilidad del 46 %, especificidad del 38 % y VPP del 88 % en una población seleccionada de reparación labral. Se interpreta junto a aprensión/recolocación y nunca aislado.",
+    "cautions": "Detener ante dolor agudo o sensación de inestabilidad; no forzar el tope capsular.",
+    "source": "PMID 36470371"
+   }
   },
   {
    "id": "new_024",
@@ -1111,7 +1629,20 @@
    ],
    "pmids": [
     "37737049"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar la rigidez y el dolor capsular en rotación externa pasiva en sospecha de capsulitis adhesiva.",
+    "position": "Paciente sentado o en decúbito supino con el brazo pegado al costado y el codo flexionado a 90°. Examinador junto al lado evaluado.",
+    "steps": [
+     "Estabiliza el codo junto al tronco y lleva lentamente el antebrazo hacia rotación externa pasiva.",
+     "Observa la sensación final firme y si existe limitación marcada respecto al lado sano.",
+     "Registra si el dolor aparece antes o coincide con el tope mecánico."
+    ],
+    "positive": "Restricción marcada y dolorosa de la rotación externa pasiva con sensación de tope firme y asimetría clara respecto al lado contralateral.",
+    "interpretation": "Revisado en Schiltz et al. (2023) sobre pruebas clínicas en capsulitis adhesiva. La literatura destaca que no existe una prueba única universal y que se valora junto a la pérdida global de movilidad pasiva y la exclusión de artrosis.",
+    "cautions": "Avanzar con suavidad sin forzar en fase muy irritable ni ante sospecha de luxación posterior bloqueada o fractura.",
+    "source": "PMID 37737049"
+   }
   },
   {
    "id": "new_025",
@@ -1124,9 +1655,35 @@
      "note": "Valoración de rigidez posterior y déficit de rotación interna (GIRD)."
     }
    ],
+   "figures": [
+    {
+     "context": "Fiabilidad de la medición de rigidez posterior del hombro (Tyler 1999).",
+     "source": "Tyler et al., 1999",
+     "citation": "Tyler TF, Roy T, Nicholas SJ, et al. Reliability and validity of a new method of measuring posterior shoulder tightness. The Journal of orthopaedic and sports physical therapy. 1999 May.",
+     "pmid": "10342563"
+    }
+   ],
    "pmids": [
     "10342563"
-   ]
+   ],
+   "technique": {
+    "purpose": "Cuantificar la restricción de la cápsula y musculatura posterior del hombro mediante aducción horizontal pasiva en decúbito lateral.",
+    "position": "Paciente en decúbito lateral sobre el lado no evaluado, con las rodillas flexionadas y la escápula del lado a medir retraída y estabilizada. Examinador frente al paciente.",
+    "steps": [
+     "Sostén el brazo evaluado a 90° de abducción con el codo flexionado a 90° y rotación neutra.",
+     "Mantén retraída la escápula con la otra mano para impedir que se desplace hacia delante.",
+     "Deja descender pasivamente el brazo en aducción horizontal por gravedad hasta alcanzar el tope natural.",
+     "Mide con cinta o regla la distancia vertical desde el epicóndilo medial a la camilla y compara ambos lados."
+    ],
+    "positive": "Mayor distancia del epicóndilo medial respecto a la camilla en el lado sintomático en comparación con el lado contralateral.",
+    "interpretation": "En el estudio de fiabilidad publicado (Tyler 1999), mostró excelente fiabilidad intraexaminador (ICC 0,92–0,95) y buena interexaminador (ICC 0,80). Sirve como medida funcional y de seguimiento en lanzadores o rigidez posterior.",
+    "cautions": "Evitar si la posición en aducción horizontal desencadena dolor anterior agudo por pinzamiento.",
+    "measure": {
+     "label": "Distancia epicóndilo medial a camilla",
+     "unit": "cm"
+    },
+    "source": "PMID 10342563"
+   }
   },
   {
    "id": "new_026",
@@ -1139,9 +1696,34 @@
      "note": "Auscultación/percusión ósea olécranon-manubrio."
     }
    ],
+   "figures": [
+    {
+     "sens": 85.1,
+     "spec": 100,
+     "n": 96,
+     "context": "Traumatismo agudo de hombro (n=96; Adams 1988): 40/47 anomalías radiográficas detectadas, 0/49 falsos positivos; clavícula 9/9 (100 %), luxación anterior 11/13 (84.6 %), húmero 16/20 (80 %).",
+     "source": "Adams et al., 1988",
+     "citation": "Adams SL, Yarnold PR, Mathews JJ. Clinical use of the olecranon-manubrium percussion sign in shoulder trauma. Annals of emergency medicine. 1988 May.",
+     "pmid": "3364829"
+    }
+   ],
    "pmids": [
-    "22773322"
-   ]
+    "22773322",
+    "3364829"
+   ],
+   "technique": {
+    "purpose": "Cribado rápido de discontinuidad ósea (fractura de clavícula/húmero o luxación anterior) mediante auscultación de la transmisión sonora en traumatismo agudo de hombro.",
+    "position": "Paciente sentado con ambos codos flexionados a 90°. Examinador frente al paciente con estetoscopio.",
+    "steps": [
+     "Coloca la campana del estetoscopio centrada sobre el manubrio esternal.",
+     "Percute suavemente con el dedo o martillo de reflejos sobre el olécranon de un lado.",
+     "Repite la misma percusión en el lado contralateral y compara la claridad, tono e intensidad del sonido."
+    ],
+    "positive": "Sonido notablemente más sordo, apagado o de menor intensidad en el lado lesionado en comparación con el lado sano.",
+    "interpretation": "En el estudio prospectivo de Adams y Yarmohammadi (1988; n=96), la prueba obtuvo sensibilidad del 85,1 % y especificidad del 100 % para anomalías radiográficas (clavícula 9/9 = 100 %, luxación anterior 11/13 = 84,6 %, húmero 16/20 = 80 %). No sustituye a la radiografía en caso de duda clínica.",
+    "cautions": "Estudio de osteofonía en traumatismo agudo de hombro (Adams 1988); maniobra de percusión suave descrita en la literatura como complemento observacional, no sustitutiva de pruebas de imagen.",
+    "source": "PMID 3364829"
+   }
   },
   {
    "id": "new_027",
@@ -1203,7 +1785,21 @@
    ],
    "pmids": [
     "19887215"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar la batería de 5 pruebas clásicas propuesta para valorar el síndrome de dolor subacromial.",
+    "position": "Paciente sentado o de pie; se ejecutan de forma sucesiva las 5 pruebas individuales del hombro.",
+    "steps": [
+     "Realiza el test de Neer y el test de Hawkins-Kennedy.",
+     "Observa el arco doloroso durante la abducción activa.",
+     "Completa el test de lata vacía (Jobe) y la rotación externa resistida.",
+     "Suma el número de pruebas positivas sobre un total de 5."
+    ],
+    "positive": "Según el estudio publicado (Michener 2009), un punto de corte de ≥3/5 pruebas positivas aumenta la probabilidad de síndrome subacromial, mientras que <3/5 la reduce.",
+    "interpretation": "El análisis ROC publicado obtuvo un AUC de 0,79 para el corte de ≥3/5. Se recomienda consultar el resultado junto con la historia y los posibles factores escapulares o cervicales.",
+    "cautions": "No forzar maniobras en pacientes con dolor agudo muy irritable, sospecha de fractura o inestabilidad glenohumeral.",
+    "source": "PMID 19887215"
+   }
   },
   {
    "id": "new_028",
@@ -1259,7 +1855,20 @@
    ],
    "pmids": [
     "35997579"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar qué pares de pruebas obtuvieron mayor sensibilidad o especificidad combinadas para lesión SLAP en el metaanálisis de Dean et al. (2023).",
+    "position": "Ejecución sucesiva de las pruebas indicadas según la ficha de cada maniobra individual.",
+    "steps": [
+     "Para favorecer sensibilidad (combinación en paralelo): realiza el test de O'Brien y el Crank test; basta con que uno resulte positivo.",
+     "Para favorecer especificidad (combinación en serie): realiza el test de Yergason y el Anterior Slide Test; ambos deben resultar positivos.",
+     "Registra por separado cada resultado y el contexto clínico."
+    ],
+    "positive": "En paralelo, al menos 1/2 positivo (O'Brien o Crank); en serie, 2/2 positivos (Yergason y Anterior Slide).",
+    "interpretation": "En Dean et al. (2023), estos dos pares representaron las combinaciones de dos pruebas más sensible y más específica respectivamente; aun así, la literatura recuerda las limitaciones de las maniobras clínicas para lesiones SLAP.",
+    "cautions": "Evitar maniobras provocativas intensas en hombros con aprensión marcada o inestabilidad reciente.",
+    "source": "PMID 35997579"
+   }
   },
   {
    "id": "new_029",
@@ -1297,7 +1906,20 @@
    ],
    "pmids": [
     "11707008"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar la agrupación de maniobras provocativas descrita para apoyar la sospecha de síndrome del opérculo torácico.",
+    "position": "Paciente sentado o de pie realizando las maniobras clásicas de TOS (Adson, Roos/EAST, hiperabducción de Wright, etc.) sin comprimir de forma prolongada.",
+    "steps": [
+     "Aplica los tests provocativos de la batería de Gillard (incluidos Adson, Wright, Roos y variantes costoclaviculares).",
+     "Anota la reproducción exacta de síntomas neurológicos o vasculares en cada maniobra.",
+     "Cuenta el número total de tests positivos y excluye previamente radiculopatía cervical y síndrome del túnel carpiano."
+    ],
+    "positive": "Acumulación de ≥5 maniobras provocativas positivas dentro de la batería publicada (en lugar de basarse en un solo test aislado).",
+    "interpretation": "En Gillard et al. (2001), las pruebas aisladas como Adson o Roos presentaron tasas elevadas de falsos positivos; combinarlas mejoró el perfil diagnóstico publicado. Aun así, requiere contexto clínico y descarte de causas neurológicas distales o cervicales.",
+    "cautions": "Detener de inmediato ante mareo, síncope, palidez intensa, pérdida sostenida de pulso o síntomas neurológicos severos.",
+    "source": "PMID 11707008"
+   }
   },
   {
    "id": "new_030",
@@ -1326,7 +1948,20 @@
    ],
    "pmids": [
     "25504491"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar el marco de clasificación por fases (irritabilidad y deterioro estructural/funcional) para trastornos del hombro.",
+    "position": "Marco conceptual basado en la entrevista y la exploración estándar (sin maniobra única).",
+    "steps": [
+     "Nivel 1: descarta banderas rojas y define la irritabilidad tisular (alta, moderada o baja) según intensidad, facilidad de provocación y tiempo de calma.",
+     "Nivel 2: agrupa el déficit predominante (movilidad/rigidez, estabilidad o rendimiento/fuerza del manguito y escápula).",
+     "Integra el diagnóstico estructural solo cuando resulte útil junto con la fase de irritabilidad."
+    ],
+    "positive": "No arroja un resultado dicotómico positivo/negativo; clasifica el cuadro según irritabilidad y perfil funcional.",
+    "interpretation": "Propuesto por McClure y Michener (2015) como marco de clasificación y razonamiento para rehabilitación de hombro. No es una prueba diagnóstica de una patología concreta ni determina por sí solo un tratamiento en la app.",
+    "cautions": "Siempre completar previamente la valoración de banderas rojas y patologías no musculoesqueléticas referidas al hombro.",
+    "source": "PMID 25504491"
+   }
   }
  ]
 }

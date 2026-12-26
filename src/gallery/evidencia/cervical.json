@@ -1,7 +1,7 @@
 {
  "region": "cervical",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "cervical-fractura-trauma",
@@ -57,6 +57,28 @@
      "note": "Solo positivo si reproduce síntomas radiculares en el brazo; dolor local cervical no cuenta."
     }
    ],
+   "figures": [
+    {
+     "sens": 53,
+     "spec": 92,
+     "lrPos": 3.28,
+     "lrNeg": 0.28,
+     "ci": "Sn 29–78 %, Sp 88–96 %",
+     "context": "Metaanálisis de 8 estudios en radiculopatía cervical subaguda/crónica (Lin 2025). Con imagen: Sn 67 %/Sp 93 %; con electrodiagnóstico: Sn 31 %/Sp 91 %; añadiendo rotación o extensión: Sn 67 %.",
+     "source": "Lin et al., 2025",
+     "citation": "Lin LH, Lin TY, Chang KV, et al. Diagnostic Performance of Spurling's Test for the Assessment Subacute and Chronic Cervical Radiculopathy: A Systematic Review and Meta-analysis. American journal of physical medicine & rehabilitation. 2025 Aug 01.",
+     "pmid": "39938056",
+     "doi": "10.1097/PHM.0000000000002707"
+    },
+    {
+     "ci": "Sn rango 38–98 %, Sp rango 84–100 %",
+     "context": "Actualización de revisión sistemática (5 estudios; Thoomes 2026).",
+     "source": "Thoomes et al., 2026",
+     "citation": "Thoomes EJ, Arvanitidis M, van Geest S, et al. Diagnostic accuracy of physical examination tests for painful cervical radiculopathy: update of a systematic review and meta-analysis. BMC musculoskeletal disorders. 2026 Feb 13.",
+     "pmid": "41680685",
+     "doi": "10.1186/s12891-026-09551-0"
+    }
+   ],
    "pmids": [
     "39938056",
     "41680685"
@@ -87,7 +109,31 @@
    "links": [
     {
      "pathology": "cervical-radiculopatia",
-     "role": "descartar"
+     "role": "descartar",
+     "note": "Mayor sensibilidad en batería de 4 ULNT combinados; sesgo mediano."
+    }
+   ],
+   "figures": [
+    {
+     "sens": 70,
+     "spec": 71,
+     "ci": "Sn 60–79 %, Sp 63–79 %",
+     "context": "Metaanálisis para radiculopatía cervical dolorosa; evidencia GRADE de certeza baja (Thoomes 2026).",
+     "source": "Thoomes et al., 2026",
+     "citation": "Thoomes EJ, Arvanitidis M, van Geest S, et al. Diagnostic accuracy of physical examination tests for painful cervical radiculopathy: update of a systematic review and meta-analysis. BMC musculoskeletal disorders. 2026 Feb 13.",
+     "pmid": "41680685",
+     "doi": "10.1186/s12891-026-09551-0"
+    },
+    {
+     "sens": 69,
+     "spec": 54,
+     "ci": "Sn 50–83 %, Sp 36–71 %",
+     "n": 465,
+     "context": "Metaanálisis de 5 estudios (n=465; SROC AUC 0.65, IC 95 %: 0.61–0.69); certeza baja/muy baja (Shen 2023).",
+     "source": "Shen et al., 2023",
+     "citation": "Shen P, Chi-Chung Tsang R, Liang Y, et al. Diagnostic accuracy of the upper limb neurodynamic test with median bias (ULNT1) for cervical radiculopathy: a systematic review and meta-analysis. Physiotherapy. 2023 Sep.",
+     "pmid": "37356367",
+     "doi": "10.1016/j.physio.2023.06.001"
     }
    ],
    "warnings": [
@@ -127,7 +173,30 @@
    "links": [
     {
      "pathology": "cervical-radiculopatia",
-     "role": "confirmar"
+     "role": "confirmar",
+     "note": "Sesgo cubital; mayor especificidad individual y útil en batería de 4 ULNT."
+    }
+   ],
+   "figures": [
+    {
+     "spec": 92,
+     "lrPos": 7,
+     "lrNeg": 0.48,
+     "context": "Metaanálisis de 12 estudios en neuropatías por atrapamiento / radiculopatía cervical (Albert-Lucena 2025).",
+     "source": "Albert-Lucena et al., 2025",
+     "citation": "Albert-Lucena D, Navarro-Santana MJ, Díaz-Arribas MJ, et al. Diagnostic accuracy of neurodynamic tests in upper-limb entrapment neuropathies: A systematic review and meta-analysis. Musculoskeletal science & practice. 2025 Jun.",
+     "pmid": "40156954",
+     "doi": "10.1016/j.msksp.2025.103317"
+    },
+    {
+     "spec": 87,
+     "ci": "Sp 62–98 %",
+     "n": 579,
+     "context": "Revisión sistemática de 8 estudios (n=579; Koulidis 2019).",
+     "source": "Koulidis et al., 2019",
+     "citation": "Koulidis K, Veremis Y, Anderson C, et al. Diagnostic accuracy of upper limb neurodynamic tests for the assessment of peripheral neuropathic pain: A systematic review. Musculoskeletal science & practice. 2019 Apr.",
+     "pmid": "30665045",
+     "doi": "10.1016/j.msksp.2019.01.001"
     }
    ],
    "warnings": [
@@ -167,6 +236,18 @@
      "note": "Alivio del dolor radicular al apoyar la mano en la cabeza; incluido también en Grondin (variante pasiva)."
     }
    ],
+   "figures": [
+    {
+     "sens": 49,
+     "spec": 76,
+     "ci": "Sn 39–60 %, Sp 66–84 %",
+     "context": "Test de alivio con abducción del hombro en radiculopatía cervical; evidencia GRADE de certeza baja (Thoomes 2026).",
+     "source": "Thoomes et al., 2026",
+     "citation": "Thoomes EJ, Arvanitidis M, van Geest S, et al. Diagnostic accuracy of physical examination tests for painful cervical radiculopathy: update of a systematic review and meta-analysis. BMC musculoskeletal disorders. 2026 Feb 13.",
+     "pmid": "41680685",
+     "doi": "10.1186/s12891-026-09551-0"
+    }
+   ],
    "pmids": [
     "41680685",
     "42070317"
@@ -184,8 +265,30 @@
      "note": "Signo de motoneurona superior; componente del cluster de Cook para mielopatía."
     }
    ],
+   "figures": [
+    {
+     "lrPos": 2.2,
+     "lrNeg": 0.63,
+     "ci": "LR+ 1.5–3.3, LR− 0.5–0.8",
+     "context": "Revisión sistemática para mielopatía cervical degenerativa (2/3 estudios de mayor calidad QUADAS; Fogarty 2018).",
+     "source": "Fogarty et al., 2018",
+     "citation": "Fogarty A, Lenza E, Gupta G, et al. A Systematic Review of the Utility of the Hoffmann Sign for the Diagnosis of Degenerative Cervical Myelopathy. Spine. 2018 Dec 01.",
+     "pmid": "29668564",
+     "doi": "10.1097/BRS.0000000000002697"
+    },
+    {
+     "sens": 76,
+     "n": 85,
+     "context": "Estudio diagnóstico (n=85; Chaiyamongkol 2017): VPN 60 % para mielopatía espondilótica cervical.",
+     "source": "Chaiyamongkol et al., 2017",
+     "citation": "Chaiyamongkol W, Laohawiriyakamol T, Tangtrakulwanich B, et al. The Significance of the Trömner Sign in Cervical Spondylotic Myelopathy Patient. Clinical spine surgery. 2017 Nov.",
+     "pmid": "27404855",
+     "doi": "10.1097/BSD.0000000000000412"
+    }
+   ],
    "pmids": [
     "22131790",
+    "27404855",
     "29668564"
    ]
   },
@@ -201,8 +304,20 @@
      "note": "Signo de motoneurona superior; componente del cluster de Cook para mielopatía."
     }
    ],
+   "figures": [
+    {
+     "sens": 36,
+     "n": 85,
+     "context": "Estudio diagnóstico (n=85; Chaiyamongkol 2017): VPN 38 % para mielopatía espondilótica cervical.",
+     "source": "Chaiyamongkol et al., 2017",
+     "citation": "Chaiyamongkol W, Laohawiriyakamol T, Tangtrakulwanich B, et al. The Significance of the Trömner Sign in Cervical Spondylotic Myelopathy Patient. Clinical spine surgery. 2017 Nov.",
+     "pmid": "27404855",
+     "doi": "10.1097/BSD.0000000000000412"
+    }
+   ],
    "pmids": [
     "22131790",
+    "27404855",
     "37903098"
    ]
   },
@@ -230,7 +345,8 @@
    "links": [
     {
      "pathology": "cervical-mielopatia",
-     "role": "cribado"
+     "role": "cribado",
+     "note": "Descarga eléctrica espinal a la flexión cervical; signo clásico de cribado en mielopatía."
     }
    ],
    "pmids": [
@@ -249,9 +365,29 @@
      "note": "Reflejo patológico; componente del cluster de Cook."
     }
    ],
+   "figures": [
+    {
+     "sens": 76,
+     "n": 85,
+     "context": "Estudio diagnóstico (n=85; Chaiyamongkol 2017): VPN 59 % para mielopatía espondilótica cervical.",
+     "source": "Chaiyamongkol et al., 2017",
+     "citation": "Chaiyamongkol W, Laohawiriyakamol T, Tangtrakulwanich B, et al. The Significance of the Trömner Sign in Cervical Spondylotic Myelopathy Patient. Clinical spine surgery. 2017 Nov.",
+     "pmid": "27404855",
+     "doi": "10.1097/BSD.0000000000000412"
+    },
+    {
+     "n": 271,
+     "context": "Estudio en población asintomática (n=271; Kiely 2010): incidencia del reflejo supinador invertido 27.6 % (75/271; bilateral 39 %).",
+     "source": "Kiely et al., 2010",
+     "citation": "Kiely P, Baker JF, O'hEireamhoin S, et al. The evaluation of the inverted supinator reflex in asymptomatic patients. Spine. 2010 Apr 20.",
+     "pmid": "20173681",
+     "doi": "10.1097/BRS.0b013e3181bccf0f"
+    }
+   ],
    "pmids": [
     "20173681",
     "22131790",
+    "27404855",
     "37903098"
    ]
   },
@@ -260,10 +396,7 @@
    "testId": "cer-sharp-purser",
    "name": "Test de Sharp-Purser",
    "kind": "test",
-   "retired": "Validez diagnóstica inconsistente (Sn 19-100%), baja fiabilidad interexaminador y riesgo potencial de provocar daño (PMID 31526113).",
-   "replacedBy": [
-    "new_011"
-   ],
+   "retired": "Validez diagnóstica inconsistente (Sn 19-100%), baja fiabilidad interexaminador y riesgo potencial de provocar daño (PMID 31526113). Es un test de inestabilidad craneocervical, no de riesgo vascular; sin sustituto único de cabecera en esta versión.",
    "links": [
     {
      "pathology": "cervical-inestabilidad-superior",
@@ -289,10 +422,7 @@
    "testId": "cer-ligamento-transverso",
    "name": "Test del ligamento transverso",
    "kind": "test",
-   "retired": "Riesgo de provocar compresión medular en inestabilidad atlantoaxial; evidencia insuficiente como cribado seguro.",
-   "replacedBy": [
-    "new_011"
-   ],
+   "retired": "Riesgo de provocar compresión medular en inestabilidad atlantoaxial; evidencia insuficiente como cribado seguro (ver reporte de caso PMID 18678962). Es un test de inestabilidad craneocervical, no de riesgo vascular; sin sustituto único de cabecera en esta versión.",
    "links": [
     {
      "pathology": "cervical-inestabilidad-superior",
@@ -301,6 +431,7 @@
     }
    ],
    "pmids": [
+    "18678962",
     "31526113"
    ]
   },
@@ -339,6 +470,21 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 83,
+     "spec": 83,
+     "lrPos": 5,
+     "lrNeg": 0.2,
+     "ci": "Sn 70–92 %, Sp 71–91 %, LR+ 2.6–9.5, LR− 0.1–0.4",
+     "n": 182,
+     "context": "Metaanálisis de 4 estudios (n=182) para cefalea cervicogénica; certeza moderada (Demont 2022).",
+     "source": "Demont et al., 2022",
+     "citation": "Demont A, Lafrance S, Benaissa L, et al. Cervicogenic headache, an easy diagnosis? A systematic review and meta-analysis of diagnostic studies. Musculoskeletal science & practice. 2022 Dec.",
+     "pmid": "36088782",
+     "doi": "10.1016/j.msksp.2022.102640"
+    }
+   ],
    "pmids": [
     "34127016",
     "34479514",
@@ -355,6 +501,15 @@
      "pathology": "cervical-control-motor",
      "role": "seguimiento",
      "note": "Activación y resistencia de flexores cervicales profundos."
+    }
+   ],
+   "figures": [
+    {
+     "context": "Fiabilidad en sujetos asintomáticos (Kotwani 2018).",
+     "source": "Kotwani et al., 2018",
+     "citation": "Kotwani S, Bid DN, Ghatamaneni D, et al. Determining the reliability of craniocervical flexion test in asymptomatic individuals. Hong Kong physiotherapy journal : official publication of the Hong Kong Physiotherapy Association Limited = Wu li chih liao. 2018 Jun.",
+     "pmid": "30930577",
+     "doi": "10.1142/S101370251850004X"
     }
    ],
    "pmids": [
@@ -675,10 +830,39 @@
     }
    ],
    "shared": true,
+   "figures": [
+    {
+     "sens": 96,
+     "n": 305,
+     "context": "Compresión cervical C5–T1 frente a patología de hombro (295/305 = 96.7 %; rango Sp 91–100 %; corte EVA ≥3 puntos; Gumina 2013).",
+     "source": "Gumina et al., 2013",
+     "citation": "Gumina S, Carbone S, Albino P, et al. Arm Squeeze Test: a new clinical test to distinguish neck from shoulder pain. European spine journal : official publication of the European Spine Society, the European Spinal Deformity Society, and the European Section of the Cervical Spine Research Society. 2013 Jul.",
+     "pmid": "23604976",
+     "doi": "10.1007/s00586-013-2788-3"
+    }
+   ],
    "pmids": [
     "23604976",
     "28838857"
-   ]
+   ],
+   "technique": {
+    "purpose": "Diferenciar si el dolor de hombro y brazo presenta rasgos más compatibles con compresión radicular cervical que con patología intrínseca de hombro.",
+    "position": "Paciente sentado con el brazo relajado a un lado del cuerpo. Examinador de pie junto al lado sintomático.",
+    "steps": [
+     "Sujeta el tercio medio del brazo (entre el bíceps y el tríceps) con el pulgar y los dedos.",
+     "Comprime de forma firme y constante durante unos segundos y registra el dolor en escala EVA (0–10).",
+     "Repite la presión sobre el área subacromial anterolateral y sobre la articulación acromioclavicular.",
+     "Compara la diferencia de puntuación entre el tercio medio del brazo y las dos zonas del hombro."
+    ],
+    "positive": "Dolor en el tercio medio del brazo al menos 3 puntos mayor en la escala EVA que al comprimir el área acromioclavicular o subacromial.",
+    "interpretation": "En la cohorte original publicada (Gumina 2013), un resultado positivo mostró alta sensibilidad y especificidad para distinguir compresión cervical C5–T1 frente a afecciones del hombro. Suele interpretarse junto con Spurling, ULNT y exploración neurológica.",
+    "cautions": "Evitar presión excesiva en personas con alteración cutánea, hematoma, trombosis venosa o fragilidad vascular en el brazo.",
+    "measure": {
+     "label": "Diferencia de dolor brazo frente a hombro (EVA)",
+     "unit": "puntos"
+    },
+    "source": "PMID 23604976"
+   }
   },
   {
    "id": "new_005",
@@ -691,13 +875,38 @@
      "note": "Completa la batería de 4 ULNT (sesgo mediano con depresión escapular)."
     }
    ],
+   "figures": [
+    {
+     "lrPos": 2.59,
+     "lrNeg": 0.42,
+     "context": "Metaanálisis en radiculopatía cervical; AUC 0.76, la mayor precisión entre ULNTs evaluados (Albert-Lucena 2025).",
+     "source": "Albert-Lucena et al., 2025",
+     "citation": "Albert-Lucena D, Navarro-Santana MJ, Díaz-Arribas MJ, et al. Diagnostic accuracy of neurodynamic tests in upper-limb entrapment neuropathies: A systematic review and meta-analysis. Musculoskeletal science & practice. 2025 Jun.",
+     "pmid": "40156954",
+     "doi": "10.1016/j.msksp.2025.103317"
+    }
+   ],
    "warnings": [
     "En la revisión sistemática de Thoomes et al. (2026; PMID 41680685), la certeza de la evidencia (GRADE) para la combinación de 4 ULNT negativos es baja o muy baja."
    ],
    "pmids": [
     "40156954",
     "41680685"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar la mecanosensibilidad neural con sesgo hacia el nervio mediano cuando la abducción de hombro resulta limitada o molesta.",
+    "position": "Paciente en decúbito supino cerca del borde de la camilla, con la cabeza neutra. Examinador de pie junto al lado evaluado, apoyando la cadera contra el borde superior de la escápula.",
+    "steps": [
+     "Desciende suavemente la cintura escapular con apoyo corporal y mantén el codo a 90°.",
+     "Extiende el codo progresivamente mientras realizas rotación externa del hombro y supinación del antebrazo.",
+     "Añade extensión de muñeca y dedos de forma controlada.",
+     "Si aparece respuesta, realiza diferenciación estructural (inclinación cervical contralateral o suelta de muñeca)."
+    ],
+    "positive": "Reproducción de los síntomas habituales del paciente que cambia de forma clara con una maniobra de diferenciación estructural alejada del área dolorosa.",
+    "interpretation": "Según el metaanálisis publicado (Albert-Lucena 2025), ULNT2a presentó la mayor precisión global entre las variantes ULNT para radiculopatía cervical (AUC 0,76). En la literatura se combina dentro de la batería de 4 ULNT.",
+    "cautions": "Detener de inmediato ante síntomas irritables, déficit neurológico progresivo o signos de afectación vascular o inestabilidad.",
+    "source": "PMID 40156954"
+   }
   },
   {
    "id": "new_006",
@@ -710,10 +919,36 @@
      "note": "Reflejo patológico de motoneurona superior en miembro superior."
     }
    ],
+   "figures": [
+    {
+     "sens": 94,
+     "n": 85,
+     "context": "Estudio diagnóstico (n=85; Chaiyamongkol 2017): VPN 85 % en mielopatía espondilótica cervical (95 % en casos leves).",
+     "source": "Chaiyamongkol et al., 2017",
+     "citation": "Chaiyamongkol W, Laohawiriyakamol T, Tangtrakulwanich B, et al. The Significance of the Trömner Sign in Cervical Spondylotic Myelopathy Patient. Clinical spine surgery. 2017 Nov.",
+     "pmid": "27404855",
+     "doi": "10.1097/BSD.0000000000000412"
+    }
+   ],
    "pmids": [
     "24706240",
+    "27404855",
     "37903098"
-   ]
+   ],
+   "technique": {
+    "purpose": "Explorar la presencia de reflejo patológico flexor de los dedos asociado a afectación de motoneurona superior en sospecha de mielopatía cervical.",
+    "position": "Paciente sentado o en supino con el antebrazo y la mano relajados, muñeca en ligera extensión y dedos semiflexionados. Examinador frente a la mano evaluada.",
+    "steps": [
+     "Sujeta suavemente la falange media o distal del dedo medio en posición relajada.",
+     "Golpea o percute brevemente hacia dorsal (en extensión) la cara palmar de la falange distal del dedo medio.",
+     "Observa la respuesta involuntaria en la articulación interfalángica distal del pulgar y en el dedo índice.",
+     "Repite la maniobra comparando ambos lados."
+    ],
+    "positive": "Flexión rápida involuntaria del pulgar o del dedo índice tras el estímulo en la cara palmar del dedo medio.",
+    "interpretation": "En estudios publicados (Chaiyamongkol 2017; Jiang 2024), el signo de Trömner mostró mayor sensibilidad que Hoffmann y Babinski en mielopatía cervical degenerativa. Un hallazgo aislado no confirma patología y suele valorarse junto con clonus, Babinski y cluster de Cook.",
+    "cautions": "Asegurar relajación de la mano antes de percutir para evitar falsos positivos por reflejo defensivo o rigidez articular.",
+    "source": "PMID 27404855"
+   }
   },
   {
    "id": "new_007",
@@ -728,7 +963,25 @@
    ],
    "pmids": [
     "38112277"
-   ]
+   ],
+   "technique": {
+    "purpose": "Cuantificar la destreza y la rapidez motora de la mano en sospecha o seguimiento de mielopatía cervical degenerativa.",
+    "position": "Paciente sentado con el codo flexionado a 90°, antebrazo en pronación y mano libre. Examinador frente al paciente con cronómetro.",
+    "steps": [
+     "Pide al paciente que abra y cierre el puño por completo (extensión total de dedos a flexión completa) lo más rápido posible.",
+     "Inicia el cronómetro de 10 segundos al dar la señal.",
+     "Cuenta únicamente los ciclos completos de apertura y cierre durante los 10 segundos.",
+     "Repite la prueba en la mano contralateral y anota ambos valores."
+    ],
+    "positive": "Según la clasificación publicada (Liang 2024), 17–20 ciclos se asocian a afectación leve, ≤16 a moderada y ≤13 ciclos a mayor severidad funcional en mielopatía cervical degenerativa.",
+    "interpretation": "La literatura describe su utilidad como medida cuantitativa de destreza y severidad funcional en mielopatía cervical. No sustituye a los signos de motoneurona superior ni a la imagen cuando se sospecha compresión medular.",
+    "cautions": "Tener en cuenta limitación mecánica de la mano (artrosis severa, tendinopatía flexora o síndrome del túnel carpiano) que puede reducir el recuento sin origen medular.",
+    "measure": {
+     "label": "Ciclos completos en 10 s",
+     "unit": "ciclos"
+    },
+    "source": "PMID 38112277"
+   }
   },
   {
    "id": "new_008",
@@ -741,9 +994,36 @@
      "note": "Resistencia en segundos de flexores profundos cervicales."
     }
    ],
+   "figures": [
+    {
+     "context": "Datos normativos en adultos sanos (Domenech 2011): hombres 38.9 ± 20.1 s, mujeres 29.4 ± 13.7 s.",
+     "source": "Domenech et al., 2011",
+     "citation": "Domenech MA, Sizer PS, Dedrick GS, et al. The deep neck flexor endurance test: normative data scores in healthy adults. PM & R : the journal of injury, function, and rehabilitation. 2011 Feb.",
+     "pmid": "21333948",
+     "doi": "10.1016/j.pmrj.2010.10.023"
+    }
+   ],
    "pmids": [
     "21333948"
-   ]
+   ],
+   "technique": {
+    "purpose": "Medir el tiempo de mantenimiento isométrico de los flexores cervicales profundos en supino.",
+    "position": "Paciente en decúbito supino con rodillas flexionadas y pies apoyados. Examinador lateral a la cabeza con cronómetro.",
+    "steps": [
+     "Indica una flexión craneocervical suave (recoger la barbilla) manteniendo la cabeza en contacto con la camilla.",
+     "Solicita elevar la cabeza aproximadamente 2,5 cm de la superficie manteniendo el pliegue cutáneo bajo la mandíbula.",
+     "Inicia el cronómetro y vigila la posición de los dedos bajo el occipucio y los pliegues cervicales.",
+     "Detén la medición si desaparece el pliegue cervical, el paciente apoya la cabeza o pierde la retracción craneocervical tras un aviso verbal."
+    ],
+    "positive": "Tiempo inferior a los valores de referencia publicados (medias normativas en adultos sanos: 38,9 ± 20,1 s en hombres y 29,4 ± 13,7 s en mujeres; Domenech 2011) o aparición de síntomas fatigantes.",
+    "interpretation": "Es una prueba de resistencia y seguimiento funcional con fiabilidad interexaminador moderada (ICC 0,66). En la literatura no se emplea para confirmar una lesión estructural concreta.",
+    "cautions": "Evitar en dolor cervical agudo muy irritable, sospecha de fractura, inestabilidad craneocervical o mareo desencadenado por la flexión cervical.",
+    "measure": {
+     "label": "Tiempo de mantenimiento",
+     "unit": "s"
+    },
+    "source": "PMID 21333948"
+   }
   },
   {
    "id": "new_009",
@@ -759,7 +1039,25 @@
    "pmids": [
     "17143898",
     "33464539"
-   ]
+   ],
+   "technique": {
+    "purpose": "Evaluar la propiocepción y la capacidad sensoriomotora de retorno a la posición neutra de la cabeza.",
+    "position": "Paciente sentado erguido a 90 cm de una diana situada a la altura de los ojos, con un puntero láser ligero en la cabeza y los ojos cerrados. Examinador de pie lateralmente.",
+    "steps": [
+     "Fija el punto central inicial en la diana con la cabeza neutra y la mirada cerrada.",
+     "Pide realizar una rotación cervical lenta hacia un lado (o flexión/extensión) y volver con precisión al punto central.",
+     "Marca el lugar donde se detiene el haz láser y mide la distancia al centro en centímetros (o grados).",
+     "Repite la secuencia varias veces por dirección y calcula la media."
+    ],
+    "positive": "Desviación sistemática del retorno neutro (en la literatura suele describirse >4,5° o >7 cm a 90 cm de distancia como referencia orientativa de déficit sensoriomotor).",
+    "interpretation": "Las revisiones publicadas describen alteración del JPE en dolor cervical persistente y tras latigazo cervical. Su papel principal es valorar el control sensoriomotor y seguir cambios tras el ejercicio.",
+    "cautions": "Interrumpir si aparecen mareos intensos, alteraciones visuales, náuseas o síntomas compatibles con origen vestibular o vascular.",
+    "measure": {
+     "label": "Error medio de reposicionamiento",
+     "unit": "°"
+    },
+    "source": "PMID 33464539"
+   }
   },
   {
    "id": "new_010",
@@ -808,6 +1106,20 @@
    "pmids": [
     "42070317"
    ],
+   "technique": {
+    "purpose": "Consultar la combinación de 3 hallazgos clínicos propuesta para aumentar la probabilidad de radiculopatía cervical con dolor radicular.",
+    "position": "Paciente sentado para abducción pasiva modificada del hombro y Spurling con dolor braquial; supino para la batería de 4 ULNT.",
+    "steps": [
+     "Realiza el test modificado (pasivo) de abducción del hombro buscando alivio del dolor radicular.",
+     "Aplica el test de Spurling valorando la reproducción de dolor en el brazo.",
+     "Completa la batería de 4 pruebas neurodinámicas de miembro superior (ULNT1, ULNT2a, ULNT2b y ULNT3) anotando si ≥2 resultan positivas.",
+     "Cuenta cuántos de los 3 criterios resultan positivos."
+    ],
+    "positive": "Presencia de los 3 criterios positivos (3/3): alivio con abducción pasiva del hombro, Spurling positivo en el brazo y ≥2 de 4 ULNT positivos.",
+    "interpretation": "En el estudio de derivación de Grondin et al. (2026; n=85, 27 con radiculopatía cervical), el resultado 3/3 mostró LR+ infinito y probabilidad post-test del 100 %. Al proceder de un único estudio sin validación externa todavía, debe leerse con cautela.",
+    "cautions": "Mismas precauciones que Spurling y ULNT: no aplicar ante sospecha de fractura, inestabilidad, mielopatía o riesgo vascular cervical.",
+    "source": "PMID 42070317"
+   },
    "ruleIn": true
   },
   {
@@ -844,7 +1156,21 @@
    "pmids": [
     "36099171",
     "40325741"
-   ]
+   ],
+   "technique": {
+    "purpose": "Estructurar el razonamiento bibliográfico previo a intervenciones cervicales para valorar la posible presencia de patología vascular craneocervical.",
+    "position": "Anamnesis y exploración neurovascular general con el paciente sentado, sin maniobras provocativas en rangos extremos.",
+    "steps": [
+     "Recoge factores de riesgo vasculares, antecedentes de traumatismo cervical o cefalea/dolor cervical agudo e inusual.",
+     "Revisa signos y síntomas craneales o neurológicos (diplopía, disartria, disfagia, ataxia, síncope, ptosis/Horner o déficits focales).",
+     "Valora la toma de tensión arterial y la exploración neurológica de pares craneales y vías largas según la presentación.",
+     "Evita los tests premanipulativos clásicos de arteria vertebral (VBI), no recomendados por las guías revisadas."
+    ],
+    "positive": "Existencia de antecedentes, factores de riesgo o síntomas/signos compatibles con posible afectación arterial cervical o craneal.",
+    "interpretation": "Según el consenso internacional IFOMPT (Rushton 2023), el marco orienta el razonamiento de seguridad. Aviso importante: una valoración sin hallazgos no descarta una disección arterial cervical.",
+    "cautions": "Marco conceptual de consulta bibliográfica (IFOMPT 2020/2023); los tests provocativos de arteria vertebral no están respaldados en el consenso revisado y una valoración sin hallazgos no excluye patología vascular.",
+    "source": "PMID 36099171"
+   }
   },
   {
    "id": "new_012",
@@ -887,6 +1213,19 @@
    "pmids": [
     "38843852"
    ],
+   "technique": {
+    "purpose": "Consultar la regla de predicción publicada para estimar el riesgo de lesión cervical tras traumatismo cerrado en menores de 18 años.",
+    "position": "Evaluación inicial en urgencias o entorno agudo con inmovilización cervical según protocolo pediátrico.",
+    "steps": [
+     "Revisa criterios de alto riesgo: escala de Glasgow 3–8, alteración respiratoria/intubación, respuesta motora anormal, déficit neurológico focal, parestesias o dolor/lesión que distraiga.",
+     "Revisa criterios adicionales de riesgo: Glasgow 9–13, edad ≤2 años con lesión cervical/cefálica o mecanismo de alta energía, y dolor cervical a la palpación o limitación de movilidad.",
+     "Contrasta la ausencia de todos los factores listados en la regla publicada."
+    ],
+    "positive": "Presencia de uno o más factores de riesgo definidos en la regla pediátrica PECARN.",
+    "interpretation": "En la validación publicada (Leonard 2024; 0–17 años), la regla mostró sensibilidad del 94,3 % y VPN del 99,9 % para identificar lesión cervical clínicamente relevante. Su función es orientar la necesidad publicada de estudio de imagen, no sustituir la valoración médica aguda.",
+    "cautions": "Aplicar exclusivamente a traumatismo cervical pediátrico (0–17 años); en sospecha de fractura aguda mantener la estabilización cervical.",
+    "source": "PMID 38843852"
+   },
    "ruleOut": true
   },
   {
@@ -928,7 +1267,21 @@
    ],
    "pmids": [
     "30997838"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar los criterios de cribado publicados para sospechar componente migrañoso en el diferencial de la cefalea.",
+    "position": "Cuestionario breve autoadministrado o leído en entrevista inicial (no requiere maniobras físicas).",
+    "steps": [
+     "Solicita al paciente que responda los 3 dominios del cribado validado (fotofobia, náuseas e incapacidad funcional asociada al dolor de cabeza) sin reproducir aquí los ítems literales.",
+     "Comprueba cuántos dominios resultan afirmativos según la versión oficial utilizada.",
+     "Contrasta el resultado con el examen cervical (p. ej., test de flexión-rotación C1–C2) en el marco diferencial."
+    ],
+    "positive": "Según la literatura de validación, ≥2 de los 3 criterios afirmativos aumentan la probabilidad de migraña frente a otras cefaleas.",
+    "interpretation": "En el metaanálisis revisado (van der Meer 2019), ID-Migraine mostró sensibilidad del 87 % y especificidad del 75 % con evidencia moderada. Ayuda en el cribado diferencial, no confirma el origen ni excluye cefalea cervicogénica coexistente.",
+    "cautions": "No sustituye el cribado de banderas rojas de cefalea secundaria grave (inicio en trueno, fiebre, focalidad neurológica o traumatismo reciente).",
+    "source": "PMID 30997838"
+   },
+   "licence": "desconocida"
   }
  ]
 }

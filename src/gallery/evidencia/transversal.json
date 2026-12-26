@@ -1,7 +1,7 @@
 {
  "region": "transversal",
- "version": "1.1.1",
- "date": "2026-12-25",
+ "version": "1.4.1",
+ "date": "2026-12-26",
  "pathologies": [
   {
    "id": "transversal-tvp",
@@ -33,7 +33,12 @@
     {
      "pathology": "transversal-neuropatia-periferica",
      "role": "descartar",
-     "note": "Cribado de sensibilidad protectora (monofilamento 10 g)."
+     "note": "LR− 0,09–0,54 en Kanji 2010 (PMID 20407062): resultado normal reduce probabilidad de neuropatía periférica."
+    },
+    {
+     "pathology": "transversal-neuropatia-periferica",
+     "role": "confirmar",
+     "note": "LR+ 11–16 en Kanji 2010 (PMID 20407062): alteración al monofilamento 10 g apoya neuropatía periférica."
     }
    ],
    "figures": [
@@ -47,7 +52,20 @@
    ],
    "pmids": [
     "20407062"
-   ]
+   ],
+   "technique": {
+    "purpose": "Valorar la sensibilidad protectora plantar frente a sospecha de neuropatía periférica (especialmente polineuropatía diabética).",
+    "position": "Paciente en decúbito supino o sentado con los ojos cerrados y los pies descalzos apoyados. Examinador frente a la planta del pie.",
+    "steps": [
+     "Muestra primero el contacto del filamento en el dorso de la mano para que el paciente reconozca la sensación.",
+     "Aplica el monofilamento perpendicularmente a las zonas plantares de prueba (cabezas metatarsianas, primer dedo, etc.) hasta que se doble ligeramente en C durante 1–2 segundos.",
+     "Evita aplicar sobre callosidades o heridas y alterna preguntas sin estímulo para comprobar consistencia."
+    ],
+    "positive": "Incapacidad repetida de percibir el toque en uno o más puntos evaluados (pérdida de sensibilidad protectora).",
+    "interpretation": "En la revisión Rational Clinical Examination (Kanji 2010), un resultado normal reduce la probabilidad de neuropatía diabética (LR− 0,09–0,54) y uno anormal la aumenta notablemente (LR+ 11–16).",
+    "cautions": "No presionar directamente sobre úlceras abiertas; respetar la calibración y vida útil del filamento.",
+    "source": "PMID 20407062"
+   }
   },
   {
    "id": "new_108",
@@ -71,7 +89,20 @@
    ],
    "pmids": [
     "20407062"
-   ]
+   ],
+   "technique": {
+    "purpose": "Explorar la sensibilidad vibratoria de fibra gruesa en el cribado publicado de neuropatía periférica.",
+    "position": "Paciente en decúbito supino o sentado con los ojos cerrados y pies descalzos. Examinador frente al pie.",
+    "steps": [
+     "Haz vibrar el diapasón de 128 Hz y realiza una prueba de referencia en la muñeca o esternón.",
+     "Apoya suavemente la base del diapasón sobre el dorso de la falange distal del primer dedo del pie (o maléolo medial).",
+     "Pregunta si percibe vibración (no solo frío/presión) y cuándo deja de sentirla; compara ambos lados."
+    ],
+    "positive": "Pérdida o marcada disminución de la percepción vibratoria en el primer dedo respecto al lado sano o frente a un control normal.",
+    "interpretation": "En Kanji et al. (2010), la alteración de la percepción vibratoria con diapasón de 128 Hz mostró los mayores cocientes de probabilidad positivos (LR+ 16–35) para neuropatía diabética periférica.",
+    "cautions": "No aplicar sobre piel lesionada o con úlcera abierta.",
+    "source": "PMID 20407062"
+   }
   },
   {
    "id": "new_109",
@@ -134,6 +165,19 @@
     "32613731",
     "33141212"
    ],
+   "technique": {
+    "purpose": "Consultar la puntuación clínica publicada para estimar la probabilidad pretest de trombosis venosa profunda (TVP) en extremidad inferior.",
+    "position": "Revisión de antecedentes y exploración comparativa de ambas pantorrillas y muslos en decúbito o sedestación.",
+    "steps": [
+     "Suma los ítems publicados (cáncer activo, parálisis/inmovilización, encamamiento ≥3 días o cirugía reciente, dolor a la palpación del trayecto venoso profundo, edema de toda la pierna, diferencia de perímetro >3 cm en pantorrilla, edema con fóvea y venas colaterales superficiales; o antecedentes de TVP en la versión modificada).",
+     "Resta 2 puntos si un diagnóstico alternativo es al menos igual de probable.",
+     "Clasifica la puntuación según el corte publicado (Wells ≤1 o versión dicotómica <2 para probabilidad baja/no probable)."
+    ],
+    "positive": "Puntuación ≥2 (probabilidad alta/probable de TVP según la versión de 2 niveles) o combinación con dímero D positivo.",
+    "interpretation": "En el metaanálisis de Geersing et al. (2014), Wells ≤1 más dímero D negativo se asoció a solo un 1,2 % de TVP. Límites importantes: no se aplica del mismo modo en cáncer activo ni en sospecha de recurrencia ipsilateral (fallo del 6,1 %, IC 95 %: 1,3–18 %; van Dam 2020), donde las guías consideran ecografía Doppler directa.",
+    "cautions": "Puntuación probabilística descrita en la bibliografía (Geersing 2014; van Dam 2020) con limitaciones documentadas en cáncer activo y recurrencia ipsilateral.",
+    "source": "PMID 24615063"
+   },
    "ruleOut": true
   },
   {
@@ -171,7 +215,25 @@
    "pmids": [
     "33786328",
     "41399207"
-   ]
+   ],
+   "technique": {
+    "purpose": "Consultar la escala de 9 puntos publicada para cribado de hiperlaxitud articular generalizada según cortes ajustados por edad.",
+    "position": "Exploración activa/pasiva suave en sedestación y bipedestación de las 5 maniobras bilaterales/centrales.",
+    "steps": [
+     "Evalúa los 5 componentes oficiales (extensión pasiva del 5.º dedo >90° bilateral, aposición pasiva del pulgar al antebrazo bilateral, hiperextensión de codo >10° bilateral, hiperextensión de rodilla >10° bilateral y flexión lumbar con palmas planas en el suelo) sin reproducir aquí formularios literales.",
+     "Suma 1 punto por cada hallazgo presente (máximo 9 puntos).",
+     "Contrasta la puntuación con los cortes ajustados por edad publicados."
+    ],
+    "positive": "Según la referencia de 2026 (PMID 41399207): ≥6/9 (18–25 años), ≥5/9 (26–65 años) y ≥4/9 (>65 años).",
+    "interpretation": "La escala Beighton cuantifica hiperlaxitud generalizada; no define por sí sola trastornos del tejido conectivo (como síndrome de Ehlers-Danlos hipermóvil) y se interpreta dentro de criterios clínicos más amplios.",
+    "cautions": "No forzar articulaciones en fase dolorosa, subluxación reciente o derrame articular.",
+    "measure": {
+     "label": "Puntuación Beighton",
+     "unit": "puntos (0–9)"
+    },
+    "source": "PMID 41399207"
+   },
+   "licence": "libre"
   },
   {
    "id": "new_111",
@@ -215,7 +277,24 @@
    "pmids": [
     "27165712",
     "29998343"
-   ]
+   ],
+   "technique": {
+    "purpose": "Cuantificar la relación de presión arterial sistólica entre tobillo y brazo como cribado publicado de enfermedad arterial periférica.",
+    "position": "Paciente en decúbito supino tras 5–10 minutos de reposo. Examinador junto a los miembros con esfigmomanómetro y sonda Doppler.",
+    "steps": [
+     "Mide la presión arterial sistólica con Doppler en ambas arterias braquiales y toma la cifra mayor como denominador.",
+     "Mide la presión sistólica con Doppler en la arteria pedia dorsal y tibial posterior de cada tobillo.",
+     "Divide la presión sistólica mayor de cada tobillo entre la presión braquial mayor para obtener el ITB de cada pierna."
+    ],
+    "positive": "En la literatura publicada, ITB ≤0,90 apoya sospecha de enfermedad arterial periférica; ITB >1,30–1,40 sugiere arterias no compresibles/calcificadas (donde suele emplearse el índice dedo-brazo, TBI).",
+    "interpretation": "Las revisiones publicadas (Herraiz-Adillo 2020; Casey 2019) describen buena especificidad para detectar estenosis arterial significativa en el diferencial de dolor de pierna o claudicación vascular frente a estenosis lumbar.",
+    "cautions": "No comprimir sobre úlceras abiertas, heridas recientes, sospecha de TVP aguda ni fístulas arteriovenosas.",
+    "measure": {
+     "label": "Cociente presión tobillo / brazo",
+     "unit": "ratio"
+    },
+    "source": "PMID 27165712"
+   }
   }
  ]
 }
