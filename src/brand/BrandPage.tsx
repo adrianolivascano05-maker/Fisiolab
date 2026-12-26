@@ -16,7 +16,7 @@ import { Card } from "../ui/Card";
 import { TextAreaField, TextField } from "../ui/Field";
 import { LogoMark } from "../ui/Logo";
 import { useToast } from "../ui/Toast";
-import { brandProblem, emptyBrand, getBrand, MAX_FOOTER, MAX_NAME, MAX_SLOGAN, MAX_WELCOME, saveBrand, tokensOf, type Brand, type Identity, type Letterhead } from "./brand";
+import { brandProblem, emptyBrand, getBrand, keepEdits, MAX_FOOTER, MAX_NAME, MAX_SLOGAN, MAX_WELCOME, saveBrand, tokensOf, type Brand, type Identity, type Letterhead } from "./brand";
 import { BrandPreview } from "./BrandPreview";
 import { contrast, isHex, scale } from "./engine";
 import { logoColors, prepareLogo } from "./logo";
@@ -152,16 +152,27 @@ export function BrandPage() {
   }, []);
   if (data.error) return <Page title="Marca de la clínica" backTo="/ajustes"><LoadError error={data.error} /></Page>;
   if (!data.data) return <Page title="Marca de la clínica" backTo="/ajustes"><Loading /></Page>;
-  return <BrandForm key={JSON.stringify(data.data.saved)} saved={data.data.saved} clinicName={data.data.clinicName} onSaved={data.reload} toast={toast} />;
+  return <BrandForm saved={data.data.saved} clinicName={data.data.clinicName} onSaved={data.reload} toast={toast} />;
 }
 
 function BrandForm({ saved, clinicName, onSaved, toast }: { saved: Brand | null; clinicName: string; onSaved: () => void; toast: ReturnType<typeof useToast> }) {
   const [b, setB] = useState<Brand>(saved ?? emptyBrand(clinicName));
+  /** Lo que se tomó como punto de partida: lo guardado o lo último que se mandó guardar. Lo distinto lo acaba de escribir la persona. */
+  const [base, setBase] = useState<Brand>(b);
   const [suggested, setSuggested] = useState<string[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<"save" | "reset" | "logo" | null>(null);
   const [forced, setForced] = useState(b.accentOverride ?? "");
   const file = useRef<HTMLInputElement>(null);
+  // Llega otra versión guardada (la propia al guardar, o la de otro dispositivo): se pone sin borrar lo que se esté escribiendo.
+  const [seen, setSeen] = useState(saved);
+  if (seen !== saved) {
+    const next = saved ?? emptyBrand(clinicName);
+    setSeen(saved);
+    setB(keepEdits(b, base, next));
+    if (forced.trim().toUpperCase() === (base.accentOverride ?? "").toUpperCase()) setForced(next.accentOverride ?? "");
+    setBase(next);
+  }
   const set = (patch: Partial<Brand>) => setB((v) => ({ ...v, ...patch }));
   const t = tokensOf(b);
   const forcedRatio = isHex(forced) ? contrast(forced, t.light.surface!) : null;
@@ -189,12 +200,15 @@ function BrandForm({ saved, clinicName, onSaved, toast }: { saved: Brand | null;
   async function save(brand: Brand | null) {
     setBusy(brand ? "save" : "reset");
     setError(null);
+    const sent = brand ?? { ...b, accentOverride: forced.trim() || null };
     try {
       if (brand) {
         const problem = brandProblem(brand);
         if (problem) return setError(problem);
       }
       await saveBrand(getDb(), brand);
+      setBase(sent);
+      setSuggested([]);
       toast(brand ? "Marca guardada: ya se ve en toda la app" : "Vuelve la marca de OmniClin", "success");
       onSaved();
     } catch (e) {

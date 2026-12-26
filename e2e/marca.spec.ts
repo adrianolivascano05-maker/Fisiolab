@@ -282,6 +282,28 @@ test.describe("Marca de la clínica", () => {
     await expect.poll(() => page.getByRole("heading", { name: "Colores" }).evaluate((el) => getComputedStyle(el).fontFamily)).toMatch(/Bricolage/);
   });
 
+  test("MB6 lo que se escribe justo al guardar la marca no se pierde", async ({ page }) => {
+    await page.goto("./ajustes/marca");
+    await page.getByLabel("Nombre de la clínica").fill("Clínica Aurora");
+    // Guardar y escribir en el mismo instante, antes de que termine de guardarse y se recargue lo guardado.
+    await page.getByRole("button", { name: "Guardar la marca" }).evaluate((b: HTMLButtonElement) => {
+      b.click();
+      const input = [...document.querySelectorAll("label")].find((l) => l.textContent?.startsWith("Lema"))!.control as HTMLInputElement;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, "Fisioterapia y readaptación");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await expect(page.getByText("Marca guardada: ya se ve en toda la app")).toBeVisible();
+    // Espera a que se vuelva a leer lo guardado (el botón deja de estar ocupado y pasa un momento).
+    await expect(page.getByRole("button", { name: "Guardar la marca" })).toBeEnabled();
+    await page.waitForTimeout(500);
+    await expect(page.getByLabel("Lema")).toHaveValue("Fisioterapia y readaptación");
+    await expect(page.getByLabel("Nombre de la clínica")).toHaveValue("Clínica Aurora");
+    await page.getByRole("button", { name: "Guardar la marca" }).click();
+    await page.waitForTimeout(500);
+    await page.reload();
+    await expect(page.getByLabel("Lema")).toHaveValue("Fisioterapia y readaptación");
+  });
+
   test("MB4 el membrete sigue sus opciones (logo, lema, contacto, banda, pie) y la firma dibujada del fisio sale en el informe", async ({ page }) => {
     test.setTimeout(120_000);
     // Los datos de la clínica y la firma dibujada de quien usa la app.

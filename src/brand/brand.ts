@@ -137,6 +137,22 @@ export function cleanBrand(b: Brand): Brand {
   };
 }
 
+/**
+ * El formulario cuando llega otra marca guardada: lo que la persona no ha tocado desde `base` pasa a lo guardado, y lo
+ * que ha cambiado mientras tanto se queda como lo ha escrito.
+ */
+export function keepEdits(mine: Brand, base: Brand, saved: Brand): Brand {
+  const merge = <T extends object>(m: T, b: T, s: T): T =>
+    Object.fromEntries(
+      (Object.keys(s) as (keyof T)[]).map((k) => {
+        const [x, y, z] = [m[k], b[k], s[k]];
+        if (x && y && z && typeof x === "object" && typeof y === "object" && typeof z === "object") return [k, merge(x, y, z)];
+        return [k, x === y ? z : x];
+      }),
+    ) as T;
+  return merge(mine, base, saved);
+}
+
 /** La marca si el nombre, el logo y los colores son de la clínica; null si no hay marca o es la identidad de OmniClin. */
 export const ownIdentity = (b: Brand | null | undefined): Brand | null => (b && b.identity !== "omniclin" ? b : null);
 

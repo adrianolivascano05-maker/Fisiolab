@@ -1,7 +1,7 @@
 // La marca guardada: las opciones nuevas (lema, cabecera, esquinas, acabado, letra, membrete, página del paciente) se
 // completan con las de OmniClin en una marca de antes, y lo que no es una opción conocida vuelve a la de OmniClin.
 import { describe, expect, it } from "vitest";
-import { brandProblem, cleanBrand, emptyBrand, ownIdentity, tokensOf, type Brand } from "./brand";
+import { brandProblem, cleanBrand, emptyBrand, keepEdits, ownIdentity, tokensOf, type Brand } from "./brand";
 import tokens from "../styles/tokens.json";
 import { brandVars, FONTS, PALETTES, RADII } from "./options";
 
@@ -45,5 +45,16 @@ describe("la marca y sus opciones", () => {
     expect(FONTS.map((f) => f.id)).toEqual(["bricolage", "fraunces", "manrope", "lora"]);
     expect(PALETTES).toHaveLength(8);
     for (const p of PALETTES) expect(`${p.primary}${p.secondary}`).toMatch(/^#[0-9A-F]{6}#[0-9A-F]{6}$/);
+  });
+
+  it("al llegar lo guardado, lo que se acaba de escribir se queda y lo demás se pone al día", () => {
+    const base = { ...emptyBrand("Clínica"), letterhead: { ...emptyBrand().letterhead, band: true } };
+    const mine = { ...base, slogan: "Recién escrito", letterhead: { ...base.letterhead, footer: "Pie nuevo" } };
+    const saved = { ...base, name: "Clínica Aurora", letterhead: { ...base.letterhead, logo: "center" as const } };
+    const b = keepEdits(mine, base, saved);
+    expect(b).toMatchObject({ name: "Clínica Aurora", slogan: "Recién escrito" });
+    expect(b.letterhead).toEqual({ logo: "center", contact: true, band: true, footer: "Pie nuevo" });
+    // Sin tocar nada, queda igual que lo guardado (también al volver a OmniClin).
+    expect(keepEdits(base, base, emptyBrand())).toEqual(emptyBrand());
   });
 });
