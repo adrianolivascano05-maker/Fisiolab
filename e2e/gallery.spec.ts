@@ -128,6 +128,20 @@ test.describe("Galería de tests", () => {
     await expectAccessible(page);
   });
 
+  test("G4 pasar a 3D justo cuando arranca el vídeo no deja la figura parada", async ({ page }) => {
+    test.slow();
+    // El navegador cancela el arranque del vídeo que se quita (AbortError): aquí, siempre y con retraso.
+    await page.addInitScript(() => {
+      HTMLMediaElement.prototype.play = () => new Promise((_, no) => setTimeout(() => no(new DOMException("interrumpido", "AbortError")), 1500));
+    });
+    await page.goto("./biblioteca/rodilla/rod-cajon-anterior");
+    await expect(page.locator("figure video").or(page.locator("canvas")).first()).toBeVisible(SCENE);
+    await page.getByRole("button", { name: "3D", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Girar la vista a la derecha" })).toBeVisible(SCENE);
+    await page.waitForTimeout(2000);
+    await expect(page.getByRole("button", { name: "Pausar la animación" })).toBeVisible();
+  });
+
   test("G5 varios tests seguidos: todos en 3D (cerrar una figura no deja la siguiente en el dibujo plano)", async ({ page }) => {
     test.slow();
     await page.emulateMedia({ reducedMotion: "reduce" });

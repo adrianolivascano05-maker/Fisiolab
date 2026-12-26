@@ -183,7 +183,11 @@ export function AnimatedFigure({ spec, title, uid, texts }: { spec: FigureSpec; 
         v.pause();
         return;
       }
-      void v.play().catch(() => setPlaying(false)); // el navegador no deja que arranque solo (ahorro de batería)
+      void v.play().catch((e: unknown) => {
+        // El navegador no deja que arranque solo (ahorro de batería). Si solo se ha interrumpido (al pasar a 3D o al salir
+        // de la pantalla), no es una pausa: antes la figura en 3D se quedaba parada.
+        if (e instanceof DOMException && e.name === "NotAllowedError") setPlaying(false);
+      });
       let raf = 0;
       const tick = () => {
         raf = requestAnimationFrame(tick);
