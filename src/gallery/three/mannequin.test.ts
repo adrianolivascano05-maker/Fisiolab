@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 import { Quaternion, Vector3, type Mesh, type SkinnedMesh } from "three";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
-import { tests } from "../data";
+import { drawn as tests } from "../data/figuras";
 import { clockOf } from "../script";
 import { keysOf, LIMITS } from "./anatomy";
 import { planExaminer } from "./examiner";

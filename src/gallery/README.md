@@ -38,6 +38,7 @@ la base de datos: solo los favoritos, en el navegador.
 | `AnimatedFigure.tsx` | reproductor: con vídeo, solo el vídeo (si no se puede bajar o reproducir, un mensaje con los textos y «Volver a probar el vídeo»); la figura que aún no tiene vídeo, en 3D, hasta que se grabe (o el mensaje si el navegador no tiene WebGL; si el móvil cierra el contexto 3D por falta de memoria, se vuelve a montar hasta dos veces, y desde el mensaje «Volver a probar» lo intenta otra vez; el aviso de contexto perdido que deja una figura al cerrarse no afecta a la siguiente), pausa, avance manual, giro, texto de cada paso («Paso n de N», con la línea técnica de grados y quién mueve en modo Clínico), interruptores Clínico/Natural y lado D/I (espejo exacto de la escena y de los textos); respeta «reducir movimiento» |
 | `Disclosure.tsx` | desplegables que recuerdan si se dejaron abiertos |
 | `data/*.ts` | contenido, un archivo por región; `data/index.ts` los junta |
+| `data/nuevos.ts`, `data/figuras.ts` | figuras de los tests nuevos de la revisión (su ficha está en `evidencia/`, no en `data/index.ts`), con sus supuestos; `figuras.ts` junta todas las figuras dibujadas, y es lo que leen los guiones de vídeo y las pruebas |
 | `evidence.ts` | razones de verosimilitud y probabilidad tras el test |
 | `regions.ts` | articulaciones y su orden |
 | `GalleryPages.tsx`, `routes.tsx`, `useFavorites.ts` | pantallas, rutas y favoritos |

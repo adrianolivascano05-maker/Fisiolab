@@ -10,7 +10,7 @@ const filter = process.argv[2] ?? "";
 const dir = mkdtempSync(join(tmpdir(), "audit-"));
 const entry = `
 import { parentPort, workerData } from "node:worker_threads";
-import { tests } from "./src/gallery/data";
+import { drawn as tests } from "./src/gallery/data/figuras";
 import { auditFigure } from "./src/gallery/three/audit";
 import { planExaminer } from "./src/gallery/three/examiner";
 import { layoutPatient } from "./src/gallery/three/layout";

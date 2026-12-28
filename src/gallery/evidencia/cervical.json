@@ -1,6 +1,6 @@
 {
  "region": "cervical",
- "version": "1.5.0",
+ "version": "1.5.1",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -993,6 +993,11 @@
      "text": "≥2/4 ULNT positivos (batería ULNT1/2a/2b/3)",
      "testId": "cer-ulnt1-mediano"
     }
+   ],
+   "reuses": [
+    "orig_010",
+    "orig_011",
+    "new_005"
    ],
    "figures": [
     {

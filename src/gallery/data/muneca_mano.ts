@@ -970,7 +970,7 @@ export const munecaManoTests: SpecialTest[] = [
         caption: "Manos por encima de la cabeza hasta 2 minutos",
         side: "both",
         script: {
-          steps: [{ to: { r_shoulder: { flex: 170, abd: 0, rot: 0 }, l_shoulder: { flex: 170, abd: 0, rot: 0 }, r_elbow: { flex: 0, pron: 90 }, l_elbow: { flex: 0, pron: 90 } }, by: "patient", dur: 2.0, hold: 2.4, pain: true, label: "Brazos en alto", text: "Pide que levante los dos brazos por encima de la cabeza, con los codos extendidos, y los mantenga hasta 2 minutos." }],
+          steps: [{ to: { r_shoulder: { flex: 170, abd: 0, rot: 0 }, l_shoulder: { flex: 170, abd: 0, rot: 0 }, r_elbow: { flex: 0, pron: 90 }, l_elbow: { flex: 0, pron: 90 } }, by: "patient", dur: 2.0, hold: 2.4, label: "Brazos en alto", text: "Pide que levante los dos brazos por encima de la cabeza, con los codos extendidos, y los mantenga hasta 2 minutos." }],
         },
         text: {
           setup: "Paciente sentado con las manos apoyadas en los muslos.",

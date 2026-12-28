@@ -761,7 +761,7 @@ export const caderaTests: SpecialTest[] = [
         side: "r",
         script: {
           steps: [
-            { to: { l_hip: { flex: 120 }, l_knee: { flex: 130 } }, by: "patient", dur: 1.8, label: "Rodilla al pecho", text: "El paciente abraza la rodilla izquierda contra el pecho para aplanar la lumbar." },
+            { to: { r_hip: { flex: 0 }, l_hip: { flex: 120 }, l_knee: { flex: 130 }, l_shoulder: { flex: 30, abd: 30, rot: 60 }, r_shoulder: { flex: 38, abd: 0, rot: 60 }, l_elbow: { flex: 60, pron: 60 }, r_elbow: { flex: 50, pron: 60 } }, by: "patient", path: ["l_hip"], dur: 1.8, label: "Rodilla al pecho", text: "El paciente abraza la rodilla izquierda contra el pecho para aplanar la lumbar." },
             { to: { r_hip: { flex: 15 }, r_knee: { flex: 30 } }, dur: 1.4, hold: 1.4, label: "El muslo se despega", text: "Si el psoasilíaco derecho está acortado, el muslo derecho se despega de la camilla." },
           ],
         },
@@ -769,7 +769,7 @@ export const caderaTests: SpecialTest[] = [
           setup: "Paciente en supino. El examinador, al lado de la pierna que se explora (la derecha).",
           look: "Positivo si el muslo no se queda apoyado en la camilla. En la versión modificada, además, si la rodilla no llega a unos 80° de flexión o el muslo se va a abducción.",
         },
-        supuestos: ["Se enseña un positivo (el muslo sube 15°).", "No se dibujan las manos del paciente abrazando la rodilla ni la versión modificada."],
+        supuestos: ["Se enseña un positivo (el muslo sube 15°).", "No se dibuja la versión modificada."],
       },
     ],
     related: ["cad-ely", "cad-ober"],
@@ -1064,7 +1064,7 @@ export const caderaTests: SpecialTest[] = [
         view: "front",
         posture: "sidelying",
         joints: { l_hip: 15 },
-        hands: ["l_knee", "l_hip"],
+        hands: ["l_knee", "pelvis"],
         grips: [{ kind: "press", face: "lateral" }, { kind: "tips", face: "posterior" }],
         arrows: [{ at: "l_knee", dir: "medial", label: "resistencia" }],
         pain: ["l_hip"],
@@ -1073,7 +1073,7 @@ export const caderaTests: SpecialTest[] = [
         side: "l",
         script: {
           start: { l_hip: { flex: 75, abd: -20, rot: -10 }, l_knee: { flex: 90 }, l_shoulder: { flex: 55, abd: -10 }, l_elbow: { flex: 60 } },
-          steps: [{ dur: 0.8, hold: 1.6, pain: true, marks: [{ kind: "resist", joint: "l_hip", dof: "abd", sign: 1, label: "Abducción contra resistencia" }], text: "El paciente empuja el talón contra la camilla y lleva la pierna a abducción y rotación externa contra tu resistencia, mientras palpas." }],
+          steps: [{ dur: 0.8, hold: 1.6, pain: true, marks: [{ kind: "resist", at: "l_knee", dir: "lateral", label: "Abducción contra resistencia" }], text: "El paciente empuja el talón contra la camilla y lleva la pierna a abducción y rotación externa contra tu resistencia, mientras palpas." }],
         },
         text: {
           setup: "Test activo: paciente en decúbito lateral sobre el lado sano, con la cadera y la rodilla de arriba dobladas y el talón en la camilla. Una mano resiste en la rodilla y la otra palpa la zona glútea.",
@@ -1171,8 +1171,8 @@ export const caderaTests: SpecialTest[] = [
       {
         view: "side",
         posture: "sitting",
-        hands: ["r_thigh@0.5", "r_knee"],
-        grips: [{ kind: "grasp", face: "lateral" }, { kind: "press", face: "cranial" }],
+        hands: ["r_thigh@0.75", "r_knee"],
+        grips: [{ kind: "grasp", face: "posterior" }, { kind: "press", face: "cranial" }],
         arrows: [{ at: "r_knee", dir: "caudal", label: "presión" }],
         pain: ["r_thigh@0.5"],
         caption: "Antebrazo bajo el muslo como fulcro y presión hacia abajo en la rodilla.",
@@ -1184,7 +1184,7 @@ export const caderaTests: SpecialTest[] = [
           setup: "Paciente sentado al borde de la camilla con las piernas colgando. El antebrazo del examinador, bajo el muslo derecho.",
           look: "Positivo si aparece un dolor agudo localizado en el muslo, a menudo con aprensión.",
         },
-        supuestos: ["No se dibuja el desplazamiento del fulcro hacia proximal ni el salto monopodal."],
+        supuestos: ["El apoyo bajo el muslo se dibuja con la mano; en el test es el antebrazo.", "No se dibuja el desplazamiento del fulcro hacia proximal ni el salto monopodal."],
       },
     ],
     related: ["cad-percusion-patelar-pubica"],

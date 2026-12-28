@@ -1,6 +1,6 @@
 {
  "region": "codo",
- "version": "1.5.0",
+ "version": "1.5.1",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -594,6 +594,10 @@
     {
      "text": "Biceps Crease Interval (BCI)"
     }
+   ],
+   "reuses": [
+    "new_032",
+    "new_031"
    ],
    "figures": [
     {

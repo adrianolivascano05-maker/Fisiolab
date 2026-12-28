@@ -1,7 +1,7 @@
 import { Vector3 } from "three";
 import { describe, expect, it } from "vitest";
 import type { BodyPose, FigureSpec, Posture } from "../figure";
-import { tests } from "../data";
+import { drawn as tests } from "../data/figuras";
 import { jointRotations, LIMITS, limitViolations, measureAngles, quatAngle } from "./anatomy";
 import { layoutPatient, patientPose } from "./layout";
 import { fk, type Pose3 } from "./rig";

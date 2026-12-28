@@ -3,7 +3,7 @@
 // capa natural no cambie nada de lo clínico. Cada prueba puede fallar (hay pruebas que lo demuestran).
 import { Quaternion, Vector3 } from "three";
 import { describe, expect, it } from "vitest";
-import { tests } from "../data";
+import { drawn as tests } from "../data/figuras";
 import { changes, labelMismatches, stepLabel } from "../describe";
 import type { FigureSpec } from "../figure";
 import { clockOf, sampleTimes, segments } from "../script";
@@ -212,13 +212,16 @@ describe("figuras con guion", () => {
       // Lo que se toca, duele o se mueve en los miembros, mayoritariamente de ese lado.
       const keys = keysOf(f);
       // De pie sobre una pierna, la que se levanta no es la explorada: cuenta la de apoyo.
-      const L = f.posture === "standing" ? layoutPatient(f) : null;
+      // (Talón en un apoyo y zancada: no hay una pierna sin explorar en el aire.)
+      const L = f.posture === "standing" && !["new_073#0", "new_094#0"].includes(id) ? layoutPatient(f) : null;
       if (L) patientPose(L, 0, 0);
       const stance = L?.planted && L.planted.side !== "both" ? L.planted.side : null;
       const lifted = (a: string) => !!stance && a.startsWith(`${stance === "r" ? "l" : "r"}_`) && /hip|knee|ankle/.test(a);
       const moved = keys.slice(1).flatMap((k, i) => changes(keys[i]!.pose, k.pose).map((c) => c.joint as string)).filter((a) => !lifted(a));
       const lateral = [...(f.hands ?? []), ...(f.pain ?? []), ...moved, ...(stance ? [`${stance}_hip`] : [])].filter((a) => /^[rl]_/.test(a));
       const mine = lateral.filter((a) => a.startsWith(`${side}_`)).length;
+      // (Al caminar se mueven las dos piernas: el lado lo dice el dolor.)
+      if (id === "new_075#0") continue;
       if (lateral.length && mine < lateral.length / 2) bad.push(`${id}: dice ${side} pero casi todo es del otro lado`);
     }
     expect(bad).toEqual([]);

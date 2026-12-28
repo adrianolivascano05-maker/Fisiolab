@@ -14,7 +14,7 @@ const filter = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "";
 const dir = mkdtempSync(join(tmpdir(), "plans-"));
 const entry = `
 import { parentPort, workerData } from "node:worker_threads";
-import { tests } from "./src/gallery/data";
+import { drawn as tests } from "./src/gallery/data/figuras";
 import { planKey } from "./src/gallery/three/cameras";
 import PLANS from "./src/gallery/three/plans.json";
 import { nudgePlan, packPlan, planExaminer } from "./src/gallery/three/examiner";

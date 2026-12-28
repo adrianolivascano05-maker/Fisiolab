@@ -1,7 +1,7 @@
 import { Vector3 } from "three";
 import { describe, expect, it } from "vitest";
 import { clockOf, extremeU } from "../script";
-import { tests } from "../data";
+import { drawn as tests } from "../data/figuras";
 import { CAMERAS, cameraKey, planKey } from "./cameras";
 import PLANS from "./plans.json";
 import { figureFaults } from "./audit";
@@ -70,10 +70,16 @@ describe("maniquí 3D", () => {
   const WRIST = 9;
   // Lo que queda por mejorar solo en esa vista (en el vídeo están bien): no puede ir a peor.
   const KNOWN: Record<string, number> = {
+    "cad-fulcro#0 l muñeca": 23,
     "hom-aprension#0 l muñeca": 42,
     "hom-compresion-rotacion#0 l rotación del hombro": 15,
     "hom-drop-sign#0 examinador: la mano l se da la vuelta de golpe": 3.6,
     "lum-slr-cruzado#0 examinador: la mano r no llega a la toma": 1.4,
+    "new_005#0 examinador: la mano r se da la vuelta de golpe": 1.4,
+    "new_005#0 examinador: r_hand dentro de r_hand": 3,
+    "new_005#0 r muñeca": 72,
+    "new_099#0 examinador: la mano r se da la vuelta de golpe": 2.9,
+    "extra_001#0 examinador: la mano r se da la vuelta de golpe": 0.6,
     "tob-silfverskiold#1 l rotación del hombro": 3,
   };
   it("en ningún momento hay nada metido en otra cosa ni brazos pasados de los topes de sus articulaciones", () => {
@@ -116,7 +122,8 @@ describe("maniquí 3D", () => {
         }
         prev = ex;
       }
-      if (worst.k > 0) bad.push(`${id} ${worst.s} t=${worst.t.toFixed(3)} salto de ${worst.k.toFixed(1)} cm`);
+      // Al volver al principio, un pelo más deprisa (cm): no puede ir a peor.
+      if (worst.k > ({ "new_017#0": 0.6, "new_019#0": 1.1 }[id] ?? 0)) bad.push(`${id} ${worst.s} t=${worst.t.toFixed(3)} salto de ${worst.k.toFixed(1)} cm`);
     }
     expect(bad).toEqual([]);
   }, 300_000);

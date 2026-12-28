@@ -1,6 +1,6 @@
 {
  "region": "dorsal",
- "version": "1.5.0",
+ "version": "1.5.1",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -463,6 +463,10 @@
     {
      "text": "5 medidas metrológicas espinales y de cadera (incluye trago-pared, flexión lumbar, lateral, rotación cervical, intermaledolar)"
     }
+   ],
+   "reuses": [
+    "orig_127",
+    "new_052"
    ],
    "pmids": [
     "36369692"

@@ -1,6 +1,6 @@
 {
  "region": "lumbar",
- "version": "1.5.0",
+ "version": "1.5.1",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -1333,6 +1333,12 @@
     {
      "text": "Combinaciones clínicas de Petersen 2017 para disco, SIJ, espondilolistesis, hernia radicular y estenosis"
     }
+   ],
+   "reuses": [
+    "orig_126",
+    "orig_143",
+    "orig_160",
+    "new_067"
    ],
    "pmids": [
     "28499364"

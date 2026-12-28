@@ -8,11 +8,11 @@ const [browser, page] = await open({ dpr: 1, draw: false, skin: true });
 const arg = process.argv[2] ?? "1/1";
 const steps = +(process.argv[3] ?? 16);
 const part = /^(\d+)\/(\d+)$/.exec(arg);
-const all = await page.evaluate(async () => (await import("/src/gallery/data/index.ts")).tests.filter((t) => t.figures.some((f) => f.hands?.length)).map((t) => t.id));
+const all = await page.evaluate(async () => (await import("/src/gallery/data/figuras.ts")).drawn.filter((t) => t.figures.some((f) => f.hands?.length)).map((t) => t.id));
 const ids = part ? all.filter((_, i) => i % +part[2] === +part[1] - 1) : arg.split(",");
 await page.evaluate(async () => {
   const three = (await (await fetch("/src/gallery/three/stage.ts")).text()).match(/"(\/node_modules\/\.vite\/deps\/three\.js[^"]*)"/)[1];
-  const [{ Vector3 }, { Stage }, { tests }, { skinOf }, E, G] = await Promise.all([import(three), import("/src/gallery/three/stage.ts"), import("/src/gallery/data/index.ts"), import("/src/gallery/three/skin.ts"), import("/src/gallery/three/examiner.ts"), import("/src/gallery/three/grip.ts")]);
+  const [{ Vector3 }, { Stage }, { drawn: tests }, { skinOf }, E, G] = await Promise.all([import(three), import("/src/gallery/three/stage.ts"), import("/src/gallery/data/figuras.ts"), import("/src/gallery/three/skin.ts"), import("/src/gallery/three/examiner.ts"), import("/src/gallery/three/grip.ts")]);
   const skin = skinOf();
   let sdf = null;
   E.setFine({ skin: (x) => (sdf = skin(x)), closing: G.closing, hold: G.holdOn });

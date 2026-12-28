@@ -4,6 +4,7 @@ import type { BodyKey, FigureSpec, Joint3D, Posture, Side } from "./figure";
 
 /** En decúbito lateral, el lado que queda arriba: el que dice la figura o el de sus manos, flechas y articulaciones que se mueven. */
 export function upSideOf(spec: FigureSpec): Side {
+  if (spec.prop === "bridge") return spec.side === "l" ? "r" : "l";
   if (spec.side === "r" || spec.side === "l") return spec.side;
   const keys = [...(spec.hands ?? []), ...(spec.arrows ?? []).map((a) => a.at), ...(spec.pain ?? []), ...Object.keys(spec.joints ?? {}), ...Object.keys(spec.to ?? {})];
   const r = keys.filter((k) => k.startsWith("r_")).length;

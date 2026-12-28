@@ -33,7 +33,7 @@ export type Posture = "standing" | "sitting" | "supine" | "prone" | "sidelying" 
 
 /** Punto de anclaje: una articulación ("r_knee", "pelvis", "head", "neck", "lumbar", "thoracic") o un
  *  punto a lo largo de un segmento ("r_shank@0.8": al 80 % de la pierna desde la rodilla). Segmentos:
- *  trunk, neck, r_upperarm, r_forearm, r_hand, r_thigh, r_shank, r_foot (y los l_). En la cara: "forehead"
+ *  trunk, neck, r_upperarm, r_forearm, r_hand, r_thigh, r_shank, r_foot (y los l_). "r_scapula": la escápula. En la cara: "forehead"
  *  (frente), "jaw" (mentón), "mouth", "r_tmj" y "l_tmj" (articulación temporomandibular) y "depressor" (extremo del
  *  depresor lingual, si la figura lo lleva). */
 export type Anchor = string;
@@ -141,8 +141,8 @@ export type FigureSpec = {
   arrows?: Arrow[];
   /** Zona de dolor o síntoma que busca el test. */
   pain?: Anchor[];
-  /** Objeto en la escena: un depresor lingual entre los molares del lado derecho, dos reposabrazos en los que se apoya para levantarse sentado, o la camilla solo hasta la pelvis, con el tronco fuera (estas dos, solo en 3D), o la silla de la que se levanta (con la postura de pie y las caderas y rodillas dobladas al empezar). */
-  prop?: "depressor" | "armrests" | "overhang" | "chair";
+  /** Objeto en la escena: un depresor lingual entre los molares del lado derecho, dos reposabrazos en los que se apoya para levantarse sentado, o la camilla solo hasta la pelvis, con el tronco fuera (estas dos, solo en 3D), o la silla de la que se levanta (con la postura de pie y las caderas y rodillas dobladas al empezar), o el apoyo bajo el talón derecho levantado o el borde en el que apoya las manos (estos dos, solo en 3D y de pie), "bridge": puente lateral, apoyado en el antebrazo y los pies del lado explorado; una pared detrás o delante; o un taco bajo el borde de fuera del pie derecho. */
+  prop?: "depressor" | "armrests" | "overhang" | "chair" | "heelrest" | "handrest" | "bridge" | "wallback" | "wallfront" | "block";
   /** Solo 3D: ángulos de las dos vistas a la vez para lo que el dibujo plano no puede expresar (la mano en el
    *  hombro contrario, la aducción horizontal, el codo doblado hacia delante con el brazo en alto). flex: en
    *  el plano sagital; abd: separación (negativa, aducción); rot: rotación del hombro o la cadera (interna +).
@@ -162,8 +162,8 @@ export type FigureSpec = {
   /** Colocación del examinador cuando la automática no es la clínica: postura y desde dónde llega. */
   place?: { stance?: "stand" | "sit" | "squat" | "kneel"; from?: "front" | "behind" | "side" };
   /** Cámara fijada a mano: dirección desde el paciente hacia la cámara en su marco (x a su izquierda, y hacia
-   *  su cabeza, z hacia delante) y acercamiento (1 = el automático). */
-  camera?: { from: [number, number, number]; zoom?: number };
+   *  su cabeza, z hacia delante) y acercamiento (1 = el automático). `whole`: encuadra los cuerpos enteros, no solo la zona del test. */
+  camera?: { from: [number, number, number]; zoom?: number; whole?: boolean };
   /** Textos propios de la figura (si no, los del test). */
   text?: { setup?: string; look?: string };
   /** Decisiones clínicas tomadas sin dato en la fuente, pendientes de revisión por un fisioterapeuta. */

@@ -83,6 +83,13 @@ function technique(i) {
   return clean({ purpose: i.purpose, position: i.position, steps: i.steps, positive: tidy(i.positive), interpretation: checked(i, i.interpretation, "interpretación"), cautions: tidy(i.cautions), measure: i.measure, source: String(i.tecnica_fuente) });
 }
 
+function reuses(i) {
+  if (i.app_id) return undefined;
+  const linked = new Set((i.componentes ?? []).filter((c) => byId.get(c.item_id)?.app_id).map((c) => c.item_id));
+  const list = (i.animacion?.reutiliza_tests ?? []).filter((t) => !linked.has(t.item_id) && byId.get(t.item_id)?.activo_en_app).map((t) => t.item_id);
+  return list.length ? list : undefined;
+}
+
 function regionFile(region) {
   const active = all.filter((i) => i.activo_en_app);
   const pathologies = m.patologias_catalogo
@@ -102,6 +109,8 @@ function regionFile(region) {
       shared: pathologiesOf(i).size > 1 || undefined,
       cuts: i.cortes?.map((c) => clean({ text: ORDERS.test(c.criterio) ? checked(i, c.criterio, "corte") : tidy(c.criterio), role: c.significado, lrPos: c.lrPos, lrNeg: c.lrNeg })).filter((c) => c.text),
       parts: i.componentes?.map((c) => clean({ text: c.texto, testId: byId.get(c.item_id)?.app_id })),
+      // Reglas y agrupaciones sin ficha propia: los tests con vídeo que usan y que no estén ya enlazados en sus componentes.
+      reuses: reuses(i),
       figures: (i.accuracy ?? []).map((a) =>
         clean({
           sens: a.sens, spec: a.spec, lrPos: a.lrPos, lrNeg: a.lrNeg, ci: a.ic95, n: a.n, context: tidy(a.context),

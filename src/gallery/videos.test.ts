@@ -1,6 +1,6 @@
 import { readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { tests } from "./data";
+import { drawn as tests } from "./data/figuras";
 import { videoKey } from "./three/cameras";
 import { videoIds, videoOf } from "./videos";
 

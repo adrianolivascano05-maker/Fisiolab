@@ -14,6 +14,9 @@ async function fitsPhone(page: Page) {
   expect(small).toEqual([]);
 }
 
+/** El vídeo o, si el Chromium de pruebas no trae H.264, su mensaje. */
+const animation = (page: Page) => page.locator("video").or(page.getByRole("button", { name: "Volver a probar el vídeo" })).first();
+
 test.describe("Biblioteca por patología", () => {
   test.use({ viewport: { width: 360, height: 780 } });
 
@@ -43,6 +46,27 @@ test.describe("Biblioteca por patología", () => {
     await expect(page.getByRole("heading", { name: "Cómo se hace" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Fuente de la técnica" })).toBeVisible();
     await expect(page.getByText(/Falta validación externa/)).toBeVisible();
+    await expect(page.getByRole("button", { name: /Registrar/ })).toHaveCount(0);
+    await expectAccessible(page);
+    await fitsPhone(page);
+  });
+
+  test("P2c una regla nueva enlaza los tests que usa", async ({ page }) => {
+    await page.goto("./biblioteca/codo/nuevo/new_038");
+    const uses = page.getByRole("link", { name: /Passive Forearm Pronation/ });
+    await expect(page.getByRole("heading", { name: "Tests que usa" })).toBeVisible();
+    await expect(uses).toBeVisible();
+    await expectAccessible(page);
+    await fitsPhone(page);
+    await uses.click();
+    await expect(animation(page)).toBeVisible();
+  });
+
+  test("P2b test nuevo con dibujo: la animación y sus supuestos, a la vista", async ({ page }) => {
+    await page.goto("./biblioteca/hombro/nuevo/new_023");
+    await expect(animation(page)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Supuestos del dibujo" })).toBeVisible();
+    await expect(page.getByText(/Los grados son un supuesto del dibujo/)).toBeVisible();
     await expect(page.getByRole("button", { name: /Registrar/ })).toHaveCount(0);
     await expectAccessible(page);
     await fitsPhone(page);

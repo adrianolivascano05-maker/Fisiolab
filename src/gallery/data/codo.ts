@@ -739,7 +739,7 @@ export const codoTests: SpecialTest[] = [
         side: "r",
         script: {
           start: { r_shoulder: { flex: 90, abd: 0 }, l_shoulder: { flex: 90, abd: 0 }, r_elbow: { flex: 40, pron: -80 }, l_elbow: { flex: 40, pron: -80 } },
-          steps: [{ to: { r_elbow: { flex: 12 }, l_elbow: { flex: 0 } }, by: "patient", dur: 1.6, hold: 1.4, pain: true, label: "Estira los dos codos", text: "Pide que extienda a la vez los dos codos todo lo que pueda y compara." }],
+          steps: [{ to: { r_elbow: { flex: 12 }, l_elbow: { flex: 0 } }, by: "patient", dur: 1.6, hold: 1.4, label: "Estira los dos codos", text: "Pide que extienda a la vez los dos codos todo lo que pueda y compara." }],
         },
         text: {
           setup: "Paciente sentado con los dos hombros a 90° de flexión y los antebrazos en supinación.",

@@ -38,7 +38,7 @@ import { keysOf } from "./anatomy";
 import { CAMERAS, cameraKey, type CamState } from "./cameras";
 import { buildMarks, MARK_COLORS, type BuiltMark } from "./marks";
 import { mixFor, planExaminer, stoolOf, type ExaminerPlan } from "./examiner";
-import { layoutPatient, patientPose, type Layout, type Table } from "./layout";
+import { BLOCK, layoutPatient, patientPose, type Layout, type Table } from "./layout";
 import { Person, type Look, type Style } from "./person";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
@@ -134,7 +134,8 @@ export function sideSegment(spec: FigureSpec, side: "r" | "l" | "both"): string 
   const all = [...(spec.pain ?? []), ...(spec.hands ?? []), ...Object.keys(spec.script?.steps.reduce((a, st) => ({ ...a, ...st.to }), {}) ?? {})];
   const arm = all.some((a) => a.startsWith(`${s}_`) && /shoulder|upperarm|elbow|forearm|wrist|hand/.test(a));
   const leg = all.some((a) => a.startsWith(`${s}_`) && /hip|thigh|knee|shank|ankle|foot/.test(a));
-  return leg && !arm ? `${s}_thigh@0.45` : arm ? `${s}_upperarm@0.5` : `${s}_upperarm@0.05`;
+  // Con brazo y pierna, la pierna: los brazos solo acompañan (abrazar la rodilla, equilibrarse en una sentadilla).
+  return leg ? `${s}_thigh@0.45` : arm ? `${s}_upperarm@0.5` : `${s}_upperarm@0.05`;
 }
 
 export type StageOptions = {
@@ -295,6 +296,7 @@ export class Stage {
     if (stool) this.addStool(stool);
     if (spec.prop === "depressor") this.patient.addDepressor();
     if (spec.prop === "armrests") this.addArmrests();
+    if (spec.prop === "wallback" || spec.prop === "wallfront" || spec.prop === "block") this.addProp(spec.prop);
     this.scene.add(this.patient.group);
     if (this.examiner) this.scene.add(this.examiner.group);
 
@@ -365,6 +367,30 @@ export class Stage {
     this.disposables.push(top.material as MeshStandardMaterial, base.material as MeshStandardMaterial, legMat);
     this.tableGroup = g;
     this.scene.add(g);
+  }
+
+  /** Un trozo de pared detrás o delante del paciente, o un taco bajo el borde de fuera del pie derecho. */
+  private addProp(kind: "wallback" | "wallfront" | "block") {
+    const all = [0, 0.25, 0.5, 0.75, 1].flatMap((m) => surfaceSamples(this.patientPose(m, 0)));
+    let size: [number, number, number];
+    const at = new Vector3();
+    if (kind === "block") {
+      const foot = surfaceSamples(this.patientPose(0, 0), (part) => part === "r_foot").map((x) => x.p);
+      const z = foot.map((p) => p.z);
+      const mid = foot.reduce((a, p) => a + p.x, 0) / foot.length;
+      size = [9, BLOCK - 0.1, Math.max(...z) - Math.min(...z) + 4];
+      at.set(mid - 3.5, BLOCK / 2, (Math.max(...z) + Math.min(...z)) / 2);
+    } else {
+      const z = all.map((x) => x.p.z);
+      size = [70, 185, 4];
+      at.set(0, 92.5, kind === "wallback" ? Math.min(...z) - 2.2 : Math.max(...z) + 2.2);
+    }
+    const mat = new MeshStandardMaterial({ color: ROOM.table, roughness: 0.95 });
+    const box = new Mesh(new BoxGeometry(...size), mat);
+    box.position.copy(at);
+    box.receiveShadow = true;
+    this.disposables.push(box.geometry, mat);
+    this.scene.add(box);
   }
 
   /** Taburete del examinador cuando explora sentado. */
@@ -892,7 +918,7 @@ export class Stage {
       const d = new Vector3(...c.from).normalize().applyQuaternion(this.rootQ);
       const az = Math.atan2(d.x, d.z);
       const el = Math.asin(Math.max(-0.2, Math.min(0.95, d.y)));
-      const fit = this.fit(this.dirOf(az, el), fp);
+      const fit = this.fit(this.dirOf(az, el), c.whole ? { roi: fp.all, all: fp.all } : fp);
       this.base = { az, el };
       this.view = { center: fit.center, dist: fit.dist / (c.zoom ?? 1), az, el };
       this.updateCamera();

@@ -9,9 +9,11 @@ import { Alert } from "../ui/Alert";
 import { cx } from "../ui/cx";
 import { EmptyState } from "../ui/EmptyState";
 import { Group } from "../ui/Grouped";
+import { AnimatedFigure } from "./AnimatedFigure";
 import { tests } from "./data";
+import { newFigures } from "./data/nuevos";
 import { Disclosure, useOpenState } from "./Disclosure";
-import { ALGORITHMS, GENERAL, itemsFor, PHASES, placeOf, reviewBySlug, reviewOf, ROLES, rolesIn, type Algorithm, type Figure, type Phase, type RegionReview, type ReviewItem, type Role, type Technique } from "./evidencia";
+import { ALGORITHMS, findItem, GENERAL, itemsFor, PHASES, placeOf, reviewBySlug, reviewOf, ROLES, rolesIn, type Algorithm, type Figure, type Phase, type RegionReview, type ReviewItem, type Role, type Technique } from "./evidencia";
 import { regionOf } from "./regions";
 
 const LIBRARY = "/biblioteca";
@@ -413,6 +415,8 @@ export function NewTestPage() {
   const i = r?.items.find((x) => x.id === item && !x.testId);
   if (!r || !i) return <Missing region={region} title="Este test no existe" />;
   const back = backFrom(region, params.get("patologia"));
+  const used = (i.reuses ?? []).flatMap((x) => findItem(x) ?? []);
+  const drawing = newFigures.find((x) => x.id === i.id)?.figures[0];
   return (
     <Page title={i.name} backTo={back.to} backLabel={back.label}>
       <p className="text-xs font-semibold uppercase tracking-wide text-text-muted">
@@ -423,6 +427,30 @@ export function NewTestPage() {
         <Alert title="Test nuevo">Texto propio a partir de la fuente citada, pendiente de que lo revise un fisioterapeuta. Todavía no se puede registrar en un paciente.</Alert>
       ) : (
         <Alert title="Técnica pendiente de completar">Falta escribir cómo se hace y revisarlo. Hasta entonces no se puede registrar en un paciente.</Alert>
+      )}
+      {i.technique && drawing && (
+        <>
+          <AnimatedFigure
+            spec={drawing}
+            title={i.name}
+            uid={`${i.id}-0`}
+            texts={{
+              setup: drawing.text?.setup ?? i.technique.position,
+              move: i.technique.steps.join(" "),
+              look: drawing.text?.look ?? i.technique.positive,
+              back: drawing.text?.setup ?? i.technique.position,
+            }}
+          />
+          {drawing.supuestos?.length ? (
+            <Group title="Supuestos del dibujo">
+              {drawing.supuestos.map((x) => (
+                <li key={x} className="px-4 py-3">
+                  {x}
+                </li>
+              ))}
+            </Group>
+          ) : null}
+        </>
       )}
       {i.technique && <TechniqueCard t={i.technique} />}
       {(i.licence || i.officialUrl) && (
@@ -455,6 +483,18 @@ export function NewTestPage() {
               </li>
             );
           })}
+        </Group>
+      )}
+      {used.length > 0 && (
+        <Group title="Tests que usa">
+          {used.map((x) => (
+            <li key={x.i.id}>
+              <Link to={itemUrl(x.r, x.i)} className="flex min-h-14 items-center gap-3 px-4 py-2.5 hover:bg-surface">
+                <span className="min-w-0 flex-1">{nameOf(x.i)}</span>
+                <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-chevron" />
+              </Link>
+            </li>
+          ))}
         </Group>
       )}
       <section aria-labelledby="h-evidencia" className="flex flex-col gap-1.5">

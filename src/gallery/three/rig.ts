@@ -865,6 +865,11 @@ export function anchorInfo(pose: Pose3, anchor: Anchor): AnchorInfo | null {
   if (!m) return null;
   const s = m[1] as Side;
   const what = m[2]!;
+  // Escápula: a un lado de la columna, sobre las costillas.
+  if (what === "scapula") {
+    const f = spineAt(pose, 36);
+    return { p: f.p.clone().add(new Vector3(s === "r" ? -8 : 8, 0, 0).applyQuaternion(f.q)), part: "torso", axis: up(f.q), frame: f.q, sec: circle(9.5), limb: false };
+  }
   const sg = (n: LimbSeg) => pose.seg[`${s}_${n}`];
   const segInfo = (n: LimbSeg, t: number): AnchorInfo => {
     const x = sg(n);

@@ -54,6 +54,8 @@ export type ReviewItem = {
   shared?: boolean;
   cuts?: { text: string; role: Role; lrPos?: number; lrNeg?: number }[];
   parts?: { text: string; testId?: string }[];
+  /** Una regla sin dibujo propio: los ids de los tests con vídeo que usa y no están en `parts`. */
+  reuses?: string[];
   figures?: Figure[];
   warnings?: string[];
   pmids?: string[];
@@ -83,6 +85,15 @@ export const GENERAL = { label: "Tests generales", slug: "generales" };
 /** Nombre y dirección de la zona de una revisión. */
 export const placeOf = (region: ReviewRegion) => (region === "transversal" ? GENERAL : regions.find((r) => r.id === region)!);
 export const reviewBySlug = (slug: string) => reviewOf(slug === GENERAL.slug ? "transversal" : regions.find((r) => r.slug === slug)?.id);
+
+/** Un test de la revisión por su id, esté en la zona que esté. */
+export function findItem(id: string): { r: RegionReview; i: ReviewItem } | undefined {
+  for (const r of Object.values(reviews)) {
+    const i = r.items.find((x) => x.id === id);
+    if (i) return { r, i };
+  }
+  return undefined;
+}
 
 export const PHASES: Record<Phase, string> = {
   P0: "Seguridad",

@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 import { tests } from "./data";
-import { ALGORITHMS, itemsFor, PHASES, reviewOf, ROLES, rolesIn, type RegionReview, type ReviewItem } from "./evidencia";
+import { newFigures } from "./data/nuevos";
+import { ALGORITHMS, findItem, itemsFor, PHASES, reviewOf, ROLES, rolesIn, type RegionReview, type ReviewItem } from "./evidencia";
 import { AlgorithmSteps, decimals, keyFigure, TechniqueCard } from "./PathologyPages";
 import { regions } from "./regions";
 import { REMOVED } from "./removed";
@@ -29,6 +30,28 @@ describe("evidencia revisada (Por patología)", () => {
         for (const f of i.figures ?? []) expect(f.pmid, `${i.id}: cifra sin fuente`).toMatch(/^\d+$/);
       }
     }
+  });
+
+  it("cada figura nueva es de un test nuevo con técnica, en su región, y dice qué se ha supuesto", () => {
+    expect(new Set(newFigures.map((x) => x.id)).size).toBe(newFigures.length);
+    for (const x of newFigures) {
+      const i = reviewOf(x.region)?.items.find((y) => y.id === x.id);
+      expect(i?.technique, x.id).toBeTruthy();
+      expect(i?.testId, x.id).toBeUndefined();
+      expect(i?.kind, x.id).toBe("test");
+      for (const f of x.figures) expect(f.supuestos?.length, x.id).toBeGreaterThan(0);
+    }
+  });
+
+  it("los tests que usa una regla nueva existen y no se repiten en «Qué incluye»", () => {
+    const withReuse = reviews.flatMap((r) => r.items.filter((i) => i.reuses));
+    expect(withReuse.length).toBeGreaterThan(5);
+    for (const i of withReuse)
+      for (const id of i.reuses!) {
+        const hit = findItem(id);
+        expect(hit, `${i.id} → ${id}`).toBeTruthy();
+        expect(i.parts?.some((p) => p.testId && p.testId === hit!.i.testId), `${i.id} → ${id}`).toBeFalsy();
+      }
   });
 
   it("no se pierde ninguna ficha: todas las de la región están en alguna patología", () => {

@@ -1,6 +1,6 @@
 {
  "region": "tobillo_pie",
- "version": "1.5.0",
+ "version": "1.5.1",
  "date": "2026-12-26",
  "pathologies": [
   {
@@ -1084,6 +1084,10 @@
      "text": "Dolor subjetivo a 2-6 cm sobre la inserción calcánea"
     }
    ],
+   "reuses": [
+    "orig_227",
+    "orig_228"
+   ],
    "figures": [
     {
      "sens": 84,
@@ -1150,6 +1154,9 @@
     {
      "text": "Duración de síntomas"
     }
+   ],
+   "reuses": [
+    "new_095"
    ],
    "figures": [
     {

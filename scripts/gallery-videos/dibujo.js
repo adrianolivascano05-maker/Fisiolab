@@ -5,7 +5,7 @@ const T = await import(src.match(/"(\/node_modules\/\.vite\/deps\/three\.js[^"]*
 const { Stage } = await import("/src/gallery/three/stage.ts");
 const { skinOf } = await import("/src/gallery/three/skin.ts"); const { holdOn, closing } = await import("/src/gallery/three/grip.ts"); const { setFine } = await import("/src/gallery/three/examiner.ts");
 const { loadMannequin } = await import("/src/gallery/three/mannequin.ts");
-const { tests } = await import("/src/gallery/data/index.ts");
+const { drawn: tests } = await import("/src/gallery/data/figuras.ts");
 await loadMannequin(); setFine({ skin: skinOf(), hold: holdOn, closing });
 // Ropa, piel y pelo segun el punto del cuerpo en reposo (cm). id: 1 piel, 2 prenda de arriba, 3 pantalon, 4 pelo, 5 zapato, 6 ceja, 7 labio
 const REGION = `
@@ -24,13 +24,13 @@ int region(vec3 p, int role){
     float s=(ax-17.4)*.3746+(49.-p.y)*.9272; float out_=(ax-17.4)*.9272-(49.-p.y)*.3746; bool arm=ax>15.5&&out_>-7.5&&p.y<56.&&(p.y>-12.);
     if(p.y<-82.5) return 5;
     if(arm && s>3.) return s<17.5?2:1;
-    if(p.y>-9.){ float v=56.2; if(p.z>2.) v=min(56.2,47.+ax*1.75); return p.y<v?2:1; }
+    if(p.y>14.){ float v=56.2; if(p.z>2.) v=min(56.2,47.+ax*1.75); return p.y<v?2:1; }
     return ax>24.&&p.y>-34.?1:3;
   }
   if(p.y<5.&&p.y>-30.&&ax<20.8) return 3;
   return 1;
 }`;
-const FABRIC = `float fabric(vec3 p,int role){ int r=region(p,role); return r==2?.55:r==3?.75:r==5?.5:r==4?.45:0.; }`;
+const FABRIC = `float fabric(vec3 p,int role){ int r=region(p,role); return r==2?.75:r==3?(role==1?.5:.75):r==5?.5:r==4?.45:0.; }`;
 const PAL = {
   examiner: { 1: "#C98F6B", 2: "#2E7D5E", 3: "#235F48", 4: "#3A2A22", 5: "#F2F2EE", 6: "#3A2A22", 7: "#6E2F2C" },
   patient: { 1: "#E9BE9E", 2: "#5B7F99", 3: "#47687F", 4: "#6B4A33", 5: "#fff", 6: "#6B4A33", 7: "#6E2F2C" },
@@ -104,11 +104,11 @@ function pick(s) {
   if (!best) return null; best.d.vis = best.low; return best.low < 45 ? null : best.d;
 }
 // Encuadre: las cabezas, las manos del fisio y lo que toca del paciente, a lo largo de toda la maniobra, llenan la imagen.
-function frame() { const at = (p, n) => new T.Vector3().setFromMatrixPosition(p.bones[p.boneIndex(n)].matrixWorld); const pts = [];
+function frame(f) { const at = (p, n) => new T.Vector3().setFromMatrixPosition(p.bones[p.boneIndex(n)].matrixWorld); const pts = [];
   const J = ["hd","sp0","l_ua0","r_ua0","l_fa0","r_fa0","l_ha","r_ha","l_th0","r_th0","l_sh0","r_sh0","l_ft","r_ft"];
   const lying = Math.abs(at(st.patient, 'hd').y - at(st.patient, 'sp0').y) < 30;
   for (let i = 0; i < 8; i++) { st.render(i / 8 + .03); const E = st.examiner ? st.plan.arms.map((a) => handAt(a.side)) : []; const head = (p) => at(p, "hd").add(new T.Vector3(0, 2, 0)); pts.push([head(st.patient), 15], ...(st.faceOnly ? [[at(st.patient, 'hd').add(new T.Vector3(0, -7, 3)), 13]] : []), ...(st.examiner ? [[head(st.examiner), 15]] : []), ...E.map((h) => [h, 13]));
-    for (const n of J) { const q = at(st.patient, n); if (lying || !st.examiner && !st.faceOnly || /_ha/.test(n) && !st.faceOnly || E.some((h) => h.distanceTo(q) < 50)) pts.push([q, /_ha/.test(n) ? 19 : /_ft/.test(n) ? 17 : 11]); } }
+    for (const n of J) { const q = at(st.patient, n); if (lying || f.camera?.whole || !st.examiner && !st.faceOnly || /_ha/.test(n) && !st.faceOnly || E.some((h) => h.distanceTo(q) < 50)) pts.push([q, /_ha/.test(n) ? 19 : /_ft/.test(n) ? 17 : 11]); } }
   const v = st.view, dir = st.camera.position.clone().sub(v.center).normalize(), R = new T.Vector3().crossVectors(new T.Vector3(0, 1, 0), dir).normalize(), U = new T.Vector3().crossVectors(dir, R); const tv = Math.tan(st.camera.fov * Math.PI / 360), th = tv * st.camera.aspect, old = v.dist; let C = v.center.clone(), D = old;
   for (let it = 0; it < 12; it++) { let x0 = 9, x1 = -9, y0 = 9, y1 = -9; for (const [q, r] of pts) { const d = q.clone().sub(C), z = D - d.dot(dir), x = d.dot(R) / (z * th), y = d.dot(U) / (z * tv), rx = r / (z * th), ry = r / (z * tv); x0 = Math.min(x0, x - rx); x1 = Math.max(x1, x + rx); y0 = Math.min(y0, y - ry); y1 = Math.max(y1, y + ry + .04); }
     C.addScaledVector(R, (x0 + x1) / 2 * D * th).addScaledVector(U, (y0 + y1) / 2 * D * tv); D *= Math.max(x1 - x0, y1 - y0) / 2 / .95; }
@@ -117,7 +117,7 @@ window.mk = (id, i = 0) => { st?.dispose(); document.body.style.margin = 0; cons
   st = new Stage(document.getElementById("stage"), f, x.name, { style: "mannequin" }); window.st = st; st.renderer.setPixelRatio(2.25); st.renderer.setSize(480, 360); draw2d(st, 1.8); const g = { "lum-nervio-femoral": -60, "hom-lag-rotacion-externa": -60, "hom-lag-rotacion-interna": -60, "hom-neer": -60 }[id]; if (g) { st.base.az += g * Math.PI / 180; st.view.az = st.base.az; st.updateCamera(); } st.render(.5);
   cams = st.examiner && st.plan ? st.plan.arms.map((a) => a.side).map((s) => ({ s, dir: pick(s) })).filter((c) => c.dir) : []; const seen = cams.map((c) => c.dir.vis); 
   if (cams.length === 2 && handAt("r").distanceTo(handAt("l")) < 13) cams = [{ s: "both", dir: cams[0].dir }];
-  frame(); return { d: st.clock.duration, n: cams.length, seen }; };
+  frame(f); return { d: st.clock.duration, n: cams.length, seen }; };
 window.seek = (t) => { const rr = st.renderer.render; st.renderer.render = () => {}; st.render(t); st.renderer.render = rr; const cx = document.getElementById("det").getContext("2d"); cx.fillStyle = "#F6F4EE"; cx.fillRect(0, 0, 1440, 660); const n = cams.length; if (!n) { st.renderer.render(st.scene, st.camera); return; } const cv = st.renderer.domElement, W = 1440 / n;
   cams.forEach((c, k) => { const at = c.s === "both" ? handAt("r").add(handAt("l")).multiplyScalar(.5) : handAt(c.s); const cam = new T.PerspectiveCamera(16, 4 / 3, 5, 800); const D = c.s === "both" ? 130 : 105; cam.position.copy(at).addScaledVector(c.dir, D); cam.lookAt(at); const vis = []; st.scene.traverse((o) => { if (o.isSprite || (o.isMesh && (o.material.transparent || o.material.depthTest === false))) { vis.push([o, o.visible]); o.visible = false; } }); st.scene.updateMatrixWorld(); cam.updateMatrixWorld(); st.renderer.render(st.scene, cam); for (const [o, v] of vis) o.visible = v;
     const sw = cv.height * W / 660; const cw = Math.min(cv.width, sw), ch = cw * 660 / W; cx.drawImage(cv, (cv.width - cw) / 2, (cv.height - ch) / 2, cw, ch, k * W + (k ? 6 : 0), 6, W - 6, 654); });

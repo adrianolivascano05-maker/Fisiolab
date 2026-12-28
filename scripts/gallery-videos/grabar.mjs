@@ -16,7 +16,7 @@ mkdirSync(OUT, { recursive: true });
 const readKeys = () => (existsSync(KEYS) ? JSON.parse(readFileSync(KEYS, "utf8")) : {});
 let [browser, page] = await open();
 const all = await page.evaluate(async () => {
-  const [{ tests }, { videoKey }] = await Promise.all([import("/src/gallery/data/index.ts"), import("/src/gallery/three/cameras.ts")]);
+  const [{ drawn: tests }, { videoKey }] = await Promise.all([import("/src/gallery/data/figuras.ts"), import("/src/gallery/three/cameras.ts")]);
   return tests.flatMap((t) => t.figures.map((f, i) => ({ id: t.id, i, uid: `${t.id}-${i}`, key: videoKey(f) })));
 });
 const arg = process.argv[2] ?? "1/1";
@@ -44,7 +44,11 @@ for (const f of list) {
       await page.screenshot({ path: join(dir, `${String(k).padStart(3, "0")}.png`), clip });
     }
     const tmp = join(dir, "v.mp4");
-    execFileSync("ffmpeg", ["-v", "error", "-y", "-threads", "1", "-framerate", String(FPS), "-i", join(dir, "%03d.png"), "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "veryslow", "-crf", "27", "-pix_fmt", "yuv420p", "-tune", "animation", "-movflags", "+faststart", tmp]);
+    // Como mucho 400 KB (se bajan con datos del móvil): si pesa más, se comprime un poco más.
+    for (let crf = 27; crf <= 33; crf += 2) {
+      execFileSync("ffmpeg", ["-v", "error", "-y", "-threads", "1", "-framerate", String(FPS), "-i", join(dir, "%03d.png"), "-vf", "scale=720:-2", "-c:v", "libx264", "-preset", "veryslow", "-crf", String(crf), "-pix_fmt", "yuv420p", "-tune", "animation", "-movflags", "+faststart", tmp]);
+      if (statSync(tmp).size <= 400 * 1024) break;
+    }
     writeFileSync(`${OUT}${f.uid}.mp4.tmp`, readFileSync(tmp));
     renameSync(`${OUT}${f.uid}.mp4.tmp`, `${OUT}${f.uid}.mp4`);
     // Se vuelve a leer: puede haber otra parte grabando a la vez.

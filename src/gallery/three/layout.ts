@@ -41,6 +41,9 @@ function nudgeSeg(anchor: string): SegKey | null {
   return seg ? (`${m[1]}_${seg}` as SegKey) : null;
 }
 
+/** Alto del taco de Coleman (cm). */
+export const BLOCK = 2.5;
+
 export function layoutPatient(spec: FigureSpec): Layout {
   const posture = spec.posture;
   const rootQ = postureQ(posture, posture === "sidelying" ? upSide(spec) : "l");
@@ -131,6 +134,19 @@ export function layoutPatient(spec: FigureSpec): Layout {
     const front = pose.pt.r_knee!.z - 9;
     L.table = { x0: -24, x1: 24, z0: front - 44, z1: front, top };
   }
+  if (spec.prop === "heelrest") {
+    // El apoyo del talón derecho: su borde queda por debajo de la pantorrilla, y sigue hacia delante.
+    const pose = patientPose(L, 0, 0);
+    const leg = skinPoints(pose, (part) => part === "r_shank" || part === "r_foot").filter((x) => x.p.z > pose.pt.r_ankle!.z - 12);
+    const { x, z } = pose.pt.r_ankle!;
+    L.table = { x0: x - 24, x1: x + 24, z0: z - 12, z1: z + 40, top: Math.min(...leg.map((q) => q.p.y)) + 0.3 };
+  }
+  if (spec.prop === "handrest") {
+    // El borde de la camilla en el que apoya las manos, por delante de las palmas.
+    const hands = skinPoints(patientPose(L, 0, 0), (part) => /hand/.test(part));
+    const front = Math.max(...hands.map((q) => q.p.z)) + 1.2;
+    L.table = { x0: -45, x1: 45, z0: front, z1: front + 45, top: patientPose(L, 0, 0).pt.r_wrist!.y + 1 };
+  }
   settleArms(L);
   return L;
 }
@@ -188,10 +204,18 @@ export function patientPose(L: Layout, m: number, nudge: number, edit?: (A: Body
   // (Para las marcas: la pose con una articulación algo más girada, sin cambiar nada más.)
   edit?.(A);
   let root = L.rootP;
+  if (spec.prop === "bridge" && L.table) {
+    // Puente lateral: apoya siempre lo que quede más bajo (la cadera al empezar; luego, el antebrazo y los pies), y los pies no se deslizan.
+    const down = upSide(spec) === "l" ? "r" : "l";
+    const p = fk(new Vector3(), L.rootQ, A);
+    const p0 = fk(L.rootP, L.rootQ, anglesOf(spec, 0));
+    const low = Math.min(...surfaceSamples(p).map((s) => s.p.y));
+    root = new Vector3(p0.pt[`${down}_ankle`]!.x - p.pt[`${down}_ankle`]!.x, L.table.top - low, L.rootP.z);
+  }
   if (!L.fixedRoot) {
     // De pie: los pies (o pies y manos a cuatro patas) en el suelo en cada momento.
     const p = fk(new Vector3(), L.rootQ, A);
-    const low = Math.min(...surfaceSamples(p, (part) => /foot/.test(part) || (spec.posture === "quadruped" && /hand|shank/.test(part))).map((s) => s.p.y));
+    const low = Math.min(...surfaceSamples(p, (part) => /foot/.test(part) || (spec.posture === "quadruped" && /hand|shank/.test(part))).map((s) => s.p.y - (spec.prop === "block" && s.part === "r_foot" ? BLOCK : 0)));
     root = new Vector3(0, -low, 0);
     if (spec.script && spec.posture === "quadruped") {
       const z = p.pt.r_knee!.z;

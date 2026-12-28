@@ -1139,7 +1139,7 @@ export const tobilloPieTests: SpecialTest[] = [
         view: "side",
         posture: "sitting",
         joints: { r_ankle: -20 },
-        to: { r_ankle: 20 },
+        to: { r_ankle: 12 },
         hands: ["r_ankle", "r_foot@0.75"],
         grips: [{ kind: "tips", face: "anterior" }, { kind: "press", face: "caudal" }],
         arrows: [{ at: "r_foot@0.75", dir: "cranial", label: "flex. dorsal" }],
@@ -1149,7 +1149,7 @@ export const tobilloPieTests: SpecialTest[] = [
           start: { r_ankle: { flex: -20, inv: -5 } },
           steps: [
             { by: "examiner", dur: 0.8, hold: 0.4, path: false, marks: [{ kind: "push", at: "r_ankle", dir: "posterior", label: "Pulgar en la gotera anterolateral" }], text: "Con el pie en flexión plantar y algo de eversión, presiona con el pulgar en la gotera anterolateral." },
-            { to: { r_ankle: { flex: 20, inv: 0 } }, by: "examiner", dur: 1.8, hold: 1.2, pain: true, marks: [{ kind: "push", at: "r_ankle", dir: "posterior", label: "Sin soltar" }], text: "Sin soltar, lleva el pie a flexión dorsal máxima." },
+            { to: { r_ankle: { flex: 12, inv: 0 } }, by: "examiner", dur: 1.8, hold: 1.2, pain: true, marks: [{ kind: "push", at: "r_ankle", dir: "posterior", label: "Sin soltar" }], text: "Sin soltar, lleva el pie a flexión dorsal máxima." },
           ],
         },
         text: {

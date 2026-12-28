@@ -919,7 +919,7 @@ export class Person {
 
     // Tronco: se rehace en cada pose siguiendo la columna.
     const neckline = 52.5;
-    const waist = look === "patient" ? 14 : 8;
+    const waist = 14;
     const ys = [...new Set([...steps(TORSO[0]![0], 46, 0.9, [waist]), ...steps(46, TORSO[TORSO.length - 1]![0], 0.5)])];
     const rings: Ring[] = ys.map((y) => {
       const [a, ant, post] = profileAt(TORSO, y) as [number, number, number];
