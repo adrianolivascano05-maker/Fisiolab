@@ -126,4 +126,25 @@ test.describe("Biblioteca por patología", () => {
     await page.getByRole("link", { name: "Volver" }).click();
     await expect(page.getByRole("heading", { name: /^Trombosis venosa profunda/, level: 1 })).toBeVisible();
   });
+
+  test("P7 el buscador de la Biblioteca encuentra los tests nuevos y abre su ficha, con el vídeo", async ({ page }) => {
+    await page.goto("./biblioteca");
+    const search = page.getByLabel("Buscar en la Biblioteca");
+    await search.fill("beighton");
+    const found = page.getByRole("list", { name: "Tests nuevos" });
+    await expect(found.getByRole("link")).toHaveCount(1);
+    await expect(found).toContainText("Tests generales");
+    await expectAccessible(page);
+    await fitsPhone(page);
+    await found.getByRole("link", { name: /Beighton/ }).click();
+    await expect(page.getByRole("heading", { name: /^Escala de Beighton/, level: 1 })).toBeVisible();
+    await expect(animation(page)).toBeVisible();
+    await page.goBack();
+    // Con muchos, los diez primeros y un botón para el resto.
+    await search.fill("cadera");
+    await expect(found.getByRole("link")).toHaveCount(10);
+    await page.getByRole("button", { name: /^Ver los \d+ tests nuevos$/ }).click();
+    expect(await found.getByRole("link").count()).toBeGreaterThan(10);
+    await fitsPhone(page);
+  });
 });

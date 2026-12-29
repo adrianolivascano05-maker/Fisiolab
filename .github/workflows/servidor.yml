@@ -1,0 +1,64 @@
+# Servidor: solo a mano. Actions → «Servidor» → «Run workflow». Pasa las pruebas del servidor sobre lo que se elija en
+# «ref», crea en la base las tablas que falten, sube cloudflare/worker.js y comprueba que responde con su versión. No toca
+# las variables ni las claves del Worker. Necesita dos secretos en el entorno «servidor» (Settings → Environments):
+# CLOUDFLARE_ACCOUNT_ID y CLOUDFLARE_API_TOKEN (docs/pasos-pendientes.md, «El servidor, desde GitHub»).
+# Para volver atrás: Cloudflare → Workers & Pages → cenit-datos → Deployments → la versión anterior → Rollback.
+name: Servidor
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Qué versión del servidor se pone: rama, etiqueta o commit"
+        required: true
+        default: produccion
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: servidor
+  cancel-in-progress: false
+
+jobs:
+  # Las pruebas, aparte: las librerías de npm no llegan a ver las claves.
+  probar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ inputs.ref }}
+      - id: commit
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Pruebas del servidor
+        run: npx vitest run cloudflare
+
+  poner:
+    needs: probar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: servidor
+    steps:
+      # El mismo commit que se ha probado, aunque la rama se haya movido.
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ needs.probar.outputs.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+      - name: Tablas, código y comprobación
+        run: node tools/deploy-worker.mjs
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          SALUD_URL: https://cenit-datos.adrianolivascano05.workers.dev/v1/salud

@@ -19,7 +19,7 @@ import { cx } from "../ui/cx";
 import { TextField } from "../ui/Field";
 import { useToast } from "../ui/Toast";
 import { dayText, hourText } from "../schedule/reminders";
-import { FIRST_MESSAGE, fillTemplate, loadMessages, MESSAGES, messageSubject, messageText, saveMessages, specOf, type MessageKind, type MessageSettings, type MessageVars } from "./templates";
+import { FIRST_MESSAGE, fillTemplate, keepMessageEdits, loadMessages, MESSAGES, messageSubject, messageText, saveMessages, specOf, type MessageKind, type MessageSettings, type MessageVars } from "./templates";
 import { SHOW_EXERCISES } from "../app/features";
 
 /** Lo que significa cada ficha, para la ayuda. */
@@ -47,7 +47,7 @@ export function MessagesPage() {
   }, []);
   if (data.error) return <Page title="Mensajes a pacientes" backTo="/ajustes"><LoadError error={data.error} /></Page>;
   if (!data.data) return <Page title="Mensajes a pacientes" backTo="/ajustes"><Loading /></Page>;
-  return <Editor key={JSON.stringify(data.data.messages)} saved={data.data.messages} clinicName={data.data.clinicName} onSaved={data.reload} />;
+  return <Editor saved={data.data.messages} clinicName={data.data.clinicName} onSaved={data.reload} />;
 }
 
 function Editor({ saved, clinicName, onSaved }: { saved: MessageSettings; clinicName: string; onSaved: () => void }) {
@@ -58,13 +58,23 @@ function Editor({ saved, clinicName, onSaved }: { saved: MessageSettings; clinic
   const asked = params.get("mensaje");
   const [current, setCurrent] = useState<MessageKind>(isKind(asked) ? asked : "recordatorio");
   const [s, setS] = useState<MessageSettings>(saved);
+  /** El punto de partida: lo guardado o lo último que se mandó guardar. Lo distinto lo acaba de escribir la persona. */
+  const [base, setBase] = useState<MessageSettings>(saved);
+  // Llega otra versión guardada (la propia al guardar, o la de otro dispositivo): se pone sin borrar lo que se escribe.
+  const [seen, setSeen] = useState(saved);
+  if (seen !== saved) {
+    setSeen(saved);
+    setS(keepMessageEdits(s, base, saved));
+    setBase(saved);
+  }
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const area = useRef<HTMLTextAreaElement>(null);
   const spec = specOf(current);
   const text = s.texts[current]?.text ?? spec.text;
   const subject = s.texts[current]?.subject ?? spec.subject;
-  const dirty = JSON.stringify(s) !== JSON.stringify(saved);
+  const tidy = (v: MessageSettings) => JSON.stringify(keepMessageEdits(v, v, v));
+  const dirty = tidy(s) !== tidy(saved);
 
   const setText = (kind: MessageKind, patch: { text?: string; subject?: string }) => setS((v) => ({ ...v, texts: { ...v.texts, [kind]: { ...v.texts[kind], ...patch } } }));
 
@@ -108,6 +118,7 @@ function Editor({ saved, clinicName, onSaved }: { saved: MessageSettings; clinic
     setError(null);
     try {
       await saveMessages(getDb(), s);
+      setBase(s);
       bumpData();
       toast("Mensajes guardados: son los mismos para toda la clínica", "success");
       onSaved();

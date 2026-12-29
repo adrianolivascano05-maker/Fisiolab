@@ -23,12 +23,20 @@ function canPlay(file: File): Promise<number> {
     const url = URL.createObjectURL(file);
     v.preload = "metadata";
     v.muted = true;
-    v.onloadedmetadata = () => {
+    // Primero se suelta el vídeo y luego su dirección: si no, Safari sigue leyendo una dirección que ya no existe.
+    const release = () => {
+      v.onloadedmetadata = v.onerror = null;
+      v.removeAttribute("src");
+      v.load();
       URL.revokeObjectURL(url);
-      resolve(v.duration);
+    };
+    v.onloadedmetadata = () => {
+      const { duration } = v;
+      release();
+      resolve(duration);
     };
     v.onerror = () => {
-      URL.revokeObjectURL(url);
+      release();
       reject(new Error("Este navegador no puede reproducir el vídeo."));
     };
     v.src = url;

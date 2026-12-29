@@ -83,3 +83,40 @@ test("SE2 la escala EVA en una sola fila: once números de al menos 24 px de anc
   await page.setViewportSize({ width: 360, height: 720 });
   await measure(/^Intensidad \(EVA/);
 });
+
+test("SE1b una sesión recién guardada no deja su borrador para la siguiente", async ({ page }) => {
+  // El borrador se escribe 600 ms después de teclear: aquí ese momento cae justo al borrarlo, antes de cambiar de pantalla.
+  await page.addInitScript(() => {
+    const pending = new Map<number, () => void>();
+    const set = window.setTimeout.bind(window);
+    const clear = window.clearTimeout.bind(window);
+    window.setTimeout = ((fn: () => void, ms?: number, ...args: unknown[]) => {
+      if (ms !== 600) return set(fn, ms, ...args);
+      const t = set(() => {}, 1e8);
+      pending.set(t, fn);
+      return t;
+    }) as typeof window.setTimeout;
+    window.clearTimeout = ((t?: number) => {
+      if (t !== undefined) pending.delete(t);
+      clear(t);
+    }) as typeof window.clearTimeout;
+    const removeItem = Storage.prototype.removeItem;
+    Storage.prototype.removeItem = function (key: string) {
+      removeItem.call(this, key);
+      if (key.startsWith("fisiolab.session-draft.")) for (const fn of pending.values()) fn();
+    };
+  });
+  await page.goto("./pacientes/nuevo");
+  await page.getByLabel("Nombre").fill("Berta Borrador");
+  await page.getByRole("button", { name: "Crear paciente" }).click();
+  await expect(page.getByRole("heading", { name: "Berta Borrador" })).toBeVisible();
+  const record = page.url();
+  await page.goto(`${record}/sesiones/nueva`);
+  await page.getByLabel("Tratamiento", { exact: true }).fill("Movilización lumbar");
+  await page.getByRole("button", { name: "Guardar sesión" }).click();
+  await expect(page.getByRole("listitem").filter({ hasText: "Sesión 1" })).toBeVisible();
+  await page.goto(`${record}/sesiones/nueva`);
+  await expect(page.getByRole("button", { name: "Igual que la última: Tratamiento" })).toBeVisible();
+  await expect(page.getByLabel("Tratamiento", { exact: true })).toHaveValue("");
+  await expect(page.getByText(/^Borrador guardado/)).toHaveCount(0);
+});

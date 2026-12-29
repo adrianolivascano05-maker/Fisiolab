@@ -157,6 +157,8 @@ export type FigureSpec = {
   script?: Script;
   /** Lado explorado (por defecto, el derecho). "both": bilateral. */
   side?: Side | "both";
+  /** La persona dibujada es hiperlaxa: codos y rodillas pueden pasar del tope normal, hasta 15° de extensión (Beighton). */
+  hypermobile?: boolean;
   /** Marcas que se ven durante toda la maniobra (p. ej. la mano que estabiliza). */
   marks?: Mark[];
   /** Colocación del examinador cuando la automática no es la clínica: postura y desde dónde llega. */

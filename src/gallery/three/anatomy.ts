@@ -127,9 +127,10 @@ export function limitViolations(spec: FigureSpec): string[] {
     for (const [k, j] of Object.entries(key.pose) as [BodyKey, Joint3D][]) {
       const lim = LIMITS[k.replace(/^[rl]_/, "")];
       for (const [d, v] of Object.entries(j) as [keyof Joint3D, number][]) {
-        const r = lim?.[d];
+        const normal = lim?.[d];
+        const r = normal && spec.hypermobile && d === "flex" && /_(elbow|knee)$/.test(k) ? [-15, normal[1]] : normal;
         if (!r) out.push(`${k}.${d} no existe en el convenio`);
-        else if (v < r[0] - 1e-9 || v > r[1] + 1e-9) out.push(`pose ${i}: ${k}.${d} = ${v} fuera de [${r[0]}, ${r[1]}]`);
+        else if (v < r[0]! - 1e-9 || v > r[1]! + 1e-9) out.push(`pose ${i}: ${k}.${d} = ${v} fuera de [${r[0]}, ${r[1]}]`);
       }
     }
   });

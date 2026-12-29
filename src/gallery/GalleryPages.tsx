@@ -16,8 +16,8 @@ import { tests } from "./data";
 import { REMOVED } from "./removed";
 import { Disclosure, useOpenState } from "./Disclosure";
 import { likelihoodRatios } from "./evidence";
-import { GENERAL, reviewOf } from "./evidencia";
-import { backFrom, PathologyView, ReviewContent, reviewForTest } from "./PathologyPages";
+import { GENERAL, newItems, newItemText, reviewOf } from "./evidencia";
+import { backFrom, ItemRow, PathologyView, ReviewContent, reviewForTest } from "./PathologyPages";
 import { regionBySlug, regionOf, regions } from "./regions";
 import type { SpecialTest } from "./types";
 import { useFavorites } from "./useFavorites";
@@ -118,6 +118,7 @@ const shelfTitle = "px-1 font-sans text-xs font-semibold tracking-wide text-text
 export function GalleryHome() {
   const [q, setQ] = useState("");
   const [allTests, setAllTests] = useState(false);
+  const [allNew, setAllNew] = useState(false);
   const { favorites } = useFavorites();
   const words = norm(q).split(/\s+/).filter(Boolean);
   const searching = words.length > 0;
@@ -129,6 +130,7 @@ export function GalleryHome() {
         })
         .sort(byEvidence)
     : [];
+  const foundNew = searching ? newItems.filter((x) => words.every((w) => norm(newItemText(x)).includes(w))) : [];
   const foundQuestionnaires = searching ? QUESTIONNAIRES.filter((k) => questionnaireMatches(k, q)) : [];
   const foundMeasures = searching ? MEASURES.filter((m) => measureMatches(m, q)) : [];
   const favs = tests.filter((t) => favorites.includes(t.id));
@@ -149,13 +151,14 @@ export function GalleryHome() {
           onChange={(e) => {
             setQ(e.target.value);
             setAllTests(false);
+            setAllNew(false);
           }}
           className="h-12 w-full rounded-xl border border-border-input bg-surface pl-11 pr-3 text-base placeholder:text-text-muted"
         />
       </div>
 
       {searching ? (
-        found.length || foundQuestionnaires.length || foundMeasures.length ? (
+        found.length || foundNew.length || foundQuestionnaires.length || foundMeasures.length ? (
           <>
             {found.length > 0 && (
               <section aria-labelledby="h-res-tests" className="flex flex-col gap-2">
@@ -170,6 +173,23 @@ export function GalleryHome() {
                 {!allTests && found.length > FIRST_TESTS && (
                   <Button variant="secondary" onClick={() => setAllTests(true)}>
                     Ver los {found.length} tests
+                  </Button>
+                )}
+              </section>
+            )}
+            {foundNew.length > 0 && (
+              <section aria-labelledby="h-res-nuevos" className="flex flex-col gap-2">
+                <h2 id="h-res-nuevos" className={shelfTitle}>
+                  Tests nuevos ({foundNew.length})
+                </h2>
+                <ul aria-label="Tests nuevos" className={listBox}>
+                  {(allNew ? foundNew : foundNew.slice(0, FIRST_TESTS)).map(({ r, i }) => (
+                    <ItemRow key={i.id} r={r} i={i} showRegion />
+                  ))}
+                </ul>
+                {!allNew && foundNew.length > FIRST_TESTS && (
+                  <Button variant="secondary" onClick={() => setAllNew(true)}>
+                    Ver los {foundNew.length} tests nuevos
                   </Button>
                 )}
               </section>

@@ -92,6 +92,27 @@ Después, en **cada** dispositivo de la clínica:
 Cuando estén mudados todos los dispositivos, la versión de GitHub puede quedarse como está (sigue funcionando) o
 puedo hacer que avise «La app se ha mudado» y lleve a la dirección nueva. Dímelo y lo preparo.
 
+## 3 sexies. El servidor, desde GitHub (unos 10 minutos, una sola vez)
+
+**Pendiente y opcional.** Con esto no hay que volver a pegar nada en Cloudflare: el flujo «Servidor» crea las tablas que
+falten, sube `cloudflare/worker.js` y comprueba la versión. **Sirve también para ponerse al día ahora** (apartados 3
+quater y 3 quinquies de una vez). No toca las variables ni las claves del servidor. Está probado con un Cloudflare de
+mentira; la primera vez de verdad es la de este paso.
+
+1. **La clave, en Cloudflare.** <https://dash.cloudflare.com/profile/api-tokens> → **Create Token** → **Create Custom
+   Token**. Nombre: `GitHub servidor`. Permisos, los dos de tipo **Account** y con **Edit**: **Workers Scripts** y **D1**.
+   En **Account Resources**, solo tu cuenta. Créala y cópiala: solo se enseña una vez. No la pegues en ningún chat.
+2. **El entorno, en GitHub.** Repositorio → **Settings** → **Environments** → **New environment** → `servidor`. En
+   **Deployment branches and tags**, elige **Selected branches and tags** y añade `claude/replica-skill-install-zv3ker`.
+   En **Environment secrets**, añade dos: `CLOUDFLARE_API_TOKEN` (la clave) y `CLOUDFLARE_ACCOUNT_ID` (el ID de la
+   cuenta, a la derecha en **Workers & Pages**).
+3. **Actions** → **Servidor** → **Run workflow** → en `ref`, la primera vez, `claude/replica-skill-install-zv3ker` (después,
+   el commit que publiques) → **Run workflow**. En unos 3
+   minutos sale en verde. Si sale en rojo, el último paso dice por qué.
+4. Abre la app, entra con Google y comprueba que sincroniza.
+
+Si algo falla después: **Workers & Pages** → `cenit-datos` → **Deployments** → la versión anterior → **Rollback**.
+
 ## 3 quinquies. Cloudflare: pegar el `worker.js` de la versión `2026-12-09` (unos 10 minutos)
 
 **Pendiente.** Mientras no lo pegues, la app sigue funcionando y Ajustes › Proveedor lo recuerda en naranja. Antes

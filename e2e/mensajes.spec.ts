@@ -56,4 +56,29 @@ test.describe("Mensajes a pacientes", () => {
     expect(await smallTargets(page)).toEqual([]);
     await expectAccessible(page);
   });
+
+  test("MS2 lo que se escribe justo al guardar los mensajes no se pierde", async ({ page }) => {
+    await page.goto("./ajustes/mensajes");
+    const text = page.getByLabel("Texto del mensaje");
+    await text.fill("Hola {nombre}, te esperamos el {dia}");
+    // Guardar y escribir la firma en el mismo instante, antes de que se vuelva a leer lo guardado.
+    const save = page.getByRole("button", { name: "Guardar", exact: true });
+    await save.evaluate((b: HTMLButtonElement) => {
+      b.click();
+      const input = [...document.querySelectorAll("label")].find((l) => l.textContent?.startsWith("Firma al final"))!.control as HTMLInputElement;
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, "Fisioterapia Ruiz");
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    await expect(page.getByText("Mensajes guardados: son los mismos para toda la clínica")).toBeVisible();
+    await page.waitForTimeout(500);
+    const signature = page.getByLabel("Firma al final de todos los mensajes");
+    await expect(signature).toHaveValue("Fisioterapia Ruiz");
+    await expect(text).toHaveValue("Hola {nombre}, te esperamos el {dia}");
+    await expect(save).toBeEnabled();
+    await save.click();
+    await expect(save).toBeDisabled();
+    await page.reload();
+    await expect(signature).toHaveValue("Fisioterapia Ruiz");
+    await expect(text).toHaveValue("Hola {nombre}, te esperamos el {dia}");
+  });
 });

@@ -95,6 +95,14 @@ export function findItem(id: string): { r: RegionReview; i: ReviewItem } | undef
   return undefined;
 }
 
+/** Los tests nuevos de la revisión (sin ficha de las de siempre), cada uno una vez, para el buscador de la Biblioteca. */
+export const newItems: { r: RegionReview; i: ReviewItem }[] = Object.values(reviews)
+  .flatMap((r) => r.items.filter((i) => !i.testId).map((i) => ({ r, i })))
+  .filter(({ i }, at, list) => list.findIndex((x) => x.i.id === i.id) === at);
+/** Lo que se busca de un test nuevo: su nombre, para qué es, su zona y sus patologías. */
+export const newItemText = ({ r, i }: { r: RegionReview; i: ReviewItem }) =>
+  [i.name, i.technique?.purpose, placeOf(r.region).label, ...i.links.map((l) => r.pathologies.find((p) => p.id === l.pathology)?.name)].filter(Boolean).join(" ");
+
 export const PHASES: Record<Phase, string> = {
   P0: "Seguridad",
   P1: "Diagnóstico diferencial",

@@ -3,7 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { anamnesisText, followUpText } from "../schedule/outbox";
 import { offerText, reminderMessage } from "../schedule/reminders";
-import { DEFAULT_TEMPLATE, fillTemplate, FIRST_MESSAGE, firstMessageSubject, firstMessageText, MESSAGES, mergeLegacy, messageSubject, messageText, withWho, type MessageSettings } from "./templates";
+import { DEFAULT_TEMPLATE, fillTemplate, FIRST_MESSAGE, firstMessageSubject, firstMessageText, keepMessageEdits, MESSAGES, mergeLegacy, messageSubject, messageText, withWho, type MessageSettings } from "./templates";
 
 const ana = { name: "Ana Ruiz López", startsAt: "2026-10-27T09:30:00.000Z", clinic: "Fisiolab", professional: "Bruno" };
 
@@ -14,6 +14,19 @@ describe("mensajes a pacientes", () => {
     );
     expect(fillTemplate("Te esperamos en la clínica {clinica}", { clinica: "" })).toBe("Te esperamos en la clínica");
     expect(fillTemplate("{nombre} {otra}", { nombre: "Eva" })).toBe("Eva {otra}");
+  });
+
+  it("al llegar lo guardado, lo que se acaba de escribir se queda y lo demás se pone al día", () => {
+    const base: MessageSettings = { texts: { hueco: { text: "A", subject: "B" } }, signature: "Firma" };
+    const mine: MessageSettings = { texts: { hueco: { text: "A nueva", subject: "B" }, espera: { subject: "Recién escrito" } }, signature: "Firma" };
+    const saved: MessageSettings = { texts: { hueco: { text: "A", subject: "De otro móvil" }, citas: { text: "Otra" } }, signature: "Firma nueva" };
+    expect(keepMessageEdits(mine, base, saved)).toEqual({
+      texts: { hueco: { text: "A nueva", subject: "De otro móvil" }, espera: { subject: "Recién escrito" }, citas: { text: "Otra" } },
+      signature: "Firma nueva",
+    });
+    // Sin tocar nada, queda igual que lo guardado; volver al texto de OmniClin también cuenta como cambio.
+    expect(keepMessageEdits(base, base, saved)).toEqual(saved);
+    expect(keepMessageEdits({ texts: { hueco: {} }, signature: "Firma" }, base, base)).toEqual({ texts: {}, signature: "Firma" });
   });
 
   it("sin nada guardado, cada mensaje sale como siempre", () => {

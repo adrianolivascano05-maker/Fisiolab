@@ -38,7 +38,7 @@ describe("evidencia revisada (Por patología)", () => {
       const i = reviewOf(x.region)?.items.find((y) => y.id === x.id);
       expect(i?.technique, x.id).toBeTruthy();
       expect(i?.testId, x.id).toBeUndefined();
-      expect(i?.kind, x.id).toBe("test");
+      expect(i?.kind, x.id).not.toBe("cluster");
       for (const f of x.figures) expect(f.supuestos?.length, x.id).toBeGreaterThan(0);
     }
   });

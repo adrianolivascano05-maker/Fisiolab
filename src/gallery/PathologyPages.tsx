@@ -75,7 +75,7 @@ const Tag = ({ warn, children }: { warn?: boolean; children: ReactNode }) => (
   <span className={cx("rounded-pill px-2 py-0.5 text-xs", warn ? "bg-warning-soft font-semibold text-warning" : "bg-surface text-text-muted")}>{children}</span>
 );
 
-function ItemRow({ r, i, from, role }: { r: RegionReview; i: ReviewItem; from?: string; role?: Role }) {
+export function ItemRow({ r, i, from, role, showRegion }: { r: RegionReview; i: ReviewItem; from?: string; role?: Role; showRegion?: boolean }) {
   const figure = role && keyFigure(i, role);
   return (
     <li>
@@ -86,6 +86,7 @@ function ItemRow({ r, i, from, role }: { r: RegionReview; i: ReviewItem; from?: 
           <span className="flex flex-wrap gap-1.5 empty:hidden">
             {i.kind !== "test" && <Tag>{kindLabels[i.kind]}</Tag>}
             {!i.testId && <Tag>{i.technique ? "Nuevo" : "Nuevo · técnica pendiente"}</Tag>}
+            {showRegion && <Tag>{placeOf(r.region).label}</Tag>}
             <Tag>{checkedFigures(i) ? "Cifras contrastadas" : "Cifras por contrastar"}</Tag>
             {!!i.warnings?.length && <Tag warn>Con aviso</Tag>}
           </span>

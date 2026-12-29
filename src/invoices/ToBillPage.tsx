@@ -41,7 +41,7 @@ function DefaultsCard({ defaults }: { defaults: BillingDefaults }) {
     setError(null);
     try {
       await saveBillingDefaults(getDb(), s);
-      setDraft(null);
+      setDraft((d) => (d === s || d === null ? null : d)); // lo que se cambie mientras guarda se queda
       bumpData();
       toast("Guardado", "success");
     } catch (e) {
@@ -171,7 +171,7 @@ export function ToBillPage() {
         </ul>
       )}
 
-      <DefaultsCard key={JSON.stringify(defaults)} defaults={defaults} />
+      <DefaultsCard defaults={defaults} />
 
       <InvoiceRefSheet target={target} onClose={() => setTarget(null)} />
 

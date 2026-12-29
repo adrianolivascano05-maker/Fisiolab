@@ -3,8 +3,12 @@ import type { Page } from "@playwright/test";
 
 /** Espera a que el service worker controle la página (en la primera visita hace falta recargar). */
 async function controlledBySw(page: Page) {
+  // La base, abierta antes de cada cambio de página: cortar su carga a medias Safari lo anota como error de red.
+  const list = page.getByRole("heading", { name: "Pacientes", exact: true });
+  await expect(list).toBeVisible();
   await page.evaluate(() => navigator.serviceWorker.ready);
   await page.reload();
+  await expect(list).toBeVisible();
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true);
 }
 

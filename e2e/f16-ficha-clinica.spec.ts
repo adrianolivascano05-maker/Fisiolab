@@ -162,7 +162,10 @@ test.describe("F16 Ficha clínica", () => {
     await tab(page, "Resumen").click();
     await expect(page.getByRole("region", { name: "Situación" })).toContainText(/Reevaluar el/);
     // La reevaluación es la semana que viene: todavía no sale como pendiente en Agenda › Hoy.
+    // Con la pantalla ya cargada: si no, «no hay nada pendiente» se cumple antes de abrir la base, y salir de la página a
+    // medio cargar Safari lo anota como error de red.
     await page.goto("./agenda?vista=hoy");
+    await expect(page.getByRole("list", { name: "Hoy en cifras" })).toBeVisible();
     await expect(page.getByRole("region", { name: "Pendiente" })).toHaveCount(0);
     await page.goto("./");
     await page.getByRole("link", { name: /Diego Sesiones/ }).click();

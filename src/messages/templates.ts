@@ -164,6 +164,22 @@ export async function saveMessages(db: Db, s: MessageSettings): Promise<void> {
   await setSetting(db, REMINDER_TEMPLATE_KEY, texts.recordatorio?.text ?? DEFAULT_TEMPLATE);
 }
 
+/**
+ * El formulario cuando llegan otros mensajes guardados: lo que la persona no ha tocado desde `base` pasa a lo guardado,
+ * y lo que ha cambiado mientras tanto se queda como lo ha escrito. Sin huecos: solo los textos que hay.
+ */
+export function keepMessageEdits(mine: MessageSettings, base: MessageSettings, saved: MessageSettings): MessageSettings {
+  const pick = <T,>(m: T, b: T, s: T) => (m === b ? s : m);
+  const texts: MessageTexts = {};
+  for (const { kind } of MESSAGES) {
+    const [m, b, s] = [mine.texts[kind], base.texts[kind], saved.texts[kind]];
+    const text = pick(m?.text, b?.text, s?.text);
+    const subject = pick(m?.subject, b?.subject, s?.subject);
+    if (text !== undefined || subject !== undefined) texts[kind] = { ...(text !== undefined && { text }), ...(subject !== undefined && { subject }) };
+  }
+  return { texts, signature: pick(mine.signature, base.signature, saved.signature) };
+}
+
 // ---------- Rellenar ----------
 
 /** El nombre de pila: lo primero del nombre completo. */

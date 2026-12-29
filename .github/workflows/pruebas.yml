@@ -34,6 +34,18 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
 
+  # Fallos de seguridad conocidos (altos o críticos) en las librerías que van dentro de la app. Aparte: si sale en rojo,
+  # hay que actualizar esa librería, aunque el cambio de este push esté bien.
+  librerias:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm audit --omit=dev --audit-level=high
+
   comprobar:
     runs-on: ubuntu-latest
     timeout-minutes: 20

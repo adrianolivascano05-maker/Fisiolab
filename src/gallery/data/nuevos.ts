@@ -869,6 +869,21 @@ const dorsal: Record<string, [string, FigureSpec]> = {
     text: { setup: "Paciente de pie, con los talones, las nalgas y la espalda contra la pared.", look: "Se apunta la distancia entre la nuca y la pared: 0 cm si la toca." },
     supuestos: ["Se enseña una nuca que no llega a tocar la pared.", "No se dibuja la regla.", GRADOS],
   }],
+  new_055: ["BASMI (Bath Ankylosing Spondylitis Metrology Index)", {
+    view: "front", posture: "standing", side: "both",
+    script: {
+      start: { trunk: { lat: 0 }, neck: { rot: 0 }, r_shoulder: { abd: 10 }, l_shoulder: { abd: 10 } },
+      steps: [
+        { to: { trunk: { lat: 25 }, r_shoulder: { abd: 28 } }, by: "patient", dur: 1.6, hold: 0.9, label: "Inclinación lateral", text: "Flexión lateral lumbar: baja la mano por el lado del muslo sin girarse. Se mide a cada lado." },
+        { to: { trunk: { lat: -25 }, r_shoulder: { abd: 10 }, l_shoulder: { abd: 28 } }, by: "patient", dur: 2.2, hold: 0.9, label: "Hacia el otro lado", text: "Repite hacia el otro lado." },
+        { to: { trunk: { lat: 0 }, l_shoulder: { abd: 10 } }, by: "patient", dur: 1.2, hold: 0.3, path: false, text: "Vuelve al centro." },
+        { to: { neck: { rot: 60 } }, by: "patient", dur: 1.6, hold: 0.9, label: "Rotación cervical", text: "Rotación cervical: gira la cabeza todo lo que pueda. Se mide a cada lado." },
+        { to: { neck: { rot: -60 } }, by: "patient", dur: 2.2, hold: 0.9, label: "Hacia el otro lado", text: "Repite hacia el otro lado." },
+      ],
+    },
+    text: { setup: "Paciente de pie, descalzo, con los pies separados al ancho de las caderas.", look: "Se apunta cada medida y se pasa a puntos con las tablas oficiales." },
+    supuestos: ["Se dibujan dos de las cinco medidas. La flexión lumbar (Schober) y la distancia a la pared están en «Tests que usa»; la distancia entre los tobillos no se dibuja.", "Según el protocolo, la rotación cervical también se mide sentado o tumbado.", GRADOS],
+  }],
 };
 
 const sacroiliaca: Record<string, [string, FigureSpec]> = {
@@ -917,7 +932,25 @@ const sacroiliaca: Record<string, [string, FigureSpec]> = {
   }],
 };
 
+/** De pie, con las palmas planas en el suelo y las rodillas estiradas. */
+const PALMAS: BodyPose = { pelvis: { flex: 85 }, trunk: { flex: 50 }, neck: { flex: 0 }, r_hip: { flex: 85, abd: 3 }, l_hip: { flex: 85, abd: 3 }, r_knee: { flex: 0 }, l_knee: { flex: 0 }, r_shoulder: { flex: 128, abd: 4 }, l_shoulder: { flex: 128, abd: 4 }, r_elbow: { flex: 0, pron: 88 }, l_elbow: { flex: 0, pron: 88 }, r_wrist: { flex: -80 }, l_wrist: { flex: -80 } };
+
 const general: Record<string, [string, FigureSpec]> = {
+  new_110: ["Escala de Beighton (hiperlaxitud articular generalizada)", {
+    view: "side", posture: "standing", side: "both", hypermobile: true,
+    camera: { from: [0.9, 0.12, 0.42] },
+    script: {
+      start: { r_shoulder: { flex: 85, abd: 10, rot: -80 }, l_shoulder: { flex: 85, abd: 10, rot: -80 }, r_elbow: { flex: 10, pron: -80 }, l_elbow: { flex: 10, pron: -80 }, r_knee: { flex: 5 }, l_knee: { flex: 5 } },
+      steps: [
+        { to: { r_elbow: { flex: -15 }, l_elbow: { flex: -15 } }, by: "patient", dur: 1.4, hold: 1, label: "Codos: más de 10°", text: "Codos: ¿pasan de 10° de extensión? Un punto por cada lado." },
+        { to: { r_shoulder: { flex: 0, abd: 10, rot: 0 }, l_shoulder: { flex: 0, abd: 10, rot: 0 }, r_elbow: { flex: 5, pron: 0 }, l_elbow: { flex: 5, pron: 0 } }, by: "patient", dur: 1.4, hold: 0.2, path: false, text: "Baja los brazos." },
+        { to: { r_knee: { flex: -15 }, l_knee: { flex: -15 } }, by: "patient", dur: 1.4, hold: 1, label: "Rodillas: más de 10°", text: "Rodillas: ¿pasan de 10° de extensión? Un punto por cada lado." },
+        { to: PALMAS, by: "patient", dur: 2.4, hold: 1.4, label: "Palmas al suelo", text: "Tronco: ¿apoya las palmas planas en el suelo con las rodillas estiradas? Un punto." },
+      ],
+    },
+    text: { setup: "Paciente de pie y descalzo.", look: "Se suma un punto por cada hallazgo, hasta 9, y se mira con el corte de su edad." },
+    supuestos: ["Se dibujan tres de las cinco maniobras (codos, rodillas y tronco). El meñique y el pulgar se explican en el texto: el muñeco no mueve los dedos uno a uno.", "Codos y rodillas a 15° de extensión, para enseñar un caso positivo.", "No se enseña la medida con goniómetro."],
+  }],
   new_107: ["Monofilamento de 10 g (Semmes-Weinstein)", {
     view: "side", posture: "supine", side: "r",
     hands: ["r_foot@0.75"],

@@ -429,7 +429,8 @@ export function SessionFormPage() {
   // se escribe, por si se sale a mitad (una llamada, otra pantalla); al volver, sigue ahí. Se borra al guardar la sesión.
   const [draftAt, setDraftAt] = useState<string | null>(draft?.at ?? null);
   useEffect(() => {
-    if (sid) return;
+    // Al guardar se deja de escribir: si no, el borrador podría volver justo después de borrarlo (si falla, sigue).
+    if (sid || saving) return;
     const empty = pain === null && !subjective && !objective && !treatment && !plan;
     const t = setTimeout(() => {
       try {
@@ -444,7 +445,7 @@ export function SessionFormPage() {
       }
     }, 600);
     return () => clearTimeout(t);
-  }, [sid, draftKey, pain, subjective, objective, treatment, plan]);
+  }, [sid, saving, draftKey, pain, subjective, objective, treatment, plan]);
   /** Una sesión nueva: si la paga un bono o es suelta (y cobrarla al guardar). */
   const charge = useAsync(async () => {
     if (sid) return null;
